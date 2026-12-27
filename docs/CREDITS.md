@@ -1,0 +1,40 @@
+# Credits and licences
+
+The code, models, textures, music, sounds and writing in this repository were made for it and are under the [MIT licence](../LICENSE). Everything below belongs to someone else and keeps its own terms.
+
+## Map and data
+
+| What | From | Terms |
+|---|---|---|
+| Streets, buildings, land use, bus stops, stations, traffic lights | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Singapore extract from BBBike | [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The map files in `Content/World` are made from it, so they are under the same licence: credit OpenStreetMap, and share changes to the data alike |
+| Height of the land | [Mapzen terrain tiles](https://registry.opendata.aws/terrain-tiles/) on AWS, made from SRTM and other public sources | See the [attribution list](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
+| HDB block heights and ages | [HDB Property Information](https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view), data.gov.sg | [Open Data Licence](https://data.gov.sg/open-data-licence) |
+| Schools | [General Information of Schools](https://data.gov.sg/datasets/d_688b934f82c1059ed0a6993d2a829089/view), Ministry of Education, data.gov.sg | Open Data Licence |
+| Preschools | [Listing of Centres](https://data.gov.sg/datasets/d_696c994c50745b079b3684f0e90ffc53/view), ECDA, data.gov.sg. Placed on the map by address; for about one in eight, by ECDA's older [Pre-Schools Location](https://data.gov.sg/datasets/d_61eefab99958fd70e6aab17320a71f1c/view) | Open Data Licence |
+
+The data was downloaded on 27 December 2026. It has gaps and mistakes, as all maps do. Many building heights are estimates. Where the map has one outline for a building with a road through it, or only a tower's upper floors, the scripts open a gap or add the floors below. A few preschools sit a door or two from their real address, and eight couldn't be placed.
+
+## Fonts
+
+| Font | By | Terms |
+|---|---|---|
+| Lexend | The Lexend Project Authors | [SIL Open Font Licence 1.1](https://openfontlicense.org/) |
+| Young Serif | The Young Serif Project Authors | SIL Open Font Licence 1.1 |
+| Material Icons Round | Google | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+
+## Tools
+
+- **Unreal Engine 5.9.** The downloadable game includes Unreal Engine code, under the [Unreal Engine EULA](https://www.unrealengine.com/eula/unreal). No engine source is in this repository. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 to 2026, Epic Games, Inc. All rights reserved.
+- **Blender 5.3** for every model and animation, driven by the scripts in `tools/blender`.
+- **Python**, with NumPy, SciPy, Shapely, Pillow, pyosmium, pyproj and mapbox-earcut.
+
+## Ideas
+
+- [Bus Driver SG](https://busdriver.sg/) by zeyu2001 inspired driving a bus on real Singapore streets, the yellow box, the doors and the chatty passengers. No code or art was copied from it.
+- [Humanoit](https://github.com/azakhary/humanoit) by azakhary was the suggested source for characters. Its code is MIT, but its people are built on Epic's MetaHuman files, which can't be republished in a public repository. The people here were modelled from scratch instead.
+
+## People and places
+
+Every person and story in the game is made up. Real places appear because they are on the map. No school, campus, company or agency took part in this project or endorses it.
+
+The onboarding guide quotes public information from official websites, checked on 27 December 2026. Each fact links to its source. Dates, fees and rules change, so follow the link before you decide anything.

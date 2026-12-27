@@ -1,0 +1,35 @@
+LIFELONG LOOP
+Drive Singapore's learning bus from preschool to coming back as an adult.
+
+TO PLAY
+  Double-click LifelongLoop.exe.
+  If Windows says it doesn't know the publisher, choose "More info", then "Run anyway".
+  The first start can be slow while your graphics card gets ready.
+
+YOU NEED
+  Windows 10 or 11, a graphics card with DirectX 12 (Shader Model 6.6),
+  about 4 GB of free memory and 4 GB of disk.
+  If it's slow, open Settings and pick a lower picture quality.
+
+KEYS
+  Driving     W go, S brake, A and D steer, F doors, C view, H horn
+  Walking     W A S D, Shift to run, E to listen
+  Flying      W A S D, E up, Q down, Shift faster, hold the mouse to look round
+  Everywhere  1 2 3 choose, Enter goes on, K skips a drive or a chat, B back to the bus, M map, Esc menu
+
+YOUR PRIVACY
+  The game never goes online. Your progress stays on this computer, in
+  %LOCALAPPDATA%\LifelongLoop\Saved. Delete that folder to start again.
+
+FACTS FOR FAMILIES
+  The onboarding guide was checked against official websites on 27 December 2026.
+  Dates and fees change, so follow the link before you decide.
+
+The people and stories are made up. No school, campus or agency took part or endorses this game.
+Map (c) OpenStreetMap contributors, under the Open Database Licence: openstreetmap.org/copyright
+Schools, preschools and HDB heights: data.gov.sg, under Singapore's Open Data Licence.
+Lifelong Loop uses Unreal(R) Engine. Unreal(R) is a trademark or registered trademark of Epic Games, Inc.
+in the United States of America and elsewhere. Unreal(R) Engine, Copyright 1998 - 2026, Epic Games, Inc.
+All rights reserved.
+
+Source, licences and how it was made: https://github.com/peterxing/lifelong-loop

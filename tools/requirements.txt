@@ -1,0 +1,8 @@
+# For the scripts in tools/ (Python 3.12). Blender and Unreal use their own Python.
+numpy==2.5.0
+scipy==1.18.1
+shapely==2.2.0
+Pillow==12.2.0
+osmium==4.4.0
+pyproj==3.8.0
+mapbox-earcut==2.1.0

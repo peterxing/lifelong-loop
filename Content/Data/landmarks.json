@@ -1,0 +1,271 @@
+[
+ {
+  "id": "marina_bay_sands",
+  "name": "Marina Bay Sands",
+  "file": "SM_LM_marina_bay_sands.glb",
+  "origin": [
+   3030,
+   -9190
+  ],
+  "about": "Three 55-storey hotel towers carry the SkyPark, a 340 m long rooftop garden that reaches more than 65 m beyond the last tower.",
+  "height": 207.5
+ },
+ {
+  "id": "esplanade",
+  "name": "Esplanade - Theatres on the Bay",
+  "file": "SM_LM_esplanade.glb",
+  "origin": [
+   2470,
+   -8500
+  ],
+  "about": "Two glass domes hold a concert hall and a theatre. Thousands of spiky sunshades keep them cool, so people call them the durian.",
+  "height": 35.6
+ },
+ {
+  "id": "singapore_flyer",
+  "name": "Singapore Flyer",
+  "file": "SM_LM_singapore_flyer.glb",
+  "origin": [
+   3322,
+   -8546
+  ],
+  "about": "This giant observation wheel stands 165 m tall. Its 28 glass capsules take about half an hour to go round once.",
+  "height": 165.0,
+  "wheel_axis": [
+   -0.6155,
+   0.7881,
+   0.0
+  ]
+ },
+ {
+  "id": "garden_domes",
+  "name": "Flower Dome and Cloud Forest",
+  "file": "SM_LM_garden_domes.glb",
+  "origin": [
+   3560,
+   -9115
+  ],
+  "about": "Two cool glasshouses with no columns inside. The taller one, the Cloud Forest, holds a planted mountain and a 35 m waterfall.",
+  "height": 58.0
+ },
+ {
+  "id": "supertree_grove",
+  "name": "Supertree Grove",
+  "file": "SM_LM_supertree_grove.glb",
+  "origin": [
+   3407,
+   -9370
+  ],
+  "about": "Twelve steel and concrete trees up to 50 m tall wear living skins of ferns, orchids and climbers. A walkway joins two of them.",
+  "height": 51.0
+ },
+ {
+  "id": "merlion",
+  "name": "The Merlion",
+  "file": "SM_LM_merlion.glb",
+  "origin": [
+   2334,
+   -8885
+  ],
+  "about": "Half lion, half fish, this 8.6 m statue was made by Lim Nang Seng and has sprayed water into the bay since 1972.",
+  "height": 10.3
+ },
+ {
+  "id": "artscience",
+  "name": "ArtScience Museum",
+  "file": "SM_LM_artscience.glb",
+  "origin": [
+   2882,
+   -8904
+  ],
+  "about": "A white museum shaped like an open lotus. Its ten fingers hold galleries lit from their tips, and the tallest is 60 m high.",
+  "height": 60.0
+ },
+ {
+  "id": "the_hive",
+  "name": "The Hive, NTU",
+  "file": "SM_LM_the_hive.glb",
+  "origin": [
+   -16763,
+   -2591
+  ],
+  "about": "Twelve towers hold 56 rounded rooms round one airy court. The rooms have no corners, so there is no front of the class.",
+  "height": 36.7
+ },
+ {
+  "id": "adm_ntu",
+  "name": "NTU School of Art, Design and Media",
+  "file": "SM_LM_adm_ntu.glb",
+  "origin": [
+   -16630,
+   -1909
+  ],
+  "about": "Three sweeping curves with lawns for roofs make this art school. In places the grass rises from the ground, so you can walk up onto it.",
+  "height": 21.5
+ },
+ {
+  "id": "utown",
+  "name": "NUS University Town",
+  "file": "SM_LM_utown.glb",
+  "origin": [
+   -6720,
+   -6800
+  ],
+  "about": "Once a golf course, this is now a campus where students live and learn together. Roads run round the edge, so people can stroll.",
+  "height": 81.1
+ },
+ {
+  "id": "lasalle",
+  "name": "LASALLE College of the Arts",
+  "file": "SM_LM_lasalle.glb",
+  "origin": [
+   2033,
+   -7059
+  ],
+  "about": "Dark stone outside, bright glass inside: six seven-storey art school buildings shaped like a canyon cut by a river of lava.",
+  "height": 35.0
+ },
+ {
+  "id": "fusionopolis",
+  "name": "Fusionopolis and Galaxis",
+  "file": "SM_LM_fusionopolis.glb",
+  "origin": [
+   -5050,
+   -7440
+  ],
+  "about": "Researchers, companies and shops share these linked towers at one-north. The round shape between them holds a theatre.",
+  "height": 104.5
+ },
+ {
+  "id": "national_library",
+  "name": "National Library",
+  "file": "SM_LM_national_library.glb",
+  "origin": [
+   2328,
+   -7636
+  ],
+  "about": "Bridges join the two blocks of this 16-storey library. White blades shade its windows and light shelves bring in daylight.",
+  "height": 90.0
+ },
+ {
+  "id": "moe_hq",
+  "name": "Ministry of Education",
+  "file": "SM_LM_moe_hq.glb",
+  "origin": [
+   -4729,
+   -6786
+  ],
+  "about": "The people who plan Singapore's schools work in this 24-storey building, which the ministry moved into in 2000.",
+  "height": 100.0
+ },
+ {
+  "id": "jewel_changi",
+  "name": "Jewel Changi Airport",
+  "file": "SM_LM_jewel_changi.glb",
+  "origin": [
+   17407,
+   -712
+  ],
+  "about": "More than 9,000 pieces of glass cover a forest and the Rain Vortex, the tallest indoor waterfall in the world at 40 m.",
+  "height": 37.0
+ },
+ {
+  "id": "changi_tower",
+  "name": "Changi Airport Control Tower",
+  "file": "SM_LM_changi_tower.glb",
+  "origin": [
+   17361,
+   -829
+  ],
+  "about": "Controllers guide planes from the top of this tower. Built in 1981, it is the highest point of Changi Airport, 81 m above the sea.",
+  "height": 81.0
+ },
+ {
+  "id": "national_stadium",
+  "name": "National Stadium",
+  "file": "SM_LM_national_stadium.glb",
+  "origin": [
+   4564,
+   -6881
+  ],
+  "about": "Its 310 m dome is one of the largest in the world. The roof slides open to the sky and keeps the crowd in the shade.",
+  "height": 83.0
+ },
+ {
+  "id": "pinnacle_duxton",
+  "name": "The Pinnacle@Duxton",
+  "file": "SM_LM_pinnacle_duxton.glb",
+  "origin": [
+   866,
+   -9993
+  ],
+  "about": "Seven 50-storey blocks of public homes are joined by sky gardens on the 26th and 50th floors, each 500 m long.",
+  "height": 156.0
+ },
+ {
+  "id": "sultan_mosque",
+  "name": "Sultan Mosque",
+  "file": "SM_LM_sultan_mosque.glb",
+  "origin": [
+   2856,
+   -7126
+  ],
+  "about": "Look for the dark band under each golden dome: it is made of glass bottle ends, given by poorer people who wanted to help.",
+  "height": 33.5
+ },
+ {
+  "id": "buddha_tooth",
+  "name": "Buddha Tooth Relic Temple",
+  "file": "SM_LM_buddha_tooth.glb",
+  "origin": [
+   1213,
+   -9419
+  ],
+  "about": "Built in the style of China's Tang dynasty and opened in 2007, this temple has a museum inside and a pagoda on its roof.",
+  "height": 30.2
+ },
+ {
+  "id": "national_gallery",
+  "name": "National Gallery Singapore",
+  "file": "SM_LM_national_gallery.glb",
+  "origin": [
+   1960,
+   -8480
+  ],
+  "about": "Two old buildings, the Supreme Court and City Hall, now form one gallery, the largest museum in Singapore.",
+  "height": 53.6
+ },
+ {
+  "id": "helix_bridge",
+  "name": "The Helix",
+  "file": "SM_LM_helix_bridge.glb",
+  "origin": [
+   2960,
+   -8690
+  ],
+  "about": "Two steel spirals wind round this 280 m footbridge. The shape was inspired by DNA, the code inside every living thing.",
+  "height": 12.6
+ },
+ {
+  "id": "interlace",
+  "name": "The Interlace",
+  "file": "SM_LM_interlace.glb",
+  "origin": [
+   -3354,
+   -9294
+  ],
+  "about": "Thirty-one apartment blocks, each six storeys tall, are stacked in hexagons round eight courtyards instead of standing in towers.",
+  "height": 88.7
+ },
+ {
+  "id": "lifelong_learning",
+  "name": "Lifelong Learning Institute",
+  "file": "SM_LM_lifelong_learning.glb",
+  "origin": [
+   6619,
+   -5201
+  ],
+  "about": "Adults learn new skills at this Paya Lebar campus, finished in 2013. Its architects wanted an open place that anyone can walk into.",
+  "height": 48.1
+ }
+]

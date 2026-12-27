@@ -1,0 +1,331 @@
+{
+ "ms_goh": {
+  "walk": 1.003,
+  "run": 2.526,
+  "tall": 1.6,
+  "seat": 0.358,
+  "group": "adults"
+ },
+ "captain_a": {
+  "walk": 0.972,
+  "run": 2.232,
+  "tall": 1.6,
+  "seat": 0.356,
+  "group": "captains"
+ },
+ "captain_b": {
+  "walk": 0.971,
+  "run": 2.175,
+  "tall": 1.7,
+  "seat": 0.376,
+  "group": "captains"
+ },
+ "nur_aisyah_5": {
+  "walk": 0.647,
+  "run": 1.715,
+  "tall": 1.07,
+  "seat": 0.173,
+  "group": "nur_aisyah"
+ },
+ "nur_aisyah_10": {
+  "walk": 0.883,
+  "run": 2.208,
+  "tall": 1.37,
+  "seat": 0.266,
+  "group": "nur_aisyah"
+ },
+ "nur_aisyah_15": {
+  "walk": 0.97,
+  "run": 2.522,
+  "tall": 1.62,
+  "seat": 0.352,
+  "group": "nur_aisyah"
+ },
+ "nur_aisyah_18": {
+  "walk": 0.995,
+  "run": 2.578,
+  "tall": 1.62,
+  "seat": 0.359,
+  "group": "nur_aisyah"
+ },
+ "nur_aisyah_21": {
+  "walk": 1.015,
+  "run": 2.61,
+  "tall": 1.63,
+  "seat": 0.365,
+  "group": "nur_aisyah"
+ },
+ "nur_aisyah_30": {
+  "walk": 1.01,
+  "run": 2.517,
+  "tall": 1.63,
+  "seat": 0.365,
+  "group": "nur_aisyah"
+ },
+ "nur_aisyah_42": {
+  "walk": 0.99,
+  "run": 2.314,
+  "tall": 1.63,
+  "seat": 0.364,
+  "group": "nur_aisyah"
+ },
+ "wei_jie_5": {
+  "walk": 0.65,
+  "run": 1.723,
+  "tall": 1.08,
+  "seat": 0.174,
+  "group": "wei_jie"
+ },
+ "wei_jie_10": {
+  "walk": 0.887,
+  "run": 2.216,
+  "tall": 1.38,
+  "seat": 0.268,
+  "group": "wei_jie"
+ },
+ "wei_jie_15": {
+  "walk": 0.988,
+  "run": 2.568,
+  "tall": 1.68,
+  "seat": 0.367,
+  "group": "wei_jie"
+ },
+ "wei_jie_18": {
+  "walk": 1.025,
+  "run": 2.656,
+  "tall": 1.72,
+  "seat": 0.383,
+  "group": "wei_jie"
+ },
+ "wei_jie_21": {
+  "walk": 1.046,
+  "run": 2.689,
+  "tall": 1.73,
+  "seat": 0.388,
+  "group": "wei_jie"
+ },
+ "wei_jie_30": {
+  "walk": 1.041,
+  "run": 2.594,
+  "tall": 1.73,
+  "seat": 0.388,
+  "group": "wei_jie"
+ },
+ "wei_jie_42": {
+  "walk": 1.02,
+  "run": 2.384,
+  "tall": 1.73,
+  "seat": 0.387,
+  "group": "wei_jie"
+ },
+ "priya_5": {
+  "walk": 0.644,
+  "run": 1.707,
+  "tall": 1.06,
+  "seat": 0.171,
+  "group": "priya"
+ },
+ "priya_10": {
+  "walk": 0.89,
+  "run": 2.224,
+  "tall": 1.39,
+  "seat": 0.271,
+  "group": "priya"
+ },
+ "priya_15": {
+  "walk": 0.97,
+  "run": 2.522,
+  "tall": 1.62,
+  "seat": 0.352,
+  "group": "priya"
+ },
+ "priya_18": {
+  "walk": 1.001,
+  "run": 2.594,
+  "tall": 1.64,
+  "seat": 0.364,
+  "group": "priya"
+ },
+ "priya_21": {
+  "walk": 1.018,
+  "run": 2.618,
+  "tall": 1.64,
+  "seat": 0.367,
+  "group": "priya"
+ },
+ "priya_30": {
+  "walk": 1.013,
+  "run": 2.525,
+  "tall": 1.64,
+  "seat": 0.367,
+  "group": "priya"
+ },
+ "priya_42": {
+  "walk": 0.993,
+  "run": 2.321,
+  "tall": 1.64,
+  "seat": 0.367,
+  "group": "priya"
+ },
+ "daniel_5": {
+  "walk": 0.659,
+  "run": 1.746,
+  "tall": 1.11,
+  "seat": 0.18,
+  "group": "daniel"
+ },
+ "daniel_10": {
+  "walk": 0.896,
+  "run": 2.24,
+  "tall": 1.41,
+  "seat": 0.275,
+  "group": "daniel"
+ },
+ "daniel_15": {
+  "walk": 0.994,
+  "run": 2.584,
+  "tall": 1.7,
+  "seat": 0.372,
+  "group": "daniel"
+ },
+ "daniel_18": {
+  "walk": 1.04,
+  "run": 2.694,
+  "tall": 1.77,
+  "seat": 0.395,
+  "group": "daniel"
+ },
+ "daniel_21": {
+  "walk": 1.061,
+  "run": 2.727,
+  "tall": 1.78,
+  "seat": 0.4,
+  "group": "daniel"
+ },
+ "daniel_30": {
+  "walk": 1.056,
+  "run": 2.631,
+  "tall": 1.78,
+  "seat": 0.4,
+  "group": "daniel"
+ },
+ "daniel_42": {
+  "walk": 1.035,
+  "run": 2.418,
+  "tall": 1.78,
+  "seat": 0.399,
+  "group": "daniel"
+ },
+ "mr_rahman": {
+  "walk": 1.024,
+  "run": 2.449,
+  "tall": 1.72,
+  "seat": 0.385,
+  "group": "adults"
+ },
+ "ms_lee": {
+  "walk": 0.976,
+  "run": 2.239,
+  "tall": 1.61,
+  "seat": 0.36,
+  "group": "adults"
+ },
+ "mr_suresh": {
+  "walk": 0.979,
+  "run": 2.194,
+  "tall": 1.73,
+  "seat": 0.385,
+  "group": "adults"
+ },
+ "mdm_chua": {
+  "walk": 0.916,
+  "run": 2.037,
+  "tall": 1.58,
+  "seat": 0.351,
+  "group": "adults"
+ },
+ "prof_ong": {
+  "walk": 0.806,
+  "run": 1.752,
+  "tall": 1.59,
+  "seat": 0.354,
+  "group": "adults"
+ },
+ "mr_singh": {
+  "walk": 1.033,
+  "run": 2.442,
+  "tall": 1.76,
+  "seat": 0.395,
+  "group": "adults"
+ },
+ "mdm_siti": {
+  "walk": 0.988,
+  "run": 2.387,
+  "tall": 1.59,
+  "seat": 0.355,
+  "group": "adults"
+ },
+ "mr_tan": {
+  "walk": 1.018,
+  "run": 2.407,
+  "tall": 1.71,
+  "seat": 0.383,
+  "group": "adults"
+ },
+ "ah_ma": {
+  "walk": 0.573,
+  "run": 1.223,
+  "tall": 1.52,
+  "seat": 0.336,
+  "group": "adults"
+ },
+ "mr_yeo": {
+  "walk": 1.038,
+  "run": 2.53,
+  "tall": 1.74,
+  "seat": 0.391,
+  "group": "adults"
+ },
+ "dr_farid": {
+  "walk": 1.028,
+  "run": 2.416,
+  "tall": 1.75,
+  "seat": 0.392,
+  "group": "adults"
+ },
+ "hui_min": {
+  "walk": 1.008,
+  "run": 2.581,
+  "tall": 1.61,
+  "seat": 0.36,
+  "group": "adults"
+ },
+ "arjun": {
+  "walk": 1.051,
+  "run": 2.691,
+  "tall": 1.75,
+  "seat": 0.393,
+  "group": "adults"
+ },
+ "xin_yi_5": {
+  "walk": 0.644,
+  "run": 1.707,
+  "tall": 1.06,
+  "seat": 0.171,
+  "group": "adults"
+ },
+ "crowd_haziq": {
+  "walk": 0.95,
+  "run": 1.9,
+  "tall": 1.72,
+  "seat": 0.448,
+  "group": "crowd"
+ },
+ "kaki": {
+  "walk": 1.1,
+  "run": 2.6,
+  "tall": 0.311,
+  "seat": 0,
+  "group": "companion"
+ }
+}

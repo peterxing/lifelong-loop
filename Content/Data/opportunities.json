@@ -1,0 +1,1201 @@
+[
+  {
+    "id": "op-01", "stage": "preschool", "kind": "teaching", "title": "Sticky notes in every pocket",
+    "who": ["ms_goh", "nur_aisyah_5"], "set": "SM_Set_Preschool",
+    "lines": [
+      {"by": "ms_goh", "face": "tired", "say": "This note says 'very tall, very kind'. I think it was about a tower."},
+      {"by": "nur_aisyah_5", "face": "thinking", "say": "Teacher, why is your pocket always full of paper?"},
+      {"by": "ms_goh", "face": "calm", "say": "So I won't forget what all of you did today."},
+      {"by": "nur_aisyah_5", "face": "happy", "say": "I know what we did! We made porridge for the dinosaur!"},
+      {"by": "ms_goh", "face": "worried", "say": "See, I missed that one. And tomorrow's page is still empty."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "She's writing down too much, when the big moments would do", "right": false, "why": "A fair thought. But the small moments tell her the most. It's the writing up that costs her, not the noticing."},
+      {"say": "Writing it all up is eating the time she needs to plan", "right": true, "why": "Yes. She sees plenty. Turning notes into records is what swallows her evening and tomorrow's play."},
+      {"say": "Her paperwork is a muddle, and a better system would fix it", "right": false, "why": "She's tidy enough. Sixteen children make more notes than one person can write up after hours."}
+    ]},
+    "group": {"people": 16, "unit": "children", "mastery": 0.30, "spread": 1.0, "stress": 0.45, "belonging": 0.60, "energy": 0.68, "workload": 1.1},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "A small camera in the corner, with the film wiped at the end of each week", "good": false, "rule": "privacy", "fx": {"Info": 0.35, "Privacy": 0.8, "Trust": -0.3, "Calm": -0.2}, "why": "It would catch a lot, and every minute of it is somebody's child. The staff would start teaching for the lens."},
+      {"say": "The day's plan on the wall, which says what was meant to happen", "good": false, "rule": "honesty", "fx": {"Info": 0.2, "Trust": 0.03}, "why": "Harmless. But the plan can't tell you that somebody made porridge for a dinosaur."},
+      {"say": "Ms Goh's own notes, with initials for names, to see what the day was like", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Trust": 0.2, "Fair": 0.05}, "why": "She noticed it and she wrote it down. Initials are enough, and no child is being filmed."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Turns her notes into records, and suggests a play idea for tomorrow", "good": true, "rule": "age", "fx": {"Info": 0.15, "Learn": 0.18, "Hours": 2.0, "Trust": 0.15, "Calm": 0.1}, "why": "The dull part gets done. The play idea brings one question for her to ask, because play is how they learn."},
+      {"say": "Gives each child a play score for the day, which parents will love to see", "good": false, "rule": "age", "fx": {"Info": 0.05, "Learn": -0.1, "Mirage": 0.3, "Hours": 1.0, "Trust": -0.2, "Calm": -0.15}, "why": "A number looks neat on a form. It can't say that a quiet child spoke for the first time."},
+      {"say": "Reminds her in the evening which notes still need to be written up", "good": false, "rule": "feedback", "fx": {"Learn": 0.02, "Trust": 0.02}, "why": "She knows. They're in her pocket. A reminder adds a ping, and takes nothing off her hands."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Parents get the records the moment they're done, and she can go home", "good": false, "rule": "human", "fx": {"Hours": 2.0, "Human": 0.05, "Trust": -0.3}, "why": "Kind to her evening, until somebody reads about the wrong child. Then the trust is gone."},
+      {"say": "Ms Goh corrects them, chooses the play and sends the ones she's happy with", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.04, "Hours": 0.5, "Trust": 0.25, "Human": 0.65}, "why": "She knows that the tall one was a tower. A minute of her checking beats a perfect draft."},
+      {"say": "The centre leader reads a few of the records at the end of the term", "good": false, "rule": "human", "fx": {"Human": 0.2, "Trust": 0.05}, "why": "Somebody checks, which is good. But by then the dinosaur has long since finished its porridge."}
+    ]},
+    "proof": {"text": "In a trial with 259 science teachers in England, those who used ChatGPT with a guide planned lessons in 31% less time, saving about 25 minutes a week. Quality did not drop.", "source": "Education Endowment Foundation and NFER, 2024", "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/choices-in-edtech-using-generative-ai-chatgpt-for-ks3-science-lesson-preparation-2024-teacher-choices-trial"},
+    "safety": "Children never use it. Initials only, no photos or voices, and notes are deleted once the record is saved.",
+    "win": "Ms Goh leaves at half past six. Tomorrow there's a dinosaur café, and she has one good question ready.",
+    "lose": "The records got done, but they read like forms. Ms Goh is planning tomorrow on the bus, on her knees."
+  },
+  {
+    "id": "op-02", "stage": "preschool", "kind": "learning", "title": "Dinner with the sound on",
+    "who": ["mr_tan", "wei_jie_5", "ah_ma"], "set": "SM_Set_Home",
+    "lines": [
+      {"by": "mr_tan", "face": "tired", "say": "Twelve hours on the bike. Tonight I just want him to sit and eat."},
+      {"by": "wei_jie_5", "face": "calm", "say": "Shh. The digger is digging."},
+      {"by": "ah_ma", "face": "calm", "say": "You were the same, lah. Only it was ants."},
+      {"by": "mr_tan", "face": "thinking", "say": "He ate everything. I still don't know what he did today."},
+      {"by": "wei_jie_5", "face": "happy", "say": "Papa, the digger has eight wheels!"}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "They're both missing the easiest chance of the day to talk", "right": true, "why": "Yes. The boy has eight wheels to tell him about, and Papa wants to hear it. The phone is in between."},
+      {"say": "There are no rules about screens in this house, and it shows", "right": false, "why": "Many people would say so. But he's tired, not careless, and a new rule won't start a conversation."},
+      {"say": "Wei Jie is a fussy eater who needs something to settle him", "right": false, "why": "He ate everything. He isn't fussy, he's five, and he has news about a digger."}
+    ]},
+    "group": {"people": 16, "unit": "children", "mastery": 0.25, "spread": 1.1, "stress": 0.38, "belonging": 0.62, "energy": 0.60, "workload": 1.0},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The boy's age, typed in once on the first day and then left alone", "good": false, "rule": "age", "fx": {"Info": 0.25, "Trust": 0.05}, "why": "Safe and simple. But now every five-year-old gets the same ideas, diggers or no diggers."},
+      {"say": "What Mr Tan tells it: his son's age, their evenings, what they tried", "good": true, "rule": "privacy", "fx": {"Info": 0.57, "Trust": 0.2}, "why": "He knows his boy. It only needs the few things he chooses to say."},
+      {"say": "The sound at the dinner table, kept on the phone, to hear how much they talk", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.8, "Trust": -0.35, "Belong": -0.1}, "why": "It would count the words, and hear everything else as well. Dinner isn't a recording studio."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Tells the boy a story at dinner in a warm voice, while his father has a rest", "good": false, "rule": "age", "fx": {"Learn": -0.15, "Calm": 0.15, "Belong": -0.4, "Trust": -0.15}, "why": "It sounds lovely, and he'd sit still. But the person he wants to tell about the wheels is Papa."},
+      {"say": "Sends a leaflet home each term about why talking with children matters", "good": false, "rule": "feedback", "fx": {"Learn": 0.03, "Trust": 0.02}, "why": "It's true, and he agrees with it. Then it's seven o'clock, the rice is hot, and the leaflet's in a drawer."},
+      {"say": "Sends Papa three small ideas a week at most, like counting lorry wheels", "good": true, "rule": "belonging", "fx": {"Info": 0.15, "Learn": 0.16, "Calm": 0.15, "Belong": 0.25, "Trust": 0.2}, "why": "Few enough to use, small enough for a tired evening. The talking is theirs."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Mr Tan tries what he likes, moves the time, or switches the thing off", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.03, "Trust": 0.25, "Human": 0.6}, "why": "It's his table. He'll use the ideas he chose himself."},
+      {"say": "It keeps count for him, with a kind word on evenings when they didn't talk", "good": false, "rule": "human", "fx": {"Calm": -0.4, "Belong": -0.1, "Trust": -0.3, "Human": 0.05}, "why": "Meant to help him keep it up. To a man who gets home at nine, it sounds like a scolding."},
+      {"say": "Ms Goh asks him how it's going when they meet again, in six months", "good": false, "rule": "human", "fx": {"Human": 0.2, "Trust": 0.05}, "why": "It's nice to be asked. But six months is a long time when you're five."}
+    ]},
+    "proof": {"text": "In a 2025 survey of 1,986 parents in Singapore, 58% of children aged 2 to 6 had more than an hour of screens on weekdays. Health advice at that age is under an hour a day, and none at meals.", "source": "Ministry of Digital Development and Information, 2025; MOH screen use guidance, 2025", "url": "https://www.mddi.gov.sg/newsroom/mddi-study-shows-most-parents-guide-children-s-digital-use-but-would-like-more-support/"},
+    "safety": "For adults only. It never speaks to the child, and never asks for his name, photo or voice.",
+    "win": "On Thursday the phone stays in the helmet. They count wheels on passing lorries, and get to forty-one.",
+    "lose": "The plate is empty and the boy sat still. Nobody heard about the eight wheels. There's another dinner tomorrow."
+  },
+  {
+    "id": "op-03", "stage": "preschool", "kind": "wellbeing", "title": "One worm, twelve messages",
+    "who": ["ms_goh", "mdm_siti", "daniel_5"], "set": "SM_Set_Garden",
+    "lines": [
+      {"by": "ms_goh", "face": "worried", "say": "That's the phone again. Daniel, please put the pot back. The worm lives there."},
+      {"by": "daniel_5", "face": "happy", "say": "He said he wanted to come out!"},
+      {"by": "mdm_siti", "face": "worried", "say": "I only sent one message. Then she didn't reply, so I sent another four."},
+      {"by": "ms_goh", "face": "tired", "say": "If I'm looking down at the phone, I'm not looking at them."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "A few parents worry too much, and it's wearing everyone out", "right": false, "why": "It can feel that way by the twelfth ping. But a worried parent who's told to hush only worries quietly."},
+      {"say": "It would calm down if Ms Goh replied as each question came in", "right": false, "why": "She would try. But each reply takes her eyes off sixteen children and one worm."},
+      {"say": "Everyone is worried or busy, and there's no agreed time to talk", "right": true, "why": "Yes. Nobody is being unreasonable. They just have no moment in the day that they can all count on."}
+    ]},
+    "group": {"people": 6, "unit": "educators", "mastery": 0.55, "spread": 0.6, "stress": 0.62, "belonging": 0.60, "energy": 0.50, "workload": 1.35},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The meal and nap checklist staff already tick, and parents' questions", "good": true, "rule": "privacy", "fx": {"Info": 0.58, "Privacy": 0.03, "Trust": 0.2}, "why": "It's all there already. Nobody has to watch the children any harder to answer 'did she nap?'"},
+      {"say": "The number of messages sent each day, so the centre keeps a record", "good": false, "rule": "honesty", "fx": {"Info": 0.2, "Trust": 0.02}, "why": "Now you know that there were many. You still don't know if anybody ate the porridge."},
+      {"say": "A live video feed with a password, for parents to see that all is well", "good": false, "rule": "privacy", "fx": {"Info": 0.45, "Privacy": 0.85, "Trust": -0.3, "Calm": -0.3}, "why": "It sounds reassuring. In practice everyone watches, nobody relaxes, and every child is on show."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Replies to each parent in a minute or two, in Ms Goh's own friendly style", "good": false, "rule": "honesty", "fx": {"Hours": 3.0, "Calm": -0.1, "Trust": -0.35}, "why": "Quick and sweet, but she never said it. The day it gets a nap wrong, they'll wonder what else is made up."},
+      {"say": "Writes one note a day for each family, and flags what needs a call now", "good": true, "rule": "belonging", "fx": {"Info": 0.17, "Learn": 0.08, "Hours": 2.5, "Calm": 0.35, "Trust": 0.2}, "why": "One calm note they can count on beats twelve half answers. A fever still gets a phone call."},
+      {"say": "Sends an automatic line to say that staff are busy with the children", "good": false, "rule": "belonging", "fx": {"Hours": 0.3, "Calm": 0.05, "Trust": 0.02}, "why": "It's polite, and no comfort at all. Mdm Siti still doesn't know if her daughter had lunch."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Each note goes out from Ms Goh the moment it's ready, with no waiting", "good": false, "rule": "human", "fx": {"Hours": 1.0, "Calm": -0.05, "Trust": -0.25, "Human": 0.05}, "why": "Fast, until it tells the wrong family about the wrong bump on the head."},
+      {"say": "The centre will talk over a message policy at the staff meeting in May", "good": false, "rule": "human", "fx": {"Human": 0.2, "Trust": 0.03}, "why": "It's worth having. Meanwhile it's ten past nine this morning, and the phone is buzzing."},
+      {"say": "The agent waits. Ms Goh sends the notes at a time the parents have agreed to", "good": true, "rule": "human", "fx": {"Learn": 0.04, "Hours": 0.3, "Calm": 0.15, "Trust": 0.25, "Human": 0.7}, "why": "She adds the one line that only she knows, and parents learn when to look out for it."}
+    ]},
+    "proof": {"text": "In a trial with parents of preschoolers, three texts a week did more for how they helped at home than one or five. More messages did not mean more help.", "source": "Cortes et al., 2021, Education Finance and Policy", "url": "https://doi.org/10.1162/edfp_a_00304"},
+    "safety": "No live video, and no guessing feelings from faces. A person always calls about illness or injury.",
+    "win": "At four the note goes out. Mdm Siti reads it on the bus, and smiles at 'two bowls, then sang to a worm'.",
+    "lose": "The pings slowed for a week, then came back. Nobody did anything wrong. They were all still guessing."
+  },
+  {
+    "id": "op-04", "stage": "primary", "kind": "teaching", "title": "Thirty books, one worksheet",
+    "who": ["mr_rahman", "wei_jie_10"], "set": "SM_Set_Classroom",
+    "lines": [
+      {"by": "mr_rahman", "face": "thinking", "say": "Primary 2. Same story, same worksheet, all thirty of them. I can hear that it isn't working."},
+      {"by": "wei_jie_10", "face": "calm", "say": "I've done the fan, sir. That boy isn't reading. He's watching your mouth. I used to do that."},
+      {"by": "mr_rahman", "face": "surprised", "say": "And the girl beside him finished ages ago. She's reading the fire notice."},
+      {"by": "mr_rahman", "face": "tired", "say": "I hear each of them read for one minute a week. Then it's Friday."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Some of the children aren't trying, and don't read enough at home", "right": false, "why": "Easy to think so. But a boy who copies your mouth is working very hard. Just not at reading."},
+      {"say": "He can hear who is stuck, but can't sort out who needs which help", "right": true, "why": "Yes. His ear is good. What he hasn't got is the time to turn thirty short listens into a plan."},
+      {"say": "The worksheet is too hard, and the whole class needs an easier one", "right": false, "why": "Kind, but then the girl with the fire notice gets that one as well. One size was the trouble."}
+    ]},
+    "group": {"people": 30, "unit": "pupils", "mastery": 0.35, "spread": 1.4, "stress": 0.45, "belonging": 0.62, "energy": 0.66, "workload": 1.15},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Recordings of each child reading aloud, kept only on the school's server", "good": false, "rule": "privacy", "fx": {"Info": 0.6, "Privacy": 0.65, "Calm": -0.15, "Trust": -0.25}, "why": "Very thorough. But it's still thirty small voices in a box, to learn what his ear had already told him."},
+      {"say": "Mr Rahman's notes from hearing them read, to see who's stuck on the same thing", "good": true, "rule": "privacy", "fx": {"Info": 0.62, "Trust": 0.2, "Fair": 0.05}, "why": "He did the listening. With class numbers for names, the agent sees the pattern and nothing else."},
+      {"say": "Last year's reading marks, which are already sitting in the school files", "good": false, "rule": "honesty", "fx": {"Info": 0.3, "Trust": 0.03}, "why": "Easy to get. But at eight, children change fast. Last year's mark belongs to last year's child."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Suggests small groups for the week, and prints practice to fit each one", "good": true, "rule": "challenge", "fx": {"Info": 0.15, "Learn": 0.2, "Hours": 2.0, "Belong": 0.05, "Trust": 0.15, "Fair": 0.12}, "why": "Each group gets what fits. It's on paper, with a teacher close enough to hear every one of them."},
+      {"say": "Prints more worksheets on the same story, for anyone with time left over", "good": false, "rule": "challenge", "fx": {"Learn": 0.03, "Hours": 0.3, "Trust": 0.02}, "why": "The girl by the fire notice is pleased. The boy gets more of the thing he can't read."},
+      {"say": "Lets each child read to a patient talking tutor, for as long as they like", "good": false, "rule": "age", "fx": {"Learn": 0.05, "Hours": 1.5, "Belong": -0.25, "Trust": -0.2, "Fair": -0.05}, "why": "Endless patience, and no eyes. Primary 1 to 3 pupils aren't asked to use chatbots. They need a person."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The groups stay as they are until the holidays, to keep things steady", "good": false, "rule": "fairness", "fx": {"Human": 0.2, "Trust": 0.05}, "why": "Steady, yes. But a child who catches up in week two is still in the week one group in week nine."},
+      {"say": "The groups update each night, which is one less thing for Mr Rahman to do", "good": false, "rule": "human", "fx": {"Hours": 1.0, "Trust": -0.2, "Human": 0.05, "Fair": -0.1}, "why": "Smooth, until a child with a sore throat gets moved down, and nobody can say why."},
+      {"say": "Mr Rahman moves children between groups, as and when he hears them change", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.04, "Hours": 0.3, "Trust": 0.25, "Human": 0.65}, "why": "He'll hear the day that it clicks. No chart is quicker than that."}
+    ]},
+    "proof": {"text": "A review of school studies, most of them on reading, found that teaching in small groups of two to five adds about four months' progress in a year, on average.", "source": "Education Endowment Foundation, Teaching and Learning Toolkit", "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/small-group-tuition"},
+    "safety": "For the teacher only. No pupil names, no voice recordings, and the groups are never shown as a ranking.",
+    "win": "The boy reads a whole page about a crab, out loud, looking at the page. Mr Rahman has to go and check the window.",
+    "lose": "There's more paper on every table, and the same boy is watching Mr Rahman's mouth. He'll keep trying."
+  },
+  {
+    "id": "op-05", "stage": "primary", "kind": "learning", "title": "Done in two minutes",
+    "who": ["daniel_10", "priya_10"], "set": "SM_Set_VoidDeck",
+    "lines": [
+      {"by": "daniel_10", "face": "happy", "say": "Finished. Two minutes. I'm a genius."},
+      {"by": "priya_10", "face": "thinking", "say": "How did you get thirty-six?"},
+      {"by": "daniel_10", "face": "calm", "say": "The app did the thinking. I did the writing. Teamwork."},
+      {"by": "priya_10", "face": "worried", "say": "And in the test?"},
+      {"by": "daniel_10", "face": "worried", "say": "In the test I'll write very small, so they can't see."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Daniel is cheating, and he'll carry on until somebody stops him", "right": false, "why": "It looks that way. But he was stuck first. A scolding teaches him to hide it, not how to begin."},
+      {"say": "The app is the problem, and without it he'd do his own work", "right": false, "why": "Tempting. But stuck with no help is still stuck. The trouble is the kind of help he got."},
+      {"say": "The page is all correct, and Daniel still can't do the sum", "right": true, "why": "Yes. The page is perfect, and he can't start the next one. He knows it, too. That's why he's joking."}
+    ]},
+    "group": {"people": 36, "unit": "pupils", "mastery": 0.35, "spread": 1.1, "stress": 0.40, "belonging": 0.68, "energy": 0.72, "workload": 1.0},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "His phone, his homework app and his searches, with his parents' say-so", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.85, "Calm": -0.25, "Trust": -0.4}, "why": "It would catch him. Then he'd find another way, and you'd have a ten-year-old who trusts nobody."},
+      {"say": "His final answers, marked right or wrong when the week is over", "good": false, "rule": "feedback", "fx": {"Info": 0.3, "Trust": 0.02}, "why": "Thirty-six is right, and that's no help. An answer can't tell you who did the thinking."},
+      {"say": "The steps that Daniel writes in class, to find the line where he got stuck", "good": true, "rule": "privacy", "fx": {"Info": 0.62, "Trust": 0.18}, "why": "That one line tells you nearly everything. It doesn't need his name, his phone or his evenings."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Shows him the full working, so he can study it and feel sure of himself", "good": false, "rule": "feedback", "fx": {"Learn": -0.5, "Mirage": 0.6, "Calm": 0.15, "Trust": -0.05}, "why": "He'd feel sure, all right. The practice looks better, and the test finds out what the page was hiding."},
+      {"say": "Gives him a hint at a time, and brings back a sum like it next week", "good": true, "rule": "feedback", "fx": {"Info": 0.15, "Learn": 0.24, "Calm": 0.05, "Trust": 0.2}, "why": "He does the thinking, with a handrail. Next week's sum shows whether it stayed in."},
+      {"say": "Asks him to read the chapter again, and to try harder on the next sum", "good": false, "rule": "challenge", "fx": {"Learn": 0.03, "Trust": 0.02}, "why": "Fair enough, but he's read it. He needs one small step, not the whole staircase again."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The teacher turns it on in class, limits the hints and helps who's stuck", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.04, "Trust": 0.25, "Human": 0.65, "Fair": 0.08}, "why": "From Primary 4 it's used with a teacher in the room. Somebody sees the face behind the wrong answer."},
+      {"say": "The school puts up a poster on honest homework beside each classroom door", "good": false, "rule": "honesty", "fx": {"Human": 0.15, "Trust": 0.02}, "why": "It's a good poster. Daniel agrees with every word of it, and is still stuck on question four."},
+      {"say": "Daniel uses it at home whenever he likes, and works at his own pace", "good": false, "rule": "age", "fx": {"Learn": -0.05, "Trust": -0.15, "Human": 0.05}, "why": "Freedom sounds good. But when you're ten and alone at nine at night, the quick way out wins."}
+    ]},
+    "proof": {"text": "Nearly 1,000 high school students practised maths with a plain chatbot. They did 48% better in practice, then 17% worse without it. With hints only, most of the harm was gone.", "source": "Bastani et al., 2025, PNAS", "url": "https://doi.org/10.1073/pnas.2422633122"},
+    "safety": "Used in class with a teacher present, from Primary 4 only. It limits turns and never asks for personal details.",
+    "win": "Daniel gets twenty-eight, which is wrong, finds out why all by himself, and is unbearable about it until dinner.",
+    "lose": "Daniel's book is full of ticks. In the test he drew a very small, very nice fish. He'll need a way to begin."
+  },
+  {
+    "id": "op-06", "stage": "primary", "kind": "wellbeing", "title": "Thursday is spelling night",
+    "who": ["mr_tan", "wei_jie_10", "ah_ma"], "set": "SM_Set_Home",
+    "lines": [
+      {"by": "mr_tan", "face": "worried", "say": "Again. 'Because'. You knew it yesterday."},
+      {"by": "wei_jie_10", "face": "tired", "say": "Yesterday it was in there. Today it went out."},
+      {"by": "mr_tan", "face": "sad", "say": "I ride in the rain so that you won't have to. Ten more words, then we eat."},
+      {"by": "ah_ma", "face": "calm", "say": "This soup has been hot three times already."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Two tired people are trying to do a week's work in one night", "right": true, "why": "Yes. Nobody at this table is lazy. It's all been squeezed into Thursday, after a long day for them both."},
+      {"say": "Wei Jie isn't taking his spelling seriously enough", "right": false, "why": "It can look like that from across the table. But he's been at it for an hour, and he's ten."},
+      {"say": "Mr Tan is trying to do the teacher's job, and it isn't his", "right": false, "why": "It isn't. But he wants to be part of it, and his son would miss that more than the spelling."}
+    ]},
+    "group": {"people": 30, "unit": "families", "mastery": 0.40, "spread": 1.0, "stress": 0.68, "belonging": 0.55, "energy": 0.50, "workload": 1.25},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The spelling dates, their free evenings, and how they both say it's going", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Trust": 0.2}, "why": "That's enough to plan a week. The rest of what happens at home can stay at home."},
+      {"say": "His live marks and place in class, updated for his father each evening", "good": false, "rule": "privacy", "fx": {"Info": 0.45, "Privacy": 0.55, "Calm": -0.35, "Trust": -0.15}, "why": "He'd check it at every red light. A rank says where his son stands, not how to help him up."},
+      {"say": "A study guide for ten-year-olds, which is the same for every household", "good": false, "rule": "fairness", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "Sensible advice. It doesn't know that Mr Tan gets home at eight, or that Thursdays go wrong."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Sends a message on Thursday to remind them that spelling is on Friday", "good": false, "rule": "spacing", "fx": {"Learn": 0.02, "Trust": 0.02}, "why": "They know. Thursday is the trouble. Monday would have been a better day to speak up."},
+      {"say": "Adds a little extra drill each night, until he has every word just right", "good": false, "rule": "spacing", "fx": {"Learn": 0.02, "Calm": -0.45, "Trust": -0.2}, "why": "It sounds like care. But words pushed into a tired head fall out again, and so does the goodwill."},
+      {"say": "Splits the words over four evenings, and sets a time to stop on each of them", "good": true, "rule": "spacing", "fx": {"Info": 0.17, "Learn": 0.16, "Calm": 0.35, "Belong": 0.1, "Trust": 0.2}, "why": "Ten minutes, four times, beats one long Thursday. And the soup gets eaten while it's hot."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "They'll see how the next few tests go, then talk about it in the holidays", "good": false, "rule": "human", "fx": {"Calm": 0.03, "Human": 0.2}, "why": "No pressure, which is something. But that's ten more Thursdays just like this one."},
+      {"say": "Father and son agree the plan together, and either one can call it a night", "good": true, "rule": "human", "fx": {"Calm": 0.1, "Belong": 0.2, "Trust": 0.25, "Human": 0.65}, "why": "A plan he helped to make is a plan he'll keep. And 'enough for today' is allowed."},
+      {"say": "The agent sets a fair plan, and lets them both know when they fall behind", "good": false, "rule": "human", "fx": {"Calm": -0.2, "Trust": -0.2, "Human": 0.1}, "why": "Fair to both, it seems. But now there are three at the table, and one of them never gets tired."}
+    ]},
+    "proof": {"text": "In a 2026 survey of 1,500 parents of primary pupils in Singapore, 87.9% had felt stressed over their child's education at least once in the past year. In 2016 it was 73.1%.", "source": "Institute of Policy Studies, Working Paper No. 77, 2026", "url": "https://lkyspp.nus.edu.sg/docs/default-source/ips/ips-working-papers-no-77.pdf"},
+    "safety": "For the parent only. No rankings, and the child is told what is written down about him.",
+    "win": "Ten minutes, then soup. On Wednesday Wei Jie spells 'because' to his grandmother, for no reason at all.",
+    "lose": "He got nine out of ten, and nobody at the table felt like celebrating. The soup went cold again."
+  },
+  {
+    "id": "op-07", "stage": "primary", "kind": "wellbeing", "title": "Page nine since Monday",
+    "who": ["nur_aisyah_10", "priya_10", "mr_rahman"], "set": "SM_Set_Canteen",
+    "lines": [
+      {"by": "nur_aisyah_10", "face": "worried", "say": "Mr Rahman, Priya's been on page nine since Monday."},
+      {"by": "mr_rahman", "face": "thinking", "say": "She told me she likes to read at recess."},
+      {"by": "nur_aisyah_10", "face": "thinking", "say": "She does. But she isn't turning the pages."},
+      {"by": "priya_10", "face": "calm", "say": "I'm fine here. It's quieter."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Priya likes books more than noise, and she's happy as she is", "right": false, "why": "Some children do, and that's fine. But readers turn pages, and Nur Aisyah saw that hers had stopped."},
+      {"say": "Priya is on her own, and has found a polite way to hide it", "right": true, "why": "Yes. A book makes a good wall. She says she's fine because it's easier than saying that she isn't."},
+      {"say": "Somebody has been unkind to her, and she's keeping it quiet", "right": false, "why": "Keep your eyes open, always. So far nobody has done anything to her. Nobody has done anything at all."}
+    ]},
+    "group": {"people": 36, "unit": "pupils", "mastery": 0.50, "spread": 1.0, "stress": 0.50, "belonging": 0.38, "energy": 0.62, "workload": 1.0},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The attendance list, since a child who's unhappy will often stay away", "good": false, "rule": "honesty", "fx": {"Info": 0.2, "Trust": 0.02}, "why": "Sometimes that's true. But Priya hasn't missed a day. She comes in, and sits with page nine."},
+      {"say": "The canteen cameras, seen only by staff, to spot a child who sits alone", "good": false, "rule": "privacy", "fx": {"Info": 0.4, "Privacy": 0.85, "Belong": -0.15, "Trust": -0.3}, "why": "It would find her. It would also watch a thousand children eat, and teach them all to look busy."},
+      {"say": "The class check-in that pupils know about, to see who might need a chat", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Privacy": 0.03, "Trust": 0.2}, "why": "The children know what they answered and who reads it. Nothing is gathered behind their backs."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Gives Priya a cheerful chat friend who always has time for her at recess", "good": false, "rule": "belonging", "fx": {"Calm": 0.1, "Belong": -0.45, "Trust": -0.15}, "why": "She'd have company, and nobody would know she needed any. When you're ten, a friend should be a person."},
+      {"say": "Adds some slides on kindness to Friday's assembly for the whole school", "good": false, "rule": "belonging", "fx": {"Learn": 0.01, "Belong": 0.04, "Trust": 0.02}, "why": "They're good slides. Everyone nods at them, including the table that never noticed her."},
+      {"say": "Shows Mr Rahman who he hasn't chatted with lately, and offers an opening line", "good": true, "rule": "belonging", "fx": {"Info": 0.15, "Learn": 0.1, "Hours": 0.5, "Calm": 0.15, "Belong": 0.3, "Trust": 0.2}, "why": "A small nudge to a busy man, and then two people talk. That's the whole machine."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Mr Rahman talks with her, and then plans the next step with the counsellor", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Belong": 0.15, "Trust": 0.25, "Human": 0.75}, "why": "One person who'll ask twice, and another who knows what to do after that."},
+      {"say": "Her parents get an email from Mr Rahman at once, and can deal with it at home", "good": false, "rule": "human", "fx": {"Calm": -0.3, "Trust": -0.3, "Human": 0.2}, "why": "Quick and open. But Priya hears it from her mother first, and learns that saying nothing was safer."},
+      {"say": "Mr Rahman gives the class a new seating plan next term, and sees if it helps", "good": false, "rule": "belonging", "fx": {"Belong": 0.05, "Human": 0.2}, "why": "It may help, by luck. Next term is seven more weeks of page nine away."}
+    ]},
+    "proof": {"text": "In 2025 every MOE school had one or two trained counsellors: about 220 in primary schools and 220 in secondary schools. Pupils also have a check-in every term.", "source": "MOE parliamentary replies, 2025 and 2026", "url": "https://www.moe.gov.sg/news/parliamentary-replies/20250923-allocation-of-counsellors-to-schools"},
+    "safety": "The check-in is not a diagnosis. Names go only to the teacher and counsellor. If a child may be harmed, a person acts at once.",
+    "win": "Priya is on page thirty-one, because Nur Aisyah keeps asking what happens next. They're sharing a curry puff.",
+    "lose": "Priya is still on page nine. She says she's fine, and everyone has been very nice about it."
+  },
+  {
+    "id": "op-08", "stage": "secondary", "kind": "learning", "title": "Chapter six at midnight",
+    "who": ["daniel_15"], "set": "SM_Set_Bedroom",
+    "lines": [
+      {"by": "daniel_15", "face": "calm", "say": "Six chapters, two nights. That's three a night. See, I can do maths."},
+      {"by": "daniel_15", "face": "tired", "say": "I've read this page four times. It's about cells. Or prisons."},
+      {"by": "kaki", "face": "calm", "say": "It's twenty to one. Even the otters have gone to bed."},
+      {"by": "daniel_15", "face": "tired", "say": "One more chapter. My eyes are only resting."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Daniel spends too much time on sport, and not enough on his books", "right": false, "why": "An easy guess. But he found nine hours for his books this week. He put all nine into two nights."},
+      {"say": "He needs a quieter room, a strong coffee and no interruptions", "right": false, "why": "It would help him to stay awake. Staying awake is the part that's hurting."},
+      {"say": "He's reading in circles, and losing the sleep that makes it stick", "right": true, "why": "Yes. It feels like work, and it is work. It just won't be there on Friday."}
+    ]},
+    "group": {"people": 40, "unit": "students", "mastery": 0.38, "spread": 1.1, "stress": 0.60, "belonging": 0.66, "energy": 0.42, "workload": 1.25},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The test date, his quiz answers, and the bedtime that he sets himself", "good": true, "rule": "privacy", "fx": {"Info": 0.62, "Trust": 0.2}, "why": "Enough to plan backwards from Friday. It asks for his bedtime. It doesn't go and check."},
+      {"say": "The exam timetable for the whole level, to know when each paper is due", "good": false, "rule": "honesty", "fx": {"Info": 0.25, "Trust": 0.02}, "why": "It knows when. It has no idea what he knows, and that's the part he needs help with."},
+      {"say": "His sleep, heart rate and phone use, locked so that only he can see them", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.7, "Calm": -0.2, "Trust": -0.25}, "why": "Locked or not, he's now being watched in bed, and worrying about his score for sleeping."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Sets small mixed quizzes over three weeks, and stops when it's bedtime", "good": true, "rule": "spacing", "fx": {"Info": 0.15, "Learn": 0.26, "Calm": 0.15, "Trust": 0.2}, "why": "Little and often, with gaps to forget in. Pulling it back out again is what makes it stay."},
+      {"say": "Keeps his study streak alive with a friendly ping until the last quiz is done", "good": false, "rule": "spacing", "fx": {"Learn": -0.05, "Mirage": 0.3, "Calm": -0.45, "Trust": -0.1}, "why": "Great for the streak. He'd finish at one in the morning and remember the fireworks, not the cells."},
+      {"say": "Writes a neat summary of all six chapters, for him to read on the bus", "good": false, "rule": "feedback", "fx": {"Learn": 0.04, "Trust": 0.03}, "why": "Neat, and it fits in a pocket. But reading it again only feels like knowing it."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "His coach and his parents hear about it each time that he misses a session", "good": false, "rule": "privacy", "fx": {"Privacy": 0.1, "Calm": -0.3, "Trust": -0.35, "Human": 0.15}, "why": "They care, so tell them everything? He'd learn to click 'done' and say goodnight."},
+      {"say": "Daniel moves or skips sessions, and his teacher sees only the hard topics", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.03, "Trust": 0.25, "Human": 0.6}, "why": "It's his plan, so he'll use it. Ms Lee learns what to teach again, not when he sleeps."},
+      {"say": "Daniel gets a printed study plan in January, and follows it for the year", "good": false, "rule": "human", "fx": {"Learn": 0.02, "Human": 0.15, "Trust": 0.02}, "why": "It's a fine plan, pinned above the desk. It was written in January, and knows nothing about football."}
+    ]},
+    "proof": {"text": "56 teenagers, in a study led from Singapore, had 5 or 9 hours in bed for a week. On short sleep they lost more of the words they had crammed, but not the words they had spread out.", "source": "Huang et al., 2016, SLEEP", "url": "https://doi.org/10.5665/sleep.6092"},
+    "safety": "Quiet hours start at the bedtime he set, and the app can't switch them off. No streaks and no public scores.",
+    "win": "On Friday Daniel knows what a cell wall is for, and he's awake enough to make a joke about it.",
+    "lose": "Daniel got through all six chapters. By Friday, most of them had gone home without him."
+  },
+  {
+    "id": "op-09", "stage": "secondary", "kind": "teaching", "title": "Four classes, one weekend",
+    "who": ["ms_lee", "mr_singh"], "set": "SM_Set_StaffRoom",
+    "lines": [
+      {"by": "mr_singh", "face": "surprised", "say": "It's Sunday. Why are you here?"},
+      {"by": "ms_lee", "face": "tired", "say": "Question three. Half of 3B thinks that plants breathe in light."},
+      {"by": "mr_singh", "face": "calm", "say": "You'll see them tomorrow. Tell them then."},
+      {"by": "ms_lee", "face": "worried", "say": "Tomorrow we start magnets. They'll never look back at this."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "By the time the comments reach them, the class has moved on", "right": true, "why": "Yes. She's working hard on words that will arrive too late to be any use."},
+      {"say": "Ms Lee sets too much written work, and she's drowning in it", "right": false, "why": "Maybe a bit too much. But with less of it, she'd still find out on Sunday what she needed on Thursday."},
+      {"say": "Her students are careless, and don't read their corrections", "right": false, "why": "Would you, for last month's topic? It isn't care that's missing. It's timing."}
+    ]},
+    "group": {"people": 160, "unit": "students", "mastery": 0.42, "spread": 1.0, "stress": 0.50, "belonging": 0.60, "energy": 0.60, "workload": 1.4},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "All that students type this year, to get to know each of them really well", "good": false, "rule": "privacy", "fx": {"Info": 0.6, "Privacy": 0.65, "Trust": -0.25}, "why": "It sounds like care. It's also a file on every teenager, and nobody asked them about it."},
+      {"say": "Typed answers with the names taken off, to see which mistakes they share", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Privacy": 0.03, "Trust": 0.18}, "why": "It needs to see how they think about light. It doesn't need to know who."},
+      {"say": "The average mark for each question, taken from the paper they sat last term", "good": false, "rule": "honesty", "fx": {"Info": 0.28, "Trust": 0.02}, "why": "It shows which question went badly. It can't show that they think plants breathe in light."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Drafts a full page of advice for each student, for Ms Lee to look over", "good": false, "rule": "feedback", "fx": {"Hours": 0.5, "Calm": -0.15, "Trust": -0.1}, "why": "Generous, and far too long. That's 160 pages for her to check, and most students won't finish theirs."},
+      {"say": "Groups the answers that went wrong in the same way, with one comment for each", "good": true, "rule": "feedback", "fx": {"Info": 0.17, "Learn": 0.2, "Hours": 2.5, "Calm": 0.1, "Trust": 0.17}, "why": "Now it's five mistakes, not a hundred and sixty papers. Five mistakes is a lesson plan."},
+      {"say": "Counts the right and wrong answers, and puts the totals into a neat chart", "good": false, "rule": "feedback", "fx": {"Learn": 0.03, "Hours": 0.4, "Trust": 0.03}, "why": "It's a tidy chart. Ms Lee still has to open every paper to find out why."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Another teacher checks a few of the comments once the exams are over", "good": false, "rule": "human", "fx": {"Human": 0.2, "Trust": 0.05}, "why": "A careful habit, and a little late by then for anybody in 3B."},
+      {"say": "Ms Lee's marks and comments go out that evening, while the test is fresh", "good": false, "rule": "human", "fx": {"Learn": -0.03, "Hours": 1.5, "Trust": -0.3, "Human": 0.05}, "why": "So close. Fast is right. But she hasn't read them, and it's her name at the bottom."},
+      {"say": "The agent suggests. Ms Lee sets the marks and plans what to teach again", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.05, "Hours": 0.5, "Trust": 0.27, "Human": 0.65}, "why": "She knows who wrote it as a joke. And magnets can wait one day for the plants."}
+    ]},
+    "proof": {"text": "In 2024, full-time lower secondary teachers in Singapore spent 6.4 hours a week on marking, against 4.6 across the OECD. About 3,500 teachers here took part.", "source": "OECD TALIS 2024, reported by CNA, 7 Oct 2025", "url": "https://www.channelnewsasia.com/singapore/singapore-teachers-overworked-working-hours-mental-health-artificial-intelligence-5386681"},
+    "safety": "Students are told AI helped. No mark counts until a teacher has looked at it. Names stay out of the tool.",
+    "win": "On Monday Ms Lee walks in with a plant and a torch. By the bell, 3B has changed its mind about light.",
+    "lose": "The comments went out, and 3B put them in their bags. Ms Lee spent another Sunday with question three."
+  },
+  {
+    "id": "op-10", "stage": "secondary", "kind": "wellbeing", "title": "The fan that's already fixed",
+    "who": ["wei_jie_15", "mr_singh"], "set": "SM_Set_Makerspace",
+    "lines": [
+      {"by": "mr_singh", "face": "calm", "say": "Is that the same fan you fixed on Tuesday?"},
+      {"by": "wei_jie_15", "face": "calm", "say": "Just checking it, Mr Singh. Fans can be moody."},
+      {"by": "mr_singh", "face": "thinking", "say": "The others are having chicken rice downstairs."},
+      {"by": "wei_jie_15", "face": "sad", "say": "I've eaten. Anyway, my friends are mostly online."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He loves machines, and he's happiest when he's left to it", "right": false, "why": "He does love them. But nobody checks a working fan four days running for the fun of it."},
+      {"say": "He feels useful up here, and like a spare part down there", "right": true, "why": "Yes. The fan doesn't need him. He needs somewhere to be at half past ten."},
+      {"say": "He's skipping recess, and he'd be fine if he just went down", "right": false, "why": "Then he'd be sitting in the canteen on his own, and the fan would lose a friend."}
+    ]},
+    "group": {"people": 40, "unit": "students", "mastery": 0.45, "spread": 1.0, "stress": 0.55, "belonging": 0.34, "energy": 0.55, "workload": 1.0},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Whatever Wei Jie chooses to tell it, on the days when he feels like talking", "good": true, "rule": "privacy", "fx": {"Info": 0.58, "Trust": 0.25}, "why": "He goes first. A boy who fixes things will open a door by himself, if nobody's pushing on it."},
+      {"say": "His chats and searches, scanned for sad words and for nothing else at all", "good": false, "rule": "privacy", "fx": {"Info": 0.45, "Privacy": 0.85, "Belong": -0.1, "Trust": -0.45}, "why": "Meant with love. But once he finds out, he'll stop typing the true things anywhere."},
+      {"say": "His marks for this term, in case a drop shows that something is wrong", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "His marks are perfectly steady. So is the fan."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Talks with him when he's low, for as long and as late as he wants to", "good": false, "rule": "belonging", "fx": {"Calm": 0.15, "Belong": -0.35, "Trust": -0.1}, "why": "It never gets tired of him, and there's the catch. It's easier than the canteen, every single day."},
+      {"say": "Shows him a page of helpline numbers, and a short film on friendship", "good": false, "rule": "belonging", "fx": {"Calm": 0.04, "Belong": 0.03, "Trust": 0.02}, "why": "Good to have. But a page of numbers is a lot to dial when your answer is always 'fine'."},
+      {"say": "Helps him put it into words, and think of somebody or some club to try", "good": true, "rule": "belonging", "fx": {"Info": 0.18, "Learn": 0.1, "Calm": 0.2, "Belong": 0.3, "Trust": 0.2}, "why": "Small enough to do this week. It points him towards people, then gets out of the way."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The whole level gets a talk on wellbeing in the hall after the holidays", "good": false, "rule": "belonging", "fx": {"Belong": 0.03, "Human": 0.15, "Trust": 0.02}, "why": "Three hundred chairs. He'll sit at the back, and fix the projector."},
+      {"say": "Mr Singh hears about it each time his mood drops, and nothing gets missed", "good": false, "rule": "human", "fx": {"Privacy": 0.1, "Calm": -0.2, "Trust": -0.4, "Human": 0.25}, "why": "Nothing is missed, except his say in it. If there's danger, tell someone. For the rest, ask him."},
+      {"say": "He says who to tell, and Mr Singh makes sure that person has the time", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Belong": 0.15, "Trust": 0.2, "Human": 0.75}, "why": "It's his to choose, so it stays his. And when he knocks, somebody's in."}
+    ]},
+    "proof": {"text": "In 2022, 73% of 6,606 fifteen-year-olds in Singapore said that they belonged at school. About 2 in 10 felt lonely and out of place there.", "source": "MOE press release on PISA 2022, 5 Dec 2023", "url": "https://www.moe.gov.sg/news/press-releases/20231205-singapore-strong-showing-in-pisa-2022-affirms-resilience-of-education-system-through-covid-19-pandemic"},
+    "safety": "It never names a condition. If there's danger it shows 1771, 1767 and 995, and tells him that an adult must know.",
+    "win": "The robotics club has a robot that only turns left. On Thursday, five people come upstairs to find Wei Jie.",
+    "lose": "The fan is running beautifully. Wei Jie says everything's fine, and nobody has a reason to ask him twice."
+  },
+  {
+    "id": "op-11", "stage": "secondary", "kind": "wellbeing", "title": "How was the test?",
+    "who": ["mdm_siti", "nur_aisyah_15"], "set": "SM_Set_Home",
+    "lines": [
+      {"by": "mdm_siti", "face": "calm", "say": "How was the test?"},
+      {"by": "nur_aisyah_15", "face": "calm", "say": "Okay."},
+      {"by": "mdm_siti", "face": "sad", "say": "She used to tell me what the worm had for lunch."},
+      {"by": "nur_aisyah_15", "face": "sad", "say": "Every day it's 'how was the test'. There wasn't even a test today."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "They both want to talk, and marks are the only way they know to start", "right": true, "why": "Yes. The question means 'I missed you today'. It just doesn't sound like that through a door."},
+      {"say": "Teenagers need their space, and it's best to wait until she's ready", "right": false, "why": "She does need space. But she noticed that the question never changes. She's been listening for it."},
+      {"say": "Nur Aisyah got a bad result, and she's trying to keep it quiet", "right": false, "why": "There wasn't a test. Asking her again would only prove her point."}
+    ]},
+    "group": {"people": 40, "unit": "families", "mastery": 0.50, "spread": 0.9, "stress": 0.52, "belonging": 0.42, "energy": 0.58, "workload": 1.05},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The school calendar, which says for certain when there's a test on", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.03}, "why": "That does fix one thing. Now she'll ask about the right test."},
+      {"say": "Her daughter's messages and location, which would mean no nasty surprises", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.9, "Belong": -0.25, "Trust": -0.45}, "why": "No surprises, and soon no conversation. She'd know where Nur Aisyah is, and not how she is."},
+      {"say": "What Mdm Siti tells it about their week, and nothing from the school", "good": true, "rule": "privacy", "fx": {"Info": 0.58, "Trust": 0.22}, "why": "A mother's side of the story is enough to find a better question. The phone stays Nur Aisyah's."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Shares an article every month on how to talk with a teenager at home", "good": false, "rule": "feedback", "fx": {"Learn": 0.02, "Belong": 0.03, "Trust": 0.02}, "why": "Eight wise tips. At the door, with one second to choose, she'll still say 'how was the test'."},
+      {"say": "Offers a question to ask, and a good moment for it, like the ride home", "good": true, "rule": "belonging", "fx": {"Info": 0.19, "Learn": 0.12, "Calm": 0.15, "Belong": 0.35, "Trust": 0.2}, "why": "Side by side on a bus, nobody has to look at anybody. It's the best seat for talking."},
+      {"say": "Sends her a daily note on marks, moods and friends, for things to talk about", "good": false, "rule": "belonging", "fx": {"Calm": -0.3, "Belong": -0.25, "Trust": -0.2}, "why": "So much to talk about, and none of it came from her daughter. That isn't a chat. It's a review."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Mr Singh at school hears about it, if a week goes by without a proper chat", "good": false, "rule": "human", "fx": {"Calm": -0.25, "Trust": -0.3, "Human": 0.3}, "why": "A quiet week isn't an emergency. Treat it like one, and they'll both start counting days."},
+      {"say": "Mdm Siti finds the moment, and Nur Aisyah tells her as much as she likes", "good": true, "rule": "human", "fx": {"Belong": 0.1, "Trust": 0.25, "Human": 0.65}, "why": "Some days she'll get 'okay'. That's allowed. The door stays open for the other days."},
+      {"say": "They'll sit down together for a proper talk once the exams are all over", "good": false, "rule": "belonging", "fx": {"Belong": 0.04, "Human": 0.2}, "why": "A proper talk is a big thing to wait for. A small one was free on Tuesday."}
+    ]},
+    "proof": {"text": "In 2025, 37% of fifteen-year-olds in Singapore said their family talked with them about school problems at least once a week. In 2022 it was 47%. The survey covered 6,551 students.", "source": "OECD, PISA 2025 country note: Singapore", "url": "https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/singapore_80497e2f-en.html"},
+    "safety": "For the parent only, and at most three messages a week. It points to 1771 when a worry is serious.",
+    "win": "On the bus, Mdm Siti asks what made her laugh today. The story takes six stops, and they miss theirs.",
+    "lose": "Mdm Siti knows the timetable better than ever. The answer through the door is still 'okay'."
+  },
+  {
+    "id": "op-12", "stage": "jc", "kind": "learning", "title": "The sentence that won't come",
+    "who": ["priya_18", "mr_yeo"], "set": "SM_Set_Library",
+    "lines": [
+      {"by": "priya_18", "face": "calm", "say": "It was a better essay than mine, so I handed it in."},
+      {"by": "mr_yeo", "face": "thinking", "say": "It is good. Which sentence is your favourite?"},
+      {"by": "priya_18", "face": "worried", "say": "The... third one?"},
+      {"by": "priya_18", "face": "sad", "say": "In the timed paper I sat there for ten minutes. My first line wouldn't come."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Priya has run out of ideas, and needs more good essays to read", "right": false, "why": "She has plenty of ideas. She just can't hear them over the ones that sound smoother."},
+      {"say": "She's being dishonest, and taking AI away would put it right", "right": false, "why": "The rules matter, and she must say when she's used it. But a ban won't write that first line for her."},
+      {"say": "The help did the hard part, and her own writing got no practice", "right": true, "why": "Yes. She isn't short of ideas. She's out of practice, and scared that her own words aren't good enough."}
+    ]},
+    "group": {"people": 24, "unit": "students", "mastery": 0.50, "spread": 0.9, "stress": 0.62, "belonging": 0.58, "energy": 0.50, "workload": 1.3},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The essay question, typed in by itself on the night before it's due", "good": false, "rule": "feedback", "fx": {"Info": 0.25, "Trust": 0.02}, "why": "It knows what was asked. It doesn't know what Priya thinks, and neither will Mr Yeo."},
+      {"say": "Her own outline and first draft, and how many hints she's had so far", "good": true, "rule": "privacy", "fx": {"Info": 0.62, "Trust": 0.2}, "why": "It starts from her words, however shaky they are. That's where the learning is."},
+      {"say": "All the essays she's written so far, and how her own voice sounds in them", "good": false, "rule": "honesty", "fx": {"Info": 0.45, "Privacy": 0.55, "Trust": -0.2}, "why": "Clever. Now it can be Priya without Priya, and that's the opposite of what she needs."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Asks for her claim, questions the weak spot, and helps a bit less each week", "good": true, "rule": "feedback", "fx": {"Info": 0.15, "Learn": 0.25, "Calm": 0.05, "Trust": 0.2}, "why": "By week six it mostly says 'go on'. The first line is hers, because it has to be."},
+      {"say": "Writes a model essay in her own style, to show her what good looks like", "good": false, "rule": "feedback", "fx": {"Learn": -0.5, "Mirage": 0.6, "Calm": 0.15, "Trust": -0.1}, "why": "She'd see what good looks like. She'd also see, on every blank page, that it wasn't her."},
+      {"say": "Checks her spelling and commas, once the whole essay is finished", "good": false, "rule": "feedback", "fx": {"Learn": 0.03, "Trust": 0.03}, "why": "Tidy commas on someone else's thinking. The blank page is still waiting for her."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Priya writes each line and says where AI helped. Mr Yeo says when it stops", "good": true, "rule": "honesty", "fx": {"Learn": 0.03, "Trust": 0.25, "Human": 0.65}, "why": "The words are hers, and he knows when to let go of the bicycle."},
+      {"say": "Mr Yeo asks everyone to be careful with AI, and trusts them with the rest", "good": false, "rule": "honesty", "fx": {"Human": 0.2, "Trust": 0.04}, "why": "They all nod. Priya was careful already. She picked the most careful-sounding essay."},
+      {"say": "The help is there whenever Priya wants it, right up to the day of the exam", "good": false, "rule": "challenge", "fx": {"Learn": -0.08, "Mirage": 0.1, "Calm": 0.05, "Trust": -0.05, "Human": 0.05}, "why": "A comfort, until the one morning it isn't there. That's the morning to practise for."}
+    ]},
+    "proof": {"text": "In a 2026 trial with 65 JC1 chemistry students in Singapore, the group whose AI coach was taken away partway scored highest on average. The gap was small enough to be chance.", "source": "MOE Rapid Research, Cycle 1, Study 5, 2026", "url": "https://www.moe.gov.sg/education-in-sg/educational-technology-journey/rapid-research/completed-studies"},
+    "safety": "It follows the school's rule on saying where AI was used. It's off during timed practice and exams.",
+    "win": "Priya's first line is 'I used to think so too.' It isn't smooth. Mr Yeo underlines it twice.",
+    "lose": "Another polished essay, another blank ten minutes. Priya thinks it's her. It's only the practice."
+  },
+  {
+    "id": "op-13", "stage": "jc", "kind": "teaching", "title": "One hour, twenty-four people",
+    "who": ["mr_yeo", "priya_18"], "set": "SM_Set_Classroom",
+    "lines": [
+      {"by": "mr_yeo", "face": "calm", "say": "Everyone all right with that step? Good. Nobody's frowning."},
+      {"by": "priya_18", "face": "thinking", "say": "I've finished. I'm drawing him as a heron."},
+      {"by": "mr_yeo", "face": "worried", "say": "Then the common test comes back, and half of them are missing something from last year."},
+      {"by": "mr_yeo", "face": "tired", "say": "They're so polite. I only ever find out afterwards."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He's going too fast, and most of the class can't keep up", "right": false, "why": "Slower would help some of them. Priya would finish her heron, and start on the rest of the flock."},
+      {"say": "He can't tell who's lost and who's bored until it's too late", "right": true, "why": "Yes. A room where nobody's frowning can be a room full of people being polite."},
+      {"say": "The weaker ones aren't coming to him for the help they need", "right": false, "why": "Perhaps they aren't. But they don't know what they're missing, and neither does he. That comes first."}
+    ]},
+    "group": {"people": 24, "unit": "students", "mastery": 0.45, "spread": 1.6, "stress": 0.52, "belonging": 0.60, "energy": 0.58, "workload": 1.2},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "A camera that reads their faces for confusion, and saves none of the film", "good": false, "rule": "privacy", "fx": {"Info": 0.3, "Privacy": 0.8, "Calm": -0.2, "Trust": -0.35}, "why": "It sounds like a superpower. But faces are polite, and now they know they're being read."},
+      {"say": "Last year's final grades, which are already in the college system", "good": false, "rule": "honesty", "fx": {"Info": 0.3, "Trust": 0.02}, "why": "A fair start. But a grade is a whole year in one letter. It can't say which step is missing."},
+      {"say": "Five quick questions at the start of class, to see which step is missing", "good": true, "rule": "challenge", "fx": {"Info": 0.65, "Trust": 0.18, "Fair": 0.05}, "why": "Three minutes, and he knows more than he's known all term. Nobody had to put up a hand."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Gives the whole class the same revision sheet, to be done by Friday", "good": false, "rule": "challenge", "fx": {"Learn": 0.04, "Hours": 0.3, "Trust": 0.02}, "why": "Useful for the middle row. The back row and the front row are where they were."},
+      {"say": "Suggests three groups and some mixed problems, with how sure it is of each", "good": true, "rule": "honesty", "fx": {"Info": 0.15, "Learn": 0.22, "Hours": 2.0, "Trust": 0.2, "Fair": 0.12}, "why": "The lost get their missing step, the bored get a proper puzzle, and a guess is called a guess."},
+      {"say": "Sorts them into strong, average and weak, to make it simple to plan for", "good": false, "rule": "fairness", "fx": {"Learn": -0.05, "Hours": 1.5, "Belong": -0.2, "Trust": -0.25, "Fair": -0.2}, "why": "Clear and quick. But a label from week two will still be stuck on them in week thirty."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Mr Yeo moves people around, and any student can say the guess is wrong", "good": true, "rule": "human", "fx": {"Learn": 0.04, "Hours": 0.5, "Trust": 0.25, "Human": 0.65, "Fair": 0.08}, "why": "A student who says 'I know this one' may well be right. Now there's somebody to tell."},
+      {"say": "The data does. The groups are fixed by the scores, the same for everyone", "good": false, "rule": "fairness", "fx": {"Hours": 0.5, "Trust": -0.25, "Human": 0.05, "Fair": -0.1}, "why": "It sounds fair. But a score can have a bad Monday too, and nobody can argue with it."},
+      {"say": "The agent keeps a list for Mr Yeo, who looks at it before the big exam", "good": false, "rule": "spacing", "fx": {"Human": 0.2, "Trust": 0.04}, "why": "Good to know in October. It would have been better to know on Tuesday."}
+    ]},
+    "proof": {"text": "54 maths classes of 12- and 13-year-olds did either mixed or one-type practice for four months. On a surprise test a month later, the mixed group scored 61% and the other group 38%.", "source": "Rohrer et al., 2020, Journal of Educational Psychology", "url": "https://doi.org/10.1037/edu0000367"},
+    "safety": "Guesses expire after a few weeks. Students can see and question theirs. Never used for reports or choosing classes.",
+    "win": "Three tables, three noises. Priya is arguing with a problem that's winning, and the back row has the missing step.",
+    "lose": "It was another calm and polite hour. In about a month, the test will tell Mr Yeo what happened in it."
+  },
+  {
+    "id": "op-14", "stage": "jc", "kind": "wellbeing", "title": "Laughing, four to four fifteen",
+    "who": ["priya_18", "nur_aisyah_18", "daniel_18"], "set": "SM_Set_VoidDeck",
+    "lines": [
+      {"by": "nur_aisyah_18", "face": "worried", "say": "You look tired."},
+      {"by": "priya_18", "face": "calm", "say": "Everyone's tired. I'm fine. I've made a timetable for being less tired."},
+      {"by": "daniel_18", "face": "happy", "say": "Is there a slot for laughing?"},
+      {"by": "priya_18", "face": "tired", "say": "Sunday. Four to four fifteen."},
+      {"by": "nur_aisyah_18", "face": "sad", "say": "She used to count buses for fun. Now she counts hours."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "She's trading sleep for her own targets, and telling them she's fine", "right": true, "why": "Yes. Nobody else set these numbers. And the word 'fine' is doing a great deal of work."},
+      {"say": "It's only exam season, and it'll pass once the papers are over", "right": false, "why": "Often it does. But she sleeps a little less each week, and that's a long time to hold your breath."},
+      {"say": "Her teachers must be giving far too much homework this year", "right": false, "why": "It's a fair thing to ask. This time, though, the timetable is in her own handwriting."}
+    ]},
+    "group": {"people": 24, "unit": "students", "mastery": 0.60, "spread": 0.8, "stress": 0.78, "belonging": 0.50, "energy": 0.30, "workload": 1.5},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Her list of tasks, and how heavy she says each of her weeks feels", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Trust": 0.22}, "why": "She's the only one who knows the weight. The agent just has to ask, and believe her."},
+      {"say": "Her exam dates, to wish her good luck on each of those mornings", "good": false, "rule": "honesty", "fx": {"Info": 0.2, "Calm": 0.02, "Trust": 0.02}, "why": "It's a sweet thought. But luck isn't what she's short of."},
+      {"say": "Her messages and her sleep tracker, which would show any trouble early on", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.8, "Calm": -0.2, "Trust": -0.35}, "why": "It might. It would also give her one more score to be disappointed in."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Listens for as long as she likes, as a kind counsellor who never sleeps", "good": false, "rule": "belonging", "fx": {"Calm": 0.1, "Belong": -0.3, "Trust": -0.15}, "why": "Kind, and always awake. So is she, which is the whole problem, and now nobody else knows."},
+      {"say": "Sends her a calm thought each morning, with a photo of the sea", "good": false, "rule": "feedback", "fx": {"Calm": 0.04, "Trust": 0.02}, "why": "The sea is lovely. The timetable underneath it hasn't moved."},
+      {"say": "Shows her the heaviest day, and offers something to cut that isn't sleep", "good": true, "rule": "challenge", "fx": {"Info": 0.17, "Learn": 0.12, "Calm": 0.4, "Belong": 0.05, "Trust": 0.2}, "why": "She's very good at adding. Somebody has to be good at taking away."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Things come off her timetable by themselves, because she never will", "good": false, "rule": "human", "fx": {"Calm": -0.2, "Trust": -0.3, "Human": 0.1}, "why": "True, she never will. But show her a timetable she didn't choose, and she'll put it all back."},
+      {"say": "Priya does, and she's promised to ask for help if it ever gets really bad", "good": false, "rule": "human", "fx": {"Human": 0.2, "Trust": 0.04}, "why": "She means it. But people who say 'fine' aren't the best judges of 'bad'."},
+      {"say": "Priya chooses what to drop and who to tell, and a tutor checks in on her", "good": true, "rule": "human", "fx": {"Calm": 0.05, "Belong": 0.15, "Trust": 0.25, "Human": 0.75}, "why": "It's hers to decide. And on Wednesday, someone with a face asks her how it went."}
+    ]},
+    "proof": {"text": "A 2025 study tracked the sleep of 133 students in Singapore aged 13 to 18. They slept about 6.2 hours on school nights. The advice for their age is 8 to 10.", "source": "Charoenthammanon and Gooley, 2025, SLEEP Advances", "url": "https://doi.org/10.1093/sleepadvances/zpaf018"},
+    "safety": "No therapy, and no naming a condition. It shows 1771, SOS 1767, and CHAT for ages 16 to 30.",
+    "win": "Priya sleeps for eight hours and is cross about it until lunch. On Sunday she laughs until twenty to five.",
+    "lose": "The timetable is still perfect, and Priya is still fine. Nur Aisyah has started walking her home."
+  },
+  {
+    "id": "op-15", "stage": "polytechnic", "kind": "learning", "title": "In charge of morale",
+    "who": ["nur_aisyah_18", "daniel_18"], "set": "SM_Set_Library",
+    "lines": [
+      {"by": "daniel_18", "face": "happy", "say": "I'm in charge of morale."},
+      {"by": "nur_aisyah_18", "face": "calm", "say": "It's fine. I've done the slides, the survey and the script."},
+      {"by": "daniel_18", "face": "worried", "say": "We said we'd split it. Then you'd already finished."},
+      {"by": "nur_aisyah_18", "face": "tired", "say": "It was quicker than asking. And the other two went quiet in week two."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Daniel is being lazy, and is happy to live off Nur Aisyah's work", "right": false, "why": "It looks like that, and he knows it does. But he had an idea in week one, and never found the gap."},
+      {"say": "Nur Aisyah likes to be in control, and can't bear to let go", "right": false, "why": "She'd love to let go. It only felt quicker than asking three people and waiting."},
+      {"say": "Whoever starts first ends up doing it all, and the rest go quiet", "right": true, "why": "Yes. Nobody planned it. She was quick, he was late to speak, and then there was nothing left to split."}
+    ]},
+    "group": {"people": 40, "unit": "students", "mastery": 0.42, "spread": 0.9, "stress": 0.50, "belonging": 0.50, "energy": 0.58, "workload": 1.15},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Who types what and when, to see fairly how much each person has done", "good": false, "rule": "privacy", "fx": {"Info": 0.4, "Privacy": 0.55, "Calm": -0.15, "Trust": -0.3}, "why": "It measures typing. The one who thinks for an hour and writes a single good line comes last."},
+      {"say": "What each of them thinks before they meet, if they agree to share it", "good": true, "rule": "fairness", "fx": {"Info": 0.6, "Trust": 0.2, "Fair": 0.1}, "why": "Everyone walks in with something. It turns out that the quiet ones weren't empty."},
+      {"say": "The final report, once it's been handed in at the end of the project", "good": false, "rule": "feedback", "fx": {"Info": 0.25, "Trust": 0.02}, "why": "By then it's Nur Aisyah's report with four names on it, and a week too late to ask."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Asks each of them what they think, and lists where they agree and differ", "good": true, "rule": "belonging", "fx": {"Info": 0.17, "Learn": 0.2, "Belong": 0.2, "Trust": 0.2, "Fair": 0.1}, "why": "Your own head first, then the group. Now there's something to talk about besides the deadline."},
+      {"say": "Books the room for them, and tells everyone what time the meeting starts", "good": false, "rule": "belonging", "fx": {"Learn": 0.02, "Trust": 0.02}, "why": "They'll all be on time. Then Nur Aisyah will open her laptop, and off it goes again."},
+      {"say": "Turns their notes into one finished plan, and saves all four of them a meeting", "good": false, "rule": "feedback", "fx": {"Learn": -0.45, "Mirage": 0.5, "Calm": 0.1, "Belong": -0.2, "Trust": -0.05}, "why": "A very good plan, and nobody has thought about it. That includes the four people whose plan it is."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Jobs are handed out by skill, and everyone does the thing they're best at", "good": false, "rule": "challenge", "fx": {"Learn": -0.05, "Trust": -0.15, "Human": 0.05, "Fair": -0.1}, "why": "Efficient. So Daniel does the jokes again, and Nur Aisyah does anything that has columns in it."},
+      {"say": "The group shares out the work themselves, and their lecturer looks for gaps", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Belong": 0.15, "Trust": 0.25, "Human": 0.6}, "why": "It's their project. He only steps in when somebody's missing from it."},
+      {"say": "Mr Suresh asks them all to fill in a form when the whole project is over", "good": false, "rule": "fairness", "fx": {"Human": 0.15, "Trust": 0.03}, "why": "The form will be honest and a bit sad, about something that nobody can change by then."}
+    ]},
+    "proof": {"text": "A 2026 trial put 107 Primary 4 pupils in Singapore into three groups. Those who first talked an idea through with a question-asking chatbot wrote to classmates more often, with better reasons. They were younger, so it's a hint.", "source": "MOE Rapid Research, Cycle 1, Study 4, 2026", "url": "https://www.moe.gov.sg/education-in-sg/educational-technology-journey/rapid-research/completed-studies"},
+    "safety": "Everyone sees the same summary. The lecturer sees only what the group agrees to share.",
+    "win": "They use Daniel's idea, the one from week one. Nur Aisyah only has to do a quarter of it, and keeps checking.",
+    "lose": "They got a good grade. Nur Aisyah slept through the celebration, and Daniel still has an idea from week one."
+  },
+  {
+    "id": "op-16", "stage": "polytechnic", "kind": "teaching", "title": "A very multifaceted report",
+    "who": ["mr_suresh", "daniel_18"], "set": "SM_Set_Office",
+    "lines": [
+      {"by": "mr_suresh", "face": "thinking", "say": "Daniel, this is beautifully written. 'Multifaceted' appears four times."},
+      {"by": "daniel_18", "face": "calm", "say": "It's a very multifaceted topic, sir."},
+      {"by": "mr_suresh", "face": "worried", "say": "The website says 92 per cent machine. It said the same about my own thesis."},
+      {"by": "daniel_18", "face": "worried", "say": "I did write it. Most of it. My sister helped with the ending."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He can't tell whose work this is, and a score won't tell him either", "right": true, "why": "Yes. He's uneasy for good reasons. But a number that also doubts his own thesis isn't evidence."},
+      {"say": "Daniel has clearly used AI, and he's trying to talk round it", "right": false, "why": "He might have. He might have a sister who likes long words. Feeling sure isn't the same as being right."},
+      {"say": "There's no way of knowing, and it's kinder to let it go this time", "right": false, "why": "Kind to Daniel today. But then nobody finds out what he's learnt, and that includes Daniel."}
+    ]},
+    "group": {"people": 60, "unit": "students", "mastery": 0.42, "spread": 1.0, "stress": 0.55, "belonging": 0.55, "energy": 0.60, "workload": 1.25},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The word count and the list of references, as they've always checked", "good": false, "rule": "honesty", "fx": {"Info": 0.25, "Trust": 0.02}, "why": "All present and correct. You now know for certain that it has references."},
+      {"say": "Every student's report, run through an outside detector in the same way", "good": false, "rule": "fairness", "fx": {"Info": 0.15, "Privacy": 0.5, "Calm": -0.2, "Trust": -0.4, "Fair": -0.15}, "why": "The same for everyone, and wrong about some of them. Nobody can argue with a percentage."},
+      {"say": "The report, the drafts that Daniel kept, and what the task sheet said about AI", "good": true, "rule": "honesty", "fx": {"Info": 0.62, "Trust": 0.2}, "why": "How it was made tells you more than how it sounds. Drafts have fingerprints on them."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Highlights the ones that look doubtful, and drafts the letters to students", "good": false, "rule": "honesty", "fx": {"Learn": -0.05, "Hours": 2.5, "Calm": -0.4, "Trust": -0.3, "Fair": -0.05}, "why": "It saves time by starting with the verdict. Daniel would be defending himself against a colour."},
+      {"say": "Adds a line on honesty to the top of each assignment sheet from now on", "good": false, "rule": "honesty", "fx": {"Learn": 0.03, "Hours": 0.1, "Trust": 0.02}, "why": "Everybody will agree with it, and scroll down to the question."},
+      {"say": "Writes three questions from his report, for a five-minute chat on it", "good": true, "rule": "feedback", "fx": {"Info": 0.15, "Learn": 0.17, "Hours": 1.5, "Trust": 0.2, "Fair": 0.05}, "why": "If it's his, he'll enjoy it. If it isn't, he'll learn more in five minutes than the report taught him."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Anything above a set score gets a zero, and that way there are no favourites", "good": false, "rule": "human", "fx": {"Hours": 1.5, "Calm": -0.1, "Trust": -0.3, "Fair": -0.1}, "why": "No favourites, and no listening. Somebody honest will be in that pile."},
+      {"say": "Mr Suresh talks with him and weighs it up, and Daniel gets to have his say", "good": true, "rule": "human", "fx": {"Learn": 0.05, "Hours": 0.7, "Trust": 0.25, "Human": 0.7}, "why": "A fair hearing needs a chair, a person and five minutes. He has all three."},
+      {"say": "Mr Suresh makes a private note, and keeps an eye on Daniel's next one", "good": false, "rule": "honesty", "fx": {"Human": 0.2, "Trust": 0.02}, "why": "Gentle. But Daniel never finds out that he was doubted, or that he could have explained."}
+    ]},
+    "proof": {"text": "In September 2026 MOE told Parliament that a detector's score alone doesn't decide misconduct at universities, polytechnics or ITE. Students can give their side and appeal.", "source": "MOE parliamentary reply on AI-writing detection tools, 10 Sep 2026", "url": "https://www.moe.gov.sg/news/parliamentary-replies/20260910-guidelines-for-institutes-of-higher-learning-on-use-of-ai-writing-detection-tools"},
+    "safety": "A score never leads straight to a penalty. Students know the rules on AI before they begin.",
+    "win": "Daniel explains his second paragraph so well that he adds a third. Next time, they'll begin with the chat.",
+    "lose": "Daniel hands in plainer reports now. Mr Suresh can't tell if that's honesty or caution. Nor can Daniel."
+  },
+  {
+    "id": "op-17", "stage": "polytechnic", "kind": "wellbeing", "title": "The one who notices everybody",
+    "who": ["nur_aisyah_18", "mdm_siti", "daniel_18"], "set": "SM_Set_Canteen",
+    "lines": [
+      {"by": "nur_aisyah_18", "face": "calm", "say": "My shift ends at eleven. Last bus is half past. I'm home by one, mostly."},
+      {"by": "mdm_siti", "face": "worried", "say": "She told me class starts late on Tuesdays. Lately every day is Tuesday."},
+      {"by": "nur_aisyah_18", "face": "tired", "say": "I missed one deadline. So I didn't open my email. So now I don't know how many."},
+      {"by": "daniel_18", "face": "sad", "say": "She always spots it when I'm off. I didn't spot this."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "She's lost interest in the course, and may be in the wrong one", "right": false, "why": "She'd be here at eight if the bus allowed it. It isn't the course that she's avoiding. It's the inbox."},
+      {"say": "The job is the problem, and she'd be fine if she gave it up", "right": false, "why": "It sounds simple. But that job pays for something at home, and she didn't take it for fun."},
+      {"say": "Work and class clash, and each missed email makes the next one harder", "right": true, "why": "Yes. It started with a shift and a bus, not with not caring. Now the inbox is the frightening part."}
+    ]},
+    "group": {"people": 60, "unit": "students", "mastery": 0.45, "spread": 1.0, "stress": 0.66, "belonging": 0.48, "energy": 0.34, "workload": 1.5},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The timetable and work shifts she types in, and what she wants to add", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Trust": 0.22}, "why": "Two timetables, side by side. That's the whole mystery, and it came from her."},
+      {"say": "Her bank app, travel card and log-ins, to offer help before she has to ask", "good": false, "rule": "privacy", "fx": {"Info": 0.55, "Privacy": 0.85, "Trust": -0.4}, "why": "It would work out that she's short of money, and tell people she hasn't told herself."},
+      {"say": "The attendance sheet, which shows that she's missed a few classes", "good": false, "rule": "honesty", "fx": {"Info": 0.25, "Trust": 0.02}, "why": "It says that she wasn't there. It doesn't know about the last bus."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Sends a kind reminder for each class that she misses, until she's back on track", "good": false, "rule": "belonging", "fx": {"Calm": -0.45, "Trust": -0.25}, "why": "Kindly meant. But to someone who's afraid of her inbox, it's forty more reasons."},
+      {"say": "Finds the one clash doing the damage, and helps her write a note about it", "good": true, "rule": "challenge", "fx": {"Info": 0.17, "Learn": 0.12, "Hours": 0.5, "Calm": 0.35, "Trust": 0.2}, "why": "One note, four lines, to a person who can move something. The inbox can wait until after."},
+      {"say": "Adds a page on managing your time to the website that all students use", "good": false, "rule": "challenge", "fx": {"Learn": 0.02, "Calm": 0.02, "Trust": 0.02}, "why": "Tip number one is 'sleep well'. She read it on the last bus."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "She sends it if she wants to, and her lecturer or student care sorts it out", "good": true, "rule": "human", "fx": {"Calm": 0.1, "Belong": 0.2, "Trust": 0.25, "Human": 0.75}, "why": "She asks, a person answers, and something actually moves. That's what she needed to see."},
+      {"say": "Mr Suresh gives it some time, as these things often settle by themselves", "good": false, "rule": "human", "fx": {"Human": 0.15, "Trust": 0.02}, "why": "Giving her space is thoughtful. From where she's sitting, it looks like nobody noticed."},
+      {"say": "Her mother gets a formal letter from Mr Suresh, and the family can step in", "good": false, "rule": "human", "fx": {"Calm": -0.35, "Belong": -0.1, "Trust": -0.35, "Human": 0.2}, "why": "Her mother is the reason for the job. Now there are two people who can't sleep."}
+    ]},
+    "proof": {"text": "Over 600 first-year university students in the US wore sleep trackers. Each extra hour a night went with 0.07 more grade points, and under six hours went with a drop.", "source": "Creswell et al., 2023, PNAS", "url": "https://doi.org/10.1073/pnas.2209123120"},
+    "safety": "Work and family details stay with her unless she shares them. A person, not the tool, decides on penalties.",
+    "win": "Her Tuesday class is a Wednesday class now. She opens the inbox with Daniel beside her. There were three emails.",
+    "lose": "The emails kept coming, and she kept not opening them. She's still noticing everybody else's bad days."
+  },
+  {
+    "id": "op-18", "stage": "ite", "kind": "teaching", "title": "Eight benches, one pair of hands",
+    "who": ["mdm_chua", "wei_jie_18"], "set": "SM_Set_Workshop",
+    "lines": [
+      {"by": "mdm_chua", "face": "tired", "say": "Bench two is calling. Bench five is smoking. One at a time, can?"},
+      {"by": "wei_jie_18", "face": "thinking", "say": "Bench seven's been stuck since half past nine. They're too polite to shout."},
+      {"by": "mdm_chua", "face": "surprised", "say": "Seven? They told me they were fine."},
+      {"by": "wei_jie_18", "face": "calm", "say": "They skipped the earth wire, Mdm. They didn't know how to ask."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "There are too many students, and nothing will help until there are fewer", "right": false, "why": "Fewer would be nice. But today there are eight benches, and she can still choose where to walk."},
+      {"say": "Help goes to whoever calls loudest, and the quiet benches skip a step", "right": true, "why": "Yes. She's quick and kind, and there's only one of her. The quiet ones are the ones to watch."},
+      {"say": "Bench seven aren't bothered, or they'd have called her over by now", "right": false, "why": "They're bothered. It's just hard to say 'I don't get it' across a room full of drills."}
+    ]},
+    "group": {"people": 24, "unit": "students", "mastery": 0.38, "spread": 1.2, "stress": 0.48, "belonging": 0.58, "energy": 0.66, "workload": 1.3},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Cameras above the benches, scoring how well students use their hands", "good": false, "rule": "privacy", "fx": {"Info": 0.4, "Privacy": 0.75, "Calm": -0.3, "Trust": -0.3}, "why": "Precise, and very hard to hold a soldering iron under. It also misses good work that looks different."},
+      {"say": "Which step each bench is on, and for how long, to see who's been waiting", "good": true, "rule": "fairness", "fx": {"Info": 0.63, "Trust": 0.18, "Fair": 0.1}, "why": "A clock notices a quiet bench, and nobody's hands are being filmed."},
+      {"say": "Their marks from the practical test that comes at the end of the module", "good": false, "rule": "feedback", "fx": {"Info": 0.28, "Trust": 0.02}, "why": "It'll say that bench seven missed the earth wire. A little late for bench seven."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Tells every bench the next step at once, which saves them the waiting", "good": false, "rule": "feedback", "fx": {"Learn": -0.45, "Mirage": 0.5, "Hours": 2.0, "Trust": -0.1}, "why": "Everything gets finished. Then one of them opens a real panel at work, and there's no voice."},
+      {"say": "Puts a laminated list of all the steps on each bench, in large print", "good": false, "rule": "feedback", "fx": {"Learn": 0.04, "Hours": 0.2, "Trust": 0.03}, "why": "Bench seven has the list. They're stuck on line nine, and the list isn't saying any more."},
+      {"say": "Shows her who's been stuck the longest, and a question to ask over there", "good": true, "rule": "feedback", "fx": {"Info": 0.15, "Learn": 0.2, "Hours": 2.0, "Trust": 0.2, "Fair": 0.12}, "why": "It helps the person who helps. She walks over with 'show me your last wire', not the answer."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Mdm Chua takes the logbooks home on Friday, and checks them one by one", "good": false, "rule": "human", "fx": {"Human": 0.25, "Trust": 0.04}, "why": "Careful work, and a long Friday evening. But the wire was missing on Tuesday."},
+      {"say": "Mdm Chua lets the tablet pass each step, and the whole class keeps moving", "good": false, "rule": "human", "fx": {"Mirage": 0.1, "Hours": 1.0, "Trust": -0.2}, "why": "It keeps moving, right past the missing wire. A tick isn't the same thing as safe."},
+      {"say": "Mdm Chua goes where she's needed, and signs off each safety step herself", "good": true, "rule": "human", "fx": {"Learn": 0.05, "Hours": 0.3, "Trust": 0.25, "Human": 0.7}, "why": "Some things need a person's name on them. An earth wire is one of those."}
+    ]},
+    "proof": {"text": "A 2011 review of tutoring experiments found that help on each step of the work did more than twice as much as checking only the answer (0.76 against 0.31). Human tutors scored 0.79.", "source": "VanLehn, 2011, Educational Psychologist", "url": "https://doi.org/10.1080/00461520.2011.611369"},
+    "safety": "Only a person can pass a safety step. No cameras or face recognition. Times are not used for grades.",
+    "win": "Bench seven gets there at ten to eleven, earth wire and all. Mdm Chua hears them cheering over the drills.",
+    "lose": "Everyone finished, more or less. Bench seven still isn't sure what the green and yellow wire is for."
+  },
+  {
+    "id": "op-19", "stage": "ite", "kind": "learning", "title": "Good hands, heavy book",
+    "who": ["wei_jie_18", "ah_ma"], "set": "SM_Set_Home",
+    "lines": [
+      {"by": "ah_ma", "face": "happy", "say": "The washing machine is singing again. You didn't even open the manual."},
+      {"by": "wei_jie_18", "face": "calm", "say": "The belt was loose. You can hear it."},
+      {"by": "wei_jie_18", "face": "sad", "say": "But this page, I've read it three times. It's just words standing in a queue."},
+      {"by": "ah_ma", "face": "thinking", "say": "The book. Same machine or not?"},
+      {"by": "wei_jie_18", "face": "surprised", "say": "It is, actually."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He isn't a book person, and he'll always be better with tools", "right": false, "why": "People have told him that since he was ten. He just explained belts to his grandmother."},
+      {"say": "He hasn't read it enough times yet for it to really sink in", "right": false, "why": "He's tried. A page that doesn't start where you are is still the same page the fourth time."},
+      {"say": "His hands know it already, and the book never starts from there", "right": true, "why": "Yes. It's the same belt, written about by somebody who has never heard one slip."}
+    ]},
+    "group": {"people": 24, "unit": "students", "mastery": 0.32, "spread": 1.1, "stress": 0.60, "belonging": 0.52, "energy": 0.55, "workload": 1.15},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The list of chapters, which shows him the ones that will be in the exam", "good": false, "rule": "challenge", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "Now he knows exactly which words are standing in the queue."},
+      {"say": "His school record from the start, to know what level to expect of him", "good": false, "rule": "fairness", "fx": {"Info": 0.4, "Privacy": 0.55, "Trust": -0.3, "Fair": -0.15}, "why": "Thorough. But it would expect the boy from Primary 4, and he isn't the one sitting here."},
+      {"say": "His quiz answers, and which of the jobs he did in the workshop this week", "good": true, "rule": "challenge", "fx": {"Info": 0.62, "Trust": 0.2}, "why": "Start with the belt he fixed on Tuesday. The theory's been hiding in there all along."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Turns this week's job into five questions, with most of them in his reach", "good": true, "rule": "challenge", "fx": {"Info": 0.15, "Learn": 0.24, "Calm": 0.15, "Trust": 0.2}, "why": "Right often enough to keep going, wrong often enough to learn. The old ones come back next week."},
+      {"say": "Keeps the questions easy for now, and gives him a badge for each one he gets", "good": false, "rule": "challenge", "fx": {"Learn": -0.05, "Mirage": 0.5, "Calm": 0.1, "Trust": -0.1}, "why": "He'd have every badge by Friday, and still dread the paper. Easy feels good. It doesn't last."},
+      {"say": "Reads the chapter aloud to him, slowly, from the start to the finish", "good": false, "rule": "feedback", "fx": {"Learn": 0.04, "Calm": 0.03, "Trust": 0.03}, "why": "Easier than reading it himself. But it's the same queue of words, only now it's marching."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The agent moves him to a gentler course, if he has two or three bad weeks", "good": false, "rule": "fairness", "fx": {"Belong": -0.15, "Trust": -0.35, "Fair": -0.15}, "why": "It looks like kindness. But two bad weeks would decide something that only he should decide."},
+      {"say": "Mdm Chua does. She checks the questions, and he can stop whenever he likes", "good": true, "rule": "human", "fx": {"Learn": 0.04, "Trust": 0.25, "Human": 0.6}, "why": "She knows the machines and she knows him. The agent only knows five questions."},
+      {"say": "He tries it on his own, and tells Mdm Chua if it doesn't seem to help", "good": false, "rule": "human", "fx": {"Human": 0.15, "Trust": 0.03}, "why": "Nobody's pushing, which is nice. But Wei Jie has never once told anyone that it wasn't helping."}
+    ]},
+    "proof": {"text": "In 222 classroom studies with 48,478 students, being quizzed helped them remember more than going over the material again. A second and a third quiz helped a little more.", "source": "Yang et al., 2021, Psychological Bulletin", "url": "https://doi.org/10.1037/bul0000309"},
+    "safety": "No public scores. It says when it isn't sure, and sends him to the lecturer for anything about safety.",
+    "win": "Wei Jie reads the page on belts aloud to Ah Ma, and corrects it. She says the book should be grateful.",
+    "lose": "He closed the book gently, the way you'd close a machine you can't fix yet. The paper is in May."
+  },
+  {
+    "id": "op-20", "stage": "ite", "kind": "wellbeing", "title": "A seat near the exit",
+    "who": ["wei_jie_18", "mdm_chua"], "set": "SM_Set_Canteen",
+    "lines": [
+      {"by": "mdm_chua", "face": "thinking", "say": "Third day, and you've picked the chair nearest the door again."},
+      {"by": "wei_jie_18", "face": "calm", "say": "It's a good chair. You can hear the lift."},
+      {"by": "mdm_chua", "face": "calm", "say": "You can also leave without anyone noticing."},
+      {"by": "wei_jie_18", "face": "sad", "say": "At my last school I was the one who didn't hand things in. I know how this goes."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He expects to fail here too, and he's keeping the way out clear", "right": true, "why": "Yes. He isn't being difficult. He's being careful with something that has hurt before."},
+      {"say": "He's a quiet one, and he'll settle down if he's left alone a bit", "right": false, "why": "He may be quiet. But he's picked that chair three days running, and it isn't for the lift."},
+      {"say": "He hasn't got over his results, and he's still sulking about it", "right": false, "why": "People who sulk stay in bed. He gets up at five for a place that he expects to lose."}
+    ]},
+    "group": {"people": 24, "unit": "students", "mastery": 0.40, "spread": 1.0, "stress": 0.58, "belonging": 0.30, "energy": 0.56, "workload": 1.0},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "What he chooses to share in week one: what he likes, and what worries him", "good": true, "rule": "privacy", "fx": {"Info": 0.58, "Trust": 0.22}, "why": "He gets to arrive as himself, and not as a file that got here before he did."},
+      {"say": "His old reports and remarks, for staff to know how best to look after him", "good": false, "rule": "fairness", "fx": {"Info": 0.4, "Privacy": 0.6, "Belong": -0.15, "Trust": -0.3, "Fair": -0.2}, "why": "It sounds well prepared. But he came here hoping that nobody would know, and now they all do."},
+      {"say": "His name and his course, to greet him properly on the very first morning", "good": false, "rule": "honesty", "fx": {"Info": 0.2, "Belong": 0.03, "Trust": 0.03}, "why": "Polite. It knows what he's called, and which door he uses. He'd found the door already."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Puts the full list of clubs on a noticeboard outside the main office", "good": false, "rule": "belonging", "fx": {"Belong": 0.04, "Trust": 0.02}, "why": "All forty-one of them, in small print. You'd need a reason to stop and look."},
+      {"say": "Shares what seniors with the same doubts did next, and a club for him to try", "good": true, "rule": "belonging", "fx": {"Info": 0.17, "Learn": 0.1, "Calm": 0.15, "Belong": 0.35, "Trust": 0.2}, "why": "Not 'you can do it'. More like 'I sat in that chair too, and here's where I went next'."},
+      {"say": "Sends him a warm message each morning, to say that he can do anything at all", "good": false, "rule": "belonging", "fx": {"Calm": -0.05, "Belong": -0.05, "Trust": -0.2}, "why": "Warm words, every single day, from nobody. By the second week he's stopped reading them."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "He's signed up for the club that suits him best, before he can change his mind", "good": false, "rule": "human", "fx": {"Calm": -0.25, "Trust": -0.3, "Human": 0.1}, "why": "A good match, maybe. But being put somewhere is what he's used to. Choosing is the new part."},
+      {"say": "Mdm Chua keeps an eye on him, and steps in if he starts missing his classes", "good": false, "rule": "human", "fx": {"Human": 0.25, "Trust": 0.03}, "why": "Somebody's watching, which is something. But he's still in the chair by the door."},
+      {"say": "Mdm Chua introduces him around, and Wei Jie decides which club he goes to", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Belong": 0.15, "Trust": 0.25, "Human": 0.75}, "why": "A name, a handshake, and somebody who'll ask how it went. No app can walk him over there."}
+    ]},
+    "proof": {"text": "26,911 new students at 22 US colleges tried a short exercise saying early worries are normal. Where they had a real chance to belong, 1.1 points more of them finished the year full-time.", "source": "Walton et al., 2023, Science", "url": "https://doi.org/10.1126/science.ade4420"},
+    "safety": "It never labels a student by past results. Worries go to staff only if he agrees, unless someone is in danger.",
+    "win": "On Friday Wei Jie is in the middle of the room, holding a drone together while three people argue about it.",
+    "lose": "He hands in good work, and sits by the door. Nobody has been unkind to him. Nobody has been anything."
+  },
+  {
+    "id": "op-21", "stage": "university", "kind": "learning", "title": "Everyone was nodding",
+    "who": ["dr_farid", "priya_21", "daniel_21"], "set": "SM_Set_LectureHall",
+    "lines": [
+      {"by": "dr_farid", "face": "calm", "say": "And that follows from slide nine. Any questions? No? Wonderful."},
+      {"by": "priya_21", "face": "worried", "say": "I got lost at slide nine. Everyone was nodding, so I nodded."},
+      {"by": "daniel_21", "face": "surprised", "say": "I was nodding because you were nodding."},
+      {"by": "priya_21", "face": "sad", "say": "There are two hundred people in here. I'm not putting my hand up."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Priya hasn't prepared, or she'd have been able to follow it", "right": false, "why": "She read the notes twice. It was slide nine that lost her, and nothing in them said why."},
+      {"say": "Plenty of them are lost, and each thinks they're the only one", "right": true, "why": "Yes. Two hundred polite nods. It takes somebody brave to go first, or a safer way to ask."},
+      {"say": "Dr Farid is going too fast, and covering too much each week", "right": false, "why": "Maybe a little. But he asked if there were questions, and two hundred people told him no."}
+    ]},
+    "group": {"people": 200, "unit": "students", "mastery": 0.35, "spread": 1.3, "stress": 0.55, "belonging": 0.48, "energy": 0.56, "workload": 1.2},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Which pages she reads, for how long, and at what hour of the night", "good": false, "rule": "privacy", "fx": {"Info": 0.45, "Privacy": 0.7, "Calm": -0.15, "Trust": -0.3}, "why": "It would show her on slide nine for an hour. It couldn't say if she was stuck, or making tea."},
+      {"say": "The course notes and her own attempt, to see which step she got lost on", "good": true, "rule": "privacy", "fx": {"Info": 0.63, "Trust": 0.2}, "why": "It knows slide nine, and it knows where she stopped. That's enough to help with both."},
+      {"say": "The list of lecture titles, which tells it what week they've reached", "good": false, "rule": "honesty", "fx": {"Info": 0.2, "Trust": 0.02}, "why": "It knows that it's week three. So does Priya. That's what worries her."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Sends her the lecture recording, to watch again whenever she likes", "good": false, "rule": "spacing", "fx": {"Learn": 0.04, "Trust": 0.03}, "why": "Handy. She'll get to slide nine, and get lost in exactly the same place."},
+      {"say": "Answers all her questions in full, day or night, like a patient friend", "good": false, "rule": "feedback", "fx": {"Learn": -0.5, "Mirage": 0.6, "Calm": 0.15, "Trust": -0.05}, "why": "Patient, and sometimes wrong. The practice looks perfect, until the exam asks who did it."},
+      {"say": "Asks for her own attempt, gives the next small step, and names the slide", "good": true, "rule": "feedback", "fx": {"Info": 0.15, "Learn": 0.26, "Calm": 0.15, "Trust": 0.2}, "why": "One step, then it's her turn again. And when it doesn't know, it says so."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "She decides when to use it, and Dr Farid teaches the common mix-ups again", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.04, "Belong": 0.1, "Trust": 0.25, "Human": 0.6, "Fair": 0.08}, "why": "On Monday he says, 'A lot of you got lost at slide nine.' A lot of you. That helps the most."},
+      {"say": "Dr Farid reads the feedback forms, after the exams have all been marked", "good": false, "rule": "feedback", "fx": {"Human": 0.15, "Trust": 0.03}, "why": "He'll find out about slide nine in June, which is a nice thing for next year's Priya."},
+      {"say": "Dr Farid gets a list of who's falling behind, with their names and times", "good": false, "rule": "privacy", "fx": {"Privacy": 0.15, "Calm": -0.2, "Trust": -0.35, "Human": 0.3}, "why": "He'd use it kindly. But she'd stop asking the day she found out that the asking had her name on it."}
+    ]},
+    "proof": {"text": "In a US trial, 194 physics students learnt more from an AI tutor built on their course than from a good active class, in about 49 minutes against 60. It covered two lessons only.", "source": "Kestin et al., 2025, Scientific Reports", "url": "https://doi.org/10.1038/s41598-025-97652-6"},
+    "safety": "It's clearly labelled as AI. Use isn't graded or watched, and only the whole class's mix-ups reach the lecturer.",
+    "win": "Dr Farid goes back to slide nine, and two hundred people breathe out at once. Daniel says he can feel the breeze.",
+    "lose": "The practice went beautifully. In the exam hall Priya met slide nine again, and neither of them had changed."
+  },
+  {
+    "id": "op-22", "stage": "university", "kind": "teaching", "title": "Comments for last month's essay",
+    "who": ["prof_ong", "priya_21"], "set": "SM_Set_Office",
+    "lines": [
+      {"by": "prof_ong", "face": "tired", "say": "One hundred and eighty essays. I've done sixty, and written 'develop this' on fifty of them."},
+      {"by": "priya_21", "face": "calm", "say": "Thank you, Prof. We handed in the next one on Friday."},
+      {"by": "prof_ong", "face": "surprised", "say": "Already? Then who am I developing this for?"},
+      {"by": "prof_ong", "face": "sad", "say": "I used to know how each of them thought. Now I know their student numbers."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Students only look at the grade, and don't care about the comments", "right": false, "why": "Some do that. It's hard to care about advice on an essay you've already forgotten writing."},
+      {"say": "Prof Ong sets too many essays to be able to mark them properly", "right": false, "why": "Fewer would shrink the pile. But they learn by writing, and the wait would still be too long."},
+      {"say": "The comments come after the next essay is in, and can't be used", "right": true, "why": "Yes. It's good advice, sent to a station that the train has already left."}
+    ]},
+    "group": {"people": 180, "unit": "students", "mastery": 0.45, "spread": 1.0, "stress": 0.50, "belonging": 0.50, "energy": 0.58, "workload": 1.45},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Essays without names, and the marking guide with a few sample comments", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Privacy": 0.03, "Trust": 0.18}, "why": "It learns what the professor looks for. It never learns who wrote what."},
+      {"say": "Each student's past grades, and how far they've come since their first year", "good": false, "rule": "fairness", "fx": {"Info": 0.5, "Privacy": 0.55, "Trust": -0.25, "Fair": -0.2}, "why": "It sounds caring. But now a weak start walks into every essay ahead of them."},
+      {"say": "The essay question and the word limit, to check that the basics are there", "good": false, "rule": "honesty", "fx": {"Info": 0.25, "Trust": 0.02}, "why": "All hundred and eighty are within the word limit. That's good to know, and not much help."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Writes two comments an essay, each tied to a line, and flags tricky ones", "good": true, "rule": "feedback", "fx": {"Info": 0.17, "Learn": 0.2, "Hours": 3.0, "Trust": 0.17}, "why": "Two things they can use beat ten that they can't. And the tricky ones get a proper read."},
+      {"say": "Fixes the spelling and grammar in every essay, and leaves the rest alone", "good": false, "rule": "feedback", "fx": {"Learn": 0.03, "Hours": 0.4, "Trust": 0.02}, "why": "Neater sentences, same ideas. 'Develop this' is still waiting for somebody to explain it."},
+      {"say": "Drafts a full report on each essay, with ten good ways to make it better", "good": false, "rule": "feedback", "fx": {"Hours": 2.5, "Calm": -0.2, "Trust": -0.1}, "why": "Very thorough. But ten things to fix is a wall. Most will look at the grade, and close the file."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The markers meet when the term is over, to compare notes on a few essays", "good": false, "rule": "human", "fx": {"Human": 0.25, "Trust": 0.04}, "why": "Good practice, and good biscuits. The students have all gone home by then."},
+      {"say": "Prof Ong lets the AI set the grade, and each essay is judged in the same way", "good": false, "rule": "human", "fx": {"Hours": 2.5, "Trust": -0.4, "Fair": -0.1}, "why": "The same way, and maybe with the same mistake. Nobody read it, and nobody can say why it's a B."},
+      {"say": "Prof Ong and the markers read, change and sign off, and set every grade", "good": true, "rule": "human", "fx": {"Info": 0.05, "Learn": 0.05, "Hours": 0.3, "Trust": 0.27, "Human": 0.65}, "why": "A grade should come from somebody whose door you could knock on."}
+    ]},
+    "proof": {"text": "A review of 435 studies with over 61,000 learners found that feedback usually helps. An earlier review found that over a third of it made people do worse, so what it says matters.", "source": "Wisniewski et al., 2020, Frontiers in Psychology; Kluger and DeNisi, 1996", "url": "https://doi.org/10.3389/fpsyg.2019.03087"},
+    "safety": "Only tools the university has approved. Students are told AI was used, and can ask for a person to look again.",
+    "win": "Comments land on Wednesday, and the essay is due on Friday. Priya changes her second paragraph, and knows why.",
+    "lose": "The essays came back with grades and long reports. Prof Ong still couldn't tell you what Priya thinks."
+  },
+  {
+    "id": "op-23", "stage": "university", "kind": "wellbeing", "title": "The egg joke",
+    "who": ["daniel_21", "nur_aisyah_21"], "set": "SM_Set_Canteen",
+    "lines": [
+      {"by": "daniel_21", "face": "happy", "say": "I've got two hundred contacts. I could have lunch with any of them."},
+      {"by": "daniel_21", "face": "calm", "say": "The chatbot liked my egg joke. Well. It typed 'ha ha'."},
+      {"by": "nur_aisyah_21", "face": "thinking", "say": "When you tell three jokes in a row, something's wrong. What have you eaten today?"},
+      {"by": "daniel_21", "face": "sad", "say": "Egg."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He's met everyone and knows nobody, and a chatbot is easier", "right": true, "why": "Yes. He's funny in a crowd, and on his own at lunch. The bot never asks him to sit down."},
+      {"say": "Daniel makes friends easily, and there's nothing to worry about", "right": false, "why": "He always has, which is why nobody asks. The jokes are louder this month. Listen to those."},
+      {"say": "He's on his phone too much, and it's keeping people away", "right": false, "why": "He could put it away. Then he'd be a man eating an egg. It's the empty chair that needs fixing."}
+    ]},
+    "group": {"people": 60, "unit": "students", "mastery": 0.50, "spread": 0.9, "stress": 0.55, "belonging": 0.34, "energy": 0.55, "workload": 1.05},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The number of people living in his hall, to plan a really big event", "good": false, "rule": "belonging", "fx": {"Info": 0.2, "Trust": 0.02}, "why": "Three hundred people and a sausage roll. Daniel would be hilarious, and go home hungry."},
+      {"say": "His chats, location and contacts, to work out who'd make a good friend", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.85, "Trust": -0.35}, "why": "Cleverly matched, and rather creepy. He'd like to be found by a friend, not by a search."},
+      {"say": "What he says he enjoys, when he's free, and how he feels about big groups", "good": true, "rule": "privacy", "fx": {"Info": 0.58, "Trust": 0.22}, "why": "Three things, in his own words. He may even answer one of them without a joke."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Keeps him company in the evenings, and remembers whatever he tells it", "good": false, "rule": "belonging", "fx": {"Calm": 0.15, "Belong": -0.5, "Trust": -0.1}, "why": "It's good company, and it's never busy. That's how one egg turns into a whole year of them."},
+      {"say": "Suggests a small thing to try, and helps him with the first message", "good": true, "rule": "belonging", "fx": {"Info": 0.17, "Learn": 0.1, "Calm": 0.1, "Belong": 0.35, "Trust": 0.2}, "why": "Six people and a badminton court. Small enough to be missed if he doesn't turn up."},
+      {"say": "Adds him to the big group chat for all who started this semester", "good": false, "rule": "belonging", "fx": {"Belong": 0.04, "Trust": 0.02}, "why": "Nine hundred people, and one picture of a cat. He's in two of those already."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Daniel goes or he doesn't, and a peer supporter is there if he wants one", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Belong": 0.15, "Trust": 0.25, "Human": 0.7}, "why": "Nobody drags him. But there's a real person, with a name, who'll save him a seat."},
+      {"say": "His tutor hears about it when he's eaten alone for three days in a row", "good": false, "rule": "privacy", "fx": {"Privacy": 0.15, "Calm": -0.15, "Trust": -0.4, "Human": 0.3}, "why": "Somebody would find out, true. He'd be mortified, and he'd start having lunch on the stairs."},
+      {"say": "Daniel rates his week out of five, and the answer goes into his profile", "good": false, "rule": "human", "fx": {"Human": 0.1, "Trust": 0.02}, "why": "He gives it five stars and a joke. Nobody reads either of them."}
+    ]},
+    "proof": {"text": "In a late 2025 survey in Singapore, 15.9% of chatbot users aged 21 to 35 had used one for emotional support, against 6.1% of those aged 51 and above.", "source": "Institute of Policy Studies, Fraternity and the Social Fabric in the Digital Age, 2026", "url": "https://lkyspp.nus.edu.sg/docs/default-source/ips/sp2026_findings_survey-on-measuring-social-capital-in-the-digital-age.pdf?sfvrsn=8395040a_1"},
+    "safety": "It never pretends to be human, and it ends chats at night. It shows campus counselling, CHAT and 1771.",
+    "win": "On Wednesday he loses at badminton to a very small chemist. They go for supper. He forgets to tell any jokes.",
+    "lose": "Daniel is still everyone's favourite in the lift. The chatbot knows about the egg. Nobody else does."
+  },
+  {
+    "id": "op-24", "stage": "university", "kind": "wellbeing", "title": "One more email before bed",
+    "who": ["dr_farid"], "set": "SM_Set_Home",
+    "lines": [
+      {"by": "dr_farid", "face": "tired", "say": "'Is the deadline Friday?' Yes. 'Which Friday?' The one on the front page."},
+      {"by": "dr_farid", "face": "tired", "say": "That's eleven times tonight. My tea has grown a skin."},
+      {"by": "kaki", "face": "thinking", "say": "You told the fourth one Thursday."},
+      {"by": "dr_farid", "face": "worried", "say": "Did I? Oh no. I'd better write to all of them."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Students are too lazy to read the course page before they write in", "right": false, "why": "Some haven't looked. Others looked, got worried, and wanted to hear it from a person."},
+      {"say": "One question comes in all evening, and his working day never ends", "right": true, "why": "Yes. Each one takes a minute. Eleven of them take the evening, and one of them came out wrong."},
+      {"say": "He can't switch off, and checks his email when he doesn't need to", "right": false, "why": "He'd love to switch off. But somebody in that pile might be in real trouble, and he knows it."}
+    ]},
+    "group": {"people": 12, "unit": "lecturers", "mastery": 0.60, "spread": 0.6, "stress": 0.66, "belonging": 0.52, "energy": 0.42, "workload": 1.5},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "New emails about the course, and the course page, to match up the answers", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Privacy": 0.04, "Trust": 0.2}, "why": "The answer is on that page. It only has to find it, and leave the rest of his inbox alone."},
+      {"say": "How many emails come in each week, for the department to see the trend", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "The trend is up. He could have told them that with his mouth full."},
+      {"say": "His whole inbox, his calendar and his old messages, all inside his account", "good": false, "rule": "privacy", "fx": {"Info": 0.55, "Privacy": 0.75, "Trust": -0.3}, "why": "It could reply just as he would. It would also have read what students told him in confidence."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Replies to each student within a minute, by day or by night, in his name", "good": false, "rule": "honesty", "fx": {"Hours": 3.5, "Calm": -0.25, "Trust": -0.35}, "why": "Very fast, and it isn't him. If he answers at two in the morning, they'll start writing at two."},
+      {"say": "Adds a line to his emails asking them to look at the course page first", "good": false, "rule": "feedback", "fx": {"Hours": 0.3, "Calm": 0.04, "Trust": 0.02}, "why": "Reasonable. It's the kind of line that people read after they've pressed send."},
+      {"say": "Writes one answer to the repeat question, and passes on any worrying emails", "good": true, "rule": "honesty", "fx": {"Info": 0.17, "Learn": 0.1, "Hours": 2.5, "Calm": 0.35, "Trust": 0.2}, "why": "Eleven emails become one. The one that says 'I can't cope' doesn't wait in the queue."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The department will look at email habits at the staff retreat in June", "good": false, "rule": "human", "fx": {"Calm": 0.03, "Human": 0.2, "Trust": 0.02}, "why": "They'll have a good discussion. He'll miss some of it, answering email."},
+      {"say": "He approves what it writes and sets his hours. A person takes the worries", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Hours": 0.3, "Calm": 0.15, "Trust": 0.25, "Human": 0.75}, "why": "He's off at seven, and somebody is still on for the messages that can't wait."},
+      {"say": "The agent looks after the evenings, and he never has to see any of them", "good": false, "rule": "human", "fx": {"Hours": 1.5, "Calm": 0.1, "Trust": -0.25, "Human": 0.05}, "why": "Peaceful, until he finds out in week nine what somebody wrote to 'him' in week four."}
+    ]},
+    "proof": {"text": "411 university staff in Singapore completed a year-long study. Better sleep went with lower stress the next day, and more so for people with heavy workloads.", "source": "NUS1000 Staff Edition study, Jan 2026", "url": "https://www.nus1000study.com/post/sleep-stress-and-the-way-we-work-what-the-data-tells-us"},
+    "safety": "Replies say they were drafted with AI. Any hint of danger goes to a person at once, and the sender sees 1771 and 995.",
+    "win": "At seven the answer is up, with the date in bold. Dr Farid drinks his tea while it's hot, and looks alarmed.",
+    "lose": "The inbox is empty, and so is Dr Farid. He answered everybody tonight, except the person across the table."
+  },
+  {
+    "id": "op-25", "stage": "research", "kind": "wellbeing", "title": "Good progress, as usual",
+    "who": ["priya_30", "arjun"], "set": "SM_Set_Lab",
+    "lines": [
+      {"by": "priya_30", "face": "calm", "say": "Weekly update. 'Good progress this week.' Send."},
+      {"by": "arjun", "face": "thinking", "say": "Didn't it fail again on Tuesday?"},
+      {"by": "priya_30", "face": "tired", "say": "It's failed since March. I've been writing 'good progress' since March."},
+      {"by": "arjun", "face": "worried", "say": "When are you going to tell Prof?"},
+      {"by": "priya_30", "face": "sad", "say": "When it works. Then I'll have something to say."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Her experiment isn't working, and she needs a better experiment", "right": false, "why": "She might. But there are people in this building who'd know why it fails, and none of them know that it does."},
+      {"say": "Research is always like this, and she only has to keep going", "right": false, "why": "It's often like this, true. It isn't meant to be like this on your own."},
+      {"say": "The longer she hides it, the harder it gets for anyone to help", "right": true, "why": "Yes. One failed test is news. Months of 'good progress' is a wall, and she's built it a line at a time."}
+    ]},
+    "group": {"people": 20, "unit": "researchers", "mastery": 0.60, "spread": 0.8, "stress": 0.74, "belonging": 0.38, "energy": 0.40, "workload": 1.45},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The titles of her weekly updates, lined up in order since the first one", "good": false, "rule": "honesty", "fx": {"Info": 0.2, "Trust": 0.02}, "why": "Good progress, good progress, good progress. It has a nice rhythm, and no news in it."},
+      {"say": "Her own work diary, which she writes each evening and nobody else reads", "good": true, "rule": "privacy", "fx": {"Info": 0.6, "Trust": 0.25}, "why": "She writes the truth in there. That only happens because nobody else can read it."},
+      {"say": "Her lab log-ins and her results, for the team to see when she needs a hand", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.65, "Calm": -0.25, "Trust": -0.35}, "why": "They'd see it. She'd see them seeing it, and start running her failures at night."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Polishes her weekly updates for her, until they sound sure and professional", "good": false, "rule": "honesty", "fx": {"Learn": -0.1, "Mirage": 0.5, "Calm": 0.1, "Trust": -0.1}, "why": "They'd read beautifully. That's the last thing she needs. The wall just got a coat of paint."},
+      {"say": "Notices the same snag again, and helps her put it into a few plain lines", "good": true, "rule": "feedback", "fx": {"Info": 0.17, "Learn": 0.15, "Calm": 0.3, "Belong": 0.1, "Trust": 0.2}, "why": "What I tried, what's stuck, what I need. Three lines are easier to say than seven months."},
+      {"say": "Suggests some articles on how to stay cheerful during a long project", "good": false, "rule": "challenge", "fx": {"Learn": 0.02, "Calm": 0.02, "Trust": 0.02}, "why": "She's very cheerful. She's been cheerful since March, at two in the morning."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Prof Ong gets a progress score from the lab each Friday, and steps in early", "good": false, "rule": "human", "fx": {"Privacy": 0.1, "Calm": -0.35, "Trust": -0.35, "Human": 0.3}, "why": "No more hiding, and no more talking. She'd spend each Thursday getting the number up."},
+      {"say": "Prof Ong will go through it all with her at the yearly review in December", "good": false, "rule": "human", "fx": {"Human": 0.2, "Trust": 0.03}, "why": "It's a proper meeting, with a form. It's also a good many updates away."},
+      {"say": "Priya chooses to send it, and Prof Ong clears an hour to think it through", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Belong": 0.15, "Trust": 0.25, "Human": 0.75}, "why": "The hour is the help. It turns out that Prof Ong once had a March like that too."}
+    ]},
+    "proof": {"text": "A 2021 review of studies from around the world found that about 24% of 23,469 PhD students had clear symptoms of depression, and 17% of 15,626 had clear symptoms of anxiety.", "source": "Satinsky et al., 2021, Scientific Reports", "url": "https://doi.org/10.1038/s41598-021-93687-7"},
+    "safety": "The diary is never shared unless she agrees. It points to campus counselling and 1771, and never guesses at her health.",
+    "win": "Prof Ong reads three lines, says 'ah', and draws a small arrow. It was the temperature. It's always the temperature.",
+    "lose": "The updates still say good progress. Priya still switches off the lights. Arjun has started leaving her biscuits."
+  },
+  {
+    "id": "op-26", "stage": "research", "kind": "teaching", "title": "Have you tried a smaller sample?",
+    "who": ["prof_ong", "arjun"], "set": "SM_Set_Office",
+    "lines": [
+      {"by": "prof_ong", "face": "calm", "say": "Arjun, have you thought of trying a smaller sample?"},
+      {"by": "arjun", "face": "calm", "say": "You suggested that last month, Prof. I tried it. We talked about it."},
+      {"by": "prof_ong", "face": "surprised", "say": "Did we? What did I say?"},
+      {"by": "arjun", "face": "thinking", "say": "You said, 'Have you thought of trying a smaller sample?'"},
+      {"by": "prof_ong", "face": "tired", "say": "Eleven students, and I'm giving all of you the same meeting."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "With so many to guide, each meeting starts again from nothing", "right": true, "why": "Yes. The advice is good. It just has no memory, and everybody keeps getting the first page."},
+      {"say": "Prof Ong is getting forgetful, and has taken on too many people", "right": false, "why": "Fewer would help. But this isn't forgetfulness. It's eleven projects and a twenty-minute slot."},
+      {"say": "Arjun is too polite, and never says what was agreed last time", "right": false, "why": "He did, politely. It isn't easy to say 'you've told me this' to the person who signs the form."}
+    ]},
+    "group": {"people": 11, "unit": "researchers", "mastery": 0.50, "spread": 1.2, "stress": 0.58, "belonging": 0.48, "energy": 0.55, "workload": 1.4},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Recordings of the group's meetings and chats, which only the group can open", "good": false, "rule": "privacy", "fx": {"Info": 0.6, "Privacy": 0.65, "Calm": -0.2, "Trust": -0.3}, "why": "Nothing would be forgotten. And nobody would ever again say 'I don't understand' out loud."},
+      {"say": "The meeting calendar, which says who's coming in today and at what time", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "Arjun, two o'clock. It knows his name and his slot. So did Prof Ong."},
+      {"say": "Their own meeting notes, to see what the two of them agreed last time", "good": true, "rule": "privacy", "fx": {"Info": 0.62, "Trust": 0.2}, "why": "Two people's promises to each other. It doesn't need the rest of Arjun's life."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Before each meeting, shows what was promised last time and what to ask", "good": true, "rule": "feedback", "fx": {"Info": 0.15, "Learn": 0.2, "Hours": 1.8, "Belong": 0.05, "Trust": 0.2}, "why": "'You tried the small sample. What did it teach you?' Now the meeting starts from page nine."},
+      {"say": "Drafts full comments on his thesis, which gets them to him so much sooner", "good": false, "rule": "honesty", "fx": {"Learn": -0.2, "Mirage": 0.3, "Hours": 3.0, "Trust": -0.25}, "why": "Sooner, and nicely put. But he came for what Prof Ong thinks, and that isn't it."},
+      {"say": "Sends everyone a reminder one hour before their meeting is due to begin", "good": false, "rule": "spacing", "fx": {"Learn": 0.02, "Hours": 0.1, "Trust": 0.02}, "why": "Now everybody's on time for the first page."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The group fills in a survey about how their meetings went, every December", "good": false, "rule": "feedback", "fx": {"Human": 0.15, "Trust": 0.03}, "why": "It'll come back saying 'very helpful', because there are only eleven of them."},
+      {"say": "Prof Ong chooses what to ask, and Arjun can correct the shared record", "good": true, "rule": "human", "fx": {"Learn": 0.05, "Hours": 0.3, "Trust": 0.25, "Human": 0.65}, "why": "They both own the notes. 'I never said that' gets sorted out in a minute."},
+      {"say": "The agent advises him itself, on days when Prof Ong is too busy to meet", "good": false, "rule": "human", "fx": {"Hours": 1.5, "Belong": -0.2, "Trust": -0.3, "Human": 0.05}, "why": "He'd have an answer, and no professor. The meeting was never only about the answer."}
+    ]},
+    "proof": {"text": "Across 265 trials with school pupils, tutoring raised results by 0.42 on the usual scale. In programmes with 1,000 or more pupils, the gain was only about 0.16. Personal help thins out as it spreads.", "source": "Kraft, Schueler and Falken, 2024, EdWorkingPaper 24-1031", "url": "https://edworkingpapers.com/sites/default/files/ai24-1031.pdf"},
+    "safety": "Unpublished work stays on systems the university has approved. Both people can see the notes and delete them.",
+    "win": "Prof Ong asks, 'What did the small sample teach you?' Arjun talks for fifteen minutes, and solves it in the twelfth.",
+    "lose": "Arjun thanks Prof Ong for the idea of a smaller sample. He's writing it down again, to be polite."
+  },
+  {
+    "id": "op-27", "stage": "research", "kind": "learning", "title": "The perfect paper",
+    "who": ["arjun", "priya_30"], "set": "SM_Set_Library",
+    "lines": [
+      {"by": "arjun", "face": "happy", "say": "I've found the perfect paper. It says exactly what we need."},
+      {"by": "priya_30", "face": "thinking", "say": "Lovely. Who wrote it?"},
+      {"by": "arjun", "face": "worried", "say": "Somebody called Lim, in 2019. Only, the journal closed in 2011."},
+      {"by": "priya_30", "face": "calm", "say": "That's very hard-working of the journal."},
+      {"by": "arjun", "face": "sad", "say": "The other nine look so real."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "Arjun was careless, and ought to know better by this stage", "right": false, "why": "He caught it himself, which is more than the list did. Careful people get fooled by tidy lists too."},
+      {"say": "The list sounded sure, and he trusted it before opening anything", "right": true, "why": "Yes. It was neat and quick and certain. None of those is the same as true."},
+      {"say": "AI is no good for research, and he was wrong to use it at all", "right": false, "why": "It can help him to look. What it can't do is have read the papers for him."}
+    ]},
+    "group": {"people": 20, "unit": "researchers", "mastery": 0.35, "spread": 1.0, "stress": 0.52, "belonging": 0.52, "energy": 0.58, "workload": 1.25},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "His question, and records from real library databases with their links", "good": true, "rule": "honesty", "fx": {"Info": 0.63, "Trust": 0.2}, "why": "If it can't show you the paper, it doesn't get to mention it."},
+      {"say": "The title of his project, which keeps its suggestions on the subject", "good": false, "rule": "honesty", "fx": {"Info": 0.25, "Trust": 0.02}, "why": "It stays on the subject. So did Lim, 2019."},
+      {"say": "All the files on his laptop, drafts and data too, to really learn his field", "good": false, "rule": "privacy", "fx": {"Info": 0.4, "Privacy": 0.6, "Trust": -0.25}, "why": "Some of those files aren't his to share. And after all that, it still wouldn't have read Lim."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Writes a first version of the review, with neat references at the bottom", "good": false, "rule": "feedback", "fx": {"Learn": -0.5, "Mirage": 0.6, "Hours": 2.0, "Trust": -0.2}, "why": "Finished by lunch. Then somebody asks what the third paper found, and the room goes quiet."},
+      {"say": "Lists papers it can link to, with the exact line behind each claim", "good": true, "rule": "honesty", "fx": {"Info": 0.15, "Learn": 0.2, "Trust": 0.22}, "why": "It's a shorter list, and every name on it answers the door."},
+      {"say": "Adds a note at the end to say that some details may be incorrect", "good": false, "rule": "honesty", "fx": {"Learn": 0.02, "Trust": 0.03}, "why": "Honest, in small print. It doesn't say which details, and there are ten papers."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Arjun does. He opens each paper, judges it himself, and writes the review", "good": true, "rule": "human", "fx": {"Learn": 0.06, "Trust": 0.25, "Human": 0.6}, "why": "It's slower, and at the end of it he knows his field. That was the reason for doing it."},
+      {"say": "A second AI checks the first one's list, which saves Arjun the trouble", "good": false, "rule": "human", "fx": {"Learn": -0.05, "Mirage": 0.1, "Hours": 1.0, "Trust": -0.2}, "why": "Two sure voices instead of one. They both thought that Lim made some excellent points."},
+      {"say": "The reviewers will pick up any mistakes once the paper has been sent in", "good": false, "rule": "honesty", "fx": {"Human": 0.2, "Trust": 0.02}, "why": "They might. It isn't the way that anybody hopes to be remembered by a reviewer."}
+    ]},
+    "proof": {"text": "In a late 2025 survey of adults in Singapore, 87.3% agreed that chatbots can share misleading information. Most people know it. Checking still takes a person.", "source": "Institute of Policy Studies, Fraternity and the Social Fabric in the Digital Age, 2026", "url": "https://lkyspp.nus.edu.sg/docs/default-source/ips/sp2026_findings_survey-on-measuring-social-capital-in-the-digital-age.pdf?sfvrsn=8395040a_1"},
+    "safety": "No private data, and no papers under review, are uploaded. The work says where AI was used.",
+    "win": "Arjun's list has four papers on it now, not ten. He's met all of them. One is rather good.",
+    "lose": "The review went in with all ten papers. Somebody wrote back, very politely, to ask about Lim."
+  },
+  {
+    "id": "op-28", "stage": "alumni", "kind": "learning", "title": "I used to know this",
+    "who": ["wei_jie_30", "daniel_30"], "set": "SM_Set_Workshop",
+    "lines": [
+      {"by": "wei_jie_30", "face": "thinking", "say": "There's a formula for this load. I had it. I could draw you the page it was on."},
+      {"by": "daniel_30", "face": "calm", "say": "Top left?"},
+      {"by": "wei_jie_30", "face": "sad", "say": "Bottom right. Next to a coffee stain. I can see the stain perfectly."},
+      {"by": "wei_jie_30", "face": "tired", "say": "Two years of night classes for that page."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He never really understood it, and only learnt it for the exam", "right": false, "why": "He understood it well. Ask him how a pump sounds when it's sad. Things fade when nobody calls them."},
+      {"say": "He doesn't need it any more, now that he can look things up", "right": false, "why": "He can, and he will. But you have to remember that a thing exists before you can go and look for it."},
+      {"say": "He learnt it well once, and nobody has asked him for it since", "right": true, "why": "Yes. It isn't gone. It's at the back, behind two years of pumps. It needed calling out now and then."}
+    ]},
+    "group": {"people": 40, "unit": "graduates", "mastery": 0.40, "spread": 1.0, "stress": 0.42, "belonging": 0.50, "energy": 0.60, "workload": 1.2},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "His job history and work files, to plan the rest of his career for him", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.7, "Trust": -0.25}, "why": "Ambitious. He wanted one formula back, and now a program has opinions about his boss."},
+      {"say": "The topics he'd like to keep, and how he does on a few quick questions", "good": true, "rule": "privacy", "fx": {"Info": 0.63, "Trust": 0.2}, "why": "He knows what his job asks of him. It doesn't need to know where he works."},
+      {"say": "The name of his course and the year he finished, and nothing after that", "good": false, "rule": "honesty", "fx": {"Info": 0.25, "Trust": 0.03}, "why": "It can say congratulations. It can't say what has faded since."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Sends him a new course offer each morning, picked to suit his own profile", "good": false, "rule": "spacing", "fx": {"Calm": -0.3, "Trust": -0.3}, "why": "So much on offer. By week two it's on mute, and the one that he needed went by on a Tuesday."},
+      {"say": "Keeps a copy of his old notes online, in case he wants to look back", "good": false, "rule": "spacing", "fx": {"Learn": 0.03, "Trust": 0.03}, "why": "They're safe, all four hundred pages. He'd have to remember what to look for."},
+      {"say": "Sends him a mixed quiz every few weeks, with old topics coming back", "good": true, "rule": "spacing", "fx": {"Info": 0.15, "Learn": 0.26, "Calm": 0.05, "Trust": 0.2}, "why": "Just as he's about to forget, it asks. That small struggle is what keeps the page in his head."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The agent sends him a survey once every three years, to see how he is", "good": false, "rule": "spacing", "fx": {"Human": 0.15, "Trust": 0.02}, "why": "He'll tick 'very satisfied'. The formula will have moved to another country by then."},
+      {"say": "His company sees his scores each month, and can give him proper support", "good": false, "rule": "privacy", "fx": {"Privacy": 0.2, "Calm": -0.25, "Trust": -0.4, "Human": 0.15}, "why": "Support sounds kind. But nobody practises being wrong in front of the people who pay them."},
+      {"say": "He decides what to revise and when to rest, and he can stop it for good", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Trust": 0.25, "Human": 0.6}, "why": "He's thirty, he's busy, and it's his head. He gets to hold the timetable."}
+    ]},
+    "proof": {"text": "More than 1,350 people learnt facts and were tested up to a year later. To remember for a year, the best gap before a review was about 5 to 10% of that time, or roughly three to five weeks.", "source": "Cepeda et al., 2008, Psychological Science", "url": "https://doi.org/10.1111/j.1467-9280.2008.02209.x"},
+    "safety": "People opt in, and can leave with one tap. Nothing is sold or shared with employers.",
+    "win": "The lift is running smoothly by half past four. Wei Jie did the sum in his head, coffee stain and all.",
+    "lose": "He found the formula online after an hour. Next year he'll find it again, and it'll feel new."
+  },
+  {
+    "id": "op-29", "stage": "alumni", "kind": "teaching", "title": "Forty minutes of Daniel",
+    "who": ["daniel_30", "hui_min"], "set": "SM_Set_Office",
+    "lines": [
+      {"by": "daniel_30", "face": "happy", "say": "And that's how I ended up in logistics. Funny story, actually."},
+      {"by": "hui_min", "face": "calm", "say": "Mm. It's a good story."},
+      {"by": "daniel_30", "face": "surprised", "say": "Is that the time? Forty minutes. Did you have a question?"},
+      {"by": "hui_min", "face": "calm", "say": "It's okay. You've been very helpful. Thank you."},
+      {"by": "daniel_30", "face": "worried", "say": "She didn't book another one. I thought it went well."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He talked to help her, and never found out what she needed", "right": true, "why": "Yes. He gave her everything except a turn. She was too polite to say so."},
+      {"say": "Hui Min is shy, and didn't say what she had really come to ask", "right": false, "why": "She had it written down. It was hard to find the gap, and it was quite a good story."},
+      {"say": "He isn't senior enough to be giving anyone career advice yet", "right": false, "why": "He's six years ahead of her, which is just right. He knows the road. He forgot to ask where she's going."}
+    ]},
+    "group": {"people": 30, "unit": "young graduates", "mastery": 0.40, "spread": 1.0, "stress": 0.55, "belonging": 0.45, "energy": 0.58, "workload": 1.1},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Their job titles, to check that the two of them are in the same field", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "Logistics and logistics. A perfect match, and still no question."},
+      {"say": "A recording of each call, scored on who spoke and for how many minutes", "good": false, "rule": "privacy", "fx": {"Info": 0.5, "Privacy": 0.65, "Calm": -0.2, "Trust": -0.3}, "why": "It would tell him that he talked for thirty-eight minutes. It would also stop her saying anything real."},
+      {"say": "The goal that Hui Min wrote down, and what Daniel noted after their call", "good": true, "rule": "privacy", "fx": {"Info": 0.62, "Trust": 0.2}, "why": "One line from her, three from him. Already it can see that they don't quite match."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Gives Daniel one question to ask next time, then tells him to wait", "good": true, "rule": "feedback", "fx": {"Info": 0.15, "Learn": 0.2, "Hours": 1.8, "Belong": 0.15, "Trust": 0.2}, "why": "'What's the bit you keep putting off?' Then count to ten. It'll be the hardest thing he does all week."},
+      {"say": "Answers her questions itself, having learnt from a hundred good mentors", "good": false, "rule": "belonging", "fx": {"Learn": -0.45, "Mirage": 0.4, "Hours": 2.5, "Belong": -0.4, "Trust": -0.15}, "why": "A hundred mentors, and not one to remember her name, or to say 'I know somebody, let me ring her'."},
+      {"say": "Sends Daniel a thank-you card, and a badge for giving up his time", "good": false, "rule": "feedback", "fx": {"Belong": 0.02, "Trust": 0.04}, "why": "He deserves it. He'll put it on his desk, and tell the next person about logistics."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The two of them agree what to talk about, and whether they'd like to carry on", "good": true, "rule": "human", "fx": {"Learn": 0.04, "Hours": 0.3, "Belong": 0.1, "Trust": 0.25, "Human": 0.65}, "why": "She can say 'not logistics'. He can say 'thank goodness'."},
+      {"say": "She's moved to a better-rated mentor straight away if a call goes badly", "good": false, "rule": "belonging", "fx": {"Belong": -0.25, "Trust": -0.3, "Human": 0.1, "Fair": -0.1}, "why": "It sounds like good service. But he was one question away from being the right one."},
+      {"say": "They both fill in a form when the programme ends, six months from now", "good": false, "rule": "feedback", "fx": {"Human": 0.15, "Trust": 0.02}, "why": "She'll write 'very helpful'. She's been saying that since the first call."}
+    ]},
+    "proof": {"text": "In a trial with 900 tutors and 1,800 pupils, AI gave tips to the tutor, not the pupil. Topics mastered rose by 4 points, and by 9 points for pupils of lower-rated tutors.", "source": "Wang et al., 2024, arXiv 2410.03017", "url": "https://arxiv.org/abs/2410.03017"},
+    "safety": "Calls are not recorded. Mentors are screened, and chats with anyone under 18 go through staff.",
+    "win": "Daniel asks, then waits, nearly bursting. Hui Min says, 'I don't think I want logistics.' Now they're talking.",
+    "lose": "Daniel tells the story better every time. Hui Min wrote him a kind review, and worked it out by herself."
+  },
+  {
+    "id": "op-30", "stage": "alumni", "kind": "wellbeing", "title": "Dear Candidate",
+    "who": ["hui_min", "nur_aisyah_30"], "set": "SM_Set_VoidDeck",
+    "lines": [
+      {"by": "hui_min", "face": "calm", "say": "Sixty-three applications. Four replies. Three of them began 'Dear Candidate'."},
+      {"by": "nur_aisyah_30", "face": "calm", "say": "And the fourth?"},
+      {"by": "hui_min", "face": "tired", "say": "The fourth was a survey on how I'd found applying."},
+      {"by": "hui_min", "face": "sad", "say": "I've stopped saying which day it is. I'm not always sure."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "She's aiming too high, and turning her nose up at other jobs", "right": false, "why": "She'd take plenty of them. She isn't being proud. She's being ignored, and that's a different thing."},
+      {"say": "The days have lost their shape, and she's doing it all alone", "right": true, "why": "Yes. It isn't only the replies. There's no lunch with anyone, no Friday, nobody to ask how it went."},
+      {"say": "It's a numbers game, and sooner or later one will come good", "right": false, "why": "That's what she thought at number forty. She's very good at sending them now. It isn't the count."}
+    ]},
+    "group": {"people": 40, "unit": "graduates", "mastery": 0.50, "spread": 0.9, "stress": 0.70, "belonging": 0.34, "energy": 0.42, "workload": 1.1},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The jobs website that she uses, to show her how many openings there are", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "Eleven thousand openings. It was meant to cheer her up."},
+      {"say": "The applications she logs herself, and how she'd rate the week she's had", "good": true, "rule": "privacy", "fx": {"Info": 0.58, "Trust": 0.22}, "why": "The second one matters more. Nobody else has asked her that since June."},
+      {"say": "Her email and her bank account, to work out how long she can keep going", "good": false, "rule": "privacy", "fx": {"Info": 0.55, "Privacy": 0.9, "Calm": -0.25, "Trust": -0.35}, "why": "Practical, and frightening. She knows how long she can keep going. She does that sum every night."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Collects job adverts that might suit her, and sends the list on Mondays", "good": false, "rule": "challenge", "fx": {"Learn": 0.03, "Trust": 0.03}, "why": "Useful. It's also one more list, and she has a drawer full of those."},
+      {"say": "Sends out two hundred applications a day for her, while she gets some rest", "good": false, "rule": "honesty", "fx": {"Learn": -0.1, "Mirage": 0.4, "Calm": -0.3, "Trust": -0.15}, "why": "So much sent, and so much silence coming back. Two hundred 'Dear Candidates' a day isn't a rest."},
+      {"say": "Sets a small weekly plan with a stop time, and one real person to meet", "good": true, "rule": "belonging", "fx": {"Info": 0.17, "Learn": 0.12, "Calm": 0.3, "Belong": 0.25, "Trust": 0.2}, "why": "Three good applications, then down tools. And on Thursday, coffee with somebody who says her name."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The agent books her into the interviews that it thinks she'd likely pass", "good": false, "rule": "human", "fx": {"Calm": -0.2, "Trust": -0.3, "Human": 0.05}, "why": "Efficient. She turns up at nine, in good shoes, for a job that she'd never have chosen."},
+      {"say": "She chooses where to apply, and a career coach goes through it with her", "good": true, "rule": "human", "fx": {"Learn": 0.03, "Calm": 0.05, "Belong": 0.15, "Trust": 0.25, "Human": 0.7}, "why": "Somebody who can say 'this line here, that's you, put it first'."},
+      {"say": "Her parents will ask among their friends, and let her know by New Year", "good": false, "rule": "human", "fx": {"Belong": 0.02, "Human": 0.2, "Trust": 0.02}, "why": "That's love, and it might even work. It's a long time to New Year from here."}
+    ]},
+    "proof": {"text": "2,600 people aged 15 to 35 in Singapore were interviewed in 2022 and 2023. 30.6% had severe symptoms of depression, anxiety or stress. Of these, 69.1% had looked for help, mostly from family and friends.", "source": "Institute of Mental Health, National Youth Mental Health Study, reported by CNA, 2024", "url": "https://www.channelnewsasia.com/news/young-people-spend-more-3-hours-social-media-daily-depression-anxiety-stress-imh-study-4632251"},
+    "safety": "It doesn't judge her mood or give therapy. It shows 1771, and SWDA on 6669 7932 for career help.",
+    "win": "Application sixty-four sounds like her. On Thursday she's late for coffee, and delighted to have a Thursday.",
+    "lose": "Two more replies, both to 'Dear Candidate'. Hui Min says she's fine. Nur Aisyah keeps the seat beside her free."
+  },
+  {
+    "id": "op-31", "stage": "adult", "kind": "learning", "title": "The cleanest oven on the block",
+    "who": ["daniel_42", "wei_jie_42"], "set": "SM_Set_Home",
+    "lines": [
+      {"by": "daniel_42", "face": "calm", "say": "Monday was an interview. Wednesday, the warehouse wanted a double shift."},
+      {"by": "daniel_42", "face": "happy", "say": "So I've missed one class. Okay lah, three. Three is basically one, if you squint."},
+      {"by": "wei_jie_42", "face": "thinking", "say": "You tell a lot of jokes about this class."},
+      {"by": "daniel_42", "face": "worried", "say": "If I open the notes, I'll see how far behind I am. So I've cleaned the oven."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He's lost interest, now that the first few weeks have worn off", "right": false, "why": "If he had, he wouldn't be hiding from it. Nobody cleans an oven to avoid a thing they don't care about."},
+      {"say": "He took on too much, and this just isn't the right time for it", "right": false, "why": "Sensible, and it's his to call. But life has been promising him a quiet bit since he was thirty."},
+      {"say": "Each week away makes it harder to go back, and easier to quit", "right": true, "why": "Yes. He hasn't lost interest. He's afraid of the size of the gap, and the oven was right there."}
+    ]},
+    "group": {"people": 30, "unit": "adult learners", "mastery": 0.35, "spread": 1.2, "stress": 0.64, "belonging": 0.46, "energy": 0.40, "workload": 1.45},
+    "goal": "learning",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "The class dates, the hours he says he has, and how he did in the quiz", "good": true, "rule": "privacy", "fx": {"Info": 0.62, "Trust": 0.2}, "why": "Twenty minutes on Tuesday, forty on Saturday. You can do a good deal with an honest hour."},
+      {"say": "When he logs in, what he opens and for how long, to see if he's struggling", "good": false, "rule": "privacy", "fx": {"Info": 0.4, "Privacy": 0.6, "Calm": -0.3, "Trust": -0.3}, "why": "It's all true, and it's a picture of him not coping. He'd stop logging in, and then you'd see nothing."},
+      {"say": "The course outline, to tell him which week the class has got to by now", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "Week six. Thank you. He could feel that from the kitchen."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Rebuilds the plan in ten-minute pieces, with the most useful one first", "good": true, "rule": "challenge", "fx": {"Info": 0.15, "Learn": 0.24, "Calm": 0.25, "Trust": 0.2}, "why": "No blame, and no going back to week one. Just the one thing that'll make Thursday's class make sense."},
+      {"say": "Sends him the recordings of all three classes, to catch up on at home", "good": false, "rule": "challenge", "fx": {"Learn": 0.04, "Trust": 0.03}, "why": "Nine hours of video for a man with twenty minutes. The oven has never looked so good."},
+      {"say": "Sends an alert each day that he's behind, to keep him from drifting away", "good": false, "rule": "spacing", "fx": {"Calm": -0.5, "Trust": -0.3}, "why": "It means 'we care'. It reads as 'you're failing', at seven in the morning, by the warehouse gate."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "The rules do. Four missed classes means starting over, the same for everyone", "good": false, "rule": "fairness", "fx": {"Belong": -0.2, "Trust": -0.35, "Fair": -0.25}, "why": "The same rule for everyone, and nobody to hear about the double shift. Same isn't always fair."},
+      {"say": "The course office writes to him after the term ends, to ask what happened", "good": false, "rule": "human", "fx": {"Human": 0.15, "Trust": 0.02}, "why": "A kind letter. He'll read it twice, and put it in the drawer above that very clean oven."},
+      {"say": "Daniel sets his own limits, and agrees any extra time with Priya in class", "good": true, "rule": "human", "fx": {"Learn": 0.04, "Belong": 0.15, "Trust": 0.25, "Human": 0.65}, "why": "Priya doesn't need the whole story. She only needs him to walk in on Thursday."}
+    ]},
+    "proof": {"text": "Planning prompts were tested with about 250,000 online learners in 247 courses. They lifted effort in the first few weeks, but not how many people finished. A plan needs people around it.", "source": "Kizilcec et al., 2020, PNAS", "url": "https://doi.org/10.1073/pnas.1921417117"},
+    "safety": "Progress is private. An employer who pays the fees sees only what the learner agrees to.",
+    "win": "On Thursday there's a chair pulled out for Daniel. He says, 'Sorry I'm late.' Priya says, 'Page four.'",
+    "lose": "The alerts stopped after a while, and so did Daniel. The oven is spotless. He still says he's doing a course."
+  },
+  {
+    "id": "op-32", "stage": "adult", "kind": "teaching", "title": "Teaching an empty chair",
+    "who": ["priya_42", "daniel_42"], "set": "SM_Set_Classroom",
+    "lines": [
+      {"by": "priya_42", "face": "calm", "say": "We'll begin with the basics. Some of you may find this slow."},
+      {"by": "daniel_42", "face": "calm", "say": "The lady beside me built one of these at work. I'm still looking for the 'on' button."},
+      {"by": "priya_42", "face": "worried", "say": "If I speed up, I lose the left side. If I slow down, I lose the right."},
+      {"by": "daniel_42", "face": "thinking", "say": "And the middle?"},
+      {"by": "priya_42", "face": "tired", "say": "There isn't a middle. I've been teaching an empty chair."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "She's aiming at an average student who isn't actually here", "right": true, "why": "Yes. Half are ahead, half are behind, and the lesson lands neatly in between, on a chair."},
+      {"say": "The older ones are slower with this, and need their own class", "right": false, "why": "Look again. The lady who built one at work is sixty-one. Age is a poor guide to who needs what."},
+      {"say": "Some of them haven't done the basics, and it's holding the rest up", "right": false, "why": "That's what they've come to learn. Most of them came straight from work, too, eating a bun on the stairs."}
+    ]},
+    "group": {"people": 26, "unit": "adult learners", "mastery": 0.40, "spread": 1.6, "stress": 0.50, "belonging": 0.50, "energy": 0.48, "workload": 1.2},
+    "goal": "teaching",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "A show of hands at the start, from anyone who feels they need more help", "good": false, "rule": "belonging", "fx": {"Info": 0.3, "Trust": 0.03}, "why": "Friendly. But adults are good at keeping their hands down. Daniel studied the ceiling."},
+      {"say": "A few quick tasks at the start, to see what each person can do already", "good": true, "rule": "fairness", "fx": {"Info": 0.64, "Trust": 0.18, "Fair": 0.1}, "why": "It asks 'can you do this?' and not 'how old are you?'. Only one of those is useful."},
+      {"say": "Their age, job and salary, which are on the forms they've filled in", "good": false, "rule": "fairness", "fx": {"Info": 0.3, "Privacy": 0.6, "Trust": -0.3, "Fair": -0.15}, "why": "It feels like knowing them. It would have got the lady of sixty-one exactly wrong."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Gives each person their own lesson on headphones, at just the right level", "good": false, "rule": "belonging", "fx": {"Learn": 0.05, "Hours": 2.0, "Belong": -0.45, "Trust": -0.1}, "why": "Perfectly fitted, and perfectly silent. They could have had that at home. They came out in the rain for people."},
+      {"say": "Offers two starting tasks, and pairs up people who can teach each other", "good": true, "rule": "challenge", "fx": {"Info": 0.15, "Learn": 0.2, "Hours": 2.0, "Belong": 0.15, "Trust": 0.2, "Fair": 0.12}, "why": "Everyone begins somewhere true. And the best way to know a thing is to explain it to Daniel."},
+      {"say": "Prints a glossary of the hard words, and leaves it on the front table", "good": false, "rule": "challenge", "fx": {"Learn": 0.03, "Hours": 0.1, "Trust": 0.02}, "why": "It's a good glossary. The people who need it don't want to be seen walking up to get it."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Priya sets the pairs and the pace, and anyone can switch to the other task", "good": true, "rule": "human", "fx": {"Learn": 0.05, "Hours": 0.3, "Trust": 0.25, "Human": 0.65, "Fair": 0.05}, "why": "If it got you wrong, you just move. No form, no fuss, no explaining."},
+      {"say": "Priya sets the groups once for the whole course, and nobody's unsettled", "good": false, "rule": "fairness", "fx": {"Hours": 0.5, "Trust": -0.2, "Human": 0.1, "Fair": -0.15}, "why": "Settled, yes. But Daniel catches up in week four, and he's still at the table for finding the button."},
+      {"say": "Priya asks for comments on the last evening, to make her classes better", "good": false, "rule": "feedback", "fx": {"Human": 0.2, "Trust": 0.04}, "why": "Good manners. The next class will be better for it. This one has gone home."}
+    ]},
+    "proof": {"text": "54.8% of residents in Singapore's workforce took part in work-related training in 2025, up from 40.7% in 2024.", "source": "Singapore Public Sector Outcomes Review 2026, Ministry of Finance", "url": "https://www.spor.gov.sg/report-highlights/"},
+    "safety": "Check results are used only for teaching, and are deleted after the course.",
+    "win": "The lady of sixty-one is teaching Daniel, who's teaching a man of twenty-six. Priya has stopped talking. It's loud.",
+    "lose": "It was a clear lesson, kindly given, to the empty chair in the middle. By June there were a few more of those."
+  },
+  {
+    "id": "op-33", "stage": "adult", "kind": "wellbeing", "title": "Due at midnight, queue number 47",
+    "who": ["wei_jie_42", "ah_ma", "xin_yi"], "set": "SM_Set_Clinic",
+    "lines": [
+      {"by": "wei_jie_42", "face": "tired", "say": "Ah Ma's appointment is at four. My assignment's due at midnight. I've written the title."},
+      {"by": "ah_ma", "face": "calm", "say": "Boy, you finished your homework or not?"},
+      {"by": "wei_jie_42", "face": "calm", "say": "Almost, Ah Ma."},
+      {"by": "xin_yi", "face": "happy", "say": "He only wrote one line! I saw!"},
+      {"by": "wei_jie_42", "face": "sad", "say": "I could ask for more time. But everyone in that class is tired. I don't want to be the one who asks."}
+    ],
+    "notice": {"ask": "What's really going on?", "options": [
+      {"say": "He leaves things too late, and then there's a rush at the end", "right": false, "why": "He started at five this morning, before the porridge. There isn't an earlier left."},
+      {"say": "He's carrying three lives at once, and thinks asking is failing", "right": true, "why": "Yes. He'd fix anybody else's problem before lunch. His own, he calls 'almost'."},
+      {"say": "He's taken on a degree just when his family needs him the most", "right": false, "why": "True, and nobody chooses the timing. But this degree is the one thing in his week that's only his."}
+    ]},
+    "group": {"people": 30, "unit": "adult learners", "mastery": 0.48, "spread": 0.9, "stress": 0.80, "belonging": 0.40, "energy": 0.28, "workload": 1.7},
+    "goal": "wellbeing",
+    "sense": {"ask": "What may the agent look at?", "options": [
+      {"say": "Ah Ma's clinic records, to plan his week around how she's likely to be", "good": false, "rule": "privacy", "fx": {"Info": 0.55, "Privacy": 0.9, "Trust": -0.35}, "why": "It would plan very well. But nobody asked Ah Ma, and she's sitting right there."},
+      {"say": "The course calendar, to remind him of what he has to hand in tonight", "good": false, "rule": "honesty", "fx": {"Info": 0.22, "Trust": 0.02}, "why": "He knows what's due tonight. He's written the title."},
+      {"say": "The deadlines and care dates that he types in, and nothing about her health", "good": true, "rule": "privacy", "fx": {"Info": 0.58, "Trust": 0.22}, "why": "Two columns, and he can see the crash coming. Ah Ma's illness stays in the family."}
+    ]},
+    "act": {"ask": "What does it do?", "options": [
+      {"say": "Spots the clash two weeks early, and drafts a note to ask for more time", "good": true, "rule": "belonging", "fx": {"Info": 0.17, "Learn": 0.12, "Calm": 0.35, "Trust": 0.2}, "why": "Four lines, and no apology. People can say yes to four lines when they come early enough."},
+      {"say": "Writes the assignment for him just this once, and lets him get some sleep", "good": false, "rule": "honesty", "fx": {"Learn": -0.55, "Mirage": 0.6, "Calm": 0.2, "Trust": -0.15}, "why": "The kindest-sounding one here. But the degree was the thing that's his, and now tonight's isn't."},
+      {"say": "Plays quiet music as he works, and turns the screen down low after ten", "good": false, "rule": "challenge", "fx": {"Calm": 0.05, "Trust": 0.03}, "why": "The music's nice. It's still one person, two hands and a title."}
+    ]},
+    "hand": {"ask": "Who decides?", "options": [
+      {"say": "Wei Jie does. He'll get through this week first, and think of asking later", "good": false, "rule": "human", "fx": {"Human": 0.15, "Trust": 0.02}, "why": "That's what he said last week. He means it every time."},
+      {"say": "He shares as much as he wants, and the course team moves the date and finds help", "good": true, "rule": "human", "fx": {"Calm": 0.1, "Belong": 0.2, "Trust": 0.25, "Human": 0.8}, "why": "A yes, a new date, and a number for people who help families like his. He writes it on his hand."},
+      {"say": "The agent explains it all to his boss and lecturers, and spares him asking", "good": false, "rule": "human", "fx": {"Privacy": 0.1, "Calm": -0.2, "Trust": -0.45, "Human": 0.3}, "why": "It spares him the awkward part. It also takes the telling away from him, and that was his to do."}
+    ]},
+    "proof": {"text": "738 adults who had left university courses between 2016 and 2024 were asked why. 47% said personal reasons such as work, money or health played a part. 30% named the course or university.", "source": "Learning Amid Life Demands, HECS 2025 conference abstract", "url": "https://ctlt.nus.edu.sg/hecs-2025/abstracts/hecs2025-lt-jacqueline-t/"},
+    "safety": "Health and family details stay on his own device. It shows the AIC hotline, 1800-650-6060, and 1771.",
+    "win": "The new date is the ninth. On Thursday a neighbour sits with Ah Ma, and Wei Jie sleeps through both alarms.",
+    "lose": "He handed it in at 11.58, and got up at five. He says it's almost fine. He's been saying 'almost' for a while."
+  }
+]

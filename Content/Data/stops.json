@@ -1,0 +1,194 @@
+[
+ {
+  "id": "preschool",
+  "from": "65401",
+  "to": "65359",
+  "anchor": [
+   7895.1,
+   4336.6,
+   0.986,
+   0.164
+  ],
+  "clear": 23.6,
+  "hour": 8.9,
+  "weather": "clear",
+  "music": "mus_preschool",
+  "ambience": "amb_estate_day",
+  "crowd": [
+   "mdm_siti",
+   "mr_tan"
+  ]
+ },
+ {
+  "id": "primary",
+  "from": "65409",
+  "to": "65431",
+  "anchor": [
+   7092.6,
+   3963.0,
+   -0.962,
+   -0.275
+  ],
+  "clear": 17.9,
+  "hour": 10.2,
+  "weather": "clear",
+  "music": "mus_school",
+  "ambience": "amb_school",
+  "crowd": [
+   "mdm_siti",
+   "mr_tan"
+  ]
+ },
+ {
+  "id": "secondary",
+  "from": "52179",
+  "to": "52199",
+  "anchor": [
+   1497.3,
+   -3444.8,
+   -0.97,
+   -0.243
+  ],
+  "clear": 16.2,
+  "hour": 15.6,
+  "weather": "cloudy",
+  "music": "mus_school",
+  "ambience": "amb_school",
+  "crowd": [
+   "mr_tan"
+  ]
+ },
+ {
+  "id": "jc",
+  "from": "93069",
+  "to": "92159",
+  "anchor": [
+   9263.6,
+   -6311.3,
+   0.0,
+   1.0
+  ],
+  "clear": 19.7,
+  "hour": 17.6,
+  "weather": "clear",
+  "music": "mus_campus",
+  "ambience": "amb_campus",
+  "crowd": [
+   "mdm_siti"
+  ]
+ },
+ {
+  "id": "polytechnic",
+  "from": "75251",
+  "to": "75231",
+  "anchor": [
+   11047.7,
+   -2149.5,
+   0.196,
+   -0.981
+  ],
+  "clear": 19.9,
+  "hour": 11.4,
+  "weather": "clear",
+  "music": "mus_campus",
+  "ambience": "amb_campus",
+  "crowd": [
+   "mr_suresh"
+  ]
+ },
+ {
+  "id": "ite",
+  "from": "54499",
+  "to": "54489",
+  "anchor": [
+   2533.3,
+   984.5,
+   -0.781,
+   0.625
+  ],
+  "clear": 16.0,
+  "hour": 9.4,
+  "weather": "clear",
+  "music": "mus_campus",
+  "ambience": "amb_campus",
+  "crowd": [
+   "mdm_chua"
+  ]
+ },
+ {
+  "id": "university",
+  "from": "27219",
+  "to": "27211",
+  "anchor": [
+   -17012.5,
+   -2087.8,
+   -0.97,
+   0.243
+  ],
+  "clear": 15.4,
+  "hour": 16.8,
+  "weather": "clear",
+  "music": "mus_campus",
+  "ambience": "amb_campus",
+  "crowd": [
+   "dr_farid"
+  ]
+ },
+ {
+  "id": "research",
+  "from": "18179",
+  "to": "18159",
+  "anchor": [
+   -5051.6,
+   -7383.8,
+   0.768,
+   0.64
+  ],
+  "clear": 22.5,
+  "hour": 19.2,
+  "weather": "clear",
+  "music": "mus_research",
+  "ambience": "amb_lab",
+  "crowd": [
+   "prof_ong"
+  ]
+ },
+ {
+  "id": "alumni",
+  "from": "02051",
+  "to": "02029",
+  "anchor": [
+   2396.9,
+   -8474.3,
+   -0.981,
+   0.196
+  ],
+  "clear": 19.6,
+  "hour": 19.4,
+  "weather": "clear",
+  "music": "mus_city",
+  "ambience": "amb_city",
+  "crowd": [
+   "mdm_siti"
+  ]
+ },
+ {
+  "id": "adult",
+  "from": "70259",
+  "to": "81111",
+  "anchor": [
+   6568.2,
+   -5307.8,
+   -0.894,
+   -0.447
+  ],
+  "clear": 18.5,
+  "hour": 19.0,
+  "weather": "rain",
+  "music": "mus_city",
+  "ambience": "amb_city",
+  "crowd": [
+   "dr_farid"
+  ]
+ }
+]

@@ -1,0 +1,20 @@
+# Built by Unreal, the compiler or Python
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+Packaged/
+*.sln
+*.slnx
+.vs/
+.vsconfig
+__pycache__/
+*.pyc
+
+# The city meshes are over a gigabyte. Get them from the release, or rebuild them from OpenStreetMap (see docs/BUILD.md).
+Content/City/
+
+# Rendered from the scripts in tools/audio; the game's copies are in Content/Audio.
+Art/audio/*.wav
+Art/test/

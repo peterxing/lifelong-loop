@@ -1,0 +1,87 @@
+# Lifelong Loop
+
+**Drive Singapore's learning bus from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.**
+
+![Marina Bay in the late afternoon, from the title screen](docs/images/title.jpg)
+
+Lifelong Loop is a game for parents, students and teachers, built in Unreal Engine 5.9 and Blender on a digital twin of Singapore made from OpenStreetMap. You are the captain of a green and cream double-decker. Four friends get on at age five. You drive them, stop by stop, through preschool, primary, secondary, junior college, polytechnic, ITE, university, research, alumni life and night classes at 42, and the loop closes back where it began.
+
+**[Download the game for Windows](https://github.com/peterxing/lifelong-loop/releases/latest)** · [How the simulation works](docs/SIMULATION.md) · [Credits and licences](docs/CREDITS.md)
+
+## What you do
+
+1. **Drive.** Real roads, real bus stops, traffic lights and traffic. Stop in the yellow box, open the doors, and listen to who's talking upstairs.
+2. **Notice.** At each stop, three or four rooms show a moment where teaching, learning or wellbeing could go better. Work out what's really going on.
+3. **Design.** Give an AI agent three things: what it may look at, what it does, and who decides. Then set how hard the practice is, how often old ideas come back, and how many chats a person has time for.
+4. **Run the loop.** Watch the group for ten weeks, beside the same people without your agent. Sense, understand, act, check, adjust. Half-way, you find out whether the dashboard was telling the truth.
+5. **Get onboarded.** Every stop ends with a passport page of real facts for families, each linked to its official source.
+
+There are 33 of these moments. None has a trick answer: the tempting choices are the ones sensible people really make.
+
+| | |
+|---|---|
+| ![A preschool room on the plaza](docs/images/room.jpg) | ![Designing the agent](docs/images/design.jpg) |
+| ![The loop running](docs/images/loop.jpg) | ![On the road](docs/images/ride.jpg) |
+
+## For parents and students
+
+The **onboarding guide** is always one click away. It covers all ten stages, from registering for preschool to using SkillsFuture Credit, with 126 facts checked against official websites on 27 December 2026, a checklist you can tick off, and phone numbers for when someone needs help. Dates and fees change, so follow the link before you decide.
+
+**Explore the island** lets you fly, drive or walk anywhere, and find any of 1,763 preschools open today, 337 MOE schools, the polytechnics, ITE colleges, universities and libraries on the map.
+
+## Kaki learns about you too
+
+Kaki, the small robot otter beside you, runs the same loop on you. It keeps a guess of which ideas you know, explains when something is new, goes quiet when it isn't, and brings ideas back a few stops later. You can read its notebook, correct it, switch it off or make it forget. Nothing leaves your computer: the game never goes online and has no accounts, tracking or adverts. Links open in your own browser.
+
+## The digital twin
+
+| | |
+|---|---|
+| Buildings | 128,000, with real footprints. HDB blocks use official heights, ages and block numbers |
+| Roads | 130,000 pieces, 8,400 traffic lights, 5,294 bus stops |
+| Trees and shrubs | 1.15 million |
+| Landmarks modelled by hand-written scripts | 24, from the Supertrees to The Hive |
+| Land | 764 km², with real hills |
+
+The sun is where it really is over Singapore, and every window has a room behind it.
+
+![Flats, streets and trees in Punggol](docs/images/city.jpg)
+
+## Play it
+
+Download the zip from [Releases](https://github.com/peterxing/lifelong-loop/releases/latest), unzip it, and run `LifelongLoop.exe`. Windows may warn you that it doesn't know the publisher: choose **More info**, then **Run anyway**.
+
+You need Windows 10 or 11, a graphics card that supports DirectX 12 (Shader Model 6.6), about 4 GB of free memory and 4 GB of disk. It picks a picture quality for your computer, and you can change it in Settings. It has only been tested on one laptop, with Intel Arc graphics, where Medium runs at about 30 frames a second.
+
+| | Driving | Walking | Flying |
+|---|---|---|---|
+| Move | W, S, A, D | W, A, S, D | W, A, S, D, E, Q |
+| Faster | | Shift | Shift |
+| Other | F doors, C view, H horn | E to listen | Hold the mouse to look round |
+
+`1` `2` `3` choose an answer and `Enter` goes on. `K` skips a drive or a chat, `B` goes back to the bus, `M` opens the map and `Esc` the menu. A gamepad should work too, but nobody has tried one yet.
+
+## Build it yourself
+
+Everything is made by scripts, so you can change anything and make it again. See [docs/BUILD.md](docs/BUILD.md).
+
+```
+Source/          the game, in C++ (world, bus, traffic, people, simulation, story, interface)
+Content/Data/    the story, choices, guide and rooms, as JSON you can edit
+tools/osm/       OpenStreetMap to city: extract, terrain, buildings, roads, trees
+tools/blender/   every model, character and animation, as Python for Blender
+tools/audio/     the music, voices and sounds, made in code
+tools/unreal/    materials, importing, the level, test runs and packaging
+docs/            the science, the sources and the art guide
+```
+
+## What it is, and what it isn't
+
+- It's a game and a conversation starter, not advice. The simulation shows why one design helps and another only seems to. It can't predict a real class.
+- The people and stories are made up. No school, campus or agency took part or endorses it.
+- It was made by one person directing AI agents, not a studio. The city is detailed from the bus and the air, but it isn't a survey: many building heights are estimates.
+- It hasn't been tested with real families yet. If you try it with one, please [open an issue](https://github.com/peterxing/lifelong-loop/issues) and say what happened.
+
+## Licence
+
+Code, models, music and writing: [MIT](LICENSE). The map data in `Content/World` is under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/): © OpenStreetMap contributors. Government data is under Singapore's Open Data Licence. Details in [docs/CREDITS.md](docs/CREDITS.md).

@@ -1,0 +1,389 @@
+{
+  "stages": [
+    {
+      "id": "preschool", "name": "Preschool", "age": "Age 5",
+      "title": "The first wave goodbye",
+      "place": "A preschool at the foot of a block of flats, Punggol",
+      "ride": [
+        {"by": "kaki", "face": "happy", "say": "Morning, Captain. One bus, ten stops, four new passengers. I've polished my bell."},
+        {"by": "mdm_siti", "face": "calm", "say": "First day. We have tissues, water, a spare shirt, and a spare for the spare."},
+        {"by": "daniel_5", "face": "happy", "say": "What goes round and round and never finishes? This bus!"},
+        {"by": "priya_5", "face": "thinking", "say": "There are fifty-one seats up here! I counted two times!"},
+        {"by": "ah_ma", "face": "calm", "say": "Captain, take one love letter. First day must eat something sweet."},
+        {"by": "wei_jie_5", "face": "worried", "say": "The bell is stuck. You have to press it two times."},
+        {"by": "nur_aisyah_5", "face": "calm", "say": "You don't want to hold hands? You can hold my bag. Only this strap."}
+      ],
+      "arrive": [
+        {"by": "ms_goh", "face": "happy", "say": "Good morning, good morning. Shoes on the rack, worries on the hook."},
+        {"by": "wei_jie_5", "face": "sad", "say": "Ah Ma is going?"},
+        {"by": "ah_ma", "face": "calm", "say": "Ah Ma go and buy vegetables only. The bus comes back. You'll see."},
+        {"by": "ms_goh", "face": "calm", "say": "Will you help me water the tree first? It's new here as well."},
+        {"by": "kaki", "face": "thinking", "say": "That tree's shorter than its stick. Shall we see who needs us, Captain?"}
+      ],
+      "leave": [
+        {"by": "ms_goh", "face": "happy", "say": "I got home before the moon did. Twice this week."},
+        {"by": "wei_jie_5", "face": "happy", "say": "I didn't cry! Only at the start! And Ah Ma came back!"},
+        {"by": "nur_aisyah_5", "face": "happy", "say": "He gave me back my strap. It's a bit sticky!"},
+        {"by": "kaki", "face": "thinking", "say": "There are crumbs on the wheel, Captain. No eating on the bus. I saw nothing."},
+        {"by": "captain", "face": "calm", "say": "Hold tight."},
+        {"by": "kaki", "face": "calm", "say": "They look a little taller in the mirror already. Next stop, Primary."}
+      ],
+      "recall": {"rule": "belonging", "ask": "On the ride here, what did Nur Aisyah give Wei Jie to hold?", "options": [
+        {"say": "One of Ah Ma's love letters", "right": false, "why": "Close. Ah Ma gave that to you, Captain. I hope you shared."},
+        {"say": "The strap of her bag", "right": true, "why": "That's it. She saw he didn't want a hand, and found him something smaller."},
+        {"say": "The string of my brass bell", "right": false, "why": "I'd have let him. But he was busy with the other bell, the one that sticks."}
+      ]}
+    },
+    {
+      "id": "primary", "name": "Primary", "age": "Age 10",
+      "title": "Thirty-six heads and one fan",
+      "place": "A primary school between the LRT and the flats, Punggol",
+      "ride": [
+        {"by": "daniel_10", "face": "happy", "say": "Why did the maths book see a doctor? Too many problems."},
+        {"by": "priya_10", "face": "calm", "say": "That's my joke. I told you on Monday."},
+        {"by": "wei_jie_10", "face": "thinking", "say": "The bell still sticks. I could open it up. I've got a screwdriver."},
+        {"by": "ah_ma", "face": "surprised", "say": "Boy, why you bring a screwdriver to school?"},
+        {"by": "nur_aisyah_10", "face": "thinking", "say": "He's got spelling today. He gets handy when there's spelling."},
+        {"by": "kaki", "face": "calm", "say": "Ten years old. They know all the answers, and hide half the questions."}
+      ],
+      "arrive": [
+        {"by": "mr_rahman", "face": "calm", "say": "Walking, please. That's not walking, Daniel. That's running with your arms down."},
+        {"by": "wei_jie_10", "face": "worried", "say": "Is it reading first, or recess first?"},
+        {"by": "mr_rahman", "face": "calm", "say": "Reading. Then the fan in 2C needs you."},
+        {"by": "wei_jie_10", "face": "happy", "say": "Okay."},
+        {"by": "kaki", "face": "thinking", "say": "A boy who'll read for a broken fan. Somebody here knows what he's doing."}
+      ],
+      "leave": [
+        {"by": "priya_10", "face": "happy", "say": "Nur Aisyah knows the whole book now. I had to keep telling her what happens."},
+        {"by": "wei_jie_10", "face": "calm", "say": "I read the label on the fan. It said 'do not open'. So I learnt something."},
+        {"by": "daniel_10", "face": "thinking", "say": "I got one wrong all by myself today. It was quite interesting."},
+        {"by": "mr_rahman", "face": "calm", "say": "They'll be taller than me next week. Drive slowly."},
+        {"by": "kaki", "face": "happy", "say": "Next stop, Secondary. Voices may drop."}
+      ],
+      "recall": {"rule": "privacy", "ask": "At the preschool, what was the best thing for Ms Goh's helper to look at?", "options": [
+        {"say": "The plan on the wall for that day", "right": false, "why": "That only knew what was meant to happen. Nobody had planned the dinosaur's porridge."},
+        {"say": "A camera in the corner of the room", "right": false, "why": "It would have seen a lot of the wrong things. Small children aren't a film."},
+        {"say": "Her own notes, with initials for names", "right": true, "why": "Right. She'd already done the noticing. It only needed the paper, not the children."}
+      ]}
+    },
+    {
+      "id": "secondary", "name": "Secondary", "age": "Age 15",
+      "title": "Doors, half open",
+      "place": "A secondary school a short walk from the MRT, Toa Payoh",
+      "ride": [
+        {"by": "mdm_siti", "face": "calm", "say": "They used to fight for the front seat. Now they all sit upstairs, apart."},
+        {"by": "daniel_15", "face": "tired", "say": "I'm not asleep. I'm revising with my eyes closed."},
+        {"by": "priya_15", "face": "worried", "say": "It's twelve minutes to my next class, and I've got nine things to finish."},
+        {"by": "wei_jie_15", "face": "calm", "say": "You go ahead. I'm just going to look at this bell."},
+        {"by": "nur_aisyah_15", "face": "thinking", "say": "He said 'go ahead' yesterday too."},
+        {"by": "kaki", "face": "calm", "say": "At fifteen everyone is fine, Captain. Listen for how they say it."}
+      ],
+      "arrive": [
+        {"by": "ms_lee", "face": "calm", "say": "Good afternoon. Shirt in, Daniel. Both sides of it."},
+        {"by": "mr_singh", "face": "calm", "say": "My door's open. It's always open. I've told them. They wave at it."},
+        {"by": "ms_lee", "face": "thinking", "say": "They tell me about the homework. It's never about the homework."},
+        {"by": "kaki", "face": "thinking", "say": "Right. Four doors, all half open. Which one first, Captain?"}
+      ],
+      "leave": [
+        {"by": "mr_singh", "face": "happy", "say": "Somebody knocked today. I nearly fell off my chair."},
+        {"by": "wei_jie_15", "face": "calm", "say": "The robot goes straight now. I had to talk to three people to do it."},
+        {"by": "daniel_15", "face": "surprised", "say": "I slept for eight hours. Is this how you all feel?"},
+        {"by": "ms_lee", "face": "happy", "say": "Wei Jie asked me where they teach people to mend lifts. I knew that one."},
+        {"by": "kaki", "face": "calm", "say": "The road splits after this. We'll go round to each of them."}
+      ],
+      "recall": {"rule": "feedback", "ask": "When Daniel was ten, what helped him really learn the sum?", "options": [
+        {"say": "A small hint, and then his own try", "right": true, "why": "Yes. He did the thinking, with a handrail. And he was unbearable about it."},
+        {"say": "Seeing the full answer worked out", "right": false, "why": "That felt like learning. It filled the page, and left him empty-handed in the test."},
+        {"say": "Being told to try harder next time", "right": false, "why": "He was trying. He just didn't have the next step, and trying harder doesn't hand you one."}
+      ]}
+    },
+    {
+      "id": "jc", "name": "Junior College", "age": "Age 18",
+      "title": "The sound of turning pages",
+      "place": "A junior college under big rain trees",
+      "ride": [
+        {"by": "priya_18", "face": "calm", "say": "I'm fine. I've had three hours, which is nearly four."},
+        {"by": "ah_ma", "face": "worried", "say": "Aiyo, this girl, eyes so tired. Captain, pass her the tin."},
+        {"by": "nur_aisyah_18", "face": "calm", "say": "I'm getting off later, but I'll ride with you till your stop."},
+        {"by": "priya_18", "face": "thinking", "say": "You don't have to."},
+        {"by": "nur_aisyah_18", "face": "calm", "say": "I know."},
+        {"by": "kaki", "face": "thinking", "say": "She's counting something under her breath, Captain. It isn't seats."}
+      ],
+      "arrive": [
+        {"by": "mr_yeo", "face": "calm", "say": "Welcome. We have excellent students, strong coffee and not enough chairs."},
+        {"by": "mr_yeo", "face": "worried", "say": "They're so polite. I wish one of them would interrupt me."},
+        {"by": "priya_18", "face": "calm", "say": "Good afternoon, Mr Yeo. I've done the reading. And the extra reading."},
+        {"by": "kaki", "face": "calm", "say": "Quiet place. The clock's doing most of the talking."}
+      ],
+      "leave": [
+        {"by": "mr_yeo", "face": "happy", "say": "A student told me I was wrong today. I've written down the date."},
+        {"by": "priya_18", "face": "happy", "say": "It was a small mistake. He was very nice about it."},
+        {"by": "nur_aisyah_18", "face": "calm", "say": "You slept."},
+        {"by": "priya_18", "face": "calm", "say": "I did. It's very annoying how well it works."},
+        {"by": "kaki", "face": "happy", "say": "On we go. Her friends took the other roads, and those need a bus too."}
+      ],
+      "recall": {"rule": "spacing", "ask": "At fifteen, Daniel read six chapters in two nights. What works better?", "options": [
+        {"say": "Reading it all again the next day", "right": false, "why": "It feels familiar, so it feels safe. Pulling it out of your own head is what holds."},
+        {"say": "Small quizzes, spread over weeks", "right": true, "why": "Yes. A little forgetting in between is what makes the remembering stick."},
+        {"say": "Strong coffee and one more chapter", "right": false, "why": "That buys an hour, and spends the sleep that keeps it in."}
+      ]}
+    },
+    {
+      "id": "polytechnic", "name": "Polytechnic", "age": "Age 18",
+      "title": "Morale, and who does the slides",
+      "place": "A polytechnic on a wide, breezy campus",
+      "ride": [
+        {"by": "daniel_18", "face": "happy", "say": "Sports management. I'm told there's some management in it."},
+        {"by": "nur_aisyah_18", "face": "happy", "say": "Early childhood. I get to go back to preschool, and one day they'll pay me."},
+        {"by": "mdm_siti", "face": "thinking", "say": "You were always watching the other children. I thought you were shy."},
+        {"by": "nur_aisyah_18", "face": "calm", "say": "I was shy. I was also watching."},
+        {"by": "mdm_siti", "face": "worried", "say": "And the café shifts? You're eating?"},
+        {"by": "nur_aisyah_18", "face": "calm", "say": "I'm fine, Mak."},
+        {"by": "kaki", "face": "thinking", "say": "There's that word again, Captain."}
+      ],
+      "arrive": [
+        {"by": "mr_suresh", "face": "happy", "say": "Welcome. We learn by making things, and then by finding out why they fell over."},
+        {"by": "daniel_18", "face": "calm", "say": "I'm ready to fall over, sir."},
+        {"by": "mr_suresh", "face": "calm", "say": "Good man. Groups of four, please. Try not to choose only your friends."},
+        {"by": "nur_aisyah_18", "face": "thinking", "say": "Everyone's looking at me. I brought a laptop. That was my mistake."},
+        {"by": "kaki", "face": "calm", "say": "Three rooms with the lights on, Captain. Take your pick."}
+      ],
+      "leave": [
+        {"by": "nur_aisyah_18", "face": "happy", "say": "I asked for help. It took four lines. I'd been writing it in my head for a month."},
+        {"by": "daniel_18", "face": "calm", "say": "I did the slides. All of them. There's one with a duck, but it's relevant."},
+        {"by": "mr_suresh", "face": "happy", "say": "They've stopped asking me if it's right. They ask me why now."},
+        {"by": "kaki", "face": "happy", "say": "Same year, different road. Wei Jie's been up since five."}
+      ],
+      "recall": {"rule": "human", "ask": "In Mr Yeo's class, the helper made a guess about each student. Who could change it?", "options": [
+        {"say": "Nobody, to keep it fair", "right": false, "why": "It sounds fair. But a guess that nobody can argue with is only a label in a nice font."},
+        {"say": "The college, once a year", "right": false, "why": "By then the guess would be old, and somebody would have been living inside it."},
+        {"say": "Mr Yeo, or the student", "right": true, "why": "Yes. It's only a guess, and the people in the room know things that it doesn't."}
+      ]}
+    },
+    {
+      "id": "ite", "name": "ITE", "age": "Age 18",
+      "title": "The boy who hears machines",
+      "place": "An ITE campus with a long row of workshops",
+      "ride": [
+        {"by": "mr_tan", "face": "calm", "say": "I'm not working this morning. I thought I'd take the bus with him."},
+        {"by": "wei_jie_18", "face": "surprised", "say": "You hate buses, Pa."},
+        {"by": "mr_tan", "face": "calm", "say": "I don't hate them. I overtake them."},
+        {"by": "wei_jie_18", "face": "thinking", "say": "This bell still sticks. Thirteen years. Doesn't anybody fix it?"},
+        {"by": "kaki", "face": "calm", "say": "We were saving it for you."},
+        {"by": "mr_tan", "face": "thinking", "say": "I never knew what to say about the exams. So I polished his shoes."}
+      ],
+      "arrive": [
+        {"by": "mdm_chua", "face": "calm", "say": "Safety glasses on before you say good morning. Good morning."},
+        {"by": "wei_jie_18", "face": "calm", "say": "Good morning, Mdm. Your compressor's got a loose mount."},
+        {"by": "mdm_chua", "face": "surprised", "say": "You've been in here nine seconds."},
+        {"by": "wei_jie_18", "face": "calm", "say": "It's humming flat."},
+        {"by": "kaki", "face": "happy", "say": "Captain, I think we've found where he talks."}
+      ],
+      "leave": [
+        {"by": "mdm_chua", "face": "happy", "say": "He told the whole bench how he found the fault. Stood up to do it, too."},
+        {"by": "wei_jie_18", "face": "surprised", "say": "They asked me questions. I knew the answers. It was very strange."},
+        {"by": "mr_tan", "face": "happy", "say": "I went to buy coffee, and a boy said, 'Are you Wei Jie's father?'"},
+        {"by": "mr_tan", "face": "calm", "say": "I said yes."},
+        {"by": "kaki", "face": "calm", "say": "Three years on now, Captain. Mind the hill."}
+      ],
+      "recall": {"rule": "belonging", "ask": "When Wei Jie was fifteen and hiding behind a fan, what helped him?", "options": [
+        {"say": "People who needed what he could do", "right": true, "why": "Yes. A club with a robot that only turned left. He had a reason to be there."},
+        {"say": "A chat friend who was always awake", "right": false, "why": "Easy company. It would also have made the canteen easier to avoid."},
+        {"say": "A talk in the hall about friendship", "right": false, "why": "A fine talk. He'd have fixed the projector, and gone home on his own."}
+      ]}
+    },
+    {
+      "id": "university", "name": "University", "age": "Age 21",
+      "title": "Two hundred people, one question",
+      "place": "A university on a green hillside",
+      "ride": [
+        {"by": "daniel_21", "face": "happy", "say": "First week. I've memorised the map. Every building is up a hill from every other building."},
+        {"by": "priya_21", "face": "calm", "say": "It's my third year, and I still get lost. I just do it faster now."},
+        {"by": "daniel_21", "face": "calm", "say": "You'll have lunch with me, right? Some days?"},
+        {"by": "priya_21", "face": "worried", "say": "When I can. I've got a lot on."},
+        {"by": "daniel_21", "face": "happy", "say": "No problem. I'm very popular. Ask anyone. Ask the bus."},
+        {"by": "kaki", "face": "thinking", "say": "The bus has no comment, Captain. But that was two jokes in a row."}
+      ],
+      "arrive": [
+        {"by": "dr_farid", "face": "calm", "say": "Welcome, everyone. If you're looking for the library, so am I."},
+        {"by": "prof_ong", "face": "calm", "say": "Big intake this year. I'm told there are faces behind all those laptops."},
+        {"by": "dr_farid", "face": "tired", "say": "I answered forty emails at breakfast. Thirty of them were the same email."},
+        {"by": "kaki", "face": "calm", "say": "A lot of people, Captain, and a lot of them think they're the only one."}
+      ],
+      "leave": [
+        {"by": "dr_farid", "face": "happy", "say": "Somebody put up their hand and said, 'I'm lost.' Eleven people clapped."},
+        {"by": "daniel_21", "face": "calm", "say": "I play badminton on Wednesdays now. I'm terrible. They keep inviting me."},
+        {"by": "priya_21", "face": "thinking", "say": "I'd like to find something out that nobody knows yet. Is that a job?"},
+        {"by": "prof_ong", "face": "happy", "say": "It is. The pay is poor, and the questions are wonderful."},
+        {"by": "kaki", "face": "calm", "say": "Nine years on, Captain. Keep the headlamps low. She'll be working late."}
+      ],
+      "recall": {"rule": "challenge", "ask": "At eighteen, most of Wei Jie's questions were in his reach. Why not make them all easy?", "options": [
+        {"say": "Because he'd have finished too quickly", "right": false, "why": "He would. But that isn't it. It's what's still in his head the week after."},
+        {"say": "Because exam questions are always hard", "right": false, "why": "Some are. But hard for the sake of it would only have sent him back to the washing machine."},
+        {"say": "Because easy ones feel good and teach little", "right": true, "why": "Yes. Right often enough to go on, wrong often enough to learn."}
+      ]}
+    },
+    {
+      "id": "research", "name": "Research", "age": "Age 30",
+      "title": "What nobody knows yet",
+      "place": "A research building with a rooftop garden, one-north",
+      "ride": [
+        {"by": "arjun", "face": "happy", "say": "Is this seat taken? It's my first month. I've got my own lab coat."},
+        {"by": "priya_30", "face": "calm", "say": "Sit, sit. How many years have you signed up for?"},
+        {"by": "arjun", "face": "happy", "say": "Four."},
+        {"by": "priya_30", "face": "calm", "say": "That's what I said. This is year six."},
+        {"by": "arjun", "face": "thinking", "say": "What's the best part?"},
+        {"by": "priya_30", "face": "thinking", "say": "For one afternoon, you know something that nobody else in the world knows."},
+        {"by": "priya_30", "face": "calm", "say": "Then you find out why it was wrong. But it's a very good afternoon."}
+      ],
+      "arrive": [
+        {"by": "prof_ong", "face": "calm", "say": "Come in, come in. Mind the freezer, it's older than Arjun."},
+        {"by": "arjun", "face": "worried", "say": "There's a chair in the corridor with a blanket on it."},
+        {"by": "priya_30", "face": "calm", "say": "That's just for resting. Between results."},
+        {"by": "kaki", "face": "thinking", "say": "The blanket's still warm, Captain."}
+      ],
+      "leave": [
+        {"by": "priya_30", "face": "happy", "say": "It's working. It isn't big. It's about the size of a grain of rice, and it's true."},
+        {"by": "prof_ong", "face": "happy", "say": "Write that down just as you said it."},
+        {"by": "arjun", "face": "calm", "say": "I opened all four papers. I disagreed with one. Is that allowed?"},
+        {"by": "priya_30", "face": "happy", "say": "That's the job."},
+        {"by": "captain", "face": "calm", "say": "Get some sleep, Priya."},
+        {"by": "kaki", "face": "happy", "say": "She took the blanket home, Captain. Next stop, old friends and dinner."}
+      ],
+      "recall": {"rule": "honesty", "ask": "A website scored Daniel's report as written by AI. What did that prove?", "options": [
+        {"say": "Nothing, taken by itself", "right": true, "why": "Right. It had doubted Mr Suresh's own thesis too. A chat told him more in five minutes."},
+        {"say": "That he hadn't done the work", "right": false, "why": "It only sounded like proof. A percentage can be wrong, and still look very sure."},
+        {"say": "That it was too well written", "right": false, "why": "Some people do write well, and some have sisters. A score can't tell you which."}
+      ]}
+    },
+    {
+      "id": "alumni", "name": "Alumni", "age": "Age 30",
+      "title": "Same four, more knees",
+      "place": "An open-air table by the water, Marina Bay",
+      "ride": [
+        {"by": "daniel_30", "face": "happy", "say": "Reunion. I've got a lanyard, a stapler and opinions about both."},
+        {"by": "wei_jie_30", "face": "calm", "say": "They made me an engineer on Monday. My boots are the same."},
+        {"by": "nur_aisyah_30", "face": "happy", "say": "I've got sixteen children. This morning one of them bit a cucumber very angrily."},
+        {"by": "priya_30", "face": "calm", "say": "I've got the evening off. I'm not sure what you do with those."},
+        {"by": "hui_min", "face": "calm", "say": "Sorry, is this the bus to town? I've just had an interview. Another one."},
+        {"by": "daniel_30", "face": "calm", "say": "Sit here. We'll look worried with you."},
+        {"by": "kaki", "face": "happy", "say": "Full upstairs, Captain. Like old times, only the knees don't fit."}
+      ],
+      "arrive": [
+        {"by": "wei_jie_30", "face": "calm", "say": "This fan's got a wobble."},
+        {"by": "nur_aisyah_30", "face": "calm", "say": "Leave the fan, lah. Sit down. Eat."},
+        {"by": "daniel_30", "face": "surprised", "say": "They asked me to mentor somebody. Me. I said yes before I could think of a joke."},
+        {"by": "hui_min", "face": "calm", "say": "They said they'll let me know. They always let me know that they'll let me know."},
+        {"by": "kaki", "face": "thinking", "say": "Thirty and finished learning? Not one of them, Captain."}
+      ],
+      "leave": [
+        {"by": "hui_min", "face": "happy", "say": "I start on the fifth. It's small, and I chose it."},
+        {"by": "daniel_30", "face": "happy", "say": "I asked one question and shut my mouth. It nearly killed me."},
+        {"by": "nur_aisyah_30", "face": "thinking", "say": "We should do this every month."},
+        {"by": "wei_jie_30", "face": "calm", "say": "We won't. But we should."},
+        {"by": "kaki", "face": "calm", "say": "Twelve years go by quickly on this stretch, Captain. Hold the wheel."}
+      ],
+      "recall": {"rule": "fairness", "ask": "In Mdm Chua's workshop, why did the helper point her to bench seven?", "options": [
+        {"say": "They were the slowest in the class", "right": false, "why": "They weren't slow. They'd been stopped by one wire since half past nine."},
+        {"say": "They were stuck, and too quiet to say", "right": true, "why": "Yes. Help tends to go to whoever's loudest. It takes a bit of care to find the quiet ones."},
+        {"say": "They had called out for her first", "right": false, "why": "That was bench two, who always call first. Bench seven had said they were fine."}
+      ]}
+    },
+    {
+      "id": "adult", "name": "Adult learner", "age": "Age 42",
+      "title": "School bag, reading glasses",
+      "place": "An evening classroom above a row of shops, Paya Lebar",
+      "ride": [
+        {"by": "ah_ma", "face": "happy", "say": "Boy, sit. This is the school bus."},
+        {"by": "wei_jie_42", "face": "calm", "say": "That's right, Ah Ma. It is."},
+        {"by": "xin_yi", "face": "happy", "say": "Papa is going to school! And he's old!"},
+        {"by": "daniel_42", "face": "calm", "say": "The office said they were letting me go. I said, where?"},
+        {"by": "wei_jie_42", "face": "thinking", "say": "How are you, really?"},
+        {"by": "daniel_42", "face": "sad", "say": "Some days I'm all right. Today I've got a pencil case."},
+        {"by": "kaki", "face": "calm", "say": "Forty-two, Captain. Same boys, same bell. It still sticks."}
+      ],
+      "arrive": [
+        {"by": "priya_42", "face": "calm", "say": "Good evening. There's tea, there are biscuits, and nobody here is late."},
+        {"by": "daniel_42", "face": "surprised", "say": "You're the teacher?"},
+        {"by": "priya_42", "face": "happy", "say": "On Thursdays. You're in the front row, I'm afraid. I know what you do at the back."},
+        {"by": "wei_jie_42", "face": "tired", "say": "Can these two sit with you? My class is next door. They're very quiet. That isn't true."},
+        {"by": "wei_jie_42", "face": "calm", "say": "Some days Ah Ma thinks I'm five. I don't mind. I was quite good at five."},
+        {"by": "kaki", "face": "thinking", "say": "Everyone in this room got here the long way round, Captain."}
+      ],
+      "leave": [
+        {"by": "daniel_42", "face": "calm", "say": "I explained it to a man of twenty-six. He said, 'Oh.' I think it was a good 'oh'."},
+        {"by": "wei_jie_42", "face": "happy", "say": "They moved the date, and I slept. I'd forgotten it could go on so long."},
+        {"by": "priya_42", "face": "happy", "say": "Somebody said, 'I'm lost,' in week two. Week two. I could have hugged them."},
+        {"by": "ah_ma", "face": "calm", "say": "Captain, you're always driving. When do you go to school?"},
+        {"by": "captain", "face": "happy", "say": "Every stop, Ah Ma."},
+        {"by": "kaki", "face": "calm", "say": "One more, Captain. Punggol, first thing in the morning. Somebody's got a new bag."}
+      ],
+      "recall": {"rule": "age", "ask": "In Mr Rahman's Primary 2 class, who used the reading helper?", "options": [
+        {"say": "Each child, on a tablet", "right": false, "why": "It's patient, but it has no eyes. Small children need somebody who can see them struggle."},
+        {"say": "Nobody, until they were ten", "right": false, "why": "Not quite. It was useful from the start. It just wasn't for small hands."},
+        {"say": "Mr Rahman, not the children", "right": true, "why": "Yes. With the little ones it helps the grown-up, and the grown-up helps the child."}
+      ]}
+    }
+  ],
+  "finale": [
+    {"by": "xin_yi", "face": "happy", "say": "Uncle Daniel told me a joke! What goes round and round and never finishes? This bus!"},
+    {"by": "daniel_42", "face": "calm", "say": "Thirty-seven years, and it's still my best one."},
+    {"by": "xin_yi", "face": "worried", "say": "The bell is stuck! You have to press it two times!"},
+    {"by": "priya_42", "face": "thinking", "say": "You've mended half the lifts on this island. You never did the bell."},
+    {"by": "wei_jie_42", "face": "calm", "say": "No. I never wanted to."},
+    {"by": "ms_goh", "face": "happy", "say": "That tree was shorter than its stick once. I still come on Mondays to water it. It doesn't need it."},
+    {"by": "nur_aisyah_42", "face": "happy", "say": "Good morning, good morning. Shoes on the rack, worries on the hook."},
+    {"by": "xin_yi", "face": "worried", "say": "I don't want to hold hands."},
+    {"by": "nur_aisyah_42", "face": "calm", "say": "You don't have to. You can hold my bag. Only this strap."},
+    {"by": "priya_42", "face": "calm", "say": "Eleven steps to the door. She did the last nine by herself."},
+    {"by": "wei_jie_42", "face": "sad", "say": "I'm all right. It's only preschool."},
+    {"by": "ah_ma", "face": "calm", "say": "Go in, boy. Ah Ma go and buy vegetables only. The bus comes back. You'll see."},
+    {"by": "wei_jie_42", "face": "calm", "say": "Okay, Ah Ma."},
+    {"by": "daniel_42", "face": "sad", "say": "I haven't got a joke for this one."},
+    {"by": "xin_yi", "face": "happy", "say": "Papa! There's porridge! It's for a dinosaur!"},
+    {"by": "ah_ma", "face": "happy", "say": "Captain, take one love letter. First day must eat something sweet."},
+    {"by": "kaki", "face": "thinking", "say": "There's a new face at the stop, Captain. Small boy, big bag, holding on to his gran."},
+    {"by": "captain", "face": "calm", "say": "Then we'd better go round again."}
+  ],
+  "kaki_tips": [
+    {"rule": "privacy", "strong": "Look at the least you need. If a notebook will do, you don't need a camera.", "light": "What's the smallest thing that would tell you enough?"},
+    {"rule": "privacy", "strong": "When people feel watched, they stop showing you the true things. Then the watching is no use either.", "light": "Would they still say it if they knew who was reading?"},
+    {"rule": "human", "strong": "The helper can draft and sort. A person who knows them should decide, because a person can be asked why.", "light": "If this goes wrong, whose door would they knock on?"},
+    {"rule": "human", "strong": "A worry needs to reach someone who can act on it today. Not a chart, and not next term.", "light": "Who hears about it, and how soon?"},
+    {"rule": "feedback", "strong": "A hint keeps the thinking with the learner. A full answer takes it away, however kind it looks.", "light": "Who's doing the thinking in this one?"},
+    {"rule": "feedback", "strong": "Good feedback is short, soon, and about the next step. Ten pages next month won't help anyone.", "light": "Could they use this tomorrow?"},
+    {"rule": "challenge", "strong": "Too easy teaches little, too hard teaches fear. Aim for right most of the time, but not every time.", "light": "How often would they get it right?"},
+    {"rule": "challenge", "strong": "Start from what they can already do, then go one step up. One, not the whole staircase.", "light": "Where are they standing now?"},
+    {"rule": "spacing", "strong": "Come back to it after a gap. A bit of forgetting, then remembering, is what makes it stay.", "light": "When will they meet this idea again?"},
+    {"rule": "spacing", "strong": "Little and often beats one long night. Sleep does some of the work, so leave room for it.", "light": "What if it were spread over the week?"},
+    {"rule": "belonging", "strong": "People first. The best helper sends someone towards another person, then gets out of the way.", "light": "Who will they be sitting with afterwards?"},
+    {"rule": "belonging", "strong": "Kind words only work where there's a real place to go. Find the place first, then say the words.", "light": "Is there a chair for them when they get there?"},
+    {"rule": "age", "strong": "With small children, help the grown-up, not the child. They need hands, faces and someone who looks back.", "light": "How old is the person holding the screen?"},
+    {"rule": "age", "strong": "What's right at eighteen can be wrong at eight. From Primary 4, keep a teacher in the room.", "light": "Would you give this to a ten-year-old on their own?"},
+    {"rule": "fairness", "strong": "Help tends to go to the loudest. Check who hasn't asked, and why they might not.", "light": "Who's gone quiet?"},
+    {"rule": "fairness", "strong": "A label from an old result sticks for years. Look at what they can do today, and let them argue.", "light": "Could they change your mind about them?"},
+    {"rule": "honesty", "strong": "A good helper says what it's sure of and what it isn't. A confident guess is still a guess.", "light": "How sure is it, and would it tell you?"},
+    {"rule": "honesty", "strong": "People should know when they're hearing from a machine. Nobody likes finding out later.", "light": "Whose voice do they think this is?"}
+  ],
+  "kaki_check": {
+    "mirage": "The scores look lovely, Captain. But take the helper away and they wobble. I think we're measuring the helper.",
+    "trust": "They've gone a bit quiet around our helper. People do that when they feel watched, or corrected too much.",
+    "waiting": "There's a worry in the tray that nobody has picked up. It needs a person today, not a better chart.",
+    "struggling": "They're trying hard and sliding back. The step's too high. Let's cut it in half, and stay close.",
+    "coasting": "All correct, all yawning. They could do this in their sleep. Shall we give them something to chew on?",
+    "forgetting": "They had it last week, and now it's slipping. That's normal. It's time to bring it back, just a little.",
+    "fine": "This is going nicely. Nobody's clapping, they're only getting on with it. That's what it sounds like."
+  },
+  "captain_help": [
+    "Depot here. Brake early and gently. Somebody's always standing up.",
+    "Keep left, Captain. The other side belongs to other people.",
+    "Line up with the kerb. Ah Ma doesn't do jumping.",
+    "Easy on the corners. You're driving the upstairs as well.",
+    "Keep a bus length in front. Nobody has ever regretted it.",
+    "Slow down near the school gates. Small people, big ideas about roads.",
+    "Watch your mirrors before you pull out. Cyclists are thin and quiet.",
+    "Amber means ease off, Captain. It doesn't mean have a go.",
+    "Stop, doors, count to three. Let them sit before you move.",
+    "Missed the stop? No drama. It's a loop. Come round again."
+  ]
+}

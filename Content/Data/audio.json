@@ -1,0 +1,562 @@
+[
+ {
+  "name": "mus_title",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_ride",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_preschool",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_school",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_campus",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_research",
+  "volume": 0.75
+ },
+ {
+  "name": "mus_city",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_notice",
+  "volume": 0.65
+ },
+ {
+  "name": "mus_loop_sim_1",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_loop_sim_2",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_loop_sim_3",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_loop_sim_4",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_reward",
+  "volume": 0.8
+ },
+ {
+  "name": "mus_finale",
+  "volume": 0.85
+ },
+ {
+  "name": "amb_estate_day",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_estate_night",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_school",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_canteen",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_campus",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_city",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_park",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_rain",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_bus_interior",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_lab",
+  "volume": 0.8
+ },
+ {
+  "name": "ui_hover",
+  "volume": 0.5
+ },
+ {
+  "name": "ui_click",
+  "volume": 0.7
+ },
+ {
+  "name": "ui_back",
+  "volume": 0.7
+ },
+ {
+  "name": "ui_open",
+  "volume": 0.7
+ },
+ {
+  "name": "ui_close",
+  "volume": 0.7
+ },
+ {
+  "name": "ui_tab",
+  "volume": 0.6
+ },
+ {
+  "name": "ui_type_1",
+  "volume": 0.4
+ },
+ {
+  "name": "ui_type_2",
+  "volume": 0.4
+ },
+ {
+  "name": "ui_type_3",
+  "volume": 0.4
+ },
+ {
+  "name": "ui_error",
+  "volume": 0.7
+ },
+ {
+  "name": "ui_toggle",
+  "volume": 0.7
+ },
+ {
+  "name": "bell_bus",
+  "volume": 1.0
+ },
+ {
+  "name": "door_open",
+  "volume": 0.7
+ },
+ {
+  "name": "door_close",
+  "volume": 0.7
+ },
+ {
+  "name": "horn",
+  "volume": 0.7
+ },
+ {
+  "name": "engine_idle_loop",
+  "volume": 0.5
+ },
+ {
+  "name": "engine_run_loop",
+  "volume": 0.5
+ },
+ {
+  "name": "brake_air",
+  "volume": 0.6
+ },
+ {
+  "name": "indicator_loop",
+  "volume": 0.4
+ },
+ {
+  "name": "tap_card",
+  "volume": 0.6
+ },
+ {
+  "name": "step_1",
+  "volume": 0.45
+ },
+ {
+  "name": "step_2",
+  "volume": 0.45
+ },
+ {
+  "name": "step_3",
+  "volume": 0.45
+ },
+ {
+  "name": "step_4",
+  "volume": 0.45
+ },
+ {
+  "name": "step_5",
+  "volume": 0.45
+ },
+ {
+  "name": "step_6",
+  "volume": 0.45
+ },
+ {
+  "name": "whoosh_soft",
+  "volume": 0.6
+ },
+ {
+  "name": "notice_ping",
+  "volume": 0.8
+ },
+ {
+  "name": "card_pick",
+  "volume": 0.7
+ },
+ {
+  "name": "card_place",
+  "volume": 0.7
+ },
+ {
+  "name": "loop_tick",
+  "volume": 0.6
+ },
+ {
+  "name": "loop_adjust",
+  "volume": 0.7
+ },
+ {
+  "name": "star_1",
+  "volume": 0.8
+ },
+ {
+  "name": "star_2",
+  "volume": 0.8
+ },
+ {
+  "name": "star_3",
+  "volume": 0.8
+ },
+ {
+  "name": "success",
+  "volume": 0.8
+ },
+ {
+  "name": "gentle_fail",
+  "volume": 0.7
+ },
+ {
+  "name": "page_turn",
+  "volume": 0.6
+ },
+ {
+  "name": "camera",
+  "volume": 0.7
+ },
+ {
+  "name": "train_pass",
+  "volume": 0.6
+ },
+ {
+  "name": "thunder_far",
+  "volume": 0.6
+ },
+ {
+  "name": "splash_small",
+  "volume": 0.6
+ },
+ {
+  "name": "cheer_small",
+  "volume": 0.7
+ },
+ {
+  "name": "school_bell",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_00",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_01",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_02",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_03",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_04",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_05",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_06",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_07",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_08",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_09",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_10",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_child_11",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_00",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_01",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_02",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_03",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_04",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_05",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_06",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_07",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_08",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_09",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_10",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_teen_11",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_00",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_01",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_02",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_03",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_04",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_05",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_06",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_07",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_08",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_09",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_10",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_woman_11",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_00",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_01",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_02",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_03",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_04",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_05",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_06",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_07",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_08",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_09",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_10",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_man_11",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_00",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_01",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_02",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_03",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_04",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_05",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_06",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_07",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_08",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_09",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_10",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_elder_11",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_00",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_01",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_02",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_03",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_04",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_05",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_06",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_07",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_08",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_09",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_10",
+  "volume": 0.6
+ },
+ {
+  "name": "blip_kaki_11",
+  "volume": 0.6
+ }
+]
