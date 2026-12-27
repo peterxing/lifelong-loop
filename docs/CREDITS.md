@@ -24,7 +24,7 @@ The data was downloaded on 27 December 2026. It has gaps and mistakes, as all ma
 
 ## Tools
 
-- **Unreal Engine 5.9.** The downloadable game includes Unreal Engine code, under the [Unreal Engine EULA](https://www.unrealengine.com/eula/unreal). No engine source is in this repository. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 to 2026, Epic Games, Inc. All rights reserved.
+- **Unreal Engine 5.9.** Lifelong Loop uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved. The downloadable game includes Unreal Engine code, under [Epic's licence](https://www.unrealengine.com/eula); players use it under the [player licence](PLAYER-LICENCE.txt). No engine source is in this repository.
 - **Blender 5.3** for every model and animation, driven by the scripts in `tools/blender`.
 - **Python**, with NumPy, SciPy, Shapely, Pillow, pyosmium, pyproj and mapbox-earcut.
 

@@ -26,6 +26,7 @@ FACTS FOR FAMILIES
   Dates and fees change, so follow the link before you decide.
 
 The people and stories are made up. No school, campus or agency took part or endorses this game.
+By playing, you agree to the player licence: see "PLAYER LICENCE.txt" beside this file.
 Map (c) OpenStreetMap contributors, under the Open Database Licence: openstreetmap.org/copyright
 Schools, preschools and HDB heights: data.gov.sg, under Singapore's Open Data Licence.
 Lifelong Loop uses Unreal(R) Engine. Unreal(R) is a trademark or registered trademark of Epic Games, Inc.

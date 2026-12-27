@@ -1,0 +1,35 @@
+LIFELONG LOOP: LICENCE FOR PLAYERS
+
+This is the end user licence agreement for the downloadable game. By playing the game you agree to it.
+
+1. What you may do
+   You may install and play the game free of charge, on as many computers as you like, at home, in class
+   or at work.
+
+2. Unreal Engine
+   The game contains Unreal(R) Engine code that belongs to Epic Games, Inc. You may use that code only as
+   needed to play this game. For anything else you need your own licence from Epic:
+   https://www.unrealengine.com/eula
+
+3. Everything else in the game
+   The game's own code, models, music and writing are under the MIT licence. The map data is under the
+   Open Database Licence, and the fonts are under theirs. The files beside this one have the details.
+   Nothing here takes away what those licences allow you to do.
+
+4. No warranty
+   The game, including the Unreal Engine code in it, is provided "as is" and "as available", with all
+   faults. To the fullest extent the law allows, Peter Xing, Epic Games, Inc., its affiliates, and their
+   licensors and suppliers make no representations and give no warranties or conditions of any kind about
+   the game or that code, whether express, implied or statutory. That includes any about merchantability,
+   satisfactory quality, fitness for a particular purpose, accuracy, title and non-infringement.
+
+5. No liability
+   To the fullest extent the law allows, none of them is liable for any loss or damage of any kind that
+   comes from the game or the Unreal Engine code in it, whether direct, indirect, incidental, special or
+   consequential, and whatever the legal claim, even if they were told it could happen.
+
+6. Your legal rights
+   If the law where you live gives you rights that can't be waived, you still have them.
+
+The onboarding guide in the game is general information, not advice. Follow its links before you decide
+anything.

@@ -84,4 +84,4 @@ docs/            the science, the sources and the art guide
 
 ## Licence
 
-Code, models, music and writing: [MIT](LICENSE). The map data in `Content/World` is under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/): © OpenStreetMap contributors. Government data is under Singapore's Open Data Licence. Details in [docs/CREDITS.md](docs/CREDITS.md).
+Code, models, music and writing: [MIT](LICENSE). The map data in `Content/World` is under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/): © OpenStreetMap contributors. Government data is under Singapore's Open Data Licence. The downloadable game also contains Unreal Engine code, so playing it is covered by the [player licence](docs/PLAYER-LICENCE.txt). Details in [docs/CREDITS.md](docs/CREDITS.md).
