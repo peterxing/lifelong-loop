@@ -1,5 +1,6 @@
 // The map while the game runs: which squares are here, and questions about them (how high, which road, is there a wall).
 // x runs east and y north, in metres on Singapore's own grid, as in the Unreal game.
+import { bring } from './bring.js';
 import CellWorker from './cell.js?worker';
 import { Ground } from './ground.js';
 
@@ -7,11 +8,7 @@ const { hypot, min, max, floor, abs, atan2 } = Math;
 export const BASE = import.meta.env.BASE_URL + 'a/';
 export const unit = (x, y) => { const l = hypot(x, y); return l > 1e-9 ? [x / l, y / l] : [0, 0]; };
 export const left = ([x, y]) => [-y, x];
-export const get = async (path, kind = 'json') => {
-  const r = await fetch(BASE + path);
-  if (!r.ok) throw new Error(`${r.status} ${path}`);
-  return r[kind]();
-};
+export const get = (path, kind = 'json') => bring(BASE + path, kind);
 
 /** Distance from a point to a line from a to b, and how far along it (0 to 1) the nearest point is. */
 export function seg(px, py, ax, ay, bx, by) {

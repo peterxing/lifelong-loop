@@ -58,7 +58,7 @@ Both have the same map, people, story, choices, simulation and family guide.
 | Made with | three.js and Blender | Unreal Engine 5.9 and Blender |
 | Get it | [Open the page](https://peterxing.github.io/lifelong-loop/) | [Download](https://github.com/peterxing/lifelong-loop/releases/latest), unzip, run |
 | Runs on | Computers, tablets and phones | Windows 10 or 11 with DirectX 12 |
-| Size | About 8 MB to start, about 50 MB for the whole journey | 4 GB of disk |
+| Size | About 6 MB to start, about 35 MB for the whole journey | 4 GB of disk |
 | Picture | Simpler light and shadows, plainer trees far away | Bounced light, soft shadows, more detail |
 
 ### In your browser

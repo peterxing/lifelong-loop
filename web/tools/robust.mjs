@@ -56,14 +56,16 @@ const ready = (page) => page.waitForFunction(() => window.game && !game.waiting 
   await c.close();
 }
 
-{ // A shaky connection: the first try of a third of the files fails.
+{ // A shaky connection: the first try of half the files fails, some by dropping out and some with an unwell server.
   const seen = new Set(); let dropped = 0;
-  const { page, c } = await open('?test&nosave&q=0', { before: (p) => p.route(/\/a\/(map\/[cg]|people|landmarks|sets|street|vehicles)\//, (r) => { const u = r.request().url(); if (!seen.has(u) && [...u].reduce((n, x) => n + x.charCodeAt(0), 0) % 3 === 0 && !/street/.test(u)) { seen.add(u); dropped++; return r.abort('connectionreset'); } return r.continue(); }) });
+  const { page, c } = await open('?test&nosave&q=0', { before: (p) => p.route(/\/a\//, (r) => { const u = r.request().url(), n = [...u].reduce((s, x) => s + x.charCodeAt(0), 0); if (!seen.has(u) && n % 2) { seen.add(u); dropped++; return n % 4 === 1 ? r.abort('connectionreset') : r.fulfill({ status: 503, body: '' }); } return r.continue(); }) });
   await ready(page);
   check('the title comes up on a shaky connection', true, `${dropped} files failed first time`);
-  await page.evaluate(() => { game.stageId = 'primary'; game.enterStage('primary'); }); await page.waitForTimeout(900); await ready(page); await page.waitForTimeout(2500);
-  const s = await page.evaluate(() => ({ people: game.cast.filter((p) => p.body).length, cast: game.cast.length, rooms: game.scenery.filter((g) => !g.children?.length && g.isGroup).length, squares: engine.city.shown.size }));
-  check('and everyone still turns up', s.people === s.cast && s.squares > 2, `${JSON.stringify(s)}, ${dropped} failed`);
+  await page.mouse.click(1100, 300);
+  await page.evaluate(() => { game.stageId = 'primary'; game.enterStage('primary'); }); await page.waitForTimeout(900); await ready(page); await page.waitForTimeout(4000);
+  const s = await page.evaluate(() => ({ people: game.cast.filter((p) => p.body).length, cast: game.cast.length, missing: game.scenery.filter((g) => !g.children?.length && g.isGroup).length, scenery: game.scenery.length, squares: engine.city.shown.size, bare: [...engine.city.shown.values()].filter((q) => !q.pic).length, music: sound.tracks.some((t) => t.music && t.node) }));
+  check('and everyone, every room and the music still turn up', s.people === s.cast && !s.missing && s.squares > 2 && !s.bare && s.music, `${JSON.stringify(s)}, ${dropped} failed`);
+  await page.evaluate(() => { game.skipTalk(); game.open('map'); }); await page.waitForTimeout(3500);
   await c.close();
 }
 

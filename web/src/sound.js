@@ -1,7 +1,7 @@
 // Music, places and small sounds. Browsers only allow sound after a tap or a key, so wake() is called on the first one.
 import levels from '../../Content/Data/audio.json';
 import { profile } from './profile.js';
-import { BASE } from './world.js';
+import { get } from './world.js';
 
 const volume = Object.fromEntries(levels.map((a) => [a.name, a.volume])), { min, max, random } = Math;
 
@@ -33,11 +33,7 @@ class Sound {
 
   get(name) {
     if (!this.shelf.has(name)) {
-      this.shelf.set(name, (async () => {
-        const r = await fetch(`${BASE}sound/${name}.${this.ext}`);
-        if (!r.ok) throw new Error(`${r.status} ${name}`);
-        return this.ctx.decodeAudioData(await r.arrayBuffer());
-      })().catch((e) => { console.warn('sound', name, e.message); this.shelf.delete(name); return null; }));
+      this.shelf.set(name, (async () => this.ctx.decodeAudioData(await get(`sound/${name}.${this.ext}`, 'arrayBuffer')))().catch((e) => { console.warn('sound', name, e.message); this.shelf.delete(name); return null; }));
     }
     return this.shelf.get(name);
   }

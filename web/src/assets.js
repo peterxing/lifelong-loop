@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { BASE } from './world.js';
+import { get } from './world.js';
 
 // What each named material is like: roughness, metal, glow and kind (0 paint, 1 smooth, 2 leaf, 3 glass, 4 soft, 5 light).
 const SURFACE = {
@@ -15,7 +15,7 @@ const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const shelf = new Map();
 const V = new THREE.Vector3(), N3 = new THREE.Matrix3();
 
-const open = (path) => new Promise((done, fail) => gltf.load(`${BASE}${path}.glb`, done, undefined, fail));
+const open = async (path) => gltf.parseAsync(await get(`${path}.glb`, 'arrayBuffer'), '');
 /** Load something once, however often it's asked for. A failed try is forgotten, so the next one starts afresh. */
 function once(key, make) {
   if (!shelf.has(key)) shelf.set(key, make().catch((e) => { shelf.delete(key); throw e; }));
@@ -130,11 +130,7 @@ export const person = (id) => once('people/' + id, async () => {
 });
 
 // ------------------------------------------------------------------ pictures
-export const picture = (path) => once('tex/' + path, async () => {
-  const r = await fetch(BASE + path);
-  if (!r.ok) throw new Error(`${r.status} ${path}`);
-  return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-});
+export const picture = (path) => once('tex/' + path, async () => createImageBitmap(await get(path, 'blob'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
 
 /** A texture whose first row is the top of the picture. */
 export function texture(image, { repeat = false, sharp = 1, mips = true } = {}) {

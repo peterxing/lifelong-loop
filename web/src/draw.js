@@ -83,7 +83,7 @@ export class SimView {
 // ------------------------------------------------------------------ the map
 const pictures = new Map();
 function tile(name, ready) {
-  if (!pictures.has(name)) { const i = new Image(); i.onload = ready; i.src = `${BASE}map/${name}.webp`; pictures.set(name, i); }
+  if (!pictures.has(name)) { const i = new Image(); i.onload = ready; i.onerror = () => setTimeout(() => { pictures.delete(name); ready(); }, 1500); i.src = `${BASE}map/${name}.webp`; pictures.set(name, i); }
   const i = pictures.get(name);
   return i.complete && i.naturalWidth ? i : null;
 }

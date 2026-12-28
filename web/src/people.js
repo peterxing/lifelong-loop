@@ -28,7 +28,7 @@ export class Person {
 
   async load(id) {
     let p;
-    for (let k = 0; !p && k < 3; k++) { try { p = await person(id); } catch (e) { console.warn('person', id, e); await new Promise((r) => setTimeout(r, 900)); } }
+    try { p = await person(id); } catch (e) { console.warn('person', id, e); }
     if (!p || this.gone) return;
     const copy = Skeletons.clone(p.scene), old = [];
     copy.traverse((o) => { if (o.isSkinnedMesh) old.push(o); });

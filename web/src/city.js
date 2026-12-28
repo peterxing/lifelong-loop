@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { unzlibSync } from 'fflate';
 import { geometry, layers, model, picture, texture, tree } from './assets.js';
 import { U, forget, make } from './shaders.js';
-import { BASE, get } from './world.js';
+import { get } from './world.js';
 
 const { hypot, floor, min, max, abs, cos, sin, sqrt } = Math;
 const TREES = ['RainTree_A', 'RainTree_B', 'RainTree_C', 'Angsana_A', 'Angsana_B', 'YellowFlame_A', 'Tabebuia_A', 'Frangipani_A', 'RoyalPalm_A', 'CoconutPalm_A', 'Forest_A', 'Forest_B', 'Forest_C', 'Mangrove_A', 'Shrub_A', 'Shrub_B', 'Shrub_C', 'Bougainvillea_Planter'];
@@ -155,13 +155,7 @@ export class City {
   // ---------------------------------------------------------------- a square arrives
   async arrive(c) {
     let pic;
-    for (let k = 0; !pic && k < 4 && !c.gone; k++) {
-      try {
-        const r = await fetch(`${BASE}map/g/${c.key}.webp`);
-        if (!r.ok) throw new Error(r.status);
-        pic = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-      } catch (e) { console.warn('picture', c.key, e); await new Promise((t) => setTimeout(t, 700)); }
-    }
+    try { pic = await createImageBitmap(await get(`map/g/${c.key}.webp`, 'blob'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); } catch (e) { console.warn('picture', c.key, e); }
     if (c.gone) return;
     const g = c.group = new THREE.Group(), add = (geo, mat, order = 0, shadow = 0) => {
       const m = new THREE.Mesh(geo, mat);
