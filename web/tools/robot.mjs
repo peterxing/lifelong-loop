@@ -1,0 +1,254 @@
+// Plays the browser game by itself and takes pictures:
+//   node tools/robot.mjs <out folder> tour|stops|panels|play|touch|speed [name ...] [--q=1] [--size=1280x720] [--url=http://localhost:5731/] [--browser=firefox|webkit]
+// tour: one picture of every screen. stops: every stop and room. panels: everything that opens over the game.
+// play: the whole journey with the keyboard, start to finish. touch: the first stop with fingers. speed: how long frames take.
+// Needs the dev server (npm run dev) and Microsoft Edge. Exits with 1 if anything went wrong.
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { chromium, firefox, webkit } from 'playwright-core';
+
+const args = process.argv.slice(2), opt = Object.fromEntries(args.filter((a) => a.startsWith('--')).map((a) => a.slice(2).split(/=(.*)/s))), [out, job = 'tour', ...only] = args.filter((a) => !a.startsWith('--'));
+const [w, h] = (opt.size ?? '1280x720').split('x').map(Number), phone = job === 'touch' || 'touch' in opt, problems = [], edge = !opt.browser;
+mkdirSync(out, { recursive: true });
+
+const browser = edge ? await chromium.launch({ channel: 'msedge', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', ...('smooth' in opt ? [] : ['--disable-gpu-vsync', '--disable-frame-rate-limit'])] })
+  : opt.browser === 'firefox' ? await firefox.launch({ headless: true, firefoxUserPrefs: { 'webgl.force-enabled': true, 'media.volume_scale': '0.0' } }) : await webkit.launch({ headless: true });
+const context = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: phone, ...(opt.browser === 'firefox' ? {} : { isMobile: phone }), deviceScaleFactor: Number(opt.dpr ?? 1), reducedMotion: 'calm' in opt ? 'reduce' : 'no-preference' });
+const page = await context.newPage(), began = Date.now();
+await page.addInitScript(() => performance.setResourceTimingBufferSize(9000));  // or the count of what was downloaded stops at 250 files
+const wrong = (s) => { problems.push(s); console.log('  PROBLEM', s); };
+page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver Message/.test(m.text())) wrong(`[${m.type()}] ${m.text().slice(0, 900)}`); });
+page.on('pageerror', (e) => wrong(`[page] ${String(e.stack ?? e).slice(0, 1200)}`));
+page.on('requestfailed', (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText)) wrong(`[net] ${r.url()} ${r.failure()?.errorText}`); });
+page.on('response', (r) => { if (r.status() >= 400) wrong(`[net] ${r.status()} ${r.url()}`); });
+
+const run = (f, a) => page.evaluate(f, a), sleep = (ms) => page.waitForTimeout(ms), want = (name) => !only.length || only.some((o) => name.includes(o));
+/** Everything downloaded so far, counting each file once: some are asked for again later, and come from the browser's own store. */
+const fetched = () => run(() => +([...new Map(performance.getEntriesByType('resource').map((r) => [r.name, r.encodedBodySize])).values()].reduce((n, b) => n + b, 0) / 1e6).toFixed(1));
+/** Waits until the curtain is open again. */
+const settle = async (ms = 900) => { await page.waitForFunction(() => window.game && !game.waiting && !game.middle && game.fade < 0.01, null, { timeout: 90000 }).catch(() => wrong('the curtain never opened')); await sleep(ms); };
+let count = 0;
+const snap = async (name) => {
+  await page.screenshot({ path: join(out, `${name}.jpg`), type: 'jpeg', quality: 86 });
+  // Nothing should poke out of the window, and no two things that can be pressed should sit on top of each other.
+  const bad = await run(() => {
+    const W = innerWidth, H = innerHeight, found = [], shown = [...document.querySelectorAll('#ui button, #ui a, #ui input, #ui h1, #ui h2, #ui p')].filter((e) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && !e.closest('.unseen, .curtain, .scroll, .route, .mark, .title') && !e.closest('[inert]')), say = (e) => `${e.tagName.toLowerCase()}.${e.className} "${(e.textContent || e.title || '').slice(0, 30)}"`, boxes = shown.map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height);
+    for (const [e, r] of boxes) if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) found.push(`off the screen: ${say(e)} ${[r.left, r.top, r.right, r.bottom].map(Math.round)}`);
+    const keys = boxes.filter(([e]) => /^(BUTTON|INPUT)$/.test(e.tagName));
+    for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const [a, p] = keys[i], [b, q] = keys[j]; if (!a.contains(b) && !b.contains(a) && Math.min(p.right, q.right) - Math.max(p.left, q.left) > 3 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 3) found.push(`overlap: ${say(a)} and ${say(b)}`); }
+    return found.slice(0, 6);
+  });
+  for (const b of bad) wrong(`${name}: ${b}`);
+  count++;
+};
+const finish = async (mode, ms = 0) => { await page.waitForFunction((m) => game.mode === m, mode, { timeout: 60000 }).catch(async () => wrong(`never reached ${mode}, still in ${await run(() => game.mode)}`)); if (ms) await sleep(ms); };
+
+await page.goto(`${opt.url ?? 'http://localhost:5731/'}?test&nosave&q=${opt.q ?? 1}${opt.hash ? '#' + opt.hash : ''}`);
+await settle(1500);
+const first = await run(() => ({ card: (() => { const g = engine.renderer.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x && g.getParameter(x.UNMASKED_RENDERER_WEBGL); })(), files: performance.getEntriesByType('resource').length, programs: engine.renderer.info.programs.length }));
+console.log(`up after ${((Date.now() - began) / 1000).toFixed(1)} s, ${await fetched()} MB,`, JSON.stringify(first));
+
+/** Answers for the current room: the good one everywhere. */
+const good = () => run(() => ({ notice: game.what.notice.options.findIndex((o) => o.good), picks: game.what.picks.map((p) => p.options.findIndex((o) => o.good)) }));
+
+const jobs = {
+  async tour() {
+    for (let i = 0; i < 6; i++) if (want(`a${i + 1}_title`)) { await run((i) => { game.shot = i; game.shotClock = 0; game.waiting = true; game.fade = 1; game.fadeGoal = 0; game.frames = 0; game.waitClock = 0; }, i); await settle(1200); await snap(`a${i + 1}_title`); }
+    if (['b', 'ride'].some(want) || only.some((o) => o.startsWith('b'))) {
+      await run(() => game.rideTo('preschool'));
+      await sleep(700); await settle(1500); await snap('b1_ride_start');
+      await page.keyboard.down('KeyW'); await sleep(9000); await snap('b2_ride_going');
+      await page.keyboard.press('KeyC'); await sleep(700); await snap('b3_ride_high');
+      await page.keyboard.press('KeyC'); await sleep(700); await snap('b4_ride_inside');
+      await page.keyboard.press('KeyC'); await page.keyboard.up('KeyW');
+      await run(() => { const b = game.bus, R = b.route, p = R.at(-28), q = R.at(-24); b.place(p[0], p[1], ((x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; })(q[0] - p[0], q[1] - p[1])); game.jump = true; });
+      await sleep(1200); await snap('b5_ride_near');
+    }
+    const s = only.find((o) => o.startsWith('at='))?.slice(3) ?? 'preschool';
+    await run((s) => { game.stageId = s; game.enterStage(s); }, s);
+    await sleep(700); await settle(2500); await snap('c1_talk');
+    await run(() => { game.nextLine(); game.nextLine(); }); await sleep(2500); await snap('c2_talk');
+    await run(() => game.skipTalk()); await sleep(500); await settle(1500); await snap('d1_walk');
+    await run(() => game.openRoom(0)); await sleep(2600); await snap('e1_room_talk');
+    await run(() => game.skipTalk()); await sleep(1600); await snap('e2_notice');
+    let a = await good();
+    await run((i) => game.chooseNotice(i), (a.notice + 1) % 3); await sleep(700); await snap('e3_notice_wrong');
+    await run(() => game.afterNotice()); await sleep(700); await snap('e4_design');
+    for (let i = 0; i < 3; i++) { await run(([i, k]) => game.choosePick(i, k), [i, a.picks[i]]); await sleep(300); if (i === 0) await snap('e5_design_picked'); await run(() => game.pickDone()); await sleep(300); }
+    await sleep(500); await snap('e6_dials');
+    await run(() => game.runLoop()); await sleep(4200); await snap('e7_loop');
+    await finish('check', 1200); await snap('e8_check');
+    await run(() => game.adjustLoop(true)); await sleep(3500); await snap('e9_loop_late');
+    await finish('result', 1400); await snap('f1_result');
+    await run(() => document.querySelector('.board').scrollTo(0, 1e5)); await sleep(300); await snap('f2_result_end');
+    await run(() => game.closeLoop()); await sleep(1400); await snap('f3_walk_after');
+    await run(() => game.leaveStage()); await sleep(400); await run(() => game.skipTalk()); await sleep(900); await snap('g1_recall');
+    await run(() => game.answerRecall(0)); await sleep(700); await snap('g2_recall_answered');
+    await run(() => game.afterRecall()); await sleep(1300); await snap('g3_stamp');
+    await run(() => game.explore()); await sleep(900); await settle(2000); await snap('h1_explore_fly');
+    await run(() => { document.querySelector('.results button')?.click(); }); await sleep(7500); await snap('h2_explore_found');
+    await run(() => game.setTravel('drive')); await sleep(3500); await snap('h3_explore_drive');
+    await run(() => game.setTravel('walk')); await sleep(2500); await snap('h4_explore_walk');
+    await run(() => { game.sky.setHour(20); game.sky.setWeather('rain', 0.1); }); await sleep(2500); await snap('h5_explore_rain');
+  },
+
+  /** How long each frame takes, with nothing holding it back, in the scenes that work the graphics card hardest. */
+  async speed() {
+    const time = (ms = 2500) => run((ms) => new Promise((done) => { const all = [], t0 = performance.now(); let last = t0; const f = (t) => { all.push(t - last); last = t; if (t - t0 < ms) requestAnimationFrame(f); else { all.sort((a, b) => a - b); const at = (q) => +all[Math.floor((all.length - 1) * q)].toFixed(1); done([at(0.5), at(0.95), at(1), engine.renderer.info.render.calls, Math.round(engine.renderer.info.render.triangles / 1000)]); } }; requestAnimationFrame(f); }), ms);
+    const say = (name, r) => console.log(`  ${name.padEnd(14)} middle ${r[0]} ms, slowest twentieth ${r[1]} ms, worst ${r[2]} ms, ${r[3]} draws, ${r[4]}k triangles`);
+    for (const i of [0, 1, 3, 4]) { await run((i) => { game.shot = i; game.shotClock = 0; game.waiting = true; game.fade = 1; game.fadeGoal = 0; game.frames = 0; game.waitClock = 0; }, i); await settle(1200); say(`title ${i + 1}`, await time()); }
+    await run(() => game.rideTo('preschool')); await sleep(700); await settle(800);
+    await page.keyboard.down('KeyW'); await sleep(2500); say('driving', await time(6000)); await page.keyboard.up('KeyW');
+    await run(() => game.skipRide()); await sleep(700); await settle(800); say('talking', await time());
+    await run(() => game.skipTalk()); await sleep(500); await settle(800); say('plaza', await time());
+    await run(() => { game.openRoom(0); game.skipTalk(); }); await sleep(1500); say('room', await time());
+    await run(() => game.explore()); await sleep(900); await settle(1500); say('flying still', await time());
+    await run(() => game.flyTo(2360, -8700, 160)); await sleep(1500); say('flying fast', await time(6000)); await sleep(4000); say('the Bay', await time());
+    await run(() => { game.sky.setHour(20); game.sky.setWeather('rain', 0.1); }); await sleep(2000); say('rain at night', await time());
+  },
+
+  async panels() {
+    await run(() => { for (const k of ['privacy', 'human', 'feedback']) for (let i = 0; i < 4; i++) profile.answer(k, i % 3 !== 1); game.toasts = []; });
+    for (const p of ['pause', 'settings', 'guide', 'notebook', 'map', 'credits']) if (want(p)) { await run((p) => { game.open(p); }, p); await sleep(1300); await snap(`p_${p}`); await run(() => game.open('')); await sleep(200); }
+    if (want('stages')) for (const s of await run(() => ui.constructor && [...document.querySelectorAll('.stop')].length && ['preschool', 'primary', 'secondary', 'jc', 'polytechnic', 'ite', 'university', 'research', 'alumni', 'adult'])) { await run((s) => { ui.guideStage = s; game.open('guide'); }, s); await sleep(500); await snap(`p_guide_${s}`); }
+    if (want('zoom')) { await run(() => game.open('map')); await sleep(600); await page.mouse.move(w * 0.6, h * 0.55); for (let i = 0; i < 9; i++) { await page.mouse.wheel(0, -120); await sleep(120); } await sleep(1500); await snap('p_map_zoom'); }
+  },
+
+  async stops() {
+    for (const [i, s] of (await run(() => [...document.querySelectorAll('.stop')].map((b) => b.getAttribute('aria-label')))).entries()) {
+      const id = ['preschool', 'primary', 'secondary', 'jc', 'polytechnic', 'ite', 'university', 'research', 'alumni', 'adult'][i], n = String(i).padStart(2, '0');
+      if (!want(id)) continue;
+      console.log(s);
+      await run((id) => { game.stageId = id; game.enterStage(id); }, id);
+      await sleep(700); await settle(2200); await snap(`${n}_${id}_a`);
+      await run(() => { while (game.mode === 'talk' && game.line && !(game.facingYou && game.lineDone) && game.lineAt < game.lines.length - 1) game.nextLine(); game.nextLine; }); await sleep(1500); await snap(`${n}_${id}_b`);
+      await run(() => game.skipTalk()); await sleep(500); await settle(1300); await snap(`${n}_${id}_c`);
+      for (let r = 0; r < await run(() => game.rooms.length); r++) {
+        await run((r) => { game.openRoom(r); }, r); await sleep(2300); await snap(`${n}_${id}_d${r}`);
+        await run(() => game.skipTalk()); await sleep(1500); await snap(`${n}_${id}_e${r}`);
+        await run(() => { game.room = -1; game.go('walk'); }); await sleep(200);
+      }
+    }
+    if (want('finale')) { await run(() => { game.stageId = 'adult'; game.after = 'next'; game.lines = []; game.endTalk(); }); await sleep(900); await settle(2500); await snap('11_finale_a'); await run(() => { for (let i = 0; i < 7; i++) game.nextLine(); }); await sleep(2500); await snap('11_finale_b'); }
+  },
+
+  /** Everything with the keyboard, the way someone without a mouse would. */
+  async play() {
+    const press = async (k, ms = 60) => { await page.keyboard.press(k); await sleep(ms); }, stats = [];
+    await run(() => { window.hurry = 8; });
+    await press('Enter', 500);
+    for (let stop = 0; stop < Number(opt.stops ?? 10); stop++) {
+      await finish('ride'); await settle(200);
+      const id = await run(() => game.stageId), t0 = Date.now();
+      // Drive: hold W, ease off for the stop, and open the doors.
+      let gas = false, brake = false, stuck = 0, lastLeft = 1e9, took = 0;
+      const hold = async (g, b) => { if (g !== gas) { await page.keyboard[g ? 'down' : 'up']('KeyW'); gas = g; } if (b !== brake) { await page.keyboard[b ? 'down' : 'up']('KeyS'); brake = b; } };
+      for (;;) {
+        const b = await run(() => { const u = game.bus, d = u.dir, [light, far] = game.city.signalAhead(u.x + d[0] * 5.5, u.y + d[1] * 5.5, d[0], d[1], 60); return { mode: game.mode, left: u.remaining, v: Math.abs(u.kmh) / 3.6, stop: game.atStop, red: light >= 0 && light < 2 ? far - 1.5 : 1e9, open: u.doorGoal > 0.5, done: game.rideDone, t: game.time, bumps: u.bumps, reds: u.reds }; });
+        if (b.mode !== 'ride' || b.done) { stats.push(`${id}: ${Math.round(took)} s drive, ${b.bumps} bumps, ${b.reds} reds`); break; }
+        took = b.t;
+        const need = b.v * b.v / (2 * 1.7) + 2.5, near = Math.min(b.left, b.red);
+        if (b.stop) { await hold(false, true); if (!b.open) await press('KeyF', 200); } else await hold((near > need + 6 && b.v < 15) || (b.v < 1.2 && near > 3), near < need);
+        if (b.left < lastLeft - 1) { lastLeft = b.left; stuck = b.t; }
+        if (b.t - stuck > 90) { wrong(`${id}: the bus got stuck with ${Math.round(b.left)} m to go`); await snap(`stuck_${id}`); await press('KeyK'); break; }
+        await sleep(40);
+      }
+      await hold(false, false);
+      if (stop === 0 || 'all' in opt) await snap(`play_${id}_arrive`);
+      await finish('talk'); await settle(100);
+      for (let i = 0; i < 80 && await run(() => game.mode === 'talk'); i++) await press('Space', 50);
+      await finish('walk'); await settle(100);
+      const rooms = await run(() => game.rooms.length), got = [];
+      for (let r = 0; r < rooms; r++) {
+        // Walk there: turn the camera towards the room with the mouse, then hold W.
+        if (stop === 0 && r === 0) {
+          await run(() => { window.hurry = 2; });
+          await page.keyboard.down('KeyW'); await sleep(4200); await page.keyboard.up('KeyW');
+          if (await run(() => game.nearRoom) < 0) wrong('walking forward did not reach a room');
+          await run(() => { window.hurry = 8; });
+        }
+        if (await run(() => game.nearRoom) === r) await press('KeyE'); else { await run((r) => [...document.querySelectorAll('.rooms button')][r].focus(), r); await press('Enter'); }
+        await finish('talk');
+        for (let i = 0; i < 80 && await run(() => game.mode === 'talk'); i++) await press('Space', 40);
+        await finish('notice', 80);
+        const a = await good();
+        await press(`Digit${a.notice + 1}`); await press('Enter'); await finish('design', 60);
+        for (const p of a.picks) { await press(`Digit${p + 1}`); await press('Enter', 90); }
+        await finish('dials', 60); await press('Enter'); await finish('check', 60); await press('Enter'); await finish('result', 60);
+        got.push(await run(() => game.outcome.stars));
+        if (stop === 0 || 'all' in opt) await snap(`play_${id}_${r}`);
+        await press('Enter'); await finish('walk', 60);
+      }
+      stats.at(-1) && (stats[stats.length - 1] += `, stars ${got}`);
+      if (got.some((n) => n < 3)) wrong(`${id}: the good answers only got ${got} stars`);
+      console.log(`  ${stats.at(-1)} (${((Date.now() - t0) / 1000).toFixed(0)} s real)`);
+      await press('KeyB', 100);
+      for (let i = 0; i < 80 && await run(() => game.mode === 'talk'); i++) await press('Space', 40);
+      await finish('recall', 60); await press('Digit1'); await press('Enter'); await finish('stamp', 200);
+      if (stop === 0 || 'all' in opt) await snap(`play_${id}_stamp`);
+      await press('Enter', 300);
+    }
+    if (Number(opt.stops ?? 10) === 10) {
+      await finish('finale'); await settle(1500); await snap('play_finale');
+      for (let i = 0; i < 120 && await run(() => game.mode === 'finale'); i++) await press('Space', 50);
+      await finish('title'); await settle(800); await snap('play_end');
+      console.log(await run(() => JSON.stringify({ stars: profile.totalStars(), helped: profile.data.helped, hours: Math.round(profile.data.hours), finale: profile.data.finale, panel: game.panel })));
+    }
+  },
+
+  /** The first stop by touch, on a phone. */
+  async touch() {
+    const tap = async (sel, ms = 350) => { const b = page.locator(sel).first(); await b.waitFor({ state: 'visible', timeout: 15000 }).catch(() => wrong(`${sel} never showed`)); await b.tap({ timeout: 8000 }).catch((e) => wrong(`tap ${sel}: ${String(e).slice(0, 300)}`)); await sleep(ms); };
+    /** Taps through a conversation until it's over. */
+    const listen = async () => { for (let i = 0; i < 80 && await run(() => game.mode === 'talk'); i++) { await page.locator('.speech').first().tap({ timeout: 1500 }).catch(() => {}); await sleep(90); } };
+    await snap('t0_title');
+    await tap('.menu .go', 700); await finish('ride'); await settle(900); await snap('t1_ride');
+    const cdp = await context.newCDPSession(page), at = async (sel) => { const b = await page.locator(sel).first().boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+    // Two fingers: one on Go, one on the wheel.
+    const go = await at('.pedal.go'), steer = await at('.stick');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...go, id: 1 }] });
+    await sleep(400);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...go, id: 1 }, { ...steer, id: 2 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...go, id: 1 }, { x: steer.x + 30, y: steer.y, id: 2 }] });
+    await sleep(500);
+    const both = await run(() => [game.input.held.gas, game.input.stick[0], game.bus.kmh]);
+    if (both[0] !== 1 || both[1] < 0.3 || both[2] < 1) wrong(`two fingers didn't drive and steer: ${both}`);
+    await snap('t2_ride_go');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await sleep(200);
+    const none = await run(() => [game.input.held.gas, game.input.stick[0]]);
+    if (none[0] || none[1]) wrong(`letting go didn't stop: ${none}`);
+    await tap('.corner button', 900); await finish('talk'); await settle(1500); await snap('t3_talk');
+        await listen();
+    await finish('walk'); await settle(900); await snap('t4_walk');
+    // Walk with the stick, look round by dragging.
+    const s = await at('.stick');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...s, id: 1 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: s.x, y: s.y - 50, id: 1 }] });
+    const from = await run(() => [game.you.x, game.you.y]); await sleep(1500);
+    const to = await run(() => [game.you.x, game.you.y]);
+    if (Math.hypot(to[0] - from[0], to[1] - from[1]) < 1.5) wrong(`the walking stick only moved ${from} to ${to}`);
+    await snap('t5_walk_near');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await tap('.rooms button', 2200); await snap('t5_z_room_talk');
+    await listen();
+    await finish('notice', 1400); await snap('t6_notice');
+    const a = await good();
+    await tap(`.choices .choice:nth-child(${a.notice + 1})`, 600); await snap('t7_notice_done'); await tap('.forward', 700); await snap('t8_design');
+    for (const p of a.picks) { await tap(`.choices .choice:nth-child(${p + 1})`); await tap('.forward'); }
+    await finish('dials', 500); await snap('t9_dials'); await tap('.forward', 3500); await snap('u1_loop');
+    await finish('check', 900); await snap('u2_check'); await tap('.forward'); await finish('result', 1200); await snap('u3_result'); await tap('.forward', 1200); await snap('u4_walk');
+    await tap('.leave button', 500);
+    await listen();
+    await finish('recall', 800); await snap('u5_recall'); await tap('.choices .choice', 600); await tap('.forward', 1200); await snap('u6_stamp');
+    await run(() => game.explore()); await sleep(900); await settle(1500); await snap('u7_explore');
+    await tap('.finds', 600); await snap('u8_find'); await tap('.results button', 6500); await snap('u9_found');
+    await run(() => game.setTravel('drive')); await sleep(2500); await snap('v1_drive'); await run(() => game.setTravel('walk')); await sleep(2000); await snap('v2_walk');
+    for (const p of ['pause', 'settings', 'guide', 'notebook', 'map', 'credits']) { await run((p) => game.open(p), p); await sleep(900); await snap(`v3_${p}`); await run(() => game.open('')); }
+  },
+};
+try { await jobs[job](); } catch (e) { wrong(`the robot stopped: ${String(e.stack ?? e).slice(0, 900)}`); await page.screenshot({ path: join(out, 'stopped.jpg'), type: 'jpeg' }).catch(() => {}); }
+const last = await run(() => ({ heap: Math.round((performance.memory?.usedJSHeapSize ?? 0) / 1e6), draws: engine.renderer.info.render.calls, triangles: engine.renderer.info.render.triangles, geometries: engine.renderer.info.memory.geometries, textures: engine.renderer.info.memory.textures, programs: engine.renderer.info.programs.length, ratio: +engine.ratio.toFixed(2), level: engine.q.level })).catch(() => ({}));
+console.log(`${count} pictures in ${((Date.now() - began) / 1000).toFixed(0)} s, ${await fetched().catch(() => '?')} MB,`, JSON.stringify(last), problems.length ? `${problems.length} PROBLEMS` : 'no problems');
+await browser.close();
+process.exit(problems.length ? 1 : 0);

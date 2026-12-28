@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<title>Lifelong Loop: drive Singapore's learning bus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free game in your browser. Drive a learning bus through real Singapore streets, from preschool to coming back as an adult, and design AI helpers that keep people in charge.">
+<meta name="theme-color" content="#0b2f29">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob: data:; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://peterxing.github.io/lifelong-loop/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peterxing.github.io/lifelong-loop/">
+<meta property="og:title" content="Lifelong Loop: drive Singapore's learning bus">
+<meta property="og:description" content="A free browser game about learning for life, on real Singapore streets. No download, no account.">
+<meta property="og:image" content="https://peterxing.github.io/lifelong-loop/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The learning bus on a Singapore street, with the title Lifelong Loop">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b2f29; }
+  #first { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; padding: 1.5rem; background: linear-gradient(rgb(11 47 41 / .55), rgb(11 47 41 / .80)), #0b2f29 url(/loading.jpg) center / cover; color: #fbf4e4; font: 400 1.05rem/1.4 Lexend, system-ui, sans-serif; transition: opacity .8s; }
+  #first.gone { opacity: 0; pointer-events: none; }
+  #first h1 { font: 400 clamp(2.8rem, 9vw, 5.4rem)/1 'Young Serif', Georgia, serif; margin: 0; }
+  #first p { margin: 0; } #first a { color: #ffc53d; }
+  #first .bar { width: min(25rem, 72vw); height: .5rem; border-radius: 1rem; background: rgb(255 255 255 / .2); overflow: hidden; }
+  #first .bar span { display: block; width: 4%; height: 100%; background: #ffc53d; border-radius: 1rem; transition: width .4s; }
+</style>
+</head>
+<body>
+<div id="first"><h1>Lifelong Loop</h1><p role="status">Laying out the streets of Singapore</p><div class="bar"><span></span></div></div>
+<canvas id="view" aria-label="Singapore in 3D"></canvas>
+<div id="ui"></div>
+<noscript><p style="position:fixed;inset:0;z-index:10;margin:0;padding:3rem;background:#0b2f29;color:#fbf4e4;font:1.1rem/1.5 system-ui">Lifelong Loop is a game, so it needs JavaScript. Its stories, map and guide for families are at <a style="color:#ffc53d" href="https://github.com/peterxing/lifelong-loop">github.com/peterxing/lifelong-loop</a>.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

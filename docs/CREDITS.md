@@ -28,6 +28,19 @@ The data was downloaded on 27 December 2026. It has gaps and mistakes, as all ma
 - **Blender 5.3** for every model and animation, driven by the scripts in `tools/blender`.
 - **Python**, with NumPy, SciPy, Shapely, Pillow, pyosmium, pyproj and mapbox-earcut.
 
+## In the browser version
+
+It contains no Unreal Engine code. These libraries are inside it, and their notices are in [licences.txt](https://peterxing.github.io/lifelong-loop/licences.txt) beside the game:
+
+| Library | By | Terms |
+|---|---|---|
+| [three.js](https://threejs.org) | three.js authors | MIT |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) | Arseny Kapoulkine | MIT |
+| [fflate](https://github.com/101arrowz/fflate) | Arjun Barrett | MIT |
+| [earcut](https://github.com/mapbox/earcut) | Mapbox | ISC |
+
+Its map squares, on the `gh-pages` branch in `a/map`, are made from OpenStreetMap too, so they are also under the Open Database Licence.
+
 ## Ideas
 
 - [Bus Driver SG](https://busdriver.sg/) by zeyu2001 inspired driving a bus on real Singapore streets, the yellow box, the doors and the chatty passengers. No code or art was copied from it.

@@ -1,0 +1,31 @@
+{
+  "name": "lifelong-loop-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lifelong Loop in the browser: Singapore from OpenStreetMap, and a learning journey from preschool to coming back at forty-two.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "assets": "node tools/models.mjs && node tools/sound.mjs",
+    "check": "node tools/check.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cover": "node tools/cover.mjs",
+    "robot": "node tools/robot.mjs"
+  },
+  "dependencies": {
+    "earcut": "^3.2.5",
+    "fflate": "^0.8.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "ffmpeg-static": "^5.3.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.4"
+  }
+}

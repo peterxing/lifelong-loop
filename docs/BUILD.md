@@ -1,6 +1,6 @@
 # Build it yourself
 
-Everything in Lifelong Loop is made by scripts. This page goes from an empty folder to a packaged game.
+Everything in Lifelong Loop is made by scripts. This page goes from an empty folder to a packaged game for Windows, and then to the browser version.
 
 ## What you need
 
@@ -93,6 +93,42 @@ tools\unreal\package.ps1            # makes ..\_ll-package\Windows\LifelongLoop.
 ```
 
 The first time takes about an hour. After that only what changed is done again, and `-SkipCook` skips the content when you've only changed code. `py tools\release.py --help` turns the result into zips for a release.
+
+## The browser version
+
+It lives in `web`, uses [three.js](https://threejs.org), and reads the same story, choices, guide and rooms from `Content/Data`. You need [Node.js](https://nodejs.org) 22 or later. It doesn't need Unreal.
+
+```powershell
+cd web
+npm install
+
+# Shrink what the steps above made. The results go in web\public\a, which isn't in the repository.
+npm run assets                      # models (from Art) and sound (from Art\audio, after render.py)
+py tools\map.py                     # the island as 951 squares, 1 km each (from ..\_ll-cache\osm and Content\World)
+py tools\pictures.py                # textures, fonts and icons
+
+npm run dev                         # play it at http://localhost:5731
+npm run cover                       # the loading picture, share card and icons (needs the dev server and Edge)
+npm run build                       # the finished site, in web\dist
+npm run preview                     # play the finished site at http://localhost:5732/lifelong-loop/
+node tools\publish.mjs              # build it and put it on GitHub Pages
+```
+
+Just want to change the code or the words? The finished `a` folder is on the `gh-pages` branch. Copy it to `web\public\a` and skip the shrinking.
+
+A robot tests this version too. It needs Microsoft Edge, and the dev server running:
+
+```powershell
+node tools\robot.mjs shots tour                          # a picture of every screen
+node tools\robot.mjs shots stops                         # every stop, room and the ending
+node tools\robot.mjs shots play                          # the whole journey with the keyboard
+node tools\robot.mjs shots touch --size=390x844 --dpr=2  # the first stop with fingers
+node tools\robot.mjs shots speed --smooth                # how long frames take
+node tools\robust.mjs                                    # sound, saving, dropped connections, no 3D (needs the preview server)
+node tools\slow.mjs                                      # how long a first visit takes on slow connections (the same)
+node tools\gpu.mjs                                       # where the graphics card's time goes
+node tools\check.mjs; node tools\check-sim.mjs           # the map squares, and that both versions give the same stars
+```
 
 ## If something goes wrong
 

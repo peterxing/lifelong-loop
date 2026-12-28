@@ -4,9 +4,11 @@
 
 ![Marina Bay in the late afternoon, from the title screen](docs/images/title.jpg)
 
-Lifelong Loop is a game for parents, students and teachers, built in Unreal Engine 5.9 and Blender on a digital twin of Singapore made from OpenStreetMap. You are the captain of a green and cream double-decker. Four friends get on at age five. You drive them, stop by stop, through preschool, primary, secondary, junior college, polytechnic, ITE, university, research, alumni life and night classes at 42, and the loop closes back where it began.
+Lifelong Loop is a game for parents, students and teachers, on a digital twin of Singapore made from OpenStreetMap. You are the captain of a green and cream double-decker. Four friends get on at age five. You drive them, stop by stop, through preschool, primary, secondary, junior college, polytechnic, ITE, university, research, alumni life and night classes at 42, and the loop closes back where it began.
 
-**[Download the game for Windows](https://github.com/peterxing/lifelong-loop/releases/latest)** · [How the simulation works](docs/SIMULATION.md) · [Credits and licences](docs/CREDITS.md)
+**[Play in your browser](https://peterxing.github.io/lifelong-loop/)** · [Download the more detailed version for Windows](https://github.com/peterxing/lifelong-loop/releases/latest) · [How the simulation works](docs/SIMULATION.md) · [Credits and licences](docs/CREDITS.md)
+
+![The browser version on a laptop and a phone](docs/images/web.jpg)
 
 ## What you do
 
@@ -31,7 +33,7 @@ The **onboarding guide** is always one click away. It covers all ten stages, fro
 
 ## Kaki learns about you too
 
-Kaki, the small robot otter beside you, runs the same loop on you. It keeps a guess of which ideas you know, explains when something is new, goes quiet when it isn't, and brings ideas back a few stops later. You can read its notebook, correct it, switch it off or make it forget. Nothing leaves your computer: the game never goes online and has no accounts, tracking or adverts. Links open in your own browser.
+Kaki, the small robot otter beside you, runs the same loop on you. It keeps a guess of which ideas you know, explains when something is new, goes quiet when it isn't, and brings ideas back a few stops later. You can read its notebook, correct it, switch it off or make it forget. Your progress stays on your computer or in your browser. There are no accounts, cookies, tracking or adverts. The Windows game never goes online. GitHub hosts the browser version, so GitHub sees your internet address, as any website does.
 
 ## The digital twin
 
@@ -47,11 +49,31 @@ The sun is where it really is over Singapore, and every window has a room behind
 
 ![Flats, streets and trees in Punggol](docs/images/city.jpg)
 
-## Play it
+## Two versions
+
+Both have the same map, people, story, choices, simulation and family guide.
+
+| | In your browser | For Windows |
+|---|---|---|
+| Made with | three.js and Blender | Unreal Engine 5.9 and Blender |
+| Get it | [Open the page](https://peterxing.github.io/lifelong-loop/) | [Download](https://github.com/peterxing/lifelong-loop/releases/latest), unzip, run |
+| Runs on | Computers, tablets and phones | Windows 10 or 11 with DirectX 12 |
+| Size | About 8 MB to start, about 50 MB for the whole journey | 4 GB of disk |
+| Picture | Simpler light and shadows, plainer trees far away | Bounced light, soft shadows, more detail |
+
+### In your browser
+
+It needs WebGL 2, which Chrome, Edge, Firefox and Safari have had for years. It picks a picture quality for your device and lowers it if things get slow. You can change it in Settings. If your browser can't draw 3D, the family guide still opens.
+
+What has been tested: the whole journey in Edge, and every kind of screen in Firefox and in WebKit, the engine inside Safari, all on one Windows laptop with Intel Arc graphics. There, Medium holds 60 frames a second in full HD. Phone and tablet screens were tested by imitating them, with touch. No real phone, iPad or Mac has tried it yet, so [tell us](https://github.com/peterxing/lifelong-loop/issues) how it goes.
+
+### For Windows
 
 Download the zip from [Releases](https://github.com/peterxing/lifelong-loop/releases/latest), unzip it, and run `LifelongLoop.exe`. Windows may warn you that it doesn't know the publisher: choose **More info**, then **Run anyway**.
 
-You need Windows 10 or 11, a graphics card that supports DirectX 12 (Shader Model 6.6), about 4 GB of free memory and 4 GB of disk. It picks a picture quality for your computer, and you can change it in Settings. It has only been tested on one laptop, with Intel Arc graphics, where Medium runs at about 30 frames a second.
+You need a graphics card that supports DirectX 12 (Shader Model 6.6), about 4 GB of free memory and 4 GB of disk. It has only been tested on the same laptop, where Medium runs at about 30 frames a second.
+
+### Controls
 
 | | Driving | Walking | Flying |
 |---|---|---|---|
@@ -59,15 +81,16 @@ You need Windows 10 or 11, a graphics card that supports DirectX 12 (Shader Mode
 | Faster | | Shift | Shift |
 | Other | F doors, C view, H horn | E to listen | Hold the mouse to look round |
 
-`1` `2` `3` choose an answer and `Enter` goes on. `K` skips a drive or a chat, `B` goes back to the bus, `M` opens the map and `Esc` the menu. A gamepad should work too, but nobody has tried one yet.
+`1` `2` `3` choose an answer and `Enter` goes on. `K` skips a drive or a chat, `B` goes back to the bus, `M` opens the map and `Esc` the menu. On a touch screen there are pedals and a thumb stick, and you drag to look round. A gamepad should work too, but nobody has tried one yet.
 
 ## Build it yourself
 
 Everything is made by scripts, so you can change anything and make it again. See [docs/BUILD.md](docs/BUILD.md).
 
 ```
-Source/          the game, in C++ (world, bus, traffic, people, simulation, story, interface)
-Content/Data/    the story, choices, guide and rooms, as JSON you can edit
+Source/          the Windows game, in C++ (world, bus, traffic, people, simulation, story, interface)
+web/             the browser version, in JavaScript, and the scripts that shrink the map, models and sound for it
+Content/Data/    the story, choices, guide and rooms, as JSON that both versions read
 tools/osm/       OpenStreetMap to city: extract, terrain, buildings, roads, trees
 tools/blender/   every model, character and animation, as Python for Blender
 tools/audio/     the music, voices and sounds, made in code
@@ -84,4 +107,4 @@ docs/            the science, the sources and the art guide
 
 ## Licence
 
-Code, models, music and writing: [MIT](LICENSE). The map data in `Content/World` is under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/): © OpenStreetMap contributors. Government data is under Singapore's Open Data Licence. The downloadable game also contains Unreal Engine code, so playing it is covered by the [player licence](docs/PLAYER-LICENCE.txt). Details in [docs/CREDITS.md](docs/CREDITS.md).
+Code, models, music and writing: [MIT](LICENSE). The map data in `Content/World`, and the map in the browser version, are under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/): © OpenStreetMap contributors. Government data is under Singapore's Open Data Licence. The Windows game also contains Unreal Engine code, so playing it is covered by the [player licence](docs/PLAYER-LICENCE.txt). The browser version contains none. Details in [docs/CREDITS.md](docs/CREDITS.md).

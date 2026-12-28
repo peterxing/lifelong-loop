@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""Cuts the island into 1 km squares for the web version.
+
+    py web\\tools\\map.py [--osm ..\\_ll-cache\\osm] [--only 14_4] [--workers 5]
+
+Reads what tools/osm made (tile inputs, ground pictures, the game's World files) and writes web/public/a/map:
+  island.json     which squares exist, the ten rides, and the landmarks
+  terrain.z       heights every 50 m, for the whole island
+  far.webp        the island from high up (alpha: 0 for water); far-small.webp for phones
+  skyline.z       every building over 24 m as a plain box, for the horizon
+  places.json     preschools, schools, campuses, libraries, towns
+  c/x_y.z         one square: buildings, roads, paths, bridges, trees, stops, lights
+  g/x_y.webp      its ground from above, 2 m to a pixel (alpha: 0 for water)
+Everything ending in .z is deflated. x and y count kilometres from the south-west corner.
+web/src/cell.js reads the squares.
+"""
+import argparse
+import json
+import math
+import pickle
+import struct
+import sys
+import zlib
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import shapely
+from PIL import Image, ImageDraw
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.strtree import STRtree
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "osm"))
+import build_city as bc  # noqa: E402
+from prepare import X0, Y0, on_roads, pieces, seed  # noqa: E402
+
+OUT = ROOT / "web" / "public" / "a" / "map"
+CELL, NX, NY = 1000, 56, 34
+LAYERS = ["HDB_Win", "HDB_Cor", "HDB_End", "Condo", "House", "Shophouse", "Office", "Mall", "Industrial", "School", "Public", "Generic", "Carpark", "Shopfront", "VoidDeck"]
+PLAIN = 15
+SOLID, SLAB, HIP, GABLE, SHOP, HDB, BOXES, NUMBER = 1, 2, 4, 8, 16, 32, 64, 128
+
+
+def deflate(b):
+    return zlib.compress(b, 9)
+
+
+def rgb(c):
+    return bytes(int(min(max(v, 0), 1) * 255 + 0.5) for v in np.asarray(c, float)[:3])
+
+
+def turn(a):
+    return struct.pack("<b", int(round(((a + math.pi) % math.tau - math.pi) / math.pi * 127)))
+
+
+class Cell:
+    def __init__(self, x, y):
+        self.x, self.y = X0 + x * CELL, Y0 + y * CELL
+        self.build, self.roads, self.paths, self.decks, self.posts, self.areas, self.cross, self.stops, self.lights = ([] for _ in range(9))
+        self.names, self.trees = {}, np.zeros((0, 5))
+
+    def pts(self, p, z=None):
+        q = np.round((np.asarray(p, float)[:, :2] - (self.x, self.y)) * 10)
+        assert np.abs(q).max() < 32700, "too far from its square"
+        return (q if z is None else np.column_stack([q, np.round(np.asarray(z) * 100)])).astype("<i2").tobytes()
+
+    def name(self, n):
+        if n and n not in self.names and len(self.names) < 254:
+            self.names[n] = len(self.names) + 1
+        return self.names.get(n, 0)
+
+    def save(self, path):
+        t, groups = self.trees, (self.build, self.roads, self.paths, self.decks, self.posts, self.areas, self.cross, self.stops, self.lights)
+        names = "\n".join(self.names).encode("utf8")
+        out = [b"LLC1", struct.pack("<9HHI", *map(len, groups), len(names), len(t)), names]
+        for rows in groups:
+            out += rows
+        # Trees column by column: they pack much smaller that way.
+        out += [t[:, 0].astype("u1").tobytes(), t[:, 1].astype("u1").tobytes(), t[:, 2].astype("u1").tobytes(), t[:, 3].astype("<u2").tobytes(), t[:, 4].astype("<u2").tobytes()]
+        path.write_bytes(deflate(b"".join(out)))
+
+
+def dress(b, near):
+    """Layer, flags, wall colour and roof colour of a building: the same choices as Tile.building in build_city.py."""
+    cls, rnd, t, h = b["cls"], b["rnd"], b["t"], b["h"]
+    cx, cy = b["c"]
+    street = t.get("addr:street", "") or f"{int(cx // 240)},{int(cy // 240)}"
+    tone, pick = seed(street), lambda a, v: bc.lin(a[int(v) % len(a)])
+    own, roof = bc.Tile.colour(t.get("building:colour")), bc.Tile.colour(t.get("roof:colour"))
+    grey = pick(bc.GREY, rnd * 97)
+    if cls == "hdb":
+        return LAYERS.index("HDB_Win"), HDB, bc.lin(bc.HDB[int(tone * 1e4) % len(bc.HDB)][0]), grey
+    if cls in ("site", "tank"):
+        return (LAYERS.index("Carpark") if cls == "site" else PLAIN), 0, bc.lin("BDB6A8" if cls == "site" else "E9E6DC"), grey
+    mat = dict(condo="Condo", house="House", shophouse="Shophouse", office="Office", mall="Mall", industrial="Industrial", school="School", public="Public", station="Public", carpark="Carpark", shop_block="HDB_Win", row="House").get(cls, "Generic")
+    if cls == "mall" and h > 26:
+        mat = "Office" if rnd < 0.7 else "Condo"
+    if cls in ("house", "row"):
+        col = pick(bc.HOUSE, rnd * 997)
+    elif cls == "shophouse":
+        col = pick(bc.SHOP, rnd * 997)
+    elif cls == "station":
+        col = bc.lin("EFEAE0")
+    elif mat == "Office":
+        col = pick(["DDE6EA", "A9CBD6", "E6DCC8", "C4CCD2", "9FC4C2", "D8C6A8", "8FB0C4", "EDEFF0"], rnd * 97)
+    elif cls == "school":
+        col = pick(["F5F0E4", "F3E8D5", "EEF0EC", "F6EBDD"], tone * 97)
+    elif cls == "condo":
+        col = pick(["F1ECE1", "E7E2D8", "EDE5DB", "DFE3E3", "F3E9DC", "E3D9CC"], tone * 97)
+    else:
+        col = grey * (0.96 + 0.08 * rnd)
+    if h > 16 and mat == "Generic":
+        mat = "Office" if rnd < 0.4 else "Condo"
+    flags = SHOP if h > 5 and b["z0"] <= 0.5 and (cls in ("shophouse", "shop_block") or cls in ("mall", "office", "condo") and h > 14 and near) else 0
+    shape = t.get("roof:shape", "")
+    if cls in ("house", "shophouse", "row") or shape in ("gabled", "hipped", "pyramidal", "half-hipped"):
+        if shape != "flat":
+            flags |= HIP if shape in ("hipped", "pyramidal") or (shape == "" and cls == "house") else GABLE
+        rc = roof if roof is not None else pick(bc.TILES, (tone * 0.6 + rnd * 0.4) * 997)
+    else:
+        rc = roof if roof is not None else bc.lin("8FA79A") if cls == "school" and tone < 0.4 or cls == "station" else bc.lin("B8B4AA") if cls == "industrial" else grey
+    return LAYERS.index(mat), flags, own if own is not None else col, rc
+
+
+def long_box(p):
+    """The smallest box round an outline, long side first: corners, lengths, angle. Also whether the outline fills it."""
+    r = p.minimum_rotated_rectangle
+    if r.geom_type != "Polygon":
+        return None
+    c = np.asarray(bc.ccw(r).exterior.coords)[:4]
+    if np.hypot(*(c[1] - c[0])) < np.hypot(*(c[2] - c[1])):
+        c = np.roll(c, -1, 0)
+    u, v = c[1] - c[0], c[2] - c[1]
+    return c, np.hypot(*u), np.hypot(*v), math.atan2(u[1], u[0]), p.area >= 0.74 * r.area
+
+
+def building(cell, b, p, flags, layer, col, roof, z0, h):
+    p = p.simplify(0.35)
+    if p.geom_type != "Polygon" or p.is_empty or p.area < 5:
+        return
+    p = bc.ccw(p)
+    rings = [np.asarray(p.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in p.interiors if Polygon(r).area > 12]
+    if not 3 <= len(rings[0]) <= 250:
+        return
+    fit = long_box(p)
+    c, L, S, ang, full = fit if fit else (None, 0, 0, 0, False)
+    if flags & (HIP | GABLE) and not (full and 2.5 <= S <= 22):
+        flags &= ~(HIP | GABLE)
+    if flags & HIP and b["cls"] == "house" and not b["t"].get("roof:shape") and L > 1.7 * S:
+        flags += GABLE - HIP
+    text = b["blk"].encode("ascii", "ignore")[:6] if flags & HDB and flags & SOLID else b""
+    flags |= NUMBER if text else 0
+    # lift motor rooms and tanks on the roofs of taller blocks
+    tops = []
+    if flags & SOLID and not flags & (HIP | GABLE) and h > 11 and p.area > 140 and b["cls"] not in ("site", "tank", "station"):
+        o, s, u = p.representative_point(), min(9.0, math.sqrt(p.area) * 0.32), np.array([math.cos(ang), math.sin(ang)])
+        for k in range(1 + (p.area > 700)):
+            q = np.array([o.x, o.y]) + u * (k * s * 2.2 - (s * 1.1 if p.area > 700 else 0))
+            if p.contains(shapely.affinity.rotate(box(q[0] - s / 2, q[1] - s * 0.33, q[0] + s / 2, q[1] + s * 0.33), math.degrees(ang), origin=(q[0], q[1]))):
+                tops.append(cell.pts([q]) + struct.pack("<BBB", round(s * 5), round(s * 3.3), round((2.6 + 1.6 * ((b["rnd"] * 7 + k) % 1)) * 10)))
+    flags |= BOXES if tops else 0
+    out = [struct.pack("<BBBB", layer, flags, int(b["rnd"] * 255), int(b["shade"] * 255)), turn(ang), struct.pack("<HHhh", round(h * 10), round(max(0, z0) * 10), round(b["g"] * 20), round(b["g0"] * 20)), rgb(col), rgb(roof)]
+    if flags & HDB:
+        t = b["t"]
+        scheme, street = bc.HDB[int(seed(t.get("addr:street", "") or f"{int(b['c'][0] // 240)},{int(b['c'][1] // 240)}") * 1e4) % len(bc.HDB)], t.get("addr:street", "")
+        nf = max(1, round((h - (3.6 if h > 12 else 0)) / 2.8))
+        band = min(nf - 1, 1 + int(b["rnd"] * 3)) if nf > 5 and seed(scheme[1], int(b["rnd"] * 5)) < 0.75 else 0
+        style = int(seed(street or f"{b['c'][0] // 300:.0f}", "bands") * 6)
+        out += [rgb(bc.lin(scheme[1])), rgb(bc.lin(scheme[2])), struct.pack("<H", style | band << 3 | (L > 2.1 * S) << 5 | (b["year"] < 1998) << 6 | (seed(scheme[0], street) < 0.6) << 7 | (seed(street, "pv") < 0.5) << 8)]
+        # the lift lobbies in the middle of the void deck
+        core = max(bc.polys(p.buffer(-3, join_style="mitre").simplify(0.3)), key=lambda q: q.area, default=None) if h > 12 else None
+        ring = np.asarray(bc.ccw(core).exterior.coords)[:-1] if core is not None and core.area > 25 else []
+        out.append(bytes([len(ring)]) + cell.pts(ring) if 3 <= len(ring) <= 250 else b"\0")
+    if text:
+        out.append(bytes([len(text)]) + text)
+    if flags & (HIP | GABLE):
+        out.append(cell.pts(c))
+    if tops:
+        out.append(bytes([len(tops)]) + b"".join(tops))
+    out.append(bytes([min(len(rings), 8)]))
+    for r in rings[:8]:
+        out += [bytes([min(len(r), 250)]), cell.pts(r[:250])]
+    cell.build.append(b"".join(out))
+
+
+def runs(flag):
+    i = 0
+    while i < len(flag):
+        k = i
+        while k < len(flag) and flag[k] == flag[i]:
+            k += 1
+        yield i, k, bool(flag[i])
+        i = k
+
+
+def chop(p, z, most=450):
+    """Cuts a long line into pieces of at most so many metres and 200 points. They share their end points."""
+    p, z = np.asarray(p, float)[:, :2], np.asarray(z, float)
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+    n = max(1, math.ceil(s[-1] / most), math.ceil((len(p) - 1) / 150))
+    cuts = np.linspace(0, s[-1], n + 1)
+    for a, b in zip(cuts[:-1], cuts[1:]):
+        q = np.unique(np.concatenate([[a], s[(s > a + 0.05) & (s < b - 0.05)], [b]]))
+        for k in range(0, len(q) - 1, 199):
+            r = q[k:k + 200]
+            yield np.column_stack([np.interp(r, s, p[:, 0]), np.interp(r, s, p[:, 1])]), np.interp(r, s, z)
+
+
+def strip(home, group, kind, width, p, z=None):
+    """A ribbon, handed out in pieces to the squares they lie in."""
+    if len(p) < 2:
+        return
+    for q, h in chop(p, np.zeros(len(p)) if z is None else z):
+        c = home(*q.mean(0))
+        if c is not None:
+            getattr(c, group).append(struct.pack("<BBB", kind, min(255, round(width * 10)), len(q)) + c.pts(q, None if z is None else h))
+
+
+ROAD_DECK, PATH_DECK, RAIL_DECK, RAIL_BED, CANOPY, PATH_DECK_ROOFED = range(6)
+PIER = {ROAD_DECK: (32, 1.5, 1), PATH_DECK: (16, 0.6, 2), PATH_DECK_ROOFED: (16, 0.6, 2), RAIL_DECK: (34, 1.7, 3)}  # spacing, thickness, kind of post
+_g = None
+
+
+def tile(args):
+    global _g
+    path, osm, edges, lights, stops, trees = args
+    _g = _g or bc.Ground(osm / "terrain.npz")
+    t = pickle.load(open(path, "rb"))
+    i, j = t["ij"]
+    cells = {(x, y): Cell(x, y) for x in (2 * i, 2 * i + 1) for y in (2 * j, 2 * j + 1)}
+    home = lambda x, y: cells.get((int((x - X0) // CELL), int((y - Y0) // CELL)))
+
+    # the picture of the ground also says how much sky each spot sees
+    above = np.asarray(Image.open(osm / "city" / f"G_{i}_{j}.png")).astype(np.float32)
+
+    def shade(b):
+        """How light it is at the foot of a building, 0 to 1: less between tall neighbours."""
+        x, y = int((b["c"][0] - X0 - i * 2000) * 0.512), int((2000 - (b["c"][1] - Y0 - j * 2000)) * 0.512)
+        s = (above[min(max(y, 0), 1023), min(max(x, 0), 1023), 3] / 255 - 0.25) / 0.75
+        return float(np.clip(s * 0.5 + 0.35, 0.35, 0.9))
+
+    # buildings, trimmed clear of the road so the bus never meets a wall in its lane
+    roads, all_b = t.get("roads", []), t.get("buildings", [])
+    for b in all_b:
+        b["shade"] = shade(b)
+    big = [LineString(r["p"]) for r in roads if r["rank"] >= 4 and len(r["p"]) > 1]
+    near = STRtree(big) if big else None
+    hit, _, strips, _ = on_roads([b["poly"] for b in all_b], roads, 0.7) if roads and all_b else ({}, None, None, None)
+    up_tracks = [(LineString(k["p"]), k) for k in t.get("tracks", []) if len(k["p"]) > 1 and k["z"].max() > 4]
+    for n, b in enumerate(all_b):
+        c = home(*b["c"])
+        if c is None:
+            continue
+        p = b["poly"] if b["poly"].is_valid else b["poly"].buffer(0)
+        if p.geom_type != "Polygon":
+            p = max(bc.polys(p), key=lambda q: q.area, default=None)
+        if p is None or p.is_empty:
+            continue
+        close = near is not None and len(near.query(Point(b["c"]).buffer(40), predicate="intersects")) > 0
+        layer, flags, col, roof = dress(b, close)
+        gap = shapely.union_all(strips[hit[n]]) if n in hit else None
+        if b["cls"] == "roof":
+            top = max(3.0, min(b["h"], 6) - 0.3) if b["z0"] <= 0.5 else b["h"] - 0.35
+            building(c, b, p, SLAB, PLAIN, roof, roof, top, top + 0.3)
+            if b["z0"] <= 0.5:
+                for q in bc.polys(p.buffer(-0.5))[:1]:
+                    for s in np.arange(0, q.exterior.length, max(5.0, q.exterior.length / 24)):
+                        o = q.exterior.interpolate(s)
+                        if gap is None or not gap.contains(o):
+                            c.posts.append(c.pts([(o.x, o.y)]) + struct.pack("<HBbB", round(top * 10), 0, 0, 0))
+        elif b["cls"] == "station" and b["up"]:
+            z = max((k["z"][int(np.argmin(np.hypot(*(k["p"] - np.array(b["c"])).T)))] for ln, k in up_tracks if ln.intersects(p)), default=9.5)
+            building(c, b, p, SLAB, PLAIN, col, bc.lin("CFC8BA"), z - 1.3, z - 0.15)
+            building(c, b, p.buffer(1.4, join_style="mitre"), SLAB, PLAIN, bc.lin("F3EFE6"), bc.lin("8FB6AE"), z + 5.4, z + 5.9)
+            foot = p.buffer(-5)
+            for q in pieces(foot.difference(gap) if gap is not None else foot, 60):
+                building(c, b, q, SOLID, layer, col, col, 0, z - 1.3)
+        else:
+            solid = b["z0"] <= 3 and p.area >= 12 and not b["up"]
+            for q in pieces(p.difference(gap), 6) if gap is not None and solid else [p]:
+                building(c, b, q, flags | (SOLID if solid else 0) | (SLAB if b["z0"] > 2 else 0), layer, col, roof, b["z0"], b["h"])
+
+    # roads: the game's own pieces, so traffic can find its way from one to the next
+    for e in edges:
+        c = home(*e["mid"])
+        if c is None:
+            continue
+        c.roads.append(struct.pack("<BBBBBBBIIB", e["rank"], e["flags"], e["lanes"], min(255, round(e["w"] * 10)), c.name(e["name"]), *e["trim"], e["a"], e["b"], len(e["p"])) + c.pts(e["p"], e["z"]))
+
+    # bridges, viaducts and the posts that hold them up, kept off the roads below
+    low = [(LineString(r["p"][a:k + 1]), r["w"] / 2) for r in roads for a, k, up in runs(np.maximum(r["z"][:-1], r["z"][1:]) > 0.28) if not up and r["rank"] >= 1 and k > a]
+    ltree = STRtree([ln for ln, _ in low]) if low else None
+    taken = set()
+
+    def deck(kind, width, p, z, gap=None):
+        strip(home, "decks", kind, width, p, z)
+        if kind not in PIER:
+            return
+        every, thick, post = PIER[kind]
+        ln = LineString(p)
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+        for d in np.arange((gap or every) / 2, ln.length, gap or every):
+            h = float(np.interp(d, s, z))
+            if h < 4:
+                continue
+            o, q = ln.interpolate(d), ln.interpolate(min(ln.length, d + 1))
+            v = ln.interpolate(max(0, d - 1))
+            key = (round(o.x / 9), round(o.y / 9))
+            if key in taken or ltree is not None and any(low[k][0].distance(o) < low[k][1] + 0.9 for k in ltree.query(o.buffer(14))):
+                continue
+            taken.update((key[0] + a, key[1] + e) for a in (-1, 0, 1) for e in (-1, 0, 1))
+            c = home(o.x, o.y)
+            if c is not None:
+                c.posts.append(c.pts([(o.x, o.y)]) + struct.pack("<HB", round((h - thick) * 10), post) + turn(math.atan2(q.y - v.y, q.x - v.x)) + bytes([min(255, round(width * 5))]))
+
+    for r in roads:
+        for a, k, up in runs(np.maximum(r["z"][:-1], r["z"][1:]) > 0.28):
+            if up:
+                deck(ROAD_DECK, r["w"] + 0.8, r["p"][a:k + 1], r["z"][a:k + 1], 32 if r["rank"] >= 5 else 24)
+            elif r["svc"] in ("parking_aisle", "driveway", "drive-through") and not r["covered"]:
+                strip(home, "paths", 3, r["w"], r["p"][a:k + 1])  # no traffic goes there, so the game's roads leave them out
+    # drains: too narrow for the picture of the ground, so they're laid like paths
+    for pts, kind, w in t.get("waterlines", []):
+        if 2.5 <= w < 6 and kind not in ("river",) and len(pts) > 1:
+            strip(home, "paths", 2, w, pts)
+    for w in t.get("paths", []):
+        if len(w["p"]) < 2:
+            continue
+        for a, k, up in runs(np.maximum(w["z"][:-1], w["z"][1:]) > 0.3):
+            q, z = w["p"][a:k + 1], w["z"][a:k + 1]
+            if up:
+                roofed = z.max() > 3 and (w["covered"] or seed(w["name"], int(q[0][0])) < 0.6)
+                deck(PATH_DECK_ROOFED if roofed else PATH_DECK, max(2.2, w["w"]) + 0.5, q, z)
+            else:
+                strip(home, "paths", 1 if w["cls"] == "cycleway" else 0, w["w"], q)
+                if w["covered"] and w["z"].max() < 0.3:
+                    strip(home, "decks", CANOPY, w["w"] + 1.1, q, np.full(len(q), 2.65))
+    for k in t.get("tracks", []):
+        p, z = k["p"], k["z"]
+        for a, e, up in runs(np.maximum(z[:-1], z[1:]) > 0.5):
+            deck(RAIL_DECK if up else RAIL_BED, 4.5 if up else 3.6, p[a:e + 1], np.maximum(z[a:e + 1], 0.25))
+
+    # squares and courts, cut along the folds of the ground so they lie flat on it
+    for p, tt in t.get("areas", []):
+        kind = bc.area_kind(tt)
+        if tt.get("leisure") == "pitch":
+            sport, top = tt.get("sport", "").split(";")[0], tt.get("surface", "")
+            col = "7FB24B" if "grass" in top or "turf" in top or (sport in ("", "multi") and not top and p.area > 1200) else bc.COURT.get(sport, "B4704F")
+        elif tt.get("leisure") == "swimming_pool":
+            col = "59CCDB"
+        elif kind in ("pedestrian", "marketplace", "parking", "playground"):
+            col = bc.ZONES[kind][0]
+        else:
+            continue
+        c = home(p.centroid.x, p.centroid.y)
+        if c is None or p.area > 40000:
+            continue
+        for q in bc.polys(p.intersection(box(c.x - 900, c.y - 900, c.x + 1900, c.y + 1900)).simplify(0.3)):
+            x0, y0, x1, y1 = q.bounds
+            for gx in range(math.floor(x0 / 50), math.floor(x1 / 50) + 1):
+                for gy in range(math.floor(y0 / 50), math.floor(y1 / 50) + 1):
+                    sq = [((gx + u) * 50, (gy + v) * 50) for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))]
+                    for half in (Polygon([sq[0], sq[1], sq[2]]), Polygon([sq[0], sq[2], sq[3]])):
+                        for part in bc.polys(q.intersection(half)):
+                            r = np.asarray(bc.ccw(part).exterior.coords)[:-1]
+                            if part.area > 1 and len(r) <= 250:
+                                c.areas.append(rgb(bc.lin(col)) + bytes([len(r)]) + c.pts(r))
+
+    lines = [(LineString(r["p"]), r) for r in roads if 3 <= r["rank"] <= 8 and len(r["p"]) > 1 and not r["covered"]]
+    tree = STRtree([ln for ln, _ in lines]) if lines else None
+    for x, y, kind in t.get("crossings", []):
+        c = home(x, y)
+        if c is None or tree is None:
+            continue
+        ln, r = lines[int(tree.nearest(Point(x, y)))]
+        if ln.distance(Point(x, y)) > 2.5:
+            continue
+        s = ln.project(Point(x, y))
+        a, o, b = (ln.interpolate(v) for v in (max(0, s - 1), s, min(ln.length, s + 1)))
+        zebra = kind in ("zebra", "uncontrolled", "marked", "unmarked") or r["rank"] <= 4
+        c.cross.append(c.pts([(o.x, o.y)]) + turn(math.atan2(b.y - a.y, b.x - a.x)) + struct.pack("<BB", min(255, round(r["w"] * 5)), (1 if zebra else 0) | (2 if r["one"] else 0) | (4 if r["rev"] else 0)))
+    for s in stops:
+        c = home(s["x"], s["y"])
+        if c is not None:
+            n = s["n"].encode("utf8")[:60]
+            c.stops.append(c.pts([(s["x"], s["y"])]) + turn(math.atan2(s["dy"], s["dx"])) + struct.pack("<BB", min(255, round(s["h"] * 10)), s["s"]) + s["c"].encode("ascii").ljust(5)[:5] + bytes([len(n)]) + n)
+    for x, y, dx, dy, half in lights:
+        c = home(x, y)
+        if c is not None:
+            c.lights.append(c.pts([(x, y)]) + turn(math.atan2(dy, dx)) + bytes([min(255, round(half * 10))]))
+
+    # trees: kind, turn, size, x, y
+    if len(trees):
+        x, y = trees["x"] / 32.0, trees["y"] / 32.0
+        for (cx, cy), c in cells.items():
+            a, b = (cx - 2 * i) * CELL, (cy - 2 * j) * CELL
+            m = (x >= a) & (x < a + CELL) & (y >= b) & (y < b + CELL)
+            v = np.column_stack([trees["k"][m], trees["turn"][m], np.minimum(trees["size"][m] / 10.0, 255).round(), np.floor((x[m] - a) * 64), np.floor((y[m] - b) * 64)])
+            c.trees = v[np.lexsort((v[:, 3], v[:, 0]))]
+
+    # the ground from above
+    colour = above[..., :3] * (0.58 + 0.42 * above[..., 3:] / 255)
+    S = 1024
+    mask = Image.new("L", (S * 2, S * 2), 0)
+    d = ImageDraw.Draw(mask)
+    ox, oy = X0 + i * 2000, Y0 + j * 2000
+    xy = lambda c: [((x - ox) * S / 1000, (2000 - (y - oy)) * S / 1000) for x, y, *_ in c]
+
+    def fill(g, v):
+        for p in bc.polys(g):
+            d.polygon(xy(p.exterior.coords), fill=v)
+            for h in p.interiors:
+                d.polygon(xy(h.coords), fill=255 - v)
+    fill(t["land"], 255)
+    for p, tt in t.get("areas", []):
+        if tt.get("natural") == "water" or tt.get("waterway") in ("riverbank", "dock"):
+            fill(p, 0)
+    for pts, kind, w in t.get("waterlines", []):
+        if (kind in ("river", "canal") or w >= 3) and len(pts) > 1 and (w >= 6 or kind == "river"):
+            fill(LineString(pts).buffer(w / 2, cap_style="flat"), 0)
+    alpha = np.asarray(mask.resize((S, S), Image.BOX))
+    full = Image.fromarray(np.dstack([np.clip(colour, 0, 255), alpha]).astype(np.uint8), "RGBA")
+    made = []
+    for (cx, cy), c in cells.items():
+        x, y = (cx - 2 * i) * 512, (1 - (cy - 2 * j)) * 512
+        piece = full.crop((x, y, x + 512, y + 512))
+        if np.asarray(piece)[..., 3].max() < 128 and not c.decks and not c.roads:
+            continue  # nothing but sea
+        piece.save(OUT / "g" / f"{cx}_{cy}.webp", quality=74, method=5, exact=True)
+        c.save(OUT / "c" / f"{cx}_{cy}.z")
+        made.append((f"{cx}_{cy}", len(c.build), len(c.trees), bool(np.asarray(piece)[..., 3].min() < 128)))
+
+    # and what the horizon needs
+    boxes = []
+    for b in all_b:
+        if b["h"] < 24 or b["up"]:
+            continue
+        fit = long_box(b["poly"])
+        if fit and fit[1] * fit[2] > 60:
+            c, L, W, ang, _ = fit
+            m, k = c.mean(0), math.sqrt(min(1, b["poly"].area / (L * W)))
+            boxes.append(struct.pack("<hhhBBB", round(m[0] - 2000), round(m[1] + 1000), round(b["g"] * 10), min(255, round(L * k)), min(255, round(W * k)), min(255, round(b["h"] * 0.85))) + turn(ang) + rgb(dress(b, False)[2]))
+    return (i, j), made, np.asarray(full.resize((128, 128), Image.BOX)), boxes
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--osm", type=Path, default=ROOT.parent / "_ll-cache" / "osm")
+    ap.add_argument("--only", nargs="*")
+    ap.add_argument("--workers", type=int, default=5)
+    a = ap.parse_args()
+    for d in ("c", "g"):
+        (OUT / d).mkdir(parents=True, exist_ok=True)
+    from drive_routes import Map
+    world = ROOT / "Content" / "World"
+    m = Map(world)
+
+    # road pieces, and how much of each end to leave bare for the junction
+    wide = {}
+    for k, e in enumerate(m.edges):
+        for n in (e[0], e[1]):
+            wide.setdefault(n, []).append((k, e[5] / 2, e[7]))
+
+    def trim(n, k):
+        others = [w for q, w, r in wide[n] if q != k and r >= 2]
+        return min(255, round((max(others) + 3) * 10)) if len(others) >= 2 else 0
+    by_tile, by_stop, by_light, extra = {}, {}, {}, len(m.nodes)
+    at = lambda x, y: (int((x - X0) // 2000), int((y - Y0) // 2000))
+    for k, e in enumerate(m.edges):
+        q = m.pts[e[2]:e[2] + e[3]]
+        parts = list(chop(q[:, :2], q[:, 2]))
+        for n, (p, z) in enumerate(parts):  # a long road is several pieces, joined at junctions of its own
+            first, last, mid = n == 0, n + 1 == len(parts), p.mean(0)
+            by_tile.setdefault(at(*mid), []).append(dict(p=p, z=z, mid=mid, rank=e[7], flags=e[8], lanes=e[6], w=e[5], a=e[0] if first else extra - 1, b=e[1] if last else extra, name=m.names[e[10]], trim=(trim(e[0], k) if first else 0, trim(e[1], k) if last else 0)))
+            extra += not last
+    for s in m.stops.values():
+        by_stop.setdefault(at(s["x"], s["y"]), []).append(s)
+    for s in json.load(open(world / "signals.json")):
+        by_light.setdefault(at(s[0], s[1]), []).append(s)
+    raw = (world / "trees.bin").read_bytes()
+    nt, total = struct.unpack_from("<ii", raw, 4)
+    body = np.frombuffer(raw, dtype=[("k", "u1"), ("turn", "u1"), ("size", "<u2"), ("x", "<u2"), ("y", "<u2"), ("z", "<i2")], count=total, offset=12 + nt * 16)
+    trees = {(i, j): body[f:f + n] for i, j, f, n in (struct.unpack_from("<iiii", raw, 12 + q * 16) for q in range(nt))}
+
+    files = sorted((a.osm / "tiles").glob("t_*.pkl"), key=lambda f: -f.stat().st_size)
+    if a.only:
+        files = [f for f in files if f.stem[2:] in a.only]
+    ij = lambda f: tuple(int(v) for v in f.stem[2:].split("_"))
+    jobs = [(f, a.osm, by_tile.get(ij(f), []), by_light.get(ij(f), []), by_stop.get(ij(f), []), trees.get(ij(f), body[:0])) for f in files]
+    far = np.zeros((NY // 2 * 128, NX // 2 * 128, 4), np.uint8)
+    far[..., :3] = (52, 96, 92)
+    cells, boxes = {}, []
+    with ProcessPoolExecutor(a.workers) as pool:
+        for n, ((i, j), made, small, bx) in enumerate(pool.map(tile, jobs)):
+            y = (NY // 2 - 1 - j) * 128
+            far[y:y + 128, i * 128:i * 128 + 128] = small
+            cells.update({k: (b, t, w) for k, b, t, w in made})
+            boxes += bx
+            if n % 40 == 0:
+                print(f"{n + 1}/{len(jobs)} tiles, {len(cells)} squares", flush=True)
+    size = lambda g: sum(f.stat().st_size for f in OUT.glob(g)) / 1e6
+    if a.only:
+        return print("partial run:", cells, {k: (OUT / "c" / f"{k}.z").stat().st_size for k in cells}, {k: (OUT / "g" / f"{k}.webp").stat().st_size for k in cells})
+    im = Image.fromarray(far, "RGBA")
+    im.save(OUT / "far.webp", quality=76, method=6, exact=True)
+    im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(OUT / "far-small.webp", quality=74, method=6, exact=True)
+    (OUT / "skyline.z").write_bytes(deflate(b"".join(boxes)))
+    h = m.h.astype(np.int32)
+    delta = np.diff(h, axis=1, prepend=0).astype("<i2")
+    (OUT / "terrain.z").write_bytes(deflate(struct.pack("<iifff", m.nx, m.ny, m.x0, m.y0, m.c) + delta.tobytes()))
+    rides = {}
+    for s in json.load(open(ROOT / "Content" / "Data" / "stops.json", encoding="utf8")):
+        f, to = m.stops[s["from"]], m.stops[s["to"]]
+        chain, way = m.route(f, to)
+        streets = list(dict.fromkeys(q for k, _ in chain if (q := m.names[m.edges[k][10]])))
+        rides[s["id"]] = dict(way=[[round(float(v), 1) for v in p] for p in way], streets=streets, x=to["x"], y=to["y"], dx=to["dx"], dy=to["dy"], half=to["h"], name=to["n"], code=to["c"], start=f["n"])
+    marks = [dict(id=q["id"], name=q["name"], file=q["file"].replace("SM_LM_", "").replace(".glb", ""), x=q["origin"][0], y=q["origin"][1], h=q["height"], about=q["about"], **({"axis": q["wheel_axis"]} if "wheel_axis" in q else {})) for q in json.load(open(ROOT / "Content" / "Data" / "landmarks.json", encoding="utf8"))]
+    json.dump(dict(x0=X0, y0=Y0, cell=CELL, nx=NX, ny=NY, cells=sorted(cells), wet=sorted(k for k, v in cells.items() if v[2]), rides=rides, landmarks=marks), open(OUT / "island.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(json.load(open(world / "places.json", encoding="utf8")), open(OUT / "places.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(cells)} squares, {sum(v[0] for v in cells.values())} buildings, {sum(v[1] for v in cells.values())} trees, {len(boxes)} boxes on the horizon")
+    print({g: f"{size(g):.1f} MB" for g in ("c/*.z", "g/*.webp", "*.z", "*.webp", "*.json")}, "largest squares", sorted(((f.stat().st_size, f.name) for f in (OUT / "c").glob("*.z")), reverse=True)[:4])
+
+
+if __name__ == "__main__":
+    main()
