@@ -247,8 +247,8 @@
     },
     {
      "id": "pri-04",
-     "title": "First day of Primary 1 in 2027",
-     "text": "Primary 1 starts on Monday 4 January 2027, one day before Primary 2 to 6. Schools hold an orientation for new pupils and parents. Some schools also give new pupils an older buddy in the first week, so ask yours.",
+     "title": "Primary school terms and holidays in 2027",
+     "text": "The 2027 school year runs from 4 January to 19 November. Primary 1 starts on Monday 4 January, one day before Primary 2 to 6. The school holidays are 13 to 21 March, 29 May to 27 June and 4 to 12 September. Dates for the next year come out by the end of August.",
      "source": "MOE",
      "url": "https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027",
      "published": "2026-07-14",
@@ -256,7 +256,8 @@
       "parent",
       "student"
      ],
-     "until": "2027-01-04"
+     "new": "2026-12-28",
+     "until": "2027-12-31"
     },
     {
      "id": "pri-05",
@@ -403,9 +404,9 @@
      "url": "https://www.moe.gov.sg/news/edtalks/how-can-i-support-my-child-to-transition-smoothly-to-primary-1"
     },
     {
-     "text": "Take your child to school on the first day. In 2027 it is Monday 4 January.",
-     "url": "https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027",
-     "until": "2027-01-04"
+     "text": "Take your child to school on the first day. In 2027 it is Monday 4 January. The date for 2028 should be out by the end of August 2027.",
+     "url": "https://www.moe.gov.sg/calendar",
+     "until": "2027-08-31"
     }
    ],
    "changes": [
@@ -592,8 +593,8 @@
     },
     {
      "id": "sec-14",
-     "title": "Starting Secondary 1 in January 2027",
-     "text": "Secondary schools open on Monday 4 January 2027. Check the new school's website for the time to arrive, the uniform and the books. Your child should go to the school they were given, even if you are asking to move to another one.",
+     "title": "Starting Secondary 1",
+     "text": "Secondary 1 starts in January. In 2027 the first day is Monday 4 January. Check the school's website for the time to arrive, uniform and books. If you asked to move to another school, your child should still go to the school they were given. The answer may come in mid-January or later.",
      "source": "MOE",
      "url": "https://www.moe.gov.sg/secondary/s1-posting/results/preparation-for-new-school-term",
      "published": "2026-10-01",
@@ -601,7 +602,8 @@
       "parent",
       "student"
      ],
-     "until": "2027-01-04"
+     "new": "2026-12-28",
+     "until": "2027-12-31"
     }
    ],
    "checklist": [
@@ -1089,16 +1091,17 @@
     },
     {
      "id": "ite-04",
-     "title": "January 2027 places: act by 4 January",
-     "text": "Results for January 2027 places at the Institute of Technical Education (ITE) are out at 9am on 28 December 2026. Accept your place by 4 January 2027. If you missed the first round or got no place, you can apply late or appeal, also by 4 January.",
+     "title": "January 2027 places: what to do by when",
+     "text": "If the Institute of Technical Education (ITE) offered you a place on 28 December 2026, accept it by 4 January 2027. If not, appeal or apply late by 4 January, for results on 7 January. The last rounds to apply are 8 to 15 January and 21 January to 4 February.",
      "source": "ITE",
      "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-and-gce-o-students-jie-n/",
-     "published": "2026-12-21",
+     "published": "2026-12-27",
      "for": [
       "parent",
       "student"
      ],
-     "until": "2027-01-04"
+     "new": "2026-12-28",
+     "until": "2027-02-04"
     },
     {
      "id": "ite-05",
@@ -1154,16 +1157,16 @@
     {
      "id": "ite-09",
      "title": "A route to a diploma after Normal (Academic)",
-     "text": "The Direct-Entry-Scheme to Polytechnic Programme (DPP) takes Normal (Academic) students through a two-year Higher Nitec to a diploma. If you got a place for 2027, accept it by 4 January. Appeals close the same day. It ends for entry from 2028.",
+     "text": "The Direct-Entry-Scheme to Polytechnic Programme (DPP) takes Normal (Academic) students through a two-year Higher Nitec to a diploma. For 2027, accept an offer or appeal by 4 January. The last round to apply is planned for 13 to 18 January. The scheme ends for entry from 2028.",
      "source": "ITE",
      "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-students-jie-h/",
-     "published": "2026-12-28",
+     "published": "2026-12-27",
      "for": [
       "parent",
       "student"
      ],
      "new": "2026-12-28",
-     "until": "2027-01-04"
+     "until": "2027-01-18"
     },
     {
      "id": "ite-10",
@@ -1228,14 +1231,14 @@
      "url": "https://www.moe.gov.sg/post-secondary/admissions/ite-eae"
     },
     {
-     "text": "If you applied for January 2027, check your result on 28 December 2026 and accept your place by 4 January.",
+     "text": "If you applied for January 2027, check your result online. Accept a first-round place by 4 January, or a place from an appeal by 11 January.",
      "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-and-gce-o-students-jie-n/",
-     "until": "2027-01-04"
+     "until": "2027-01-11"
     },
     {
-     "text": "If you missed the first round or got no place, apply late or appeal by 4 January 2027.",
+     "text": "If you missed the first round or got no place, apply late or appeal by 4 January 2027. After that, apply from 8 to 15 January or 21 January to 4 February.",
      "url": "https://isomer-user-content.by.gov.sg/145/efe5ac76-b319-405f-80e7-37bac1994e45/JIEN&JIEE%20Schedule.pdf",
-     "until": "2027-01-04"
+     "until": "2027-02-04"
     },
     {
      "text": "Apply for a bursary if you need help with costs.",
