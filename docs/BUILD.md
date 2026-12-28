@@ -146,6 +146,22 @@ A fact counts as checked when its page still has the exact sentence we rest on, 
 
 `places` needs `world.pkl` and `preschools.geojson` from the map steps, and `ship` needs GitHub's command line tool, `gh`. Streets, buildings and the Windows version only change when you make them again.
 
+## Make the promo video again
+
+The promo is filmed from the game itself, frame by frame, so it can be made again whenever the game changes. It needs Microsoft Edge and the dev server running, and takes about 10 minutes for each shape:
+
+```powershell
+py tools\audio\promo.py                       # the music and effects
+cd web
+node tools\film.mjs shoot wide --draft        # a few small stills of each scene, to check a change quickly
+node tools\film.mjs shoot wide                # the footage. Name scenes to film only those: shoot wide city grow
+node tools\film.mjs words wide                # the captions
+node tools\film.mjs cut wide                  # joins them into ..\..\_ll-cache\film\wide\lifelong-loop-wide.mp4
+node tools\film.mjs cover wide                # the picture people see before they press play
+```
+
+Use `tall` instead of `wide` for the vertical one. What happens in each scene, and every word, is in `web\tools\film-script.mjs`. It's cut to the beat, so if you change how long a scene is, change `tools\audio\promo.py` to match.
+
 ## If something goes wrong
 
 - **Unreal says a module is missing or out of date:** run `tools\unreal\compile.ps1` with the editor closed.
