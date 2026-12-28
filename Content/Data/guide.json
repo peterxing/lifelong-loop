@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-28",
- "places": "2026-12-28",
+ "asOf": "2026-12-29",
+ "places": "2026-12-29",
  "stages": [
   {
    "id": "preschool",
@@ -42,14 +42,16 @@
     },
     {
      "id": "pre-04",
-     "title": "Fee limits at partner operator preschools",
-     "text": "Another 33 preschool groups, called partner operators, also get funding to limit fees. The most they can charge citizen children a month, before tax and subsidies, is S$650 for full-day child care and S$1,290 for infant care.",
+     "title": "Fee limits at partner operator and other preschools",
+     "text": "Another 33 preschool groups, called partner operators, charge citizens at most S$650 a month for full-day child care and S$1,290 for infant care, before tax and subsidies. From mid-2027, other preschools can join a new grant. Its fee limits start at S$1,200 and S$1,900 and fall each year.",
      "source": "ECDA",
      "url": "https://www.ecda.gov.sg/parents/choosing-a-preschool/pop",
      "published": "2026-07-14",
      "for": [
       "parent"
-     ]
+     ],
+     "new": "2026-12-29",
+     "until": "2027-12-31"
     },
     {
      "id": "pre-05",

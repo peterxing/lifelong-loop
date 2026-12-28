@@ -38,13 +38,13 @@
         },
         {
           "id": "pre-04", "for": ["parent"],
-          "title": "Fee limits at partner operator preschools",
-          "text": "Another 33 preschool groups, called partner operators, also get funding to limit fees. The most they can charge citizen children a month, before tax and subsidies, is S$650 for full-day child care and S$1,290 for infant care.",
+          "title": "Fee limits at partner operator and other preschools",
+          "text": "Another 33 preschool groups, called partner operators, charge citizens at most S$650 a month for full-day child care and S$1,290 for infant care, before tax and subsidies. From mid-2027, other preschools can join a new grant. Its fee limits start at S$1,200 and S$1,900 and fall each year.",
           "source": "ECDA",
           "url": "https://www.ecda.gov.sg/parents/choosing-a-preschool/pop",
           "quote": "Keep to a monthly fee cap of $650 and $1,290 (excluding GST) for full-day child care and infant care programme respectively for Singapore Citizen (SC) children",
-          "published": "2026-07-14", "confidence": "high",
-          "note": "The current partner operator term runs until 31 December 2030. No new limit for 2027 was listed on 27 December 2026."
+          "published": "2026-07-14", "confidence": "high", "new": "2026-12-29",
+          "note": "The current partner operator term runs until 31 December 2030. No new limit for 2027 was listed on 29 December 2026. The new one is the Transformation Grant: https://www.msf.gov.sg/media-room/article/new-transformation-grant-to-expand-families-access-to-affordable-and-quality-preschools. Its monthly limits for child care and infant care, before tax: S$1,200 and S$1,900 from mid-2027, S$1,000 and S$1,650 in 2028, S$800 and S$1,400 in 2029, S$600 and S$1,150 in 2030. Preschools apply from January 2027, so it isn't known yet which ones will join."
         },
         {
           "id": "pre-05", "for": ["parent"],
