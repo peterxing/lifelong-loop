@@ -1,6 +1,6 @@
 // What opens over the game: the menu, settings, the guide for families, Kaki's notebook, the map and the credits.
 import { MapView } from './draw.js';
-import { button, dial, h, icon, link, niceDate, pick, row } from './kit.js';
+import { button, dial, h, icon, link, niceDate, pick, pill, row } from './kit.js';
 import { profile, RULES } from './profile.js';
 import { sound } from './sound.js';
 import * as story from './story.js';
@@ -58,7 +58,7 @@ export const panels = {
     return sheet(ui, g, 'Onboarding guide', `Real information from official sources, checked on ${niceDate(story.guide.asOf)}. Dates and fees change, so follow the link before you decide.`, h('div.guide',
       h('nav.scroll', { 'aria-label': 'Stages' }, G.map((x) => button(name(x), { on: x === s, small: true, wide: true }, () => { ui.guideStage = x.id; history.replaceState(null, '', `#guide/${x.id}`); }))),
       h('div.scroll.main', { tabIndex: 0 }, h('h3', s.name), h('p.ages', s.ages), h('div.chips', who.filter(([k]) => !k || s.facts.some((f) => fits(f, k))).map(([k, n]) => button(n, { on: ui.guideFor === k, small: true }, () => { ui.guideFor = k; }))),
-        facts.map((f) => h('article.fact', h('b', f.title), h('p', f.text), dated(f), h('p', link([f.source, niceDate(f.published)].filter(Boolean).join(', '), f.url)))), !facts.length && h('p.note', 'Nothing just for you at this stop. Try Everyone.'),
+        facts.map((f) => h('article.fact', h('b', f.title, story.fresh(f) && pill('New')), h('p', f.text), dated(f), h('p', link([f.source, niceDate(f.published)].filter(Boolean).join(', '), f.url)))), !facts.length && h('p.note', 'Nothing just for you at this stop. Try Everyone.'),
         changes.length > 0 && [h('h3', "What's changing"), changes.map((c) => row('time', c))],
         h('div.aside', list.length > 0 && [h('h3', 'Your list'), h('ul.ticks', list)], h('h3', 'If someone needs help'), story.guide.help.map((x) => h('article.fact.help', h('b', x.name), h('p', x.contact), h('p.small', x.who), dated(x), h('p', link('Website', x.url))))))));
   },

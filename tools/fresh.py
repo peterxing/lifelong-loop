@@ -6,8 +6,10 @@
     py tools\\fresh.py places                fetch today's lists of preschools and schools, and put them on the map
     py tools\\fresh.py confirm pre-10        "I read the page myself today, and our words are right"
     py tools\\fresh.py save                  write the game's copy, with today's date on it
+    py tools\\fresh.py ship                  send it to the site, check the live game, and commit it
 
-  docs/research/pathways.json   the facts: the words players see, the official page, and the exact sentence on it
+  docs/research/pathways.json   the facts: the words players see, the official page, and the exact sentence on it.
+                                new: the day a fact started saying something new. The game tags it for two weeks
   docs/research/evidence.json   the help lines, and the studies behind the 33 moments
   docs/research/dates.json      until: the last day something is right as worded. review: when to look for something newer.
                                 skip: figures in our words that the page writes another way
@@ -21,6 +23,7 @@ import hashlib
 import html
 import io
 import json
+import os
 import pickle
 import re
 import subprocess
@@ -47,7 +50,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 NEWS = [("MOE", "https://www.moe.gov.sg/news", "/news/"), ("ECDA", "https://www.ecda.gov.sg/news/press-releases", "/news/"), ("ECDA", "https://www.ecda.gov.sg/news/announcements", "/news/"), ("SEAB", "https://www.seab.gov.sg/newsroom/", "/newsroom/"),
         ("SWDA", "https://www.swda.gov.sg/home/newsroom", "/home/newsroom/"), ("ITE", "https://www.ite.edu.sg/about-ite/newsroom/news-releases-and-speeches/", "/about-ite/newsroom/"), ("MSF", "https://www.msf.gov.sg/media-room", "/media-room/")]
 SETS = {"centres": "d_696c994c50745b079b3684f0e90ffc53", "schools": "d_688b934f82c1059ed0a6993d2a829089"}
-FOR = {"parent", "student", "teacher", "adult", "adult learner", "researcher", "alumni", "lecturer"}
+FOR = {"parent", "student", "teacher", "adult", "researcher", "alumni"}
 MONTHS = "January February March April May June July August September October November December".split()
 
 load = lambda p, other=None: json.loads(Path(p).read_text(encoding="utf8")) if Path(p).exists() else other
@@ -424,7 +427,9 @@ def problems(paths, proof, dates):
                 out.append(f"{i}: {urlparse(f.get('url', '')).netloc} isn't an official site")
             if not re.fullmatch(r"unknown|20\d\d(-\d\d(-\d\d)?)?", f.get("published", "")):
                 out.append(f"{i}: published should be 2026-12-28, 2026-12 or unknown")
-            if not set(f.get("for", [])) <= FOR and not all(any(q in x for q in ("parent", "student", "teacher", "adult")) for x in f.get("for", [])):
+            if not re.fullmatch(r"20\d\d-\d\d-\d\d", f.get("new", "2026-12-28")):
+                out.append(f"{i}: new should be a day, like 2026-12-28")
+            if not set(f.get("for", [])) <= FOR:
                 out.append(f"{i}: for has something unknown: {f['for']}")
         if len(s["changes"]) != len(s.get("changesSources", [])):
             out.append(f"{s['id']}: changes and changesSources have different lengths")
@@ -473,10 +478,27 @@ def save(day):
     print(f"SAVED {day}: {len(need) - len(unsure)} of {len(need)} facts and help lines checked today" + (f"; still unsure: {', '.join(unsure)}" if unsure else "") + (f"; past their date and marked so in the game: {', '.join(left)}" if left else ""))
 
 
+def ship():
+    """Sends today's files to the site, checks the live game, and keeps them in the repository."""
+    day, kept = load(RESEARCH / "checked.json")["asOf"], ["Content/Data/guide.json", "Content/World/places.json", *(f"docs/research/{n}.json" for n in ("pathways", "evidence", "dates", "checked"))]
+    sent = subprocess.run(["node", "tools/publish.mjs", "--data"], cwd=ROOT / "web").returncode
+    if sent == 1:
+        sys.exit("STOP: the live game wasn't right with today's files. The old ones are back on the site, and nothing was committed.")
+    git = lambda *a, **k: subprocess.run(["git", *a], cwd=ROOT, check=True, text=True, encoding="utf8", **k)
+    git("add", "--", *kept)
+    if git("diff", "--cached", "--name-only", "--", *kept, capture_output=True).stdout.strip():
+        trailers = os.environ.get("LL_TRAILERS", "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>")
+        git("commit", "--quiet", "-m", f"Facts and schools checked on {day}", "-m", trailers, "--", *kept)
+    auth = os.environ.get("LL_GIT_AUTH")
+    git(*(["-c", "credential.helper=", "-c", f"credential.helper={auth}"] if auth else []), "push", "--quiet", "origin", "HEAD:main")
+    print("SHIPPED", day, "and saved to GitHub." if sent == 0 else "and saved to GitHub, but the site hadn't shown it yet after 15 minutes. Run ship again later.")
+    sys.exit(sent)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf8", line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["check", "places", "confirm", "save"])
+    ap.add_argument("what", choices=["check", "places", "confirm", "save", "ship"])
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--today", default=datetime.now().date().isoformat(), help="pretend it's another day")
@@ -494,6 +516,8 @@ def main():
         c = load(TODAY / "confirmed.json", {})
         store(TODAY / "confirmed.json", {a.today: sorted(set(c.get(a.today, [])) | set(a.ids))})
         print("noted:", ", ".join(a.ids))
+    elif a.what == "ship":
+        ship()
     else:
         save(a.today)
 

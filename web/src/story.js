@@ -16,10 +16,12 @@ export const scenes = opportunities.map((o) => ({
 }));
 const words = new Map(story.stages.map((s) => [s.id, s]));
 
-/** Today in Singapore, as 2026-12-31. */
-const today = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+/** Today in Singapore, as 2026-12-31. Less some days, if asked. */
+const today = (less = 0) => new Date(Date.now() + (8 - 24 * less) * 3600e3).toISOString().slice(0, 10);
 /** Some facts are only right until a certain day, like fees for one year. */
 export const past = (x) => !!x.until && x.until < today();
+/** A fact that started saying something new in the last two weeks. */
+export const fresh = (x) => !!x.new && x.new >= today(14) && !past(x);
 /** The guide built into the game can be weeks old. This swaps in the one on the site, if it's newer. */
 export async function newestGuide() {
   try {

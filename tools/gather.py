@@ -47,7 +47,7 @@ def guide():
 
     stages = []
     for s in paths["stages"]:
-        stages.append(dict(id=s["id"], name=s["name"], ages=s["ages"], facts=[with_dates({k: f[k] for k in ("id", "title", "text", "source", "url", "published", "for")}, f["id"]) for f in s["facts"]],
+        stages.append(dict(id=s["id"], name=s["name"], ages=s["ages"], facts=[with_dates({k: f[k] for k in ("id", "title", "text", "source", "url", "published", "for", "new") if k in f}, f["id"]) for f in s["facts"]],
                            checklist=[with_dates(dict(text=c["text"], url=c.get("url", "")), f"{s['id']}:{slug(c['text'])}") for c in s["checklist"]],
                            changes=s["changes"], changesUntil=[dates.get(f"{s['id']}:{slug(c)}", {}).get("until", "") for c in s["changes"]]))
     save("guide.json", dict(asOf=asof, places=seen.get("places", paths["asOf"]), stages=stages, help=[with_dates(x, "help:" + slug(x["name"])) for x in proof["help_services"]]))

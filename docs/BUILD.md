@@ -139,10 +139,12 @@ Fees, dates and rules change, so the family guide and the lists of schools are c
 py tools\fresh.py check                 # visits every official page the guide quotes, and writes a report of what needs a look
 py tools\fresh.py places                # puts today's lists of preschools and schools on the map
 py tools\fresh.py save                  # writes the guide with today's date on it
-node web\tools\publish.mjs --data       # sends only those files to the site, then checks the live game
+py tools\fresh.py ship                  # sends only those files to the site, checks the live game, and commits them
 ```
 
-A fact counts as checked when its page still has the exact sentence we rest on, and every figure in our words. The facts are in `docs\research\pathways.json`. `docs\research\dates.json` says when each one runs out, or is due for another look. Once a fact is past its last day, the game says so by itself. `places` needs `world.pkl` and `preschools.geojson` from the map steps, and `publish.mjs --data` needs GitHub's command line tool, `gh`. Streets, buildings and the Windows version only change when you make them again.
+A fact counts as checked when its page still has the exact sentence we rest on, and every figure in our words. The facts are in `docs\research\pathways.json`. `docs\research\dates.json` says when each one runs out, or is due for another look. Once a fact is past its last day, the game says so by itself. A fact marked `"new": "2026-12-28"` gets a tag for two weeks. If the live game isn't right with the new files, `ship` puts the old ones back.
+
+`places` needs `world.pkl` and `preschools.geojson` from the map steps, and `ship` needs GitHub's command line tool, `gh`. Streets, buildings and the Windows version only change when you make them again.
 
 ## If something goes wrong
 

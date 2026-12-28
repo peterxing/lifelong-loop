@@ -33,7 +33,7 @@ try { // The guide, stage by stage, on a page without 3D: quick, and it's the sa
   for (const [i, s] of guide.stages.entries()) {
     await page.click(`.guide nav button:nth-child(${i + 1})`);
     await page.waitForFunction((n) => document.querySelector('.guide .main h3')?.textContent === n, s.name, { timeout: 5000 }).catch(() => {});
-    const shown = await page.$$eval('.guide .fact:not(.help) > b', (e) => e.map((x) => x.textContent));
+    const shown = await page.$$eval('.guide .fact:not(.help) > b', (e) => e.map((x) => x.firstChild.textContent));
     if (shown.length !== s.facts.length || s.facts.some((f) => !shown.includes(f.title))) wrong.push(`${s.id}: ${shown.length} of ${s.facts.length}`);
   }
   check('every fact shows at every stage', !wrong.length, wrong.join(', ') || `${guide.stages.reduce((n, s) => n + s.facts.length, 0)} facts`);
