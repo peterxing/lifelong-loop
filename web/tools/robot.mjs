@@ -21,6 +21,10 @@ page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU
 page.on('pageerror', (e) => wrong(`[page] ${String(e.stack ?? e).slice(0, 1200)}`));
 page.on('requestfailed', (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText)) wrong(`[net] ${r.url()} ${r.failure()?.errorText}`); });
 page.on('response', (r) => { if (r.status() >= 400) wrong(`[net] ${r.status()} ${r.url()}`); });
+// The game loads itself again if the graphics card lets go of it. A player keeps their place, but it shouldn't happen here.
+let loads = 0;
+page.on('framenavigated', (f) => { if (f === page.mainFrame() && ++loads > 1) wrong('the page loaded itself again'); });
+await page.addInitScript(() => addEventListener('webglcontextlost', (e) => console.warn(`the graphics card let go: ${e.statusMessage || 'no reason given'}`), true));
 
 const run = (f, a) => page.evaluate(f, a), sleep = (ms) => page.waitForTimeout(ms), want = (name) => !only.length || only.some((o) => name.includes(o));
 /** Everything downloaded so far, counting each file once: some are asked for again later, and come from the browser's own store. */
@@ -36,6 +40,7 @@ const snap = async (name) => {
     for (const [e, r] of boxes) if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) found.push(`off the screen: ${say(e)} ${[r.left, r.top, r.right, r.bottom].map(Math.round)}`);
     const keys = boxes.filter(([e]) => /^(BUTTON|INPUT)$/.test(e.tagName));
     for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const [a, p] = keys[i], [b, q] = keys[j]; if (!a.contains(b) && !b.contains(a) && Math.min(p.right, q.right) - Math.max(p.left, q.left) > 3 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 3) found.push(`overlap: ${say(a)} and ${say(b)}`); }
+    if (game.panel && ui.curtain.style.visibility === 'visible' && !ui.panelHost.matches('.over')) found.push(`the curtain is in front of the ${game.panel}`);
     return found.slice(0, 6);
   });
   for (const b of bad) wrong(`${name}: ${b}`);

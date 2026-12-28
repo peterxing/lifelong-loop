@@ -32,7 +32,7 @@ kbd { font: 500 .74em/1 Lexend, sans-serif; padding: .32em .55em; border-radius:
 /* ---------------------------------------------------------------- layers */
 #ui { position: fixed; inset: 0; pointer-events: none; }
 .host, .panels, .screen { position: absolute; inset: 0; }
-.host { isolation: isolate; }
+.host { isolation: isolate; } .panels.over { z-index: 2; }
 .screen > * { pointer-events: auto; }
 .shade { position: absolute; inset: 0; transition: opacity .5s; opacity: 0; }
 body[data-mode=talk] .shade, body[data-mode=finale] .shade { opacity: 1; background: linear-gradient(transparent 58%, rgb(11 47 41 / .7)); }

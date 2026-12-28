@@ -38,7 +38,7 @@ export class Game {
       engine, input, world: engine.world, city: engine.city, sky: engine.sky, mode: 'title', panel: '', travel: 'fly', time: 0, fade: 1, fadeGoal: 0, fadeSpeed: 2.2, middle: null, waiting: true, waitClock: 0, arriving: 0, frames: 0,
       stageId: '', rooms: [], room: -1, nearRoom: -1, noticePick: -1, slot: 0, picks: [-1, -1, -1], recallPick: -1, kakiSays: '', dials: freshDials(), sim: new Sim(), halfWay: null, outcome: null, attempts: 0, weekClock: 0,
       rideStars: 0, atStop: false, rideDone: false, rideBy: '', rideLine: '', toasts: [], lines: [], lineAt: -1, shown: 0, lineClock: 0, blipClock: 0, after: '', chat: [], facingYou: false, gathered: false, rideStart: 1,
-      camYaw: 0, camPitch: -14, camDist: 5, camHold: 0, busCam: 0, drone: [2350, -9750, 260], droneYaw: 60, dronePitch: -24, droneVel: [0, 0, 0], fly: null, shot: 0, shotClock: 0, jump: true, built: false,
+      camYaw: 0, camPitch: -14, camDist: 5, camHold: 0, busCam: 0, drone: [2350, -9750, 260], droneYaw: 60, dronePitch: -24, droneVel: [0, 0, 0], fly: null, shot: 0, shotClock: 0, lull: 0, jump: true, built: false,
       scenery: [], fans: [], lamps: [], cast: [], crowd: [], kakiAt: [0, 0, 0], kakiClock: 0, settle: 0, pending: 0, told: {}, held: false,
       view: { at: [2250, -8560, 200], look: [0.8, -0.6, 0], fov: 60 },
     });
@@ -735,7 +735,8 @@ export class Game {
     const s = SHOTS[this.shot % SHOTS.length];
     if (!this.shotClock) { this.sky.setHour(s.hour); this.jump = true; }
     this.shotClock += dt;
-    if (this.shotClock > s.time - 0.8 && !this.middle && !this.fadeGoal && !this.panel) this.fadeThrough(() => { this.shot++; this.shotClock = 0; }, 0.8);
+    this.lull = this.panel ? 4 : max(0, this.lull - dt);  // not as soon as a panel closes: often another one is about to open
+    if (this.shotClock > s.time - 0.8 && !this.lull && !this.middle && !this.fadeGoal) this.fadeThrough(() => { this.shot++; this.shotClock = 0; }, 0.8);
   }
 
   updateRide(dt, I) {

@@ -54,6 +54,7 @@ export class Screens {
       this.panelLive = [];
       const was = this.panelHost.querySelector('.scroll.main')?.scrollTop, e = g.panel ? panels[g.panel](this, g) : null;
       this.panelHost.replaceChildren(...(e ? [e] : []));
+      if (e && !opening) e.style.animation = 'none';  // it's already open: only what's inside changes
       this.host.inert = !!g.panel;
       if (e && opening) e.querySelector('[data-first]')?.focus({ preventScroll: true });
       if (!opening && was && this.keepScroll) this.panelHost.querySelector('.scroll.main').scrollTop = was;
@@ -72,6 +73,7 @@ export class Screens {
     const f = clamp(g.fade, 0, 1), o = f * f * (3 - 2 * f), wait = g.waiting && g.fade > 0.98 && g.waitClock > 0.7;
     if (o !== this.wasFade) { this.wasFade = o; this.curtain.style.opacity = o.toFixed(3); this.curtain.style.visibility = o > 0.002 ? 'visible' : 'hidden'; }
     this.curtain.classList.toggle('waiting', wait);
+    this.panelHost.classList.toggle('over', g.mode === 'title');  // the view changes by itself there, and mustn't hide what someone's reading
     if (wait) { const n = Math.floor(g.arriving * 100); if (n !== this.wasShare) { this.wasShare = n; this.share.textContent = `Laying out the streets of Singapore: ${n}%`; this.bar.style.width = `${n}%`; } }
   }
 
