@@ -355,6 +355,19 @@ def report(day, todo, results, dates, changed, fresh_news, first, dead, pages, t
     print("Full report:", FRESH / "report.md")
 
 
+def grab(url):
+    """A download that tries four times."""
+    for k in range(4):
+        try:
+            r = requests.get(url, headers=UA, timeout=120)
+            r.raise_for_status()
+            return r
+        except requests.RequestException as e:
+            if k == 3:
+                sys.exit(f"STOP: {urlparse(url).netloc} isn't answering ({type(e).__name__}). The schools on the map stay as they were.")
+            time.sleep(8 * (k + 1))
+
+
 # ------------------------------------------------------------------ preschools and schools
 def places(day, folder=None):
     """Today's official lists, placed on the map the same way as when it was made."""
@@ -368,11 +381,13 @@ def places(day, folder=None):
             f.write_bytes((Path(folder) / f"{name}.csv").read_bytes())
             continue
         for _ in range(12):
-            d = requests.get(f"https://api-open.data.gov.sg/v1/public/api/datasets/{code}/poll-download", headers=UA, timeout=60).json().get("data", {})
+            d = grab(f"https://api-open.data.gov.sg/v1/public/api/datasets/{code}/poll-download").json().get("data", {})
             if d.get("url"):
                 break
             time.sleep(5)
-        f.write_bytes(requests.get(d["url"], timeout=120).content)
+        else:
+            sys.exit(f"STOP: data.gov.sg didn't give out the {name} list. The schools on the map stay as they were.")
+        f.write_bytes(grab(d["url"]).content)
         rows = list(csv.DictReader(io.StringIO(f.read_text(encoding="utf-8-sig"))))
         need = {"centres": {"centre_name", "centre_code", "centre_address", "postal_code", "estimated_commencement_quarter"}, "schools": {"school_name", "mainlevel_code", "url_address", "dgp_code"}}[name]
         if len(rows) < {"centres": 1500, "schools": 300}[name] or not need <= set(rows[0]):
@@ -490,7 +505,14 @@ def ship():
         trailers = os.environ.get("LL_TRAILERS", "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>")
         git("commit", "--quiet", "-m", f"Facts and schools checked on {day}", "-m", trailers, "--", *kept)
     auth = os.environ.get("LL_GIT_AUTH")
-    git(*(["-c", "credential.helper=", "-c", f"credential.helper={auth}"] if auth else []), "push", "--quiet", "origin", "HEAD:main")
+    for k in range(4):
+        try:
+            git(*(["-c", "credential.helper=", "-c", f"credential.helper={auth}"] if auth else []), "push", "--quiet", "origin", "HEAD:main")
+            break
+        except subprocess.CalledProcessError:
+            if k == 3:
+                sys.exit("STOP: the site is up to date, but GitHub wouldn't take the commit. Try git push again later.")
+            time.sleep(12 * (k + 1))
     print("SHIPPED", day, "and saved to GitHub." if sent == 0 else "and saved to GitHub, but the site hadn't shown it yet after 15 minutes. Run ship again later.")
     sys.exit(sent)
 

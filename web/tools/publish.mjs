@@ -17,7 +17,12 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.is
 
 if (process.argv.includes('--data')) {
   const repo = git(WEB, 'remote', 'get-url', 'origin').replace(/^.*github\.com[/:]|\.git$/g, ''), [owner, name] = repo.split('/'), site = `https://${owner}.github.io/${name}/`;
-  const api = (path, body, method = body ? 'POST' : 'GET') => JSON.parse(execFileSync(process.env.LL_GH ?? 'gh', ['api', `repos/${repo}/${path}`, '-X', method, ...(body ? ['--input', '-'] : [])], { input: body && JSON.stringify(body), encoding: 'utf8', maxBuffer: 1e8, stdio: ['pipe', 'pipe', 'inherit'] }));
+  const nap = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  const api = (path, body, method = body ? 'POST' : 'GET') => {
+    for (let k = 1; ; k++) {
+      try { return JSON.parse(execFileSync(process.env.LL_GH ?? 'gh', ['api', `repos/${repo}/${path}`, '-X', method, ...(body ? ['--input', '-'] : [])], { input: body && JSON.stringify(body), encoding: 'utf8', maxBuffer: 1e8, stdio: ['pipe', 'pipe', 'inherit'] })); } catch (e) { if (k === 4) throw e; nap(k * 6000); }  // connections drop now and then
+    }
+  };
   const point = (sha) => api('git/refs/heads/gh-pages', { sha, force: true }, 'PATCH'), sha = (b) => createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex');
   const files = [['../Content/Data/guide.json', 'data/guide.json'], ['../Content/World/places.json', 'a/map/places.json']].map(([from, path]) => ({ path, body: readFileSync(join(WEB, from)) }));
   const day = JSON.parse(files[0].body).asOf, was = api('git/ref/heads/gh-pages').object.sha, old = api(`git/commits/${was}`), have = new Map(api(`git/trees/${old.tree.sha}?recursive=1`).tree.map((f) => [f.path, f.sha])), send = files.filter((f) => have.get(f.path) !== sha(f.body));
