@@ -24,6 +24,8 @@ export function trap(root) {
 }
 
 const lately = (b) => (!b.tries ? 'Not met yet' : b.knows < 0.42 ? 'Still new to you' : b.knows < 0.74 ? 'Getting there' : 'You know this one');
+/** For a fact that has run out, or whose page couldn't be read at the last check. */
+const dated = (x) => (story.past(x) ? row('time', `This was right until ${niceDate(x.until)}. Follow the link for what's new.`, 'coral') : x.on && h('p.small', `Last checked on ${niceDate(x.on)}.`));
 
 export const panels = {
   pause(ui, g) {
@@ -48,17 +50,17 @@ export const panels = {
 
   guide(ui, g) {
     const G = story.guide.stages, s = G.find((x) => x.id === ui.guideStage) ?? G[0], d = profile.data, who = [['', 'Everyone'], ['parent', 'Parents'], ['student', 'Students'], ['teacher', 'Teachers'], ['adult', 'Adult learners']];
-    const fits = (f, k) => !k || f.for?.some((q) => q.includes(k)), facts = s.facts.filter((f) => fits(f, ui.guideFor)), name = (x) => story.stage(x.id)?.name ?? x.name;
-    const list = s.checklist?.map((c) => {
+    const fits = (f, k) => !k || f.for?.some((q) => q.includes(k)), facts = s.facts.filter((f) => fits(f, ui.guideFor)).sort((a, b) => story.past(a) - story.past(b)), name = (x) => story.stage(x.id)?.name ?? x.name;
+    const changes = s.changes.filter((c, i) => !story.past({ until: s.changesUntil?.[i] })), list = s.checklist.filter((c) => !story.past(c)).map((c) => {
       const id = `${s.id}|${c.text}`, on = () => d.ticked.includes(id), box = h('input', { type: 'checkbox', checked: on(), onchange: () => { d.ticked = box.checked ? [...d.ticked, id] : d.ticked.filter((x) => x !== id); profile.save(); sound.play('ui_toggle', 0.7); } });
       return h('li', h('label', box, h('span.tick', icon('box'), icon('ticked')), h('span', c.text)), c.url && link('Open the page', c.url));
     });
     return sheet(ui, g, 'Onboarding guide', `Real information from official sources, checked on ${niceDate(story.guide.asOf)}. Dates and fees change, so follow the link before you decide.`, h('div.guide',
       h('nav.scroll', { 'aria-label': 'Stages' }, G.map((x) => button(name(x), { on: x === s, small: true, wide: true }, () => { ui.guideStage = x.id; history.replaceState(null, '', `#guide/${x.id}`); }))),
       h('div.scroll.main', { tabIndex: 0 }, h('h3', s.name), h('p.ages', s.ages), h('div.chips', who.filter(([k]) => !k || s.facts.some((f) => fits(f, k))).map(([k, n]) => button(n, { on: ui.guideFor === k, small: true }, () => { ui.guideFor = k; }))),
-        facts.map((f) => h('article.fact', h('b', f.title), h('p', f.text), h('p', link([f.source, niceDate(f.published)].filter(Boolean).join(', '), f.url)))), !facts.length && h('p.note', 'Nothing just for you at this stop. Try Everyone.'),
-        s.changes?.length > 0 && [h('h3', "What's changing"), s.changes.map((c) => row('time', c))],
-        h('div.aside', list?.length > 0 && [h('h3', 'Your list'), h('ul.ticks', list)], h('h3', 'If someone needs help'), story.guide.help.map((x) => h('article.fact.help', h('b', x.name), h('p', x.contact), h('p.small', x.who), h('p', link('Website', x.url))))))));
+        facts.map((f) => h('article.fact', h('b', f.title), h('p', f.text), dated(f), h('p', link([f.source, niceDate(f.published)].filter(Boolean).join(', '), f.url)))), !facts.length && h('p.note', 'Nothing just for you at this stop. Try Everyone.'),
+        changes.length > 0 && [h('h3', "What's changing"), changes.map((c) => row('time', c))],
+        h('div.aside', list.length > 0 && [h('h3', 'Your list'), h('ul.ticks', list)], h('h3', 'If someone needs help'), story.guide.help.map((x) => h('article.fact.help', h('b', x.name), h('p', x.contact), h('p.small', x.who), dated(x), h('p', link('Website', x.url))))))));
   },
 
   notebook(ui, g) {
@@ -95,7 +97,7 @@ export const panels = {
     return sheet(ui, g, 'Credits', '', h('div.cols.scroll.main', { tabIndex: 0 }, h('div',
       d.finale && h('div.journey', h('h3', 'Your journey'), h('p', `${profile.totalStars()} stars. ${d.helped} people helped by designs that worked. ${round(d.hours)} hours a week given back to the people who look after them.`)),
       block('The map', 'Streets, buildings, parks and stations are © OpenStreetMap contributors, under the Open Database Licence. Height of the land from Mapzen terrain tiles on AWS.', 'https://www.openstreetmap.org/copyright'),
-      block('Schools, preschools and flats', "The school directory, preschool locations and HDB building heights come from data.gov.sg, under Singapore's Open Data Licence.", 'https://data.gov.sg/open-data-licence'),
+      block('Schools, preschools and flats', `The school directory, preschool locations and HDB building heights come from data.gov.sg, under Singapore's Open Data Licence. The lists of schools and preschools were fetched on ${niceDate(story.guide.places)}.`, 'https://data.gov.sg/open-data-licence'),
       block('What inspired it', 'Driving real Singapore streets, with doors, a yellow box and chatty passengers, was inspired by Bus Driver SG by zeyu2001. No code or art was copied.', 'https://busdriver.sg'),
       block("Who's in it", 'Every person and story here is made up. No school, campus or agency shown on the map took part in, or endorses, this game.')),
     h('div', block('Two versions', "This one runs in your browser. There's a more detailed one for Windows, made with Unreal Engine. Both use the same map, people, stories and simulation, and all of it is open source.", REPO),

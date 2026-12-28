@@ -6,3 +6,8 @@ Pillow==12.2.0
 osmium==4.4.0
 pyproj==3.8.0
 mapbox-earcut==2.1.0
+# For tools/fresh.py, which checks the family guide against official pages
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.1.1
+pymupdf==1.28.0

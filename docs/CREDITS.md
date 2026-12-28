@@ -12,7 +12,7 @@ The code, models, textures, music, sounds and writing in this repository were ma
 | Schools | [General Information of Schools](https://data.gov.sg/datasets/d_688b934f82c1059ed0a6993d2a829089/view), Ministry of Education, data.gov.sg | Open Data Licence |
 | Preschools | [Listing of Centres](https://data.gov.sg/datasets/d_696c994c50745b079b3684f0e90ffc53/view), ECDA, data.gov.sg. Placed on the map by address; for about one in eight, by ECDA's older [Pre-Schools Location](https://data.gov.sg/datasets/d_61eefab99958fd70e6aab17320a71f1c/view) | Open Data Licence |
 
-The data was downloaded on 27 December 2026. It has gaps and mistakes, as all maps do. Many building heights are estimates. Where the map has one outline for a building with a road through it, or only a tower's upper floors, the scripts open a gap or add the floors below. A few preschools sit a door or two from their real address, and eight couldn't be placed.
+The map was downloaded on 27 December 2026. The browser version fetches the lists of schools and preschools again every day. The map has gaps and mistakes, as all maps do. Many building heights are estimates. Where the map has one outline for a building with a road through it, or only a tower's upper floors, the scripts open a gap or add the floors below. A few preschools sit a door or two from their real address, and eight couldn't be placed.
 
 ## Fonts
 
@@ -50,4 +50,4 @@ Its map squares, on the `gh-pages` branch in `a/map`, are made from OpenStreetMa
 
 Every person and story in the game is made up. Real places appear because they are on the map. No school, campus, company or agency took part in this project or endorses it.
 
-The onboarding guide quotes public information from official websites, checked on 27 December 2026. Each fact links to its source. Dates, fees and rules change, so follow the link before you decide anything.
+The onboarding guide quotes public information from official websites. In the browser version it's checked every day, and the guide shows the date. Each fact links to its source. Dates, fees and rules change, so follow the link before you decide anything.

@@ -288,7 +288,7 @@ export class Screens {
   stamp() {
     const g = this.game, s = g.stage, at = story.stageIndex(s.id), most = story.scenesFor(s.id).length * 3, got = profile.starsFor(s.id), driven = profile.data.stages[s.id]?.ride ?? 0, G = story.guide.stages.find((x) => x.id === s.id), next = story.stages[at + 1];
     return h('div.screen.middle', h('section.card.scroll.passport', h('div.page', h('h2', { 'data-say': '' }, 'Learning passport'), h('div.seal', h('b', `STOP ${at + 1}`), h('strong', s.name), h('span', s.age), h('em', `${got} of ${most} stars`)), driven > 0 && h('p.note', `and ${driven} of 3 for the drive`), h('p', h('b', `${profile.totalStars()} stars in all`))),
-      h('div.page', h('h2', 'If this stop is next for your family'), G?.facts.slice(0, 3).map((f) => h('article.fact', h('b', f.title), h('p', f.text), h('p', link(f.source, f.url)))), h('p.small', `Checked on ${niceDate(story.guide.asOf)}. Dates and fees change, so follow the link before you decide.`),
+      h('div.page', h('h2', 'If this stop is next for your family'), G?.facts.filter((f) => !story.past(f)).slice(0, 3).map((f) => h('article.fact', h('b', f.title), h('p', f.text), h('p', link(f.source, f.url)))), h('p.small', `Checked on ${niceDate(story.guide.asOf)}. Dates and fees change, so follow the link before you decide.`),
         h('div.end', button('Open the full guide', { icon: 'book' }, () => this.openGuide(s.id)), button(next ? `Next stop: ${next.name}` : 'Back to where it began', { icon: 'bus', kind: 'go.forward', key: 'Enter', auto: true }, () => g.afterStamp())))));
   }
 

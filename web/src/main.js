@@ -8,12 +8,19 @@ import { trap } from './panels.js';
 import { profile } from './profile.js';
 import { Screens } from './screens.js';
 import { sound } from './sound.js';
-import { guide } from './story.js';
+import { guide, newestGuide } from './story.js';
 
 const query = new URLSearchParams(location.search), canvas = document.getElementById('view'), root = document.getElementById('ui'), first = document.getElementById('first');
+const facts = newestGuide();  // the family guide is checked every day, so ask for today's
 if (query.has('nosave')) profile.keep = false; else profile.load();
 document.documentElement.style.setProperty('--text', profile.data.text);
 document.body.classList.toggle('calm', profile.data.calm);
+
+/** A link ending in #guide/ite opens the guide at that stage. */
+function linked() {
+  const [, stage] = location.hash.match(/^#guide\/?(\w*)/) ?? [];
+  return stage && !guide.stages.some((s) => s.id === stage) ? '' : stage;
+}
 
 /** No 3D here? The guide for families still works. */
 function without(why) {
@@ -26,10 +33,12 @@ function without(why) {
   document.body.insertBefore(page, root);
   ui.build = () => {};
   const tick = () => { ui.update(0); requestAnimationFrame(tick); };
-  if (location.hash.startsWith('#guide')) stub.panel = 'guide';
+  const at = linked();
+  if (at !== undefined) { ui.guideStage = at; stub.panel = 'guide'; }
   addEventListener('keydown', (e) => { if (e.key === 'Escape') stub.panel = ''; });
   trap(root);
   tick();
+  facts.then(() => { ui.lastPanel = ''; });
 }
 
 async function start() {
@@ -57,8 +66,9 @@ async function start() {
   game.jump = true;
   if (query.has('test')) Object.assign(window, { game, ui, engine, profile, sound, input });
 
-  const [, stage] = location.hash.match(/^#guide\/?(\w*)/) ?? [];
-  if (stage !== undefined) { ui.guideStage = guide.stages.some((s) => s.id === stage) ? stage : ''; game.open('guide'); }
+  const stage = linked();
+  if (stage !== undefined) { ui.guideStage = stage; game.open('guide'); }
+  facts.then(() => { if (game.panel === 'guide') { ui.keepScroll = true; ui.lastPanel = 'guide|'; } });
 
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); profile.save(); setTimeout(() => location.reload(), 600); });
   document.addEventListener('visibilitychange', () => { sound.hide(document.hidden); if (document.hidden) { profile.save(); input.down.clear(); input.clear(); } });

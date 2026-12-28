@@ -93,6 +93,34 @@ def centres(path, older, addresses, schools, to):
     return out
 
 
+def moe_schools(path, w):
+    """Every MOE school, from its directory, placed where the map has a school of that name."""
+    osm = {}
+    for p in w["places"]:
+        if p["kind"] in ("school", "college", "university", "kindergarten"):
+            k = key(p["name"])
+            if k not in osm or p["area"] > osm[k]["area"]:
+                osm[k] = p
+    miss, places = [], []
+    # The same schools under other spellings on the map, and four found there by postcode.
+    spelt = {"bukit panjang govt high": "bukit panjang government high", "chij primary toa payoh": "chij toa payoh primary", "chij secondary toa payoh": "chij toa payoh secondary", "chua chu kang secondary": "chua chu kang secondary main campus", "kuo chuan presbyterian secondary": "kuo chuan presybterian secondary",
+             "lianhua primary": "lian hua primary", "montfort secondary": "monfort secondary", "northoaks primary": "northoarks primary", "park view primary": "parkview primary", "seng kang secondary": "sengkang secondary"}
+    by_post = {"canberra primary": (-1975, 9324), "crescent girls": (-1732, -8086), "xinmin primary": (5533, 523), "xinmin secondary": (5516, 650)}
+    level = {"PRIMARY": "primary", "SECONDARY": "secondary", "JUNIOR COLLEGE": "jc", "CENTRALISED INSTITUTE": "jc", "MIXED LEVELS": "secondary"}
+    for r in csv.DictReader(open(path, encoding="utf8")):
+        k = " ".join(key(r["school_name"]).split())
+        p = osm.get(k) or osm.get(spelt.get(k)) or next((v for q, v in osm.items() if len(k) > 6 and (q.startswith(k) or k.startswith(q)) and abs(len(q) - len(k)) < 12), None)
+        at = next((v for q, v in by_post.items() if k.startswith(q)), None)
+        if p is None and at:
+            p = dict(x=at[0], y=at[1])
+        if p is None:
+            miss.append(nice(r["school_name"]))
+            continue
+        places.append(dict(n=nice(r["school_name"]), s=level.get(r["mainlevel_code"], "secondary"), x=p["x"], y=p["y"], o=nice(r["type_code"]), w=r["url_address"] if r["url_address"] != "na" else "", t=nice(r["dgp_code"]), m=nice(r["mrt_desc"]).split(",")[0] if r["mrt_desc"] != "na" else ""))
+    print(f"MOE schools placed {len(places)}, not on the map under that name {len(miss)}: {miss[:14]}")
+    return places
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("tiles", "terrain", "preschools", "schools", "city", "out"):
@@ -258,32 +286,7 @@ def main():
 
     # ------------ places of learning
     to = pyproj.Transformer.from_crs(4326, 3414, always_xy=True)
-    places = []
-    osm = {}
-    for p in w["places"]:
-        if p["kind"] in ("school", "college", "university", "kindergarten"):
-            k = key(p["name"])
-            if k not in osm or p["area"] > osm[k]["area"]:
-                osm[k] = p
-    miss, found = [], 0
-    # The same schools under other spellings on the map, and four found there by postcode.
-    spelt = {"bukit panjang govt high": "bukit panjang government high", "chij primary toa payoh": "chij toa payoh primary", "chij secondary toa payoh": "chij toa payoh secondary", "chua chu kang secondary": "chua chu kang secondary main campus", "kuo chuan presbyterian secondary": "kuo chuan presybterian secondary",
-             "lianhua primary": "lian hua primary", "montfort secondary": "monfort secondary", "northoaks primary": "northoarks primary", "park view primary": "parkview primary", "seng kang secondary": "sengkang secondary"}
-    by_post = {"canberra primary": (-1975, 9324), "crescent girls": (-1732, -8086), "xinmin primary": (5533, 523), "xinmin secondary": (5516, 650)}
-    level = {"PRIMARY": "primary", "SECONDARY": "secondary", "JUNIOR COLLEGE": "jc", "CENTRALISED INSTITUTE": "jc", "MIXED LEVELS": "secondary"}
-    for r in csv.DictReader(open(a.schools, encoding="utf8")):
-        k = " ".join(key(r["school_name"]).split())
-        p = osm.get(k) or osm.get(spelt.get(k)) or next((v for q, v in osm.items() if len(k) > 6 and (q.startswith(k) or k.startswith(q)) and abs(len(q) - len(k)) < 12), None)
-        at = next((v for q, v in by_post.items() if k.startswith(q)), None)
-        if p is None and at:
-            p = dict(x=at[0], y=at[1])
-        s = level.get(r["mainlevel_code"], "secondary")
-        if p is None:
-            miss.append(nice(r["school_name"]))
-            continue
-        found += 1
-        places.append(dict(n=nice(r["school_name"]), s=s, x=p["x"], y=p["y"], o=nice(r["type_code"]), w=r["url_address"] if r["url_address"] != "na" else "", t=nice(r["dgp_code"]), m=nice(r["mrt_desc"]).split(",")[0] if r["mrt_desc"] != "na" else ""))
-    print(f"MOE schools placed {found}, not on the map under that name {len(miss)}: {miss[:14]}")
+    places = moe_schools(a.schools, w)
     places += centres(a.preschools, a.older, w["addresses"], {key(p["n"]): p for p in places}, to)
     HIGH = [("polytechnic", "Singapore Polytechnic", "https://www.sp.edu.sg"), ("polytechnic", "Ngee Ann Polytechnic", "https://www.np.edu.sg"), ("polytechnic", "Temasek Polytechnic", "https://www.tp.edu.sg"), ("polytechnic", "Nanyang Polytechnic", "https://www.nyp.edu.sg"), ("polytechnic", "Republic Polytechnic", "https://www.rp.edu.sg"),
             ("ite", "ITE College Central", "https://www.ite.edu.sg"), ("ite", "ITE College East", "https://www.ite.edu.sg"), ("ite", "ITE College West", "https://www.ite.edu.sg"),

@@ -15,6 +15,18 @@ export const scenes = opportunities.map((o) => ({
   group: { spread: 1, stress: 0.42, belonging: 0.58, energy: 0.66, workload: 1, ...o.group, people: clamp(o.group.people ?? 24, 6, 40), mastery: clamp(o.group.mastery ?? 0.3, 0.1, 0.7) },
 }));
 const words = new Map(story.stages.map((s) => [s.id, s]));
+
+/** Today in Singapore, as 2026-12-31. */
+const today = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+/** Some facts are only right until a certain day, like fees for one year. */
+export const past = (x) => !!x.until && x.until < today();
+/** The guide built into the game can be weeks old. This swaps in the one on the site, if it's newer. */
+export async function newestGuide() {
+  try {
+    const g = await (await fetch(`${import.meta.env.BASE_URL}data/guide.json`, { cache: 'no-cache', signal: AbortSignal.timeout(20000) })).json();
+    if (g.asOf >= guide.asOf && g.help?.length && guide.stages.every((s, i) => g.stages[i]?.id === s.id && g.stages[i].facts.length)) Object.assign(guide, g);
+  } catch { /* offline, or not there: the built-in one will do */ }
+}
 export const stages = stops.map((p) => {
   const w = words.get(p.id), l = Math.hypot(p.anchor[2], p.anchor[3]);
   return { ...w, ...p, recall: w.recall && { ...w.recall, options: w.recall.options.map((o) => ({ ...o, good: !!(o.good || o.right) })) }, at: [p.anchor[0], p.anchor[1]], face: [p.anchor[2] / l, p.anchor[3] / l] };

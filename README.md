@@ -27,9 +27,9 @@ There are 33 of these moments. None has a trick answer: the tempting choices are
 
 ## For parents and students
 
-The **onboarding guide** is always one click away. It covers all ten stages, from registering for preschool to using SkillsFuture Credit, with 126 facts checked against official websites on 27 December 2026, a checklist you can tick off, and phone numbers for when someone needs help. Dates and fees change, so follow the link before you decide.
+The **onboarding guide** is always one click away. It covers all ten stages, from registering for preschool to using SkillsFuture Credit, with about 125 facts, a checklist you can tick off, and phone numbers for when someone needs help. In the browser version, every fact is checked against its official page once a day, and the guide shows the date of the last check. Dates and fees change, so follow the link before you decide.
 
-**Explore the island** lets you fly, drive or walk anywhere, and find any of 1,763 preschools open today, 337 MOE schools, the polytechnics, ITE colleges, universities and libraries on the map.
+**Explore the island** lets you fly, drive or walk anywhere, and find any of 1,700 or so preschools, 337 MOE schools, the polytechnics, ITE colleges, universities and libraries on the map.
 
 ## Kaki learns about you too
 
@@ -60,6 +60,7 @@ Both have the same map, people, story, choices, simulation and family guide.
 | Runs on | Computers, tablets and phones | Windows 10 or 11 with DirectX 12 |
 | Size | About 6 MB to start, about 35 MB for the whole journey | 4 GB of disk |
 | Picture | Simpler light and shadows, plainer trees far away | Bounced light, soft shadows, more detail |
+| Facts and schools | Checked every day | As they were on 27 December 2026 |
 
 ### In your browser
 

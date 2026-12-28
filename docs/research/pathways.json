@@ -29,7 +29,7 @@
         {
           "id": "pre-03", "for": ["parent"],
           "title": "Fee limits at anchor operator preschools",
-          "text": "Five preschool groups, called anchor operators, get government funding to keep fees low. In 2026 the most they can charge a month, before tax and subsidies, is S$610 for full-day child care, S$1,235 for infant care and S$150 for kindergarten.",
+          "text": "Five preschool groups, called anchor operators, get government funding to keep fees low. The most they can charge a month, before tax and subsidies, is S$610 for full-day child care, S$1,235 for infant care and S$150 for kindergarten.",
           "source": "ECDA",
           "url": "https://www.ecda.gov.sg/parents/choosing-a-preschool/aop",
           "quote": "Keep to a monthly fee cap of $610, $1,235 and $150 (excluding GST) for full-day child care, full-day infant care and kindergarten respectively",
@@ -39,7 +39,7 @@
         {
           "id": "pre-04", "for": ["parent"],
           "title": "Fee limits at partner operator preschools",
-          "text": "Another 33 preschool groups, called partner operators, also get funding to limit fees. In 2026 the most they can charge citizen children a month, before tax and subsidies, is S$650 for full-day child care and S$1,290 for infant care.",
+          "text": "Another 33 preschool groups, called partner operators, also get funding to limit fees. The most they can charge citizen children a month, before tax and subsidies, is S$650 for full-day child care and S$1,290 for infant care.",
           "source": "ECDA",
           "url": "https://www.ecda.gov.sg/parents/choosing-a-preschool/pop",
           "quote": "Keep to a monthly fee cap of $650 and $1,290 (excluding GST) for full-day child care and infant care programme respectively for Singapore Citizen (SC) children",
@@ -49,17 +49,17 @@
         {
           "id": "pre-05", "for": ["parent"],
           "title": "Preschool subsidies for citizen children",
-          "text": "Every Singapore citizen child in a licensed centre gets a Basic Subsidy. In 2026, for full-day care, it is S$300 a month (S$600 for infants) if the mother works at least 56 hours a month, or S$150 if not. Lower-income working families get more.",
+          "text": "Every Singapore citizen child in a licensed centre gets a Basic Subsidy. For full-day care it is S$300 a month (S$600 for infants) if the mother works at least 56 hours a month, or S$150 if not. From January 2027, working families earning up to S$15,000 a month get more.",
           "source": "ECDA",
           "url": "https://www.ecda.gov.sg/parents/preschool-subsidies/infant-and-childcare-subsidy-scheme/overview",
           "quote": "All Singapore Citizen (SC) children enrolled in an ECDA-licensed infant or childcare centre are eligible for a Basic Subsidy.",
           "published": "2026-10-19", "confidence": "high",
-          "note": "A single father can also be the main applicant. The extra help is called the Additional Subsidy. In 2026 it is at most S$467 a month for child care and S$710 for infant care."
+          "note": "A single father can also be the main applicant. The extra help is called the Additional Subsidy. It is at most S$467 a month for child care and S$710 for infant care, in 2026 and 2027: https://file.go.gov.sg/comparisonof2026and2027preschoolsubsidyratesbysubsidytier.pdf"
         },
         {
           "id": "pre-06", "for": ["parent"],
           "title": "More families get extra subsidies from January 2027",
-          "text": "From 1 January 2027, working families earning up to S$15,000 a month can get extra preschool subsidies. The 2026 limit is S$12,000. If your child already gets a subsidy, you do not need to apply again. Families affected were told by email in November 2026.",
+          "text": "From 1 January 2027, working families earning up to S$15,000 a month can get extra preschool subsidies. The limit before that was S$12,000. If your child already gets a subsidy, you do not need to apply again. Families affected were told by email in November 2026.",
           "source": "ECDA",
           "url": "https://ask.gov.sg/ecda/questions/txcftxss8efcv27k13yf2jml",
           "quote": "Parents and the preschools will be informed via email from 16 November 2026 to 19 November 2026 if they are affected by the revised income tiers.",
@@ -69,11 +69,12 @@
         {
           "id": "pre-07", "for": ["parent"],
           "title": "Help with kindergarten fees",
-          "text": "The Kindergarten Fee Assistance Scheme (KiFAS) helps citizen children in kindergartens run by anchor operators or the Ministry of Education. In 2026 it pays up to S$163 a month, and you pay at least S$1. In January 2027 the income limit rises to S$15,000.",
+          "text": "The Kindergarten Fee Assistance Scheme (KiFAS) helps citizen children in kindergartens run by anchor operators or the Ministry of Education. It pays up to S$163 a month, and you pay at least S$1. From January 2027 it is for households earning up to S$15,000 a month.",
           "source": "ECDA",
           "url": "https://www.ecda.gov.sg/parents/preschool-subsidies/kindergarten-fee-assistance-scheme-(kifas)/overview",
           "quote": "you are eligible for a maximum KiFAS subsidy of $163 with a minimum co-payment of $1",
-          "published": "2026-10-19", "confidence": "high"
+          "published": "2026-10-19", "confidence": "high",
+          "note": "The amounts stay the same in 2027: https://file.go.gov.sg/comparisonof2026and2027preschoolsubsidyratesbysubsidytier.pdf"
         },
         {
           "id": "pre-08", "for": ["parent"],
@@ -116,7 +117,7 @@
         {
           "id": "pre-12", "for": ["parent"],
           "title": "KidSTART: support for lower-income families",
-          "text": "KidSTART helps lower-income families from pregnancy until the child is 6. It includes home visits and advice on health, play and learning. In 2026 you can sign up if your household earns S$2,500 a month or less, or S$650 or less for each person.",
+          "text": "KidSTART helps lower-income families from pregnancy until the child is 6. It includes home visits and advice on health, play and learning. You can sign up if your household earns S$2,500 a month or less, or S$650 or less for each person.",
           "source": "KidSTART Singapore",
           "url": "https://kidstart.sg/be-a-kidstart-family/",
           "quote": "Has a gross monthly household income of $2,500 and below, or per capita income of $650 and below",
@@ -229,10 +230,10 @@
         {
           "id": "pri-07", "for": ["parent"],
           "title": "Care after school",
-          "text": "Every primary school has a student care centre. You can ask how to apply at the school's orientation. From January 2027, working families earning S$6,500 a month or less can get help with the fees. The 2026 limit is S$4,500.",
+          "text": "Every primary school has a student care centre. You can ask how to apply at the school's orientation. From January 2027, working families earning S$6,500 a month or less can get help with the fees.",
           "source": "MSF",
           "url": "https://www.msf.gov.sg/what-we-do/student-care/for-parents",
-          "quote": "From January 2027: SCFA provides fee assistance for children from working families whose GHHI is $6,500 or less for families with 4 or fewer members",
+          "quote": "SCFA provides fee assistance for children from working families whose GHHI is $6,500 or less for families with 4 or fewer members",
           "published": "unknown", "confidence": "high",
           "note": "From January 2027, families with five or more members can use an income of S$1,625 or less for each person. Centres in schools: https://www.moe.gov.sg/primary/p1-registration/student-care-centres"
         },
@@ -249,7 +250,7 @@
         {
           "id": "pri-09", "for": ["parent"],
           "title": "Edusave: yearly money for school activities",
-          "text": "Citizen pupils in government-funded schools have an Edusave account. In 2026 the Government adds S$230 for each primary pupil and S$290 for each secondary student. It pays for approved school fees and activities. Parents cannot add money to it.",
+          "text": "Citizen pupils in government-funded schools have an Edusave account. Each year the Government adds S$230 for each primary pupil and S$290 for each secondary student. It pays for approved school fees and activities. Parents cannot add money to it.",
           "source": "MOE",
           "url": "https://www.moe.gov.sg/financial-matters/edusave-account/overview",
           "quote": "You cannot contribute to your child's Edusave account.",
@@ -571,7 +572,7 @@
         {
           "id": "jc-09", "for": ["parent", "student"],
           "title": "When the 2026 A-Level results come out",
-          "text": "Results of the 2026 A-Level exams are expected between 19 and 23 February 2027. The exact day was not announced as of 27 December 2026. University applications open around the same time, so check each university's closing date early.",
+          "text": "Results of the 2026 A-Level exams are expected between 19 and 23 February 2027. The exact day is not out yet. University applications open around the same time, so check each university's closing date early.",
           "source": "SEAB",
           "url": "https://www.seab.gov.sg/important-dates-for-candidates/",
           "quote": "Fri, 19 February – Tue, 23 February 2027",
@@ -580,7 +581,7 @@
         {
           "id": "jc-10", "for": ["parent"],
           "title": "What junior college costs, and help with it",
-          "text": "In 2026, citizens at a government junior college pay S$6 a month in school fees and up to S$27 a month in other charges. If your household earns S$4,000 a month or less, or S$1,000 a person, these are waived and you get S$1,600 a year.",
+          "text": "Citizens at a government junior college pay S$6 a month in school fees and up to S$27 a month in other charges. If your household earns S$4,000 a month or less, or S$1,000 a person, these are waived and you get S$1,600 a year.",
           "source": "MOE",
           "url": "https://www.moe.gov.sg/media/files/financial-matters/moe-fas.pdf",
           "quote": "$1,600 annual bursary (inclusive of public transport subsidy)",
@@ -694,7 +695,7 @@
         {
           "id": "pol-08", "for": ["parent", "student"],
           "title": "Bursaries for polytechnic students",
-          "text": "In academic year 2026, citizens in a full-time diploma get S$950 to S$3,050 a year if their household earns S$12,000 a month or less, or S$3,000 or less a person. Lower incomes get more. Apply through your polytechnic.",
+          "text": "Citizens in a full-time diploma get S$950 to S$3,050 a year if their household earns S$12,000 a month or less, or S$3,000 or less a person. Lower incomes get more. Apply through your polytechnic.",
           "source": "MOE",
           "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
           "quote": "students must have a monthly gross household income of $12,000 or less, or a monthly per capita income of $3,000 or less to be eligible",
@@ -714,7 +715,7 @@
         {
           "id": "pol-10", "for": ["parent", "student"],
           "title": "Internships are part of the course",
-          "text": "Diploma students spend part of their course working in a company. At Singapore Polytechnic in 2026, this internship lasts 22 to 44 weeks, depending on the diploma.",
+          "text": "Diploma students spend part of their course working in a company. At Singapore Polytechnic this internship lasts 22 to 44 weeks, depending on the diploma.",
           "source": "Singapore Polytechnic",
           "url": "https://www.sp.edu.sg/industry/student-talent/internship/timeline-and-schedule",
           "quote": "Singapore Polytechnic offers internship programmes ranging from 22 to 44 weeks across a wide range of diploma courses.",
@@ -835,7 +836,7 @@
         {
           "id": "ite-07", "for": ["parent", "student"],
           "title": "Bursaries for ITE students",
-          "text": "In academic year 2026, citizens at the Institute of Technical Education (ITE) pay no tuition and get S$1,850 a year if their household earns S$4,000 a month or less. Households earning up to S$12,000 a month get S$490 to S$1,400 a year.",
+          "text": "Citizens at the Institute of Technical Education (ITE) pay no tuition and get S$1,850 a year if their household earns S$4,000 a month or less. Households earning up to S$12,000 a month get S$490 to S$1,400 a year.",
           "source": "MOE",
           "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
           "quote": "you will receive an annual bursary of $1,850 and a full subsidy of tuition fees from Academic Year (AY) 2026",
@@ -854,17 +855,17 @@
         {
           "id": "ite-09", "for": ["parent", "student"],
           "title": "A route to a diploma after Normal (Academic)",
-          "text": "The Direct-Entry-Scheme to Polytechnic Programme (DPP) takes Normal (Academic) students through a two-year Higher Nitec to a diploma. Applications for 2027 closed on 21 December 2026 and results are out on 28 December. It ends for entry from 2028.",
+          "text": "The Direct-Entry-Scheme to Polytechnic Programme (DPP) takes Normal (Academic) students through a two-year Higher Nitec to a diploma. If you got a place for 2027, accept it by 4 January. Appeals close the same day. It ends for entry from 2028.",
           "source": "ITE",
           "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-students-jie-h/",
-          "quote": "Application opens from Thu 17 Dec 2026 (2.30pm) to Mon 21 Dec 2026 (5pm)",
-          "published": "2026-12-24", "confidence": "high",
+          "quote": "Successful applicants are required to login and accept the course offer online between Mon 28 Dec 2026 (9am) and Mon 4 Jan 2027",
+          "published": "2026-12-28", "confidence": "high",
           "note": "If you applied but got no place, you can appeal from 28 December 2026 to 4 January 2027: https://isomer-user-content.by.gov.sg/145/d7a23d42-9346-4be0-a4ca-12510a9e41ac/DPP%202027%20-%20Application%20Schedule.pdf. When the scheme ends: https://www.moe.gov.sg/news/press-releases/20230721-changes-to-admissions-requirements-for-ite-upgraders-applying-to-polytechnics-from-ay2027"
         },
         {
           "id": "ite-10", "for": ["parent", "student", "alumni"],
           "title": "Earn a diploma while you work",
-          "text": "After the Institute of Technical Education (ITE) you can take a Work-Study Diploma. You work full-time for a partner company, earn a salary and pay no course fees. In 2026, citizens who finished within the last three years also get S$5,000 for signing on.",
+          "text": "After the Institute of Technical Education (ITE) you can take a Work-Study Diploma. You work full-time for a partner company, earn a salary and pay no course fees. Citizens who finished within the last three years also get S$5,000 for signing on.",
           "source": "ITE",
           "url": "https://www.ite.edu.sg/current-full-time-students/progression/work-study-diploma/",
           "quote": "As a full-time employee of a WSDip partner company, you can expect a stable income, employee benefits, full course fee sponsorship, and a well-defined career path.",
@@ -873,7 +874,7 @@
         {
           "id": "ite-11", "for": ["parent", "student", "alumni"],
           "title": "ITE Progression Award: up to S$15,000",
-          "text": "Citizens from the Institute of Technical Education (ITE) who start a diploma by age 30 get S$5,000 for study costs. They get S$10,000 in their Central Provident Fund (CPF) savings when they finish it. The money is paid automatically (2026).",
+          "text": "Citizens from the Institute of Technical Education (ITE) who start a diploma by age 30 get S$5,000 for study costs. They get S$10,000 in their Central Provident Fund (CPF) savings when they finish it. The money is paid automatically.",
           "source": "MOE",
           "url": "https://www.moe.gov.sg/financial-matters/awards-scholarships/ite-progression-award-ipa",
           "quote": "The IPA will benefit all Singaporean ITE graduates aged 30 and below who pursue a diploma qualification issued by an MOE-funded institution from 2024",
@@ -987,7 +988,7 @@
         {
           "id": "uni-07", "for": ["parent", "student"],
           "title": "Bursaries for degree students",
-          "text": "In academic year 2026, citizens in a full-time degree get S$1,350 to S$6,300 a year if their household earns S$12,000 a month or less, or S$3,000 or less a person. Lower incomes get more. Apply through your university.",
+          "text": "Citizens in a full-time degree get S$1,350 to S$6,300 a year if their household earns S$12,000 a month or less, or S$3,000 or less a person. Lower incomes get more. Apply through your university.",
           "source": "MOE",
           "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
           "quote": "If you are taking a MOE-subsidised full-time degree, you are eligible for an annual bursary of $6,300 from AY2026.",
@@ -1079,7 +1080,7 @@
         {
           "id": "res-03", "for": ["student"],
           "title": "Research for NUS computing students",
-          "text": "At the National University of Singapore (NUS) School of Computing, the Undergraduate Research Opportunities Programme (UROP) is a year-long project. In 2026 you need at least 60 units done and a grade point average (GPA) of 3.8 or more.",
+          "text": "At the National University of Singapore (NUS) School of Computing, the Undergraduate Research Opportunities Programme (UROP) is a year-long project. You need at least 60 units done and a grade point average (GPA) of 3.8 or more.",
           "source": "NUS School of Computing",
           "url": "https://www.comp.nus.edu.sg/programmes/ug/project/urop/details/",
           "quote": "Students doing UROP will be registered as a year-long course, spread over 2 consecutive semesters.",
@@ -1089,7 +1090,7 @@
         {
           "id": "res-04", "for": ["student"],
           "title": "Paid research internships at A*STAR",
-          "text": "Singaporean undergraduates in Year 2 or above can apply for a research internship at the Agency for Science, Technology and Research (A*STAR). It pays S$1,600 to S$2,000 a month (2026). Applications open in late June and late November.",
+          "text": "Singaporean undergraduates in Year 2 or above can apply for a research internship at the Agency for Science, Technology and Research (A*STAR). It pays S$1,600 to S$2,000 a month. Applications open in late June and late November.",
           "source": "A*STAR",
           "url": "https://www.a-star.edu.sg/scholarships/student-awards/astar-research-internship-award-(aria)",
           "quote": "ARIA applications open in late June and late November.",
@@ -1109,7 +1110,7 @@
         {
           "id": "res-06", "for": ["student", "researcher"],
           "title": "AI Singapore PhD Fellowship",
-          "text": "This supports a Doctor of Philosophy (PhD), the highest degree, in artificial intelligence (AI) at a Singapore university. In 2026 it pays up to S$6,700 a month plus full fees for up to four years. Your university must put your name forward.",
+          "text": "This supports a Doctor of Philosophy (PhD), the highest degree, in artificial intelligence (AI) at a Singapore university. It pays up to S$6,700 a month plus full fees for up to four years. Your university must put your name forward.",
           "source": "AI Singapore",
           "url": "https://aisingapore.org/research/phd-fellowship-programme/",
           "quote": "A competitive stipend of up to S$6,700 monthly, on top of other allowances and full tuition fees",
@@ -1189,7 +1190,7 @@
         {
           "id": "alu-01", "for": ["alumni"],
           "title": "S$1,600 in course credits for NTU graduates",
-          "text": "Every graduate of Nanyang Technological University (NTU) gets S$1,600 in course credits, once. They can pay up to half the fee, before tax, of many of its courses for working adults. You must be paying for yourself. The credits do not expire (2026).",
+          "text": "Every graduate of Nanyang Technological University (NTU) gets S$1,600 in course credits, once. They can pay up to half the fee, before tax, of many of its courses for working adults. You must be paying for yourself. The credits do not expire.",
           "source": "Nanyang Technological University",
           "url": "https://www.ntu.edu.sg/pace/group/alumni",
           "quote": "This one-time S$1,600 course credits given is perpetual.",
@@ -1216,7 +1217,7 @@
         {
           "id": "alu-04", "for": ["alumni"],
           "title": "Low-cost courses for Republic Polytechnic graduates",
-          "text": "In 2026, Republic Polytechnic graduates can take selected artificial intelligence (AI) short courses for S$16.35, or longer ones for S$54.50. You must pay for yourself. You cannot use SkillsFuture Credit for this price.",
+          "text": "Republic Polytechnic graduates can take selected artificial intelligence (AI) short courses for S$16.35, or longer ones for S$54.50. You must pay for yourself. You cannot use SkillsFuture Credit for this price.",
           "source": "Republic Polytechnic",
           "url": "https://www.rp.edu.sg/lifelong-learning/ai-courses-alumni/",
           "quote": "specially priced for Alumni at $16.35 for short courses and $54.50 for SBMCs",
@@ -1281,7 +1282,7 @@
         {
           "id": "alu-11", "for": ["alumni"],
           "title": "Giving back to your school",
-          "text": "Giving money to your old school can lower your income tax. In 2026, gifts to a charity approved as an Institution of a Public Character (IPC) can be deducted at 2.5 times the amount. Check that the fund is approved before you give.",
+          "text": "Giving money to your old school can lower your income tax. Gifts to a charity approved as an Institution of a Public Character (IPC) can be deducted at 2.5 times the amount. Check that the fund is approved before you give.",
           "source": "Inland Revenue Authority of Singapore",
           "url": "https://www.iras.gov.sg/taxes/other-taxes/charities/donations-tax-deductions",
           "quote": "You can get tax deductions of up to 2.5 times the qualifying donation amount when you donate to Charities that are approved Institution of a Public Character (IPC)",
@@ -1343,7 +1344,7 @@
         {
           "id": "adu-04", "for": ["adult"],
           "title": "Most of the course cost paid from age 40",
-          "text": "Citizens aged 40 and above get a larger subsidy, the SkillsFuture Mid-Career Enhanced Subsidy. In 2026 it pays at least 90% of the cost of courses funded by the Ministry of Education, from skills certificates to some postgraduate courses.",
+          "text": "Citizens aged 40 and above get a larger subsidy, the SkillsFuture Mid-Career Enhanced Subsidy. It pays at least 90% of the cost of courses funded by the Ministry of Education, from skills certificates to some postgraduate courses.",
           "source": "MySkillsFuture",
           "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/MCES.html",
           "quote": "at least 90% of programme cost for MOE-subsidised full-time and part-time courses ranging from Nitec to postgraduate",
@@ -1363,7 +1364,7 @@
         {
           "id": "adu-06", "for": ["adult"],
           "title": "A monthly allowance while you study",
-          "text": "Citizens aged 40 and above can apply for the SkillsFuture Mid-Career Training Allowance. In 2026 it pays half your average income for full-time study, from S$300 to S$3,000 a month. For part-time study it is S$300. You can get it for 24 months in all.",
+          "text": "Citizens aged 40 and above can apply for the SkillsFuture Mid-Career Training Allowance. It pays half your average income for full-time study, from S$300 to S$3,000 a month. For part-time study it is S$300. You can get it for 24 months in all.",
           "source": "MySkillsFuture",
           "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture-Mid-Career-Training-Allowance.html",
           "quote": "Eligible individuals can tap on a maximum of 24 months of training allowance over their lifetime.",
@@ -1373,7 +1374,7 @@
         {
           "id": "adu-07", "for": ["adult"],
           "title": "Money support if you lose your job",
-          "text": "In 2026, SkillsFuture Jobseeker Support pays up to S$6,000 over six months if you lose your job through no choice of your own. It is for citizens and permanent residents aged 21 and above who earned S$5,000 a month or less. You must be looking for work.",
+          "text": "SkillsFuture Jobseeker Support pays up to S$6,000 over six months if you lose your job through no choice of your own. It is for citizens and permanent residents aged 21 and above who earned S$5,000 a month or less. You must be looking for work.",
           "source": "Skills and Workforce Development Agency",
           "url": "https://www.swda.gov.sg/home/individuals/funding-training-allowance/jobseeker-support",
           "quote": "temporary financial support of up to S$6,000 over 6 months to involuntarily unemployed individuals",
@@ -1383,7 +1384,7 @@
         {
           "id": "adu-08", "for": ["adult"],
           "title": "Advice on skills and jobs",
-          "text": "Advisers can help you plan a career change, choose a course and get ready for interviews. In 2026 you can book a visit at the Lifelong Learning Institute, 11 Eunos Road 8, or at some ServiceSG centres around the island.",
+          "text": "Advisers can help you plan a career change, choose a course and get ready for interviews. You can book a visit at the Lifelong Learning Institute, 11 Eunos Road 8, or at some ServiceSG centres around the island.",
           "source": "Skills and Workforce Development Agency",
           "url": "https://www.swda.gov.sg/home/individuals/skills-career-planning/career-skills-advisory",
           "quote": "our Careers & Skills advisory team offers personalised advice to help you navigate job search challenges",
@@ -1392,7 +1393,7 @@
         {
           "id": "adu-09", "for": ["adult"],
           "title": "Courses that help you change jobs",
-          "text": "The SkillsFuture Career Transition Programme usually lasts three to 12 months, full-time or part-time, and helps you look for work. It is for citizens and permanent residents aged 21 and above (2026). A job is not promised.",
+          "text": "The SkillsFuture Career Transition Programme usually lasts three to 12 months, full-time or part-time, and helps you look for work. It is for citizens and permanent residents aged 21 and above. A job is not promised.",
           "source": "MySkillsFuture",
           "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/skillsfuture-career-transition-programme.html",
           "quote": "there is no guarantee of a job placement and trainees would need to be open to the job opportunities available",
@@ -1402,7 +1403,7 @@
         {
           "id": "adu-10", "for": ["adult"],
           "title": "Government help with a part-time degree",
-          "text": "In 2026, Nanyang Technological University (NTU) offers subsidised part-time degrees to citizens and permanent residents aged 21 and above who have not had one before. You need two years of full-time work, a full-time job now, or finished National Service.",
+          "text": "In academic year 2026, Nanyang Technological University (NTU) offers subsidised part-time degrees to citizens and permanent residents aged 21 and above who have not had one before. You need two years of full-time work, a full-time job now, or finished National Service.",
           "source": "Nanyang Technological University",
           "url": "https://www.ntu.edu.sg/media/docs/default-source/onestop-at-sac/2026/tuition-fees-pt-ug-ay2026.pdf?sfvrsn=14c54192_3",
           "quote": "Be at least 21 years of age",
@@ -1457,7 +1458,7 @@
       ],
       "changes": [
         "Work is the top reason adults drop out of a course, so plan your week before you sign up.",
-        "If you stop work to study, your income falls. The training allowance replaces about half of it, up to S$3,000 a month in 2026.",
+        "If you stop work to study, your income falls. The training allowance replaces about half of it, up to S$3,000 a month.",
         "You do not have to do it all at once. Some short courses add up to a full qualification."
       ],
       "changesSources": [
