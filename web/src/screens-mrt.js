@@ -8,7 +8,7 @@ import { sound } from './sound.js';
 import * as story from './story.js';
 
 const { min, max, round, hypot } = Math, clamp = (v, lo, hi) => min(hi, max(lo, v));
-const far = (m) => (m > 950 ? `${(m / 1000).toFixed(1)} km` : `${max(10, round(m / 10) * 10)} m`);
+const far = (m) => (m > 950 ? `${(m / 1000).toFixed(1)} km` : `${max(10, round(m / 10) * 10)} m`), railKind = (line) => line.kind.toUpperCase();
 /** A station's code on its line's colour, as on the signs. */
 const code = (text, colour) => h('span.code', { style: { '--c': colour } }, text);
 
@@ -52,7 +52,7 @@ export const railScreens = {
     this.bind(() => round((m.aboard ? clamp(1 - m.left() / t.total, 0, 1) : 0) * 200), (v) => { bar.style.width = `${v / 2}%`; });
     const guest = t.T.guestName;
     return h('div.screen.ride.rail',
-      h('section.card.where.dark', h('p.over', code(t.to.code, t.to.service.line.color), `Stop ${story.stageIndex(s.id) + 1} of ${story.stages.length}`), h('h2', { 'data-say': '' }, s.name), h('p.place', `By MRT to ${to.name}`), h('div.bar', bar),
+      h('section.card.where.dark', h('p.over', code(t.to.code, t.to.service.line.color), `Stop ${story.stageIndex(s.id) + 1} of ${story.stages.length}`), h('h2', { 'data-say': '' }, s.name), h('p.place', `By ${railKind(t.to.service.line)} to ${to.name}`), h('div.bar', bar),
         this.text('p.strong', () => (m.aboard ? (m.stoppedAt === t.to ? "We're here" : `${far(m.left())} to go`) : m.phase === 'boarding' ? 'All aboard' : t.ask ? 'Which platform?' : m.phase === 'here' ? 'Doors open' : 'Your train is coming in'))),
       this.corner(true),
       t.ask && this.question(),
@@ -149,7 +149,7 @@ export const railScreens = {
         m.hands && this.show(this.text('p.ahead', () => `Stop at ${m.stop.station.name}: ${m.target - m.d > 0 ? `${far(m.target - m.d)} ahead` : `${round(m.d - m.target)} m too far. Hold the brake to back up`}`), () => m.phase === 'ride' && m.target - m.d < 420),
         act('Get on', 'train', 'E', () => m.phase === 'here' && m.doors > 0.8, () => m.board()), act('Get off here', 'door', 'E', () => m.phase === 'stop' && m.doors > 0.8 && !m.glide, () => m.getOff())),
       !off && h('p.speedo', this.text('b', () => String(round(Math.abs(m.kmh)))), h('span', 'km/h')),
-      !off && quick, !off && button('Leave the MRT', { icon: 'back', kind: 'glass.leaverail' }, () => g.toMap()),
+      !off && quick, !off && button(`Leave the ${railKind(v.line)}`, { icon: 'back', kind: 'glass.leaverail' }, () => g.toMap()),
       touch && m.hands && !off && this.railPedals());
   },
 

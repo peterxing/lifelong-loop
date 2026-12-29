@@ -172,7 +172,7 @@ const jobs = {
       delete opt.half; await hold(''); await sleep(1800); await snap(`${n}_8_stopped`);
       await tap('get off', /Get off here/, 'KeyE'); await until_('off', () => game.metro.phase === 'off'); await sleep(2500); await snap(`${n}_9_off`);
       await tap('another train', '.exitcard .way:last-child'); await sleep(900); await settle(600); if (await run(() => game.metro.phase) !== 'wait' && await run(() => game.metro.phase) !== 'here') wrong(`${line}: changing trains didn't work`);
-      await tap('leave', /Leave the MRT/); await sleep(900); await settle(900);
+      await tap('leave', /Leave the [ML]RT/); await sleep(900); await settle(900);
       await run(() => game.walkOut(game.metro.station.exits[0] ?? null)); await sleep(900); await settle(900); await snap(`${n}_z_walk`);
     }
   },
