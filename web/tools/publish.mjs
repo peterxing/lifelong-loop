@@ -42,6 +42,10 @@ if (process.argv.includes('--data')) {
 }
 
 for (const f of ['a/map/island.json', 'a/map/rail.json', 'a/map/rail.z', 'a/people/kaki.glb', 'a/people/Riders.glb', 'a/vehicles/LrtCar.glb', 'a/sound/mus_title.webm', 'a/sound/train_doors.webm', 'a/tex/walls.webp', 'a/fonts/icons.woff2', 'card.jpg', 'loading.jpg']) if (!existsSync(join(WEB, 'public', f))) throw new Error(`public/${f} is missing. Make the assets first: see docs/BUILD.md.`);
+// A sound that was made again has to be shrunk again too.
+const wavs = join(WEB, '..', 'Art', 'audio'), age = (f) => (existsSync(f) ? statSync(f).mtimeMs : 0);
+const old = (existsSync(wavs) ? readdirSync(wavs) : []).filter((f) => f.endsWith('.wav')).map((f) => f.slice(0, -4)).filter((n) => ['webm', 'm4a'].some((e) => { const web = age(join(WEB, 'public/a/sound', `${n}.${e}`)); return web && web < age(join(wavs, `${n}.wav`)); }));
+if (old.length) throw new Error(`These sounds are newer than their web copies: ${old.join(', ')}. Run: node tools/sound.mjs`);
 execFileSync(process.execPath, [join(WEB, 'node_modules/vite/bin/vite.js'), 'build'], { cwd: WEB, stdio: 'inherit' });
 
 const files = walk(DIST), total = files.reduce((n, f) => n + statSync(f).size, 0), big = files.filter((f) => statSync(f).size > 45e6);
