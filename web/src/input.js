@@ -2,11 +2,11 @@
 import { sound } from './sound.js';
 
 const { min, max, abs, hypot } = Math, clamp = (v, lo, hi) => min(hi, max(lo, v));
-const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: 'e', KeyQ: 'q', ShiftLeft: 'shift', ShiftRight: 'shift', Space: 'space', Enter: 'enter', NumpadEnter: 'enter', Digit1: '1', Digit2: '2', Digit3: '3', Numpad1: '1', Numpad2: '2', Numpad3: '3', KeyF: 'f', KeyH: 'h', KeyC: 'c', KeyK: 'k', KeyB: 'b', KeyR: 'r', KeyM: 'm', KeyP: 'p', Escape: 'esc' };
+const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: 'e', KeyQ: 'q', ShiftLeft: 'shift', ShiftRight: 'shift', Space: 'space', Enter: 'enter', NumpadEnter: 'enter', Digit1: '1', Digit2: '2', Digit3: '3', Numpad1: '1', Numpad2: '2', Numpad3: '3', Digit4: '4', Numpad4: '4', KeyF: 'f', KeyH: 'h', KeyC: 'c', KeyK: 'k', KeyB: 'b', KeyR: 'r', KeyM: 'm', KeyP: 'p', Escape: 'esc' };
 
 export class Input {
   constructor(canvas) {
-    Object.assign(this, { canvas, down: new Set(), hits: new Set(), move: [0, 0], look: [0, 0], up: 0, zoom: 0, gas: 0, brake: 0, use: false, door: false, horn: false, camera: false, fast: false, touch: matchMedia('(pointer: coarse)').matches, stick: [0, 0], held: { gas: 0, brake: 0, up: 0, down: 0 }, turn: [0, 0], wheel: 0, pads: new Map(), pinch: 0, padWas: {} });
+    Object.assign(this, { canvas, down: new Set(), hits: new Set(), move: [0, 0], look: [0, 0], up: 0, zoom: 0, gas: 0, brake: 0, use: false, door: false, horn: false, camera: false, fast: false, touch: matchMedia('(pointer: coarse)').matches, stick: [0, 0], held: { gas: 0, brake: 0, up: 0, down: 0 }, turn: [0, 0], wheel: 0, pads: new Map(), pinch: 0, padWas: {}, tap: null, press0: null });
     const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range';
     addEventListener('keydown', (e) => {
       sound.wake();
@@ -31,6 +31,7 @@ export class Input {
       document.activeElement?.blur?.();
       canvas.setPointerCapture(e.pointerId);
       this.pads.set(e.pointerId, [e.clientX, e.clientY]);
+      this.press0 = this.pads.size > 1 ? null : [e.clientX, e.clientY];
       this.pinch = 0;
     });
     canvas.addEventListener('pointermove', (e) => {
@@ -48,7 +49,13 @@ export class Input {
       const k = e.pointerType === 'mouse' ? 0.20 : -0.26;
       this.turn[0] += dx * k; this.turn[1] += dy * k;
     });
-    for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, (e) => { this.pads.delete(e.pointerId); this.pinch = 0; });
+    for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, (e) => {
+      this.pads.delete(e.pointerId);
+      this.pinch = 0;
+      const p = this.press0;  // a press that hardly moved is a tap: somewhere on the picture was picked
+      if (n === 'pointerup' && p && hypot(e.clientX - p[0], e.clientY - p[1]) < 7) this.tap = [e.clientX, e.clientY];
+      this.press0 = null;
+    });
     canvas.addEventListener('wheel', (e) => { e.preventDefault(); this.wheel -= Math.sign(e.deltaY); }, { passive: false });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   }
@@ -88,10 +95,13 @@ export class Input {
 
   /** Every choice can be made without a mouse: 1, 2, 3 to pick, Enter to go on. */
   choose(game) {
-    const n = this.hit('1') ? 0 : this.hit('2') ? 1 : this.hit('3') ? 2 : -1, go = this.hit('enter');
+    const n = this.hit('1') ? 0 : this.hit('2') ? 1 : this.hit('3') ? 2 : -1, go = this.hit('enter'), rail = game.railed ? game.metro : null;
     switch (game.mode) {
       case 'title': if (go) game.start(); break;
-      case 'ride': if (this.hit('k')) game.skipRide(); break;
+      case 'ride':
+        if (this.hit('k')) game.skipRide();
+        else if (rail?.tale?.ask) { if (n >= 0) rail.answer(n); else if (go) rail.goOn(); } else if (rail && (go || this.hit('e'))) rail.giveSeat();
+        break;
       case 'talk': case 'finale': if (this.hit('k')) game.skipTalk(); break;
       case 'walk': if (this.hit('b')) game.leaveStage(); break;
       case 'notice': if (n >= 0) game.chooseNotice(n); else if (go) game.afterNotice(); break;
@@ -101,7 +111,10 @@ export class Input {
       case 'result': if (this.hit('r') && game.outcome.stars < 3) game.retryLoop(); else if (go) game.closeLoop(); break;
       case 'recall': if (n >= 0) game.answerRecall(n); else if (go) game.afterRecall(); break;
       case 'stamp': if (go) game.afterStamp(); break;
-      case 'explore': if (n >= 0) game.setTravel(['fly', 'drive', 'walk'][n]); break;
+      case 'explore':
+        if (n >= 0) game.setTravel(['fly', 'drive', 'walk'][n]); else if (this.hit('4')) game.setTravel('mrt');
+        else if (rail) { if (go || this.hit('e')) rail.phase === 'here' ? rail.board() : rail.getOff(); if (this.hit('f')) rail.faster(); if (this.hit('r')) rail.takeControls(); }
+        break;
     }
   }
 }

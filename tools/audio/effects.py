@@ -312,6 +312,51 @@ def train_pass(r):
     return (dull * (1 - k) + y * k) * level
 
 
+def train_doors(r):
+    """Two soft notes, then a pair of doors sliding on electric motors and coming to rest."""
+    def note(m, seconds):
+        n = secs(seconds)
+        return fades(modal(hz(m), [(1, 1, 1.25 * seconds), (2.0, 0.16, 0.6 * seconds), (3.9, 0.05, 0.2 * seconds)], n, 0.008), 0.002, 0.12)
+    n = secs(1.75)
+    t = times(n)
+    lift = glide([(0, 128), (0.22, 214), (1.05, 222), (1.40, 118)], n)
+    motor = sum(a * wave(k * np.cumsum(lift) / SR + r.random()) for k, a in ((1, 1), (2, 0.55), (3, 0.30), (5, 0.12), (7, 0.05))) * (1 + 0.10 * np.sin(TAU * 23 * t))
+    move = glide([(0.02, 0), (0.20, 1), (1.10, 0.85), (1.42, 0)], n)
+    slide = noise(n, curve([(60, -10), (150, 0), (420, -5), (1100, -16), (3500, -30), (9000, -50)]), r) * move
+    air = bands_of_air(n, r, [(2400, 0.7, [(0, 0), (0.02, 0.6), (0.16, 0.12), (1.36, 0.05), (1.42, 0.5), (1.62, 0)])])
+    rest = modal(1, [(86, 1, 0.13), (158, 0.6, 0.09), (312, 0.2, 0.05)], secs(0.3), 0.004) + 0.2 * puff(secs(0.3), 200, 1400, 0.04, r)
+    chime = mix(1.3, (0, note(A5, 0.9), 0.8), (0.17, note(D6, 1.1), 1.0))
+    return room(mix(2.3, (0, chime, 0.40), (0.34, slide, 0.060), (0.34, motor * move, 0.085), (0.34, air, 0.085), (1.74, rest, 0.60), (1.785, rest, 0.30)), -15, 0.5, "platform", extra=0.1)
+
+
+def train_run_loop(r):
+    """Inside a train as it rolls: wheels on rails, the motors under the floor, and now and then a joint.
+
+    Made to be pitched with speed, from 0.55 to 1.3, so the joints come closer together as the train goes faster.
+    """
+    n = 8 * SR
+    roll = noise(n, curve([(35, -12), (70, -2), (130, 0), (300, -5), (700, -13), (1600, -22), (4000, -36), (10000, -58)]), r, loop=True) * (1 + 0.10 * drift(n, 3.0, r, loop=True))
+    hiss = noise(n, curve([(500, -30), (1300, -6), (2400, 0), (4200, -8), (8000, -24), (14000, -44)]), r, loop=True) * (1 + 0.12 * drift(n, 0.8, r, loop=True))
+    whine = np.zeros(n)
+    for f, a in ((236, 1.0), (472, 0.55), (708, 0.30), (944, 0.10), (354, 0.20)):
+        whine += a * np.sin(TAU * (round(f * n / SR) * np.arange(n) / n + r.random()) + 0.25 * drift(n, 1.2, r, loop=True))
+    joints = np.zeros(n)
+    for k in range(3):
+        for axle, g in ((0.0, 1.0), (0.135, 0.8), (0.78, 0.7), (0.915, 0.55)):
+            c = modal(1, [(62, 1, 0.34), (98, 0.8, 0.26), (196, 0.6, 0.17), (430, 0.26, 0.08)], secs(0.42), 0.005) + 0.30 * puff(secs(0.42), 250, 1500, 0.05, r)
+            put(joints, (0.6 + k * 8 / 3 + axle + 0.004 * r.normal()) * SR, c * g, True)
+    return 0.46 * roll + 0.045 * hiss + 0.24 * whine + 1.05 * joints
+
+
+def train_tunnel_loop(r):
+    """What a tunnel adds: the air has nowhere to go, so it roars, close and dark."""
+    n = 9 * SR
+    x = noise(n, curve([(30, -9), (65, -1), (120, 0), (210, -2), (420, -8), (900, -14), (1900, -24), (4500, -42), (10000, -64)]), r, loop=True)
+    rings = noise(n, curve([(160, -20), (330, -3), (520, 0), (800, -6), (1500, -22), (4000, -48)]), r, loop=True)
+    beat = 1 + 0.16 * np.sin(TAU * (round(6.5 * n / SR) * np.arange(n) / n))  # the joints between the rings of the tunnel, going by
+    return (x * (1 + 0.22 * drift(n, 0.7, r, loop=True)) + 0.40 * rings * beat * (1 + 0.25 * drift(n, 1.6, r, loop=True)))
+
+
 def thunder_far(r):
     n = secs(7.0)
     out = np.zeros(n)
@@ -415,7 +460,7 @@ LOUD = {  # loudest 400 ms, LUFS
     "ui_hover": -36, "ui_click": -28, "ui_back": -28, "ui_open": -26, "ui_close": -27, "ui_tab": -30, "ui_type": -36, "ui_error": -26, "ui_toggle": -29,
     "bell_bus": -17, "door": -22, "horn": -20, "engine": -23, "brake_air": -24, "indicator": -32, "tap_card": -25, "step": -31, "whoosh": -26, "notice_ping": -21,
     "card": -28, "loop_tick": -33, "loop_adjust": -26, "star_1": -21, "star_2": -20.5, "star_3": -18.5, "success": -19, "gentle_fail": -21, "page_turn": -28, "camera": -26,
-    "train_pass": -20, "thunder_far": -22, "splash": -25, "cheer_small": -20, "school_bell": -21, "blip": -23}
+    "train_pass": -20, "train_doors": -25, "train_run": -25, "train_tunnel": -25, "thunder_far": -22, "splash": -25, "cheer_small": -20, "school_bell": -21, "blip": -23}
 
 
 def finish(name, x, loop=False):

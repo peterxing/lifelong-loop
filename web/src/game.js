@@ -4,13 +4,16 @@ import * as THREE from 'three';
 import { model, person } from './assets.js';
 import { Bus } from './bus.js';
 import { FAR, NEAR, ORDER, facing } from './city.js';
+import { Metro } from './metro.js';
 import { Person, lean, turnTo } from './people.js';
 import { profile } from './profile.js';
+import { Rail } from './rail.js';
 import { make, U } from './shaders.js';
 import { addEffect, freshDials, noEffect, remedy, seedOf, Sim, WEEKS } from './sim.js';
 import { sound } from './sound.js';
 import * as story from './story.js';
 import { Traffic } from './traffic.js';
+import { Trains } from './trains.js';
 import { left, unit } from './world.js';
 
 const { min, max, abs, sin, cos, atan2, atan, tan, hypot, PI, random, floor } = Math, rad = PI / 180;
@@ -51,6 +54,8 @@ export class Game {
     this.kaki.hide(true);
     // Skin and faces have a material of their own. Have it ready before anyone walks on.
     this.kaki.ready.then(() => engine.renderer.compileAsync(this.kaki.group, engine.camera, engine.scene)).catch(() => {});
+    this.rail = this.trains = this.metro = null;
+    new Rail().load().then((r) => { this.trains = new Trains(this, r); this.metro = new Metro(this, r, this.trains); this.rail = r; }).catch((e) => console.warn('railway', e));
   }
 
   get captain() { return profile.data.captainB ? 'captain_b' : 'captain_a'; }
@@ -91,12 +96,19 @@ export class Game {
     if (!panel) profile.save();
   }
 
+  /** On the railway: on a platform or a train, as opposed to looking at the map of it. */
+  get railed() { return !!this.metro?.on && this.metro.phase !== 'plan'; }
+  /** Looking down on the island and free to move about over it. */
+  get aloft() { return this.mode === 'explore' && (this.travel === 'fly' || (this.travel === 'mrt' && !this.railed)); }
+
   get playerPos() {
+    if (this.railed) return this.metro.aboard ? this.metro.at : [this.metro.station.x, this.metro.station.y];
+    if (this.mode === 'explore' && this.travel === 'mrt' && this.metro.station) return [this.metro.station.x, this.metro.station.y];
     if (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')) return [this.bus.x, this.bus.y];
     if (this.mode === 'explore' && this.travel === 'fly') return this.drone.slice(0, 2);
     return this.mode === 'title' ? this.view.at.slice(0, 2) : [this.you.x, this.you.y];
   }
-  get playerDir() { return this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive') ? this.bus.dir : unit(this.view.look[0], this.view.look[1]); }
+  get playerDir() { return !this.railed && (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')) ? this.bus.dir : unit(this.view.look[0], this.view.look[1]); }
   get altitude() { const [x, y, z] = this.view.at; return z - this.world.ground(x, y); }
 
   /** Something the curtain should wait for. */
@@ -123,6 +135,7 @@ export class Game {
     sound.duck(1, 0.6);
     this.fadeThrough(() => {
       this.clearStage();
+      this.metro?.leave();
       this.stageId = '';
       this.bus.hide(true); this.bus.locked = true;
       this.you.hide(true); this.kaki.hide(true);
@@ -144,14 +157,16 @@ export class Game {
     this.rideTo(next.id);
   }
 
-  rideTo(id) {
+  rideTo(id, by = this.by) {
     const s = story.stage(id), ride = this.world.island.rides[id];
     if (!s || this.middle) return;
     this.panel = '';
     sound.duck(1, 0.6);
+    if (by === 'mrt' && this.rail?.rides[id]) { this.railTo(id, s); return; }
     sound.play('bell_bus');
     this.fadeThrough(() => {
       this.clearStage();
+      this.metro?.leave();
       this.stageId = id;
       const way = ride.way, a = way[0], b = way[min(4, way.length - 1)], stop = { x: ride.x, y: ride.y, dx: ride.dx, dy: ride.dy, half: ride.half };
       this.bus.hide(false);
@@ -178,12 +193,52 @@ export class Game {
     });
   }
 
+  /** How the player likes to travel between stops: by bus, or by MRT. */
+  get by() { return this.rail && profile.data.by === 'mrt' ? 'mrt' : 'bus'; }
+
+  /** The same journey by train: the last stretch of it, from a platform. */
+  railTo(id, s) {
+    sound.play('tap_card');
+    this.fadeThrough(() => {
+      this.clearStage();
+      this.stageId = id;
+      this.bus.hide(true); this.bus.locked = true; this.bus.setRoute([], null);
+      this.you.hide(true); this.kaki.hide(true);
+      this.sky.setHour(max(0, s.hour - 0.4));
+      this.sky.setWeather(s.weather);
+      this.metro.begin(id);
+      this.traffic.focus = this.playerPos;
+      this.traffic.big = null;
+      this.traffic.setCount(0);
+      this.traffic.setCount(this.engine.q.level ? 18 : 8);
+      sound.setMusic('mus_ride');
+      sound.setPlace('amb_station', 2, 0.7);
+      Object.assign(this, { toasts: [], rideLine: '', rideStars: 0, atStop: false, rideDone: false, told: {} });
+      this.go('ride');
+      this.jump = true;
+      this.warm(id);
+    });
+  }
+
+  /** Off the train at the end of the story's ride. */
+  finishRide(stars, say) {
+    const r = profile.stage(this.stageId);
+    this.rideDone = true;
+    this.rideStars = stars;
+    r.ride = max(r.ride, stars);
+    profile.save();
+    sound.play(`star_${stars}`);
+    this.toast(say, 4);
+    this.enterStage(this.stageId);
+  }
+
   skipRide() { if (this.mode === 'ride' && !this.rideDone) { this.rideDone = true; this.enterStage(this.stageId); } }
 
   enterStage(id, quiet = false) {
     const arrive = () => {
       this.stageId = id;
       const s = this.stage;
+      this.metro?.leave();
       this.clearStage();
       this.toasts = this.toasts.filter((t) => t.kaki);  // driving tips are no use here
       this.sky.setHour(s.hour);
@@ -569,7 +624,7 @@ export class Game {
     this.camYaw = yawOf(look);
     this.room = -1;
     this.go('walk');
-    if (this.allDone) this.toast("That's everyone here. The bus is ready when you are.", 6);
+    if (this.allDone) this.toast(`That's everyone here. The ${this.by === 'mrt' ? 'train' : 'bus'} is ready when you are.`, 6);
   }
 
   leaveStage() {
@@ -601,8 +656,9 @@ export class Game {
     this.panel = '';
     sound.duck(1, 0.6);
     this.fadeThrough(() => {
-      const from = to ?? (this.stageId ? this.playerPos : [2350, -9750]);
+      const from = to ?? (this.stageId || this.railed ? this.playerPos : [2350, -9750]);
       this.clearStage();
+      this.metro?.leave();
       this.stageId = '';
       this.drone = [from[0] - (to ? 90 : 0), from[1] - (to ? 170 : 0), this.world.ground(...from) + (to ? 150 : 260)];
       Object.assign(this, { toasts: [], droneYaw: yawOf([0.45, 0.9]), dronePitch: to ? -34 : -20, droneVel: [0, 0, 0], fly: null, travel: 'fly' });
@@ -633,8 +689,10 @@ export class Game {
   }
 
   setTravel(how) {
-    if (this.mode !== 'explore' || how === this.travel) return;
+    if (this.mode !== 'explore' || how === this.travel || (how === 'mrt' && !this.metro)) return;
     const w = this.world, [x, y] = this.playerPos, d = this.playerDir, was = this.travel;
+    if (was === 'mrt') { this.metro.leave(); sound.setPlace('amb_estate_day'); }
+    if (how === 'mrt') { this.overlook(this.metro.rail.nearest(x, y)[0], null, was !== 'fly'); this.bus.locked = true; this.bus.hide(true); this.you.hide(true); this.kaki.hide(true); this.travel = how; return; }
     if (how === 'drive') {
       const h = w.nearestRoad(x, y, 3, 400);
       if (!h) { this.toast("There isn't a road the bus can use near here."); return; }
@@ -677,13 +735,69 @@ export class Game {
     this.jump = true;
   }
 
+  // ---------------------------------------------------------------- exploring by MRT
+  /** Up above a station, looking down on its line. start: the camera was at street level, so begin from there. */
+  overlook(station, line = null, start = false) {
+    const M = this.metro, w = this.world, g = w.ground(station.x, station.y), high = this.tall ? 3400 : 2500, below = this.tall ? high * 0.24 : 0;  // on an upright screen the card covers the top, so the station sits lower
+    line ??= M.line && station.stops.some((q) => q.service.line === M.line) ? M.line : station.stops[0].service.line;
+    if (start) { this.drone = [...this.view.at]; this.drone[2] = max(this.drone[2], g + 60); this.droneYaw = yawOf(this.view.look); this.dronePitch = -10; }
+    if (M.phase !== 'plan') M.plan(line, station); else M.look(line, station);
+    const to = [station.x - high * 0.25, station.y - high * 0.86 + below, g + high], look = norm([high * 0.25, high * 0.86, -high]), yaw = yawOf(look), far = hypot(...sub(to, this.drone));
+    this.fly = { t: 0, from: [...this.drone], to, yaw0: this.droneYaw, yaw1: this.droneYaw + turnTo(this.droneYaw * rad, yaw * rad) / rad, pitch0: this.dronePitch, pitch1: Math.asin(look[2]) / rad, span: clamp(1.4 + far / 5200, 1.4, 4.5), hop: hypot(to[0] - this.drone[0], to[1] - this.drone[1]) * 0.06 };
+  }
+
+  /** Down to a platform, to wait for a train going one way. */
+  toPlatform(stop) {
+    if (this.travel !== 'mrt') return;
+    sound.play('tap_card');
+    this.fadeThrough(() => {
+      this.metro.wait(stop);
+      this.fly = null;
+      this.traffic.focus = this.playerPos;
+      this.sky.setWeather(this.sky.wetGoal ? 'rain' : 'clear');
+      sound.setPlace('amb_station', 1.5, 0.7);
+      this.jump = true;
+    });
+  }
+
+  /** Back up to the map of the lines. */
+  toMap() {
+    const st = this.metro.station;
+    this.fadeThrough(() => {
+      const g = this.world.ground(st.x, st.y);
+      this.metro.leave();
+      this.drone = [st.x - 60, st.y - 210, g + 260]; this.droneYaw = 74; this.dronePitch = -46;
+      this.overlook(st, this.metro.line);
+      sound.setPlace('amb_estate_day');
+      this.jump = true;
+    }, 0.4);
+  }
+
+  /** Out through one of a station's exits, on foot. */
+  walkOut(exit) {
+    const st = this.metro.station, to = exit ?? st.exits[0] ?? st;
+    sound.play('tap_card');
+    this.fadeThrough(() => {
+      let d = unit(to.x - st.x, to.y - st.y);
+      if (!d[0] && !d[1]) d = [0, 1];
+      this.metro.leave();
+      this.travel = 'fly';
+      this.drone = [to.x + d[0] * 4, to.y + d[1] * 4, 0];
+      this.view.look = [...d, 0];
+      this.setTravel('walk');
+      this.landing = true;  // the streets aren't here yet, so there may be a wall in the way
+      sound.setPlace('amb_estate_day');
+    });
+  }
+
   // ---------------------------------------------------------------- every frame
   update(real) {
     const dt = min(real, 0.1), I = this.input;
     if (this.fade !== this.fadeGoal) {
       if (this.waiting && this.fadeGoal < this.fade) {
         this.waiting = !this.placeReady(real);
-        if (!this.waiting && this.mode === 'ride') { const b = this.bus, d = b.dir; this.city.greenAhead(b.x + d[0] * 5.5, b.y + d[1] * 5.5, d[0], d[1]); }
+        if (!this.waiting && this.landing) { this.landing = false; const y = this.you, q = this.world.pushOut(y.x, y.y, 0.6, this.world.ground(y.x, y.y) + 1); y.stand(q[0], q[1], y.dir, this.world.surface(q[0], q[1], y.z) - this.world.ground(q[0], q[1])); this.kakiAt = [q[0], q[1], y.z + 2]; this.jump = true; }
+        if (!this.waiting && this.mode === 'ride' && !this.railed) { const b = this.bus, d = b.dir; this.city.greenAhead(b.x + d[0] * 5.5, b.y + d[1] * 5.5, d[0], d[1]); }
       } else this.fade += clamp(this.fadeGoal - this.fade, -dt * this.fadeSpeed, dt * this.fadeSpeed);
       if (this.fade >= 1 && this.middle && this.middle !== this.busy) {
         const m = this.middle;
@@ -697,7 +811,7 @@ export class Game {
     this.toasts = this.toasts.filter((t) => t.left > 0);
     this.held = !!this.panel;
     const still = (this.waiting && this.frames > 3) || (this.held && this.mode !== 'title');
-    if (still) { this.bus.drive(0, 1, 0); if (this.held) this.bus.idle(0), this.bus.run(0), this.bus.tick(0); } else {
+    if (still) { this.bus.drive(0, 1, 0); if (this.held) this.bus.idle(0), this.bus.run(0), this.bus.tick(0), this.metro?.hush(); } else {
       this.time += dt;
       if (this.mode === 'title') this.updateTitle(dt);
       else if (this.mode === 'ride') this.updateRide(dt, I);
@@ -716,6 +830,8 @@ export class Game {
     this.you.update(dt, eye);
     this.kaki.update(dt, eye);
     this.frame(dt, I);
+    this.trains?.update(this.held ? 0 : dt, this.view.at);
+    if (this.metro) { this.metro.mood(this.waiting ? 1 : dt); this.metro.net.update(this.trains.clock, this.railed ? { v: this.metro.service, d: this.metro.d } : null); }
     this.light();
     sound.update(real);
   }
@@ -724,7 +840,8 @@ export class Game {
   placeReady(dt) {
     this.waitClock += dt;
     if (++this.frames < 3) return false;  // the camera needs a frame or two to get there first
-    const near = this.near(), q = this.engine.q, reach = this.mode === 'title' || (this.mode === 'explore' && this.travel === 'fly') ? q.reach : min(q.reach, 600);
+    if (this.metro?.buried) { this.arriving = this.pending ? 0.6 : 1; return !this.pending || this.waitClock > 20; }  // no streets to wait for down here
+    const near = this.near(), q = this.engine.q, reach = this.mode === 'title' || this.aloft ? q.reach : min(q.reach, 600);
     const streets = this.city.flocks ? this.city.ready(near.x, near.y, reach) : 0, marks = this.city.marksReady(near.x, near.y, reach);
     this.arriving = min(streets, this.pending ? 0.96 : 1);
     if (this.waitClock > 45) { console.warn('gave up waiting', streets, this.pending); return true; }
@@ -740,6 +857,7 @@ export class Game {
   }
 
   updateRide(dt, I) {
+    if (this.railed) { this.metro.update(dt, I); this.traffic.focus = this.playerPos; return; }
     const s = this.stage, b = this.bus;
     b.drive(I.gas, I.brake, I.move[0]);
     if (I.horn) sound.play('horn');
@@ -871,6 +989,7 @@ export class Game {
       return;
     }
     if (this.travel === 'walk') { this.updateWalk(dt, I); this.traffic.focus = this.playerPos; return; }
+    if (this.railed) { this.metro.update(dt, I); this.traffic.focus = this.playerPos; return; }
     const D = this.drone, f = this.fly;
     if (f) {
       f.t = min(1, f.t + dt / f.span);
@@ -948,8 +1067,9 @@ export class Game {
   light() {
     const near = this.near(), list = [], power = 0.11 + 0.89 * this.sky.lamps, night = U.uNight.value;
     for (const [x, y, z, r, c] of this.lamps) list.push([x, y, z, r, c.map((v) => v * power)]);
+    if (this.metro?.on) list.push(...this.metro.lights());
     if (this.mode !== 'title') list.push(...this.bus.lamps());
-    if (night > 0.05 && list.length < 8 && this.mode !== 'title') for (const [, x, y, z] of this.city.lampsNear(near.x, near.y, 8 - list.length)) list.push([x, y, z, 26, [6.2 * night, 4.5 * night, 2.9 * night]]);
+    if (night > 0.05 && list.length < 8 && this.mode !== 'title' && !this.engine.buried) for (const [, x, y, z] of this.city.lampsNear(near.x, near.y, 8 - list.length)) list.push([x, y, z, 26, [6.2 * night, 4.5 * night, 2.9 * night]]);
     const e = this.engine.camera.position, n = min(8, list.length);
     list.sort((a, b) => hypot(a[0] - near.x, a[1] - near.y) - hypot(b[0] - near.x, b[1] - near.y));
     for (let i = 0; i < n; i++) { const [x, y, z, r, c] = list[i]; U.uLampAt.value[i].set(x - e.x, z - e.y, -y - e.z, r); U.uLampCol.value[i].set(...c); }
@@ -960,10 +1080,11 @@ export class Game {
   /** What the nearest streets and sharpest shadows belong to. */
   near() {
     const { at, look } = this.view;
-    if (this.mode === 'title' || (this.mode === 'explore' && this.travel === 'fly')) {
+    if (this.mode === 'title' || this.aloft) {
       const high = max(1, at[2] - this.world.ground(at[0], at[1])), down = max(0.12, -look[2]), d = min(high / down * hypot(look[0], look[1]), this.engine.q.reach * 0.7), u = unit(look[0], look[1]);
       return { x: at[0] + u[0] * d, y: at[1] + u[1] * d };
     }
+    if (this.railed) { const u = unit(look[0], look[1]), k = this.metro.aboard && this.metro.view() < 2 ? 6 : 16; return { x: at[0] + u[0] * k, y: at[1] + u[1] * k, z: at[2] }; }
     if (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')) { const d = this.bus.dir; return { x: this.bus.x + d[0] * 14, y: this.bus.y + d[1] * 14 }; }
     const r = this.rooms[this.room];
     if (r) return { x: r.mid[0] + r.out[0] * 3, y: r.mid[1] + r.out[1] * 3 };
@@ -1013,6 +1134,9 @@ export class Game {
       const [x, y] = tall ? d : spun(d, 9 * rad);
       V = { at, look: tall ? norm([x, y, d[2] + 0.10]) : [x, y, d[2]], fov: this.across(s.fov) };
       ease = 100;
+    } else if (this.railed) {
+      V = this.metro.camera(dt, I);
+      ease = V.ease;
     } else if (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')) {
       if (I.look[0] || I.look[1]) {
         this.camYaw = clamp(this.camYaw - I.look[0], -170, 170);
@@ -1039,7 +1163,7 @@ export class Game {
         V = { at: want, look: norm(sub(to, want)), fov: this.across(62 + clamp(b.kmh / 60, 0, 1) * (calm ? 0 : 7)) };
         ease = 6;
       }
-    } else if (this.mode === 'explore' && this.travel === 'fly') {
+    } else if (this.aloft) {
       V = { at: [...this.drone], look: aim(this.droneYaw, this.dronePitch), fov: this.across(65) };
       ease = 14;
     } else if (this.mode === 'walk' || this.mode === 'explore') {
@@ -1080,14 +1204,14 @@ export class Game {
       }
       ease = 2.4;
     }
-    const O = this.view, aside = this.mode === 'explore' && !tall ? innerWidth * 0.135 : 0;  // the finder covers the left side
+    const O = this.view, aside = this.mode === 'explore' && !tall && !this.railed ? innerWidth * 0.135 : 0;  // the finder covers the left side
     this.engine.shift = this.jump ? aside : lean(this.engine.shift, aside, dt, 4);
     if (this.jump) { this.view = { at: [...V.at], look: [...V.look], fov: V.fov }; this.jump = false; this.cut = true; } else {
       const k = 1 - Math.exp(-ease * dt);
       this.view = { at: mix3(O.at, V.at, k), look: norm(mix3(O.look, V.look, k)), fov: mix(O.fov, V.fov, k) };
     }
     this.engine.see(this.view.at, this.view.look, this.view.fov);
-    const drives = this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive'), strolls = this.mode === 'explore' && this.travel === 'walk', e = this.engine.camera.position, y = this.you;
+    const drives = !this.railed && (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')), strolls = this.mode === 'explore' && this.travel === 'walk', e = this.engine.camera.position, y = this.you;
     if (strolls) U.uWay.value.set(y.x - e.x, y.z + y.tall * 0.8 - e.y, -y.y - e.z, 1.7); else U.uWay.value.set(b.x - e.x, b.z + 2.6 - e.y, -b.y - e.z, 5);
     this.city.clearWay((drives && this.busCam !== 2) || strolls);
   }

@@ -94,8 +94,8 @@ def centres(path, older, addresses, schools, to):
 
 
 def moe_schools(path, w):
-    """Every MOE school, from its directory, placed where the map has a school of that name."""
-    osm = {}
+    """Every MOE school, from its directory, placed where the map has a school of that name, or at its postal code."""
+    osm, post = {}, w["addresses"][0]
     for p in w["places"]:
         if p["kind"] in ("school", "college", "university", "kindergarten"):
             k = key(p["name"])
@@ -104,12 +104,16 @@ def moe_schools(path, w):
     miss, places = [], []
     # The same schools under other spellings on the map, and four found there by postcode.
     spelt = {"bukit panjang govt high": "bukit panjang government high", "chij primary toa payoh": "chij toa payoh primary", "chij secondary toa payoh": "chij toa payoh secondary", "chua chu kang secondary": "chua chu kang secondary main campus", "kuo chuan presbyterian secondary": "kuo chuan presybterian secondary",
-             "lianhua primary": "lian hua primary", "montfort secondary": "monfort secondary", "northoaks primary": "northoarks primary", "park view primary": "parkview primary", "seng kang secondary": "sengkang secondary"}
+             "haig girls": "haig girl s", "lianhua primary": "lian hua primary", "montfort secondary": "monfort secondary", "northoaks primary": "northoarks primary", "park view primary": "parkview primary", "seng kang secondary": "sengkang secondary"}
     by_post = {"canberra primary": (-1975, 9324), "crescent girls": (-1732, -8086), "xinmin primary": (5533, 523), "xinmin secondary": (5516, 650)}
     level = {"PRIMARY": "primary", "SECONDARY": "secondary", "JUNIOR COLLEGE": "jc", "CENTRALISED INSTITUTE": "jc", "MIXED LEVELS": "secondary"}
     for r in csv.DictReader(open(path, encoding="utf8")):
         k = " ".join(key(r["school_name"]).split())
-        p = osm.get(k) or osm.get(spelt.get(k)) or next((v for q, v in osm.items() if len(k) > 6 and (q.startswith(k) or k.startswith(q)) and abs(len(q) - len(k)) < 12), None)
+        p = osm.get(k) or osm.get(spelt.get(k))
+        if p is None and (at := post.get(r["postal_code"].zfill(6))):
+            p = dict(x=at[0], y=at[1])
+        # last, a name that's nearly the same. Not a very short one: a place that's only called "School" is like all of them.
+        p = p or next((v for q, v in osm.items() if min(len(k), len(q)) > 6 and (q.startswith(k) or k.startswith(q)) and abs(len(q) - len(k)) < 12), None)
         at = next((v for q, v in by_post.items() if k.startswith(q)), None)
         if p is None and at:
             p = dict(x=at[0], y=at[1])

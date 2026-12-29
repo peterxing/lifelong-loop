@@ -32,6 +32,18 @@ const ready = (page) => page.waitForFunction(() => window.game && !game.waiting 
   await page.keyboard.down('KeyW'); await page.waitForTimeout(2500);
   v = await loud(2000); check('driving has sound', v > 0.01 && v <= 1.02, `peak ${v}`);
   await page.keyboard.up('KeyW');
+  // On the train: the doors, the wheels and the tunnel, and quiet while a menu is open.
+  await page.waitForFunction(() => game.metro, null, { timeout: 60000 });
+  await page.evaluate(() => { profile.data.music = 0; sound.setMusic(''); game.explore('mrt'); }); await page.waitForTimeout(900); await ready(page);
+  await page.evaluate(() => { const s = game.rail.stations.find((q) => q.name === 'Serangoon'); game.toPlatform(s.stops.find((q) => q.service.line.id === 'NE' && game.rail.after(q)?.station.name === 'Kovan')); });
+  await page.waitForFunction(() => game.metro.phase === 'here' && game.metro.doors > 0.2, null, { timeout: 60000 });
+  v = await loud(1200); check('the train doors have a sound', v > 0.01 && v <= 1, `peak ${v}`);
+  await page.waitForFunction(() => game.metro.doors > 0.9); await page.evaluate(() => game.metro.board());
+  await page.waitForFunction(() => game.metro.phase === 'ride' && game.metro.kmh > 45, null, { timeout: 60000 });
+  v = await loud(1500); check('riding through the tunnel has sound', v > 0.01 && v <= 1, `peak ${v}`);
+  await page.evaluate(() => { sound.setPlace(''); game.open('pause'); }); await page.waitForTimeout(2600);
+  const hush = await loud(1200); check('and the train is quiet while a menu is open', hush < v * 0.15, `peak ${hush}`);
+  await page.evaluate(() => { game.open(''); profile.data.music = 0.6; game.rideTo('preschool'); }); await page.waitForTimeout(900); await ready(page);
   await page.evaluate(() => { profile.data.music = 0; sound.setMusic(''); game.skipRide(); }); await page.waitForTimeout(900); await ready(page);
   v = await loud(1500); check('people talk in little sounds', v > 0.003, `peak ${v}`);
   await page.evaluate(() => { profile.data.effects = 0; }); await page.waitForTimeout(1500);
@@ -92,6 +104,18 @@ const ready = (page) => page.waitForFunction(() => window.game && !game.waiting 
   await page.keyboard.press('Escape'); await page.waitForTimeout(200);
   check('and closes', await page.evaluate(() => !document.querySelector('.sheet')));
   check('without errors', !said.length, said[0]);
+  await c.close();
+}
+
+{ // The railway never arrives: the bus still runs, and nobody is offered a train.
+  const { page, said, c } = await open('?test&nosave&q=0', { before: (p) => p.route(/map\/rail\.(json|z)/, (r) => r.abort('connectionreset')) });
+  await ready(page); await page.waitForTimeout(6000);
+  check('without the railway, the title only offers the bus', await page.evaluate(() => !game.metro && game.by === 'bus' && !/MRT<|Take the MRT/.test(document.querySelector('.menu').innerHTML)));
+  await page.evaluate(() => { profile.data.by = 'mrt'; game.start(); }); await page.waitForTimeout(900); await ready(page);
+  check('and the journey goes by bus', await page.evaluate(() => game.mode === 'ride' && !game.railed && game.bus.remaining > 100));
+  await page.evaluate(() => game.explore()); await page.waitForTimeout(900); await ready(page); await page.keyboard.press('4'); await page.waitForTimeout(800);
+  check('and exploring has no MRT', await page.evaluate(() => game.travel === 'fly' && !/>MRT</.test(document.querySelector('.how').innerHTML)));
+  check('without errors of its own', !said.filter((s) => !/Failed to load|net::/.test(s)).length, said.find((s) => !/Failed to load|net::/.test(s)));
   await c.close();
 }
 

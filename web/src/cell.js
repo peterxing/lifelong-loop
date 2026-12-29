@@ -332,6 +332,156 @@ class City {
     }
   }
 
+  // ---------------------------------------------------------------- the railway: viaducts, rails, piers and the stations in the open
+  /** An outline pulled along a line. at(i, p) is where point p of the outline lies at section i. Going round it the outside is on the left. */
+  pull(s, at, outline, from = 0, to = s.length - 1) {
+    for (let i = from; i < to; i++) {
+      const o = at(i, outline[0]);
+      this.at(o[0], o[1]);
+      for (let k = 0; k + 1 < outline.length; k++) {
+        const [, , , col, light, kind = CONCRETE, soft] = outline[k];
+        if (!col) continue;
+        const a = at(i, outline[k]), b = at(i, outline[k + 1]), c = at(i + 1, outline[k + 1]), d = at(i + 1, outline[k]);
+        const ex = b[0] - a[0], ey = b[1] - a[1], ez = b[2] - a[2], fx = d[0] - a[0], fy = d[1] - a[1], fz = d[2] - a[2];
+        let nx = ey * fz - ez * fy, ny = ez * fx - ex * fz, nz = ex * fy - ey * fx, l = hypot(nx, ny, nz);
+        if (l < 1e-6) continue;
+        if (soft) { nx = fx; ny = fy; nz = 0; l = hypot(fx, fy) || 1; }  // a ceiling, lit by the floor and the lamps under it
+        this.quad(...a, ...b, ...c, ...d, nx / l, ny / l, nz / l, col, light * 255, light * 255, kind, 0, s[i] * 0.25, 0, s[i + 1] * 0.25, hypot(ex, ey, ez) * 0.25);
+      }
+    }
+  }
+
+  /** Points of an outline given as [side, metres in from that side's edge, height]: 1 is the left edge, -1 the right. */
+  edges(L, R, Z) {
+    return (i, p) => {
+      const l = L[i], r = R[i], w = hypot(l[0] - r[0], l[1] - r[1]) || 1, e = p[0] > 0 ? l : r, k = -p[0] * p[1] / w;
+      return [e[0] + (l[0] - r[0]) * k, e[1] + (l[1] - r[1]) * k, p[2] === null ? this.g(e[0], e[1]) - 0.5 : Z[i] + p[2]];
+    };
+  }
+
+  /** A stretch of viaduct: a hollow concrete beam with a low wall each side. Near the ground, a bank between two walls. Z is the top of the rails. */
+  viaduct(lrt, L, R, Z) {
+    [L, R, Z] = rounded(L, R, Z);
+    const s = chain(L), at = this.edges(L, R, Z), wall = lrt ? [205, 201, 191] : [204, 198, 186], floor = [150, 147, 139], under = times(wall, 0.9);
+    const top = lrt ? -0.34 : -0.55, rim = lrt ? 0.3 : 0.62, tip = top - 0.4, deep = lrt ? -1.8 : -2.6;
+    for (let i = 0; i + 1 < s.length; i++) {
+      const w = min(hypot(L[i][0] - R[i][0], L[i][1] - R[i][1]), hypot(L[i + 1][0] - R[i + 1][0], L[i + 1][1] - R[i + 1][1])), a = min(1, w * 0.2), b = min(1.8, w * 0.34);
+      const low = min(Z[i] - this.g(...L[i]), Z[i + 1] - this.g(...L[i + 1])) < (lrt ? 2.9 : 3.8);
+      const mid = [[1, 0.2, rim, wall, 0.8], [1, 0.2, top, floor, 0.85], [-1, 0.2, top, wall, 0.8], [-1, 0.2, rim, wall, 1]];
+      this.pull(s, at, low
+        ? [[1, 0, null, wall, 0.9], [1, 0, rim, wall, 1], ...mid, [-1, 0, rim, wall, 0.9], [-1, 0, null]]
+        : [[1, b, deep, under, 0.55], [1, a, tip - 0.3, under, 0.45], [1, 0, tip, wall, 0.95], [1, 0, rim, wall, 1], ...mid, [-1, 0, rim, wall, 0.95], [-1, 0, tip, under, 0.45], [-1, a, tip - 0.3, under, 0.55], [-1, b, deep, under, 0.42], [1, b, deep]], i, i + 1);
+    }
+  }
+
+  /** One track: two rails on their plinths and the covered power rail; or, for the LRT, two running strips and a guide beam. */
+  rails(lrt, p) {
+    p = rounded(p)[0];
+    const n = p.length, s = chain(p), left = [];
+    for (let i = 0; i < n; i++) {
+      const a = p[max(0, i - 1)], b = p[min(n - 1, i + 1)], l = hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      left.push([-(b[1] - a[1]) / l, (b[0] - a[0]) / l]);
+    }
+    const at = (i, q) => [p[i][0] + left[i][0] * q[1], p[i][1] + left[i][1] * q[1], p[i][2] + q[2]];
+    const bar = (o, half, z0, z1, side, top, kind) => this.pull(s, at, [[0, o + half, z0, side, 0.6, kind], [0, o + half, z1, top, 1, kind], [0, o - half, z1, side, 0.6, kind], [0, o - half, z0]]);
+    if (lrt) {
+      for (const o of [0.95, -0.95]) bar(o, 0.3, -0.34, 0, [150, 146, 136], [168, 164, 154], CONCRETE);
+      bar(0, 0.1, -0.34, 0.14, [120, 118, 114], [186, 184, 178], METAL);
+      return;
+    }
+    for (const o of [0.72, -0.72]) {
+      bar(o, 0.3, -0.55, -0.17, [146, 142, 134], [164, 160, 151], CONCRETE);
+      bar(o, 0.05, -0.17, 0, [112, 92, 78], [206, 204, 200], METAL);
+    }
+    bar(1.5, 0.09, -0.34, 0.1, [196, 184, 150], [214, 204, 172], CONCRETE);
+  }
+
+  /** What holds a viaduct up: an eight-sided column that widens under the beam. */
+  pier(lrt, x, y, z, half, ang) {
+    const g = this.g(x, y), top = z - (lrt ? 1.8 : 2.6), c = cos(ang), s = sin(ang), a = lrt ? 0.5 : 0.8, b = lrt ? 0.6 : 1.05, wide = min(half - (lrt ? 0.6 : 1.5), lrt ? 1.6 : 3.4), tall = top - g > 3.4 && wide > b;
+    this.at(x, y);
+    const ring = (u, v) => { const e = min(u, v) * 0.4; return [[u, e - v], [u, v - e], [u - e, v], [e - u, v], [-u, v - e], [-u, e - v], [e - u, -v], [u - e, -v]].map(([p, q]) => [x + p * c - q * s, y + p * s + q * c]); };
+    const rows = [[g - 1, ring(a, b), 0.62], [tall ? top - (lrt ? 1.1 : 1.7) : top, ring(a, b), 0.8]];
+    if (tall) rows.push([top + 0.05, ring(a, wide), 0.5]);
+    for (let r = 0; r + 1 < rows.length; r++) for (let k = 0; k < 8; k++) {
+      const [z0, p, l0] = rows[r], [z1, q, l1] = rows[r + 1], [ax, ay] = p[k], [bx, by] = p[(k + 1) % 8], l = hypot(bx - ax, by - ay) || 1;
+      this.quad(ax, ay, z0, bx, by, z0, ...q[(k + 1) % 8], z1, ...q[k], z1, (by - ay) / l, (ax - bx) / l, 0, [203, 197, 186], l0 * 255, l1 * 255, CONCRETE, 0, 0, z0 * 0.25, l * 0.25, z1 * 0.25);
+    }
+  }
+
+  /** A station in the open: its platforms, and one long curved roof over them and the tracks. plats: [which edges have gates, left edge, right edge]. */
+  hall(lrt, hue, L, R, Z, plats) {
+    const n = Z.length, s = chain(L), FLOOR = 1.1, lift = FLOOR + (lrt ? 3.3 : 4.5), wide = hypot(L[n >> 1][0] - R[n >> 1][0], L[n >> 1][1] - R[n >> 1][1]), rise = min(2.8, max(0.7, wide * 0.1)), M = 10;
+    const colour = hex(['8FA9A6', 'A9614A', '7F96A8', 'DDD7C8', '7A9684', '9AA3A8'][floor(hue * 5.99)]), white = [238, 235, 226], pale = [214, 210, 200], curve = (t) => lift + rise * (1 - (2 * t - 1) ** 2);
+    const over = (i, p) => [L[i][0] + (R[i][0] - L[i][0]) * p[1], L[i][1] + (R[i][1] - L[i][1]) * p[1], Z[i] + p[2]], steps = Array.from({ length: M + 1 }, (_, k) => k / M);
+    this.pull(s, over, [[0, 0, curve(0), white, 0.95], ...steps.map((t, k) => [0, t, curve(t) + 0.32, k < M ? colour : white, k < M ? 1 : 0.95, k < M ? METAL : CONCRETE]), ...steps.map((_, k) => [0, 1 - k / M, curve(1 - k / M), k < M ? white : null, 1, CONCRETE, true])]);
+    for (const [i, way] of [[0, 1], [n - 1, -1]]) {
+      const f = i ? [L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]] : [L[0][0] - L[1][0], L[0][1] - L[1][1]], l = hypot(...f) || 1;
+      this.at(...L[i]);
+      for (let k = 0; k < M; k++) {
+        const a = over(i, [0, steps[k], curve(steps[k])]), b = over(i, [0, steps[k + 1], curve(steps[k + 1])]), c = [b[0], b[1], b[2] + 0.32], d = [a[0], a[1], a[2] + 0.32];
+        this.quad(...(way > 0 ? [a, b, c, d] : [b, a, d, c]).flat(), f[0] / l, f[1] / l, 0, white, 245, 245, CONCRETE, 0, 0, 0, 1, 0.1);
+      }
+    }
+    const roofAt = (i, x, y) => { const w = hypot(R[i][0] - L[i][0], R[i][1] - L[i][1]) || 1; return Z[i] + curve(min(1, max(0, ((x - L[i][0]) * (R[i][0] - L[i][0]) + (y - L[i][1]) * (R[i][1] - L[i][1])) / w / w))); };
+    const props = [];
+    for (const [gates, a, b] of plats) {
+      const floor = [214, 206, 192], amber = [226, 178, 60], fence = (side) => [[side, 0, FLOOR + 1.25, white, 1], [side, 0.14, FLOOR + 1.25, white, 0.85]], at = this.edges(a, b, Z);
+      const up = gates & 1 ? [[1, 0, FLOOR, white, 0.95], [1, 0.16, FLOOR, floor, 0.95], [1, 0.55, FLOOR, amber, 0.95], [1, 0.86, FLOOR, floor, 0.92]] : [...fence(1), [1, 0.14, FLOOR, floor, 0.92]];
+      const down = gates & 2 ? [[-1, 0.86, FLOOR, amber, 0.95], [-1, 0.55, FLOOR, floor, 0.95], [-1, 0.16, FLOOR, white, 0.95], [-1, 0, FLOOR, white, 0.6]] : [[-1, 0.14, FLOOR, white, 0.85], [-1, 0.14, FLOOR + 1.25, white, 1], [-1, 0, FLOOR + 1.25, white, 0.95]];
+      this.pull(s, at, [[1, 0, -1, white, 0.7], ...up, ...down, [-1, 0, -1, times(pale, 0.9), 0.45], [1, 0, -1]]);
+      for (const [i, way] of [[0, 1], [n - 1, -1]]) {
+        const p = [at(i, [1, 0, -1]), at(i, [-1, 0, -1]), at(i, [-1, 0, FLOOR + 1.2]), at(i, [1, 0, FLOOR + 1.2])], f = i ? [a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1]] : [a[0][0] - a[1][0], a[0][1] - a[1][1]], l = hypot(...f) || 1;
+        this.quad(...(way > 0 ? p : [p[1], p[0], p[3], p[2]]).flat(), f[0] / l, f[1] / l, 0, white, 200, 240, CONCRETE, 0, 0, 0, 2, 0.6);
+        this.quad(...(way > 0 ? [p[1], p[0], p[3], p[2]] : p).flat(), -f[0] / l, -f[1] / l, 0, white, 200, 240, CONCRETE, 0, 0, 0, 2, 0.6);
+      }
+      for (let i = 1; i < n - 1; i += 2) {
+        const w = hypot(a[i][0] - b[i][0], a[i][1] - b[i][1]);
+        for (const p of gates === 3 ? w > 11 ? [[1, w * 0.3, FLOOR], [-1, w * 0.3, FLOOR]] : [[1, w / 2, FLOOR]] : [[gates & 1 ? -1 : 1, 0.5, FLOOR]]) props.push([i, ...at(i, p), lrt ? 0.3 : 0.46]);
+      }
+    }
+    for (let i = 1; i < n - 1; i += 2) {
+      for (const t of [0.02, 0.98]) props.push([i, ...over(i, [0, t, 0]), 0.26]);
+      // a rib under the roof, from side to side
+      const fx = L[i + 1][0] - L[i - 1][0], fy = L[i + 1][1] - L[i - 1][1], l = hypot(fx, fy) || 1, ux = fx / l * 0.13, uy = fy / l * 0.13;
+      this.at(...L[i]);
+      for (let k = 0; k < M; k++) {
+        const a = over(i, [0, steps[k], curve(steps[k])]), b = over(i, [0, steps[k + 1], curve(steps[k + 1])]), low = 0.34, q = (p, e, z) => [p[0] + ux * e, p[1] + uy * e, p[2] - z];
+        this.quad(...q(a, -1, low), ...q(b, -1, low), ...q(b, -1, 0), ...q(a, -1, 0), -fx / l, -fy / l, 0, pale, 190, 190, CONCRETE, 0, 0, 0, 0.5, 0.1);
+        this.quad(...q(b, 1, low), ...q(a, 1, low), ...q(a, 1, 0), ...q(b, 1, 0), fx / l, fy / l, 0, pale, 190, 190, CONCRETE, 0, 0, 0, 0.5, 0.1);
+        this.quad(...q(b, -1, low), ...q(a, -1, low), ...q(a, 1, low), ...q(b, 1, low), fx / l, fy / l, 0, pale, 150, 150, CONCRETE, 0, 0, 0, 0.5, 0.1);
+      }
+    }
+    for (const [i, x, y, z, w] of props) {
+      this.at(x, y);
+      this.post(x, y, z, roofAt(i, x, y), w, w, atan2(L[i + 1][1] - L[i][1], L[i + 1][0] - L[i][0]), white);
+    }
+  }
+
+  /** Where the railway goes underground: a concrete box from the mouth until it's below the grass, dark inside. */
+  mouth(L, R, Z) {
+    const s = chain(L), at = this.edges(L, R, Z), wall = [196, 190, 179], dark = [6, 6, 7], top = 5.5, open = 4.75, side = 0.45, back = 14;
+    this.pull(s, at, [[1, 0, null, wall, 0.85], [1, 0, top, wall, 1], [-1, 0, top, wall, 0.85], [-1, 0, null]]);
+    // the way in: a frame round it, a few metres of dark walls, and then nothing to see
+    const fx = L[1][0] - L[0][0], fy = L[1][1] - L[0][1], l = hypot(fx, fy) || 1, ux = fx / l, uy = fy / l;
+    this.at(...L[0]);
+    const P = (sd, inset, z, deep = 0) => { const p = at(0, [sd, inset, z]); return [p[0] + ux * deep, p[1] + uy * deep, p[2]]; };
+    const face = (a, b, c, d, nx, ny, nz, col, light) => this.quad(...a, ...b, ...c, ...d, nx, ny, nz, col, light, light, CONCRETE, 0, 0, 0, 1, 1);
+    const lx = -uy, ly = ux;
+    face(P(1, -0.5, -1.6), P(1, side, -1.6), P(1, side, top + 0.9), P(1, -0.5, top + 0.9), -ux, -uy, 0, wall, 240);
+    face(P(-1, side, -1.6), P(-1, -0.5, -1.6), P(-1, -0.5, top + 0.9), P(-1, side, top + 0.9), -ux, -uy, 0, wall, 240);
+    face(P(1, side, open), P(-1, side, open), P(-1, side, top + 0.9), P(1, side, top + 0.9), -ux, -uy, 0, wall, 240);
+    face(P(1, -0.5, top + 0.9), P(-1, -0.5, top + 0.9), P(-1, -0.5, top + 0.9, 0.8), P(1, -0.5, top + 0.9, 0.8), 0, 0, 1, wall, 250);
+    face(P(-1, -0.5, -1.6, 0.8), P(1, -0.5, -1.6, 0.8), P(1, -0.5, top + 0.9, 0.8), P(-1, -0.5, top + 0.9, 0.8), ux, uy, 0, wall, 200);
+    face(P(1, -0.5, -1.6, 0.8), P(1, -0.5, -1.6), P(1, -0.5, top + 0.9), P(1, -0.5, top + 0.9, 0.8), lx, ly, 0, wall, 220);
+    face(P(-1, -0.5, -1.6), P(-1, -0.5, -1.6, 0.8), P(-1, -0.5, top + 0.9, 0.8), P(-1, -0.5, top + 0.9), -lx, -ly, 0, wall, 220);
+    face(P(1, side, -0.6), P(1, side, -0.6, back), P(1, side, open, back), P(1, side, open), -lx, -ly, 0, [70, 68, 64], 110);
+    face(P(-1, side, -0.6, back), P(-1, side, -0.6), P(-1, side, open), P(-1, side, open, back), lx, ly, 0, [70, 68, 64], 110);
+    face(P(-1, side, open), P(1, side, open), P(1, side, open, back), P(-1, side, open, back), lx, ly, 0, [52, 50, 47], 80);
+    face(P(1, side, -0.4), P(-1, side, -0.4), P(-1, side, -0.4, back), P(1, side, -0.4, back), 0, 0, 1, [60, 58, 54], 90);
+    face(P(1, side, -0.6, back), P(-1, side, -0.6, back), P(-1, side, open, back), P(1, side, open, back), -ux, -uy, 0, dark, 0);
+  }
+
   pillar(x, y, h, kind, ang, cap) {
     this.at(x, y);
     const g = this.g(x, y), col = kind === 0 ? [204, 199, 186] : hex(kind === 1 ? 'C9C3B6' : kind === 2 ? 'D1CBBF' : 'CDC7BA');
@@ -552,6 +702,28 @@ function along(p, s, d) {
   return [p[k] + (p[k + 3] - p[k]) * t, p[k + 1] + (p[k + 4] - p[k + 1]) * t, p[k + 2] + (p[k + 5] - p[k + 2]) * t];
 }
 
+/** How far along each point of a line is. */
+function chain(p) {
+  const s = [0];
+  for (let i = 1; i < p.length; i++) s.push(s[i - 1] + hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+  return s;
+}
+
+/** Lines that run side by side, with a point added on the curve halfway along each stretch where the first of them bends. */
+function rounded(...lines) {
+  const p = lines[0], n = p.length, out = lines.map((q) => [q[0]]);
+  const turn = (a, b, c) => abs(((atan2(c[1] - b[1], c[0] - b[0]) - atan2(b[1] - a[1], b[0] - a[0])) + 3 * PI) % (2 * PI) - PI);
+  const half = (a, b, c, d) => (b + c) * 0.5625 - (a + d) * 0.0625;
+  for (let i = 0; i + 1 < n; i++) {
+    const a = max(0, i - 1), d = min(n - 1, i + 2), bent = max(i ? turn(p[a], p[i], p[i + 1]) : 0, d > i + 1 ? turn(p[i], p[i + 1], p[d]) : 0) > 0.014 && i && d > i + 1;
+    lines.forEach((q, k) => {
+      if (bent) out[k].push(typeof q[0] === 'number' ? half(q[a], q[i], q[i + 1], q[d]) : q[i].map((_, c) => half(q[a][c], q[i][c], q[i + 1][c], q[d][c])));
+      out[k].push(q[i + 1]);
+    });
+  }
+  return out;
+}
+
 /** Points at most so many metres apart: x, y, z and the way to the left. */
 function resample(p, step) {
   const o = offsets(p), out = [], n = p.length / 3;
@@ -726,6 +898,36 @@ export function build(buffer, ground, x0, y0) {
     trees.set([x, y, g(x, y) - 0.05, b[k1 + i] / 256 * PI * 2, b[k2 + i] / 100], i * 5);
   }
   for (let i = 0; i < 18; i++) kinds[i + 1] += kinds[i];
+
+  // the railway, where it crosses this square in the open
+  at = k4 + nTree * 2;
+  if (at < b.length) {
+    let [nBeam, nTrack, nPier, nHall, nBox] = Array.from({ length: 5 }, u16);
+    const xy = () => [i16() / 20, i16() / 20];
+    for (; nBeam > 0; nBeam--) {
+      const lrt = u8() & 1, n = u8(), L = [], R = [], Z = [];
+      for (let i = 0; i < n; i++) { L.push(xy()); R.push(xy()); Z.push(i16() / 100); }
+      city.viaduct(lrt, L, R, Z);
+      for (let i = 0; i + 1 < n; i++) {
+        const x = (L[i][0] + R[i][0]) / 2, y = (L[i][1] + R[i][1]) / 2, X = (L[i + 1][0] + R[i + 1][0]) / 2, Y = (L[i + 1][1] + R[i + 1][1]) / 2, half = hypot(L[i][0] - R[i][0], L[i][1] - R[i][1]) / 2, under = min(Z[i] - g(x, y), Z[i + 1] - g(X, Y)) - (lrt ? 1.8 : 2.6);
+        if (under < 1.6 || under > 6.8) continue;
+        deckBox.push(boundsOf([x, y, X, Y], 2, half + 6));
+        decks.push(x, y, X, Y, half, under);
+      }
+    }
+    for (; nTrack > 0; nTrack--) { const lrt = u8() & 1, n = u8(); city.rails(lrt, Array.from({ length: n }, () => [...xy(), i16() / 100])); }
+    for (; nPier > 0; nPier--) { const lrt = u8() & 1, half = u8() / 10, ang = turn(), [x, y] = xy(); city.pier(lrt, x, y, i16() / 100, half, ang); }
+    for (; nHall > 0; nHall--) {
+      const lrt = u8() & 1, n = u8(), m = u8(), hue = u8() / 255, plats = Array.from({ length: m }, () => [u8(), [], []]), L = [], R = [], Z = [];
+      for (let i = 0; i < n; i++) { L.push(xy()); R.push(xy()); Z.push(i16() / 100); for (const p of plats) { p[1].push(xy()); p[2].push(xy()); } }
+      city.hall(lrt, hue, L, R, Z, plats);
+    }
+    for (; nBox > 0; nBox--) {
+      const n = (u8(), u8()), L = [], R = [], Z = [];
+      for (let i = 0; i < n; i++) { L.push(xy()); R.push(xy()); Z.push(i16() / 100); }
+      city.mouth(L, R, Z);
+    }
+  }
 
   const pack = (T, a) => { const t = new T(a); moved.push(t.buffer); return t; }, packGrid = (q) => (moved.push(q.count.buffer, q.list.buffer), q);
   moved.push(trees.buffer, kinds.buffer);

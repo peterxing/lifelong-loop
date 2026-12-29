@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 from PIL import Image, ImageDraw
+from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 
@@ -58,7 +59,7 @@ class Cell:
     def __init__(self, x, y):
         self.x, self.y = X0 + x * CELL, Y0 + y * CELL
         self.build, self.roads, self.paths, self.decks, self.posts, self.areas, self.cross, self.stops, self.lights = ([] for _ in range(9))
-        self.names, self.trees = {}, np.zeros((0, 5))
+        self.names, self.trees, self.rail = {}, np.zeros((0, 5)), None
 
     def pts(self, p, z=None):
         q = np.round((np.asarray(p, float)[:, :2] - (self.x, self.y)) * 10)
@@ -78,7 +79,43 @@ class Cell:
             out += rows
         # Trees column by column: they pack much smaller that way.
         out += [t[:, 0].astype("u1").tobytes(), t[:, 1].astype("u1").tobytes(), t[:, 2].astype("u1").tobytes(), t[:, 3].astype("<u2").tobytes(), t[:, 4].astype("<u2").tobytes()]
+        if self.rail:
+            out += [struct.pack("<5H", *map(len, self.rail))] + [r for rows in self.rail for r in rows]
         path.write_bytes(deflate(b"".join(out)))
+
+
+def railway(rail):
+    """The railway that rail.py laid, cut into pieces for the squares they lie in: decks, rails, posts and station halls."""
+    cells = {}
+
+    def put(group, mid, head, *columns):
+        """columns: x and y pairs, or heights. They're stored point by point, in 1/20 m from the square's corner and in cm."""
+        k = (int((mid[0] - X0) // CELL), int((mid[1] - Y0) // CELL))
+        o = (X0 + k[0] * CELL, Y0 + k[1] * CELL)
+        body = np.column_stack([np.round((np.asarray(c) - o) * 20) if np.ndim(c) == 2 else np.round(np.asarray(c) * 100) for c in columns])
+        assert np.abs(body).max() < 32700, "too far from its square"
+        cells.setdefault(k, ([], [], [], [], []))[group].append(head + body.astype("<i2").tobytes())
+
+    def parts(p, most):
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+        n = max(1, round(s[-1] / most), math.ceil(len(p) / 200))
+        cut = np.unique(np.searchsorted(s, np.linspace(0, s[-1], n + 1)).clip(0, len(p) - 1))
+        return [slice(a, b + 1) for a, b in zip(cut[:-1], cut[1:])]
+    for q in rail["decks"]:
+        mid, all_ = (q["l"] + q["r"]) / 2, parts((q["l"] + q["r"]) / 2, 130)
+        for n, w in enumerate(all_):
+            put(0, mid[w].mean(0), bytes([(q["kind"] == "lrt") | (n == 0 and q["start"]) << 1 | (n + 1 == len(all_) and q["end"]) << 2, w.stop - w.start]), q["l"][w], q["r"][w], q["z"][w])
+    for q in rail["tracks"]:
+        for w in parts(q["p"], 130):
+            put(1, q["p"][w].mean(0), bytes([q["kind"] == "lrt", w.stop - w.start]), q["p"][w], q["z"][w])
+    for x, y, ang, z, wide, kind in rail["posts"]:
+        put(2, (x, y), bytes([kind == "lrt", min(255, round(wide * 5))]) + turn(ang), [(x, y)], [z])
+    for h in rail["halls"]:
+        mid, n = ((h["l"] + h["r"]) / 2).mean(0), len(h["z"])
+        put(3, mid, bytes([h["kind"] == "lrt", n, len(h["plats"]), int(seed(h["name"], "roof") * 255)] + [g for g, _, _ in h["plats"]]), h["l"], h["r"], h["z"], *(c for _, a, b in h["plats"] for c in (a, b)))
+    for q in rail["boxes"]:  # these run on from where they start, so they stay in one piece
+        put(4, q["l"][0], bytes([q["kind"] == "lrt", len(q["z"])]), q["l"], q["r"], q["z"])
+    return cells
 
 
 def dress(b, near):
@@ -224,11 +261,13 @@ _g = None
 
 def tile(args):
     global _g
-    path, osm, edges, lights, stops, trees = args
+    path, osm, edges, lights, stops, trees, rail, laid, under = args
     _g = _g or bc.Ground(osm / "terrain.npz")
     t = pickle.load(open(path, "rb"))
     i, j = t["ij"]
     cells = {(x, y): Cell(x, y) for x in (2 * i, 2 * i + 1) for y in (2 * j, 2 * j + 1)}
+    for k, v in rail.items():
+        cells[k].rail = v
     home = lambda x, y: cells.get((int((x - X0) // CELL), int((y - Y0) // CELL)))
 
     # the picture of the ground also says how much sky each spot sees
@@ -248,6 +287,8 @@ def tile(args):
     near = STRtree(big) if big else None
     hit, _, strips, _ = on_roads([b["poly"] for b in all_b], roads, 0.7) if roads and all_b else ({}, None, None, None)
     up_tracks = [(LineString(k["p"]), k) for k in t.get("tracks", []) if len(k["p"]) > 1 and k["z"].max() > 4]
+    slots = [q[:2] for q in under if len(q) == 3]
+    stree, under = STRtree([q for q, _ in slots]) if slots else None, [q for q in under if len(q) == 2]
     for n, b in enumerate(all_b):
         c = home(*b["c"])
         if c is None:
@@ -260,6 +301,12 @@ def tile(args):
         close = near is not None and len(near.query(Point(b["c"]).buffer(40), predicate="intersects")) > 0
         layer, flags, col, roof = dress(b, close)
         gap = shapely.union_all(strips[hit[n]]) if n in hit else None
+        if stree is not None and not (b["cls"] == "station" and b["up"]):  # let the trains through anything that stands in their way
+            cut = [slots[k][0] for k in stree.query(p, predicate="intersects") if b["g"] + b["h"] > slots[k][1] - 2.7 and b["g"] + b["z0"] < slots[k][1] + 4.5]
+            if cut:
+                p = max(bc.polys(p.difference(shapely.union_all(cut))), key=lambda q: q.area, default=None)
+                if p is None or p.area < 12:
+                    continue
         if b["cls"] == "roof":
             top = max(3.0, min(b["h"], 6) - 0.3) if b["z0"] <= 0.5 else b["h"] - 0.35
             building(c, b, p, SLAB, PLAIN, roof, roof, top, top + 0.3)
@@ -270,12 +317,17 @@ def tile(args):
                         if gap is None or not gap.contains(o):
                             c.posts.append(c.pts([(o.x, o.y)]) + struct.pack("<HBbB", round(top * 10), 0, 0, 0))
         elif b["cls"] == "station" and b["up"]:
-            z = max((k["z"][int(np.argmin(np.hypot(*(k["p"] - np.array(b["c"])).T)))] for ln, k in up_tracks if ln.intersects(p)), default=9.5)
-            building(c, b, p, SLAB, PLAIN, col, bc.lin("CFC8BA"), z - 1.3, z - 0.15)
-            building(c, b, p.buffer(1.4, join_style="mitre"), SLAB, PLAIN, bc.lin("F3EFE6"), bc.lin("8FB6AE"), z + 5.4, z + 5.9)
+            rails = [z for q, z in under if q.intersects(p)]
+            if rails:  # one of rail.py's: it has its own platforms and roof, so only the ground floor is left to build
+                z = min(rails) - b["g"] - 2.6
+            else:
+                z = max((k["z"][int(np.argmin(np.hypot(*(k["p"] - np.array(b["c"])).T)))] for ln, k in up_tracks if ln.intersects(p)), default=9.5)
+                building(c, b, p, SLAB, PLAIN, col, bc.lin("CFC8BA"), z - 1.3, z - 0.15)
+                building(c, b, p.buffer(1.4, join_style="mitre"), SLAB, PLAIN, bc.lin("F3EFE6"), bc.lin("8FB6AE"), z + 5.4, z + 5.9)
+                z -= 1.3
             foot = p.buffer(-5)
-            for q in pieces(foot.difference(gap) if gap is not None else foot, 60):
-                building(c, b, q, SOLID, layer, col, col, 0, z - 1.3)
+            for q in pieces(foot.difference(gap) if gap is not None else foot, 60) if z > 2.6 else ():
+                building(c, b, q, SOLID, layer, col, col, 0, z)
         else:
             solid = b["z0"] <= 3 and p.area >= 12 and not b["up"]
             for q in pieces(p.difference(gap), 6) if gap is not None and solid else [p]:
@@ -336,10 +388,21 @@ def tile(args):
                 strip(home, "paths", 1 if w["cls"] == "cycleway" else 0, w["w"], q)
                 if w["covered"] and w["z"].max() < 0.3:
                     strip(home, "decks", CANOPY, w["w"] + 1.1, q, np.full(len(q), 2.65))
+    # depots, the monorail and the rest: whatever rail.py hasn't laid
+    new = cKDTree(laid) if len(laid) else None
     for k in t.get("tracks", []):
         p, z = k["p"], k["z"]
-        for a, e, up in runs(np.maximum(z[:-1], z[1:]) > 0.5):
-            deck(RAIL_DECK if up else RAIL_BED, 4.5 if up else 3.6, p[a:e + 1], np.maximum(z[a:e + 1], 0.25))
+        if new is not None and len(p) > 1:
+            s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+            q = np.unique(np.concatenate([s, np.arange(0, s[-1], 10.0)]))
+            p, z = np.column_stack([np.interp(q, s, p[:, 0]), np.interp(q, s, p[:, 1])]), np.interp(q, s, z)
+            far = new.query(p)[0] > 3.4
+            left = [(a, e) for a, e, on in runs(far) if on and e - a > 4]
+        else:
+            left = [(0, len(p))]
+        for u, w in left:
+            for a, e, up in runs(np.maximum(z[u:w - 1], z[u + 1:w]) > 0.5):
+                deck(RAIL_DECK if up else RAIL_BED, 4.5 if up else 3.6, p[u + a:u + e + 1], np.maximum(z[u + a:u + e + 1], 0.25))
 
     # squares and courts, cut along the folds of the ground so they lie flat on it
     for p, tt in t.get("areas", []):
@@ -425,7 +488,7 @@ def tile(args):
     for (cx, cy), c in cells.items():
         x, y = (cx - 2 * i) * 512, (1 - (cy - 2 * j)) * 512
         piece = full.crop((x, y, x + 512, y + 512))
-        if np.asarray(piece)[..., 3].max() < 128 and not c.decks and not c.roads:
+        if np.asarray(piece)[..., 3].max() < 128 and not c.decks and not c.roads and not c.rail:
             continue  # nothing but sea
         piece.save(OUT / "g" / f"{cx}_{cy}.webp", quality=74, method=5, exact=True)
         c.save(OUT / "c" / f"{cx}_{cy}.z")
@@ -448,6 +511,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--osm", type=Path, default=ROOT.parent / "_ll-cache" / "osm")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--rail", action="store_true", help="only the squares the railway crosses, when only the railway has changed")
     ap.add_argument("--workers", type=int, default=5)
     a = ap.parse_args()
     for d in ("c", "g"):
@@ -484,10 +548,33 @@ def main():
     trees = {(i, j): body[f:f + n] for i, j, f, n in (struct.unpack_from("<iiii", raw, 12 + q * 16) for q in range(nt))}
 
     files = sorted((a.osm / "tiles").glob("t_*.pkl"), key=lambda f: -f.stat().st_size)
+    ij = lambda f: tuple(int(v) for v in f.stem[2:].split("_"))
+
+    # the railway: what rail.py laid, and where the old one has to make way for it
+    rail = pickle.load(open(a.osm / "rail.pkl", "rb"))
+    by_rail, laid = railway(rail), []
+    for q in rail["tracks"]:
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q["p"], axis=0).T))])
+        w = np.arange(0, s[-1], 4.0)
+        laid.append(np.column_stack([np.interp(w, s, q["p"][:, 0]), np.interp(w, s, q["p"][:, 1])]))
+    laid = np.vstack(laid)
+    under = [(Polygon(np.vstack([h["l"], h["r"][::-1]])).buffer(2), float(h["z"].min())) for h in rail["halls"]]
+    for h in rail["halls"]:  # platforms too: some stations stand inside a mall
+        under.append((Polygon(np.vstack([h["l"], h["r"][::-1]])).buffer(0.4), float(h["z"].min()), True))
+    for q in rail["decks"] + rail["boxes"]:  # and the space the trains themselves need
+        for w in range(0, len(q["z"]) - 1, 6):
+            p = Polygon(np.vstack([q["l"][w:w + 7], q["r"][w:w + 7][::-1]])).buffer(0)
+            under.append((p, float(q["z"][w:w + 7].min()), True))
+
+    def near(i, j, d=300):
+        x, y = X0 + i * 2000, Y0 + j * 2000
+        m = (laid[:, 0] > x - d) & (laid[:, 0] < x + 2000 + d) & (laid[:, 1] > y - d) & (laid[:, 1] < y + 2000 + d)
+        return ({k: v for k, v in by_rail.items() if k[0] // 2 == i and k[1] // 2 == j}, laid[m], [q for q in under if q[0].intersects(box(x - d, y - d, x + 2000 + d, y + 2000 + d))])
+    if a.rail:
+        files = [f for f in files if near(*ij(f), 0)[0] or len(near(*ij(f), 0)[1])]
     if a.only:
         files = [f for f in files if f.stem[2:] in a.only]
-    ij = lambda f: tuple(int(v) for v in f.stem[2:].split("_"))
-    jobs = [(f, a.osm, by_tile.get(ij(f), []), by_light.get(ij(f), []), by_stop.get(ij(f), []), trees.get(ij(f), body[:0])) for f in files]
+    jobs = [(f, a.osm, by_tile.get(ij(f), []), by_light.get(ij(f), []), by_stop.get(ij(f), []), trees.get(ij(f), body[:0]), *near(*ij(f))) for f in files]
     far = np.zeros((NY // 2 * 128, NX // 2 * 128, 4), np.uint8)
     far[..., :3] = (52, 96, 92)
     cells, boxes = {}, []
@@ -500,8 +587,8 @@ def main():
             if n % 40 == 0:
                 print(f"{n + 1}/{len(jobs)} tiles, {len(cells)} squares", flush=True)
     size = lambda g: sum(f.stat().st_size for f in OUT.glob(g)) / 1e6
-    if a.only:
-        return print("partial run:", cells, {k: (OUT / "c" / f"{k}.z").stat().st_size for k in cells}, {k: (OUT / "g" / f"{k}.webp").stat().st_size for k in cells})
+    if a.only or a.rail:
+        return print("partial run:", len(cells), "squares", {k: (OUT / "c" / f"{k}.z").stat().st_size for k in list(cells)[:12]})
     im = Image.fromarray(far, "RGBA")
     im.save(OUT / "far.webp", quality=76, method=6, exact=True)
     im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(OUT / "far-small.webp", quality=74, method=6, exact=True)

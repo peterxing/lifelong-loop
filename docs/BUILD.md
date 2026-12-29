@@ -103,7 +103,9 @@ cd web
 npm install
 
 # Shrink what the steps above made. The results go in web\public\a, which isn't in the repository.
-npm run assets                      # models (from Art) and sound (from Art\audio, after render.py)
+npm run assets                      # models and passengers (from Art) and sound (from Art\audio, after render.py)
+py ..\tools\osm\fetch_rail.py       # today's MRT and LRT lines, stations and exits, into ..\_ll-cache\osm
+py tools\rail.py                    # lays the railway: heights, tunnels, platforms and timetables
 py tools\map.py                     # the island as 951 squares, 1 km each (from ..\_ll-cache\osm and Content\World)
 py tools\pictures.py                # textures, fonts and icons
 
@@ -116,6 +118,8 @@ node tools\publish.mjs              # build it and put it on GitHub Pages
 
 Just want to change the code or the words? The finished `a` folder is on the `gh-pages` branch. Copy it to `web\public\a` and skip the shrinking.
 
+When a new station or line opens, run `fetch_rail.py` and `rail.py` again, then `py tools\map.py --rail`, which only redraws the squares the railway crosses. `py tools\rail.py --plot <folder>` draws the height of every line. The ten story rides are at the end of `rail.py`, and what people say on them is in `web\src\mrt.json`.
+
 A robot tests this version too. It needs Microsoft Edge, and the dev server running:
 
 ```powershell
@@ -123,6 +127,7 @@ node tools\robot.mjs shots tour                          # a picture of every sc
 node tools\robot.mjs shots stops                         # every stop, room and the ending
 node tools\robot.mjs shots play                          # the whole journey with the keyboard
 node tools\robot.mjs shots touch --size=390x844 --dpr=2  # the first stop with fingers
+node tools\robot.mjs shots mrt                           # all ten rides by train, and two free ones
 node tools\robot.mjs shots speed --smooth                # how long frames take
 node tools\robust.mjs                                    # sound, saving, dropped connections, no 3D (needs the preview server)
 node tools\slow.mjs                                      # how long a first visit takes on slow connections (the same)
@@ -144,7 +149,7 @@ py tools\fresh.py ship                  # sends only those files to the site, ch
 
 A fact counts as checked when its page still has the exact sentence we rest on, and every figure in our words. The facts are in `docs\research\pathways.json`. `docs\research\dates.json` says when each one runs out, or is due for another look. Once a fact is past its last day, the game says so by itself. A fact marked `"new": "2026-12-28"` gets a tag for two weeks. If the live game isn't right with the new files, `ship` puts the old ones back.
 
-`places` needs `world.pkl` and `preschools.geojson` from the map steps, and `ship` needs GitHub's command line tool, `gh`. Streets, buildings and the Windows version only change when you make them again.
+`places` needs `world.pkl` and `preschools.geojson` from the map steps, and `ship` needs GitHub's command line tool, `gh`. The check also says when the Land Transport Authority lists a station the game's MRT doesn't have. Streets, buildings, railways and the Windows version only change when you make them again.
 
 ## Make the promo video again
 

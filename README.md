@@ -1,10 +1,10 @@
 # Lifelong Loop
 
-**Drive Singapore's learning bus from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.**
+**Cross Singapore by bus or MRT, from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.**
 
 ![Marina Bay in the late afternoon, from the title screen](docs/images/title.jpg)
 
-Lifelong Loop is a game for parents, students and teachers, on a digital twin of Singapore made from OpenStreetMap. You are the captain of a green and cream double-decker. Four friends get on at age five. You drive them, stop by stop, through preschool, primary, secondary, junior college, polytechnic, ITE, university, research, alumni life and night classes at 42, and the loop closes back where it began.
+Lifelong Loop is a game for parents, students and teachers, on a digital twin of Singapore made from OpenStreetMap. You are the captain of a green and cream double-decker. Four friends get on at age five. You take them, stop by stop, through preschool, primary, secondary, junior college, polytechnic, ITE, university, research, alumni life and night classes at 42, and the loop closes back where it began.
 
 **[Play in your browser](https://peterxing.github.io/lifelong-loop/)** · [Download the more detailed version for Windows](https://github.com/peterxing/lifelong-loop/releases/latest) · [How the simulation works](docs/SIMULATION.md) · [Credits and licences](docs/CREDITS.md)
 
@@ -12,7 +12,7 @@ Lifelong Loop is a game for parents, students and teachers, on a digital twin of
 
 ## What you do
 
-1. **Drive.** Real roads, real bus stops, traffic lights and traffic. Stop in the yellow box, open the doors, and listen to who's talking upstairs.
+1. **Drive.** Real roads, real bus stops, traffic lights and traffic. Stop in the yellow box, open the doors, and listen to who's talking upstairs. In the browser version you can **take the MRT** instead: read the signs, find the right platform, and give up your seat when someone needs it more.
 2. **Notice.** At each stop, three or four rooms show a moment where teaching, learning or wellbeing could go better. Work out what's really going on.
 3. **Design.** Give an AI agent three things: what it may look at, what it does, and who decides. Then set how hard the practice is, how often old ideas come back, and how many chats a person has time for.
 4. **Run the loop.** Watch the group for ten weeks, beside the same people without your agent. Sense, understand, act, check, adjust. Half-way, you find out whether the dashboard was telling the truth.
@@ -25,11 +25,22 @@ There are 33 of these moments. None has a trick answer: the tempting choices are
 | ![A preschool room on the plaza](docs/images/room.jpg) | ![Designing the agent](docs/images/design.jpg) |
 | ![The loop running](docs/images/loop.jpg) | ![On the road](docs/images/ride.jpg) |
 
+## The MRT
+
+![The map of the lines, choosing a platform at Bishan, friends on the Punggol LRT, and a train leaving Clementi](docs/images/mrt.jpg)
+
+Every MRT and LRT line that was open on 28 December 2026 runs in the browser version: 9 lines, 187 stations and 608 exits. Pick **MRT** in Explore, or **Take the MRT** on the title screen.
+
+- **Ride any line, both ways.** Look out from your seat, from the front, from outside or from above. Go faster if you like, or take the controls and try to stop on the mark.
+- **Get off anywhere.** Change to another line, or walk out of any exit into the streets around it.
+- **What's real:** the tracks, which parts are raised or underground, where the platforms are, station names in English, Chinese and Tamil, codes and exits.
+- **What's our own estimate:** how high the viaducts are, how deep the tunnels go, how fast the trains run and when they come. The stations and trains are drawn in the game's own style, not copied from the real ones.
+
 ## For parents and students
 
 The **onboarding guide** is always one click away. It covers all ten stages, from registering for preschool to using SkillsFuture Credit, with about 125 facts, a checklist you can tick off, and phone numbers for when someone needs help. In the browser version, every fact is checked against its official page once a day, and the guide shows the date of the last check. Dates and fees change, so follow the link before you decide.
 
-**Explore the island** lets you fly, drive or walk anywhere, and find any of 1,700 or so preschools, 337 MOE schools, the polytechnics, ITE colleges, universities and libraries on the map.
+**Explore the island** lets you fly, drive, walk or ride the MRT anywhere, and find any of 1,700 or so preschools, 337 MOE schools, the polytechnics, ITE colleges, universities and libraries on the map.
 
 ## Kaki learns about you too
 
@@ -41,6 +52,7 @@ Kaki, the small robot otter beside you, runs the same loop on you. It keeps a gu
 |---|---|
 | Buildings | 128,000, with real footprints. HDB blocks use official heights, ages and block numbers |
 | Roads | 130,000 pieces, 8,400 traffic lights, 5,294 bus stops |
+| Railway, in the browser version | 9 MRT and LRT lines, 187 stations, 608 exits |
 | Trees and shrubs | 1.15 million |
 | Landmarks modelled by hand-written scripts | 24, from the Supertrees to The Hive |
 | Land | 764 km², with real hills |
@@ -51,7 +63,7 @@ The sun is where it really is over Singapore, and every window has a room behind
 
 ## Two versions
 
-Both have the same map, people, story, choices, simulation and family guide.
+Both have the same map, people, story, choices, simulation and family guide. Only the browser version has the MRT.
 
 | | In your browser | For Windows |
 |---|---|---|
@@ -60,6 +72,7 @@ Both have the same map, people, story, choices, simulation and family guide.
 | Runs on | Computers, tablets and phones | Windows 10 or 11 with DirectX 12 |
 | Size | About 6 MB to start, about 35 MB for the whole journey | 4 GB of disk |
 | Picture | Simpler light and shadows, plainer trees far away | Bounced light, soft shadows, more detail |
+| MRT | Ride every line | Not yet |
 | Facts and schools | Checked every day | As they were on 27 December 2026 |
 
 ### In your browser
@@ -76,13 +89,13 @@ You need a graphics card that supports DirectX 12 (Shader Model 6.6), about 4 GB
 
 ### Controls
 
-| | Driving | Walking | Flying |
-|---|---|---|---|
-| Move | W, S, A, D | W, A, S, D | W, A, S, D, E, Q |
-| Faster | | Shift | Shift |
-| Other | F doors, C view, H horn | E to listen | Hold the mouse to look round |
+| | Driving | Walking | Flying | On the MRT |
+|---|---|---|---|---|
+| Move | W, S, A, D | W, A, S, D | W, A, S, D, E, Q | E to get on and off. At the controls, W and S |
+| Faster | | Shift | Shift | F |
+| Other | F doors, C view, H horn | E to listen | Hold the mouse to look round | C view, R take the controls |
 
-`1` `2` `3` choose an answer and `Enter` goes on. `K` skips a drive or a chat, `B` goes back to the bus, `M` opens the map and `Esc` the menu. On a touch screen there are pedals and a thumb stick, and you drag to look round. A gamepad should work too, but nobody has tried one yet.
+In Explore, `1` `2` `3` `4` switch between flying, driving, walking and the MRT. In the story they choose an answer, and `Enter` goes on. `K` skips a ride or a chat, `B` goes back to the bus, `M` opens the map and `Esc` the menu. On a touch screen there are pedals and a thumb stick, and you drag to look round. A gamepad should work too, but nobody has tried one yet.
 
 ## Build it yourself
 

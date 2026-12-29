@@ -1,7 +1,7 @@
 // Plays the browser game by itself and takes pictures:
-//   node tools/robot.mjs <out folder> tour|stops|panels|play|touch|speed [name ...] [--q=1] [--size=1280x720] [--url=http://localhost:5731/] [--browser=firefox|webkit]
+//   node tools/robot.mjs <out folder> tour|stops|panels|play|touch|mrt|speed [name ...] [--q=1] [--size=1280x720] [--url=http://localhost:5731/] [--browser=firefox|webkit]
 // tour: one picture of every screen. stops: every stop and room. panels: everything that opens over the game.
-// play: the whole journey with the keyboard, start to finish. touch: the first stop with fingers. speed: how long frames take.
+// play: the whole journey with the keyboard, start to finish. touch: the first stop with fingers. mrt: every ride by train, and two free ones. speed: how long frames take.
 // Needs the dev server (npm run dev) and Microsoft Edge. Exits with 1 if anything went wrong.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -36,7 +36,7 @@ const snap = async (name) => {
   await page.screenshot({ path: join(out, `${name}.jpg`), type: 'jpeg', quality: 86 });
   // Nothing should poke out of the window, and no two things that can be pressed should sit on top of each other.
   const bad = await run(() => {
-    const W = innerWidth, H = innerHeight, found = [], shown = [...document.querySelectorAll('#ui button, #ui a, #ui input, #ui h1, #ui h2, #ui p')].filter((e) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && !e.closest('.unseen, .curtain, .scroll, .route, .mark, .title') && !e.closest('[inert]')), say = (e) => `${e.tagName.toLowerCase()}.${e.className} "${(e.textContent || e.title || '').slice(0, 30)}"`, boxes = shown.map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height);
+    const W = innerWidth, H = innerHeight, found = [], shown = [...document.querySelectorAll('#ui button, #ui a, #ui input, #ui h1, #ui h2, #ui p')].filter((e) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && !e.closest('.unseen, .curtain, .scroll, .route, .mark, .title, .tags') && !e.closest('[inert]')), say = (e) => `${e.tagName.toLowerCase()}.${e.className} "${(e.textContent || e.title || '').slice(0, 30)}"`, boxes = shown.map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.height);
     for (const [e, r] of boxes) if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) found.push(`off the screen: ${say(e)} ${[r.left, r.top, r.right, r.bottom].map(Math.round)}`);
     const keys = boxes.filter(([e]) => /^(BUTTON|INPUT)$/.test(e.tagName));
     for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const [a, p] = keys[i], [b, q] = keys[j]; if (!a.contains(b) && !b.contains(a) && Math.min(p.right, q.right) - Math.max(p.left, q.left) > 3 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 3) found.push(`overlap: ${say(a)} and ${say(b)}`); }
@@ -47,6 +47,8 @@ const snap = async (name) => {
   count++;
 };
 const finish = async (mode, ms = 0) => { await page.waitForFunction((m) => game.mode === m, mode, { timeout: 60000 }).catch(async () => wrong(`never reached ${mode}, still in ${await run(() => game.mode)}`)); if (ms) await sleep(ms); };
+/** Waits for something to be true in the game. */
+const until = async (what, f, ms = 240000) => { for (const end = Date.now() + ms; !(await run(f)); await sleep(60)) if (Date.now() > end) { wrong(`never happened: ${what}`); return; } };
 
 await page.goto(`${opt.url ?? 'http://localhost:5731/'}?test&nosave&q=${opt.q ?? 1}${opt.hash ? '#' + opt.hash : ''}`);
 await settle(1500);
@@ -110,6 +112,69 @@ const jobs = {
     await run(() => game.explore()); await sleep(900); await settle(1500); say('flying still', await time());
     await run(() => game.flyTo(2360, -8700, 160)); await sleep(1500); say('flying fast', await time(6000)); await sleep(4000); say('the Bay', await time());
     await run(() => { game.sky.setHour(20); game.sky.setWeather('rain', 0.1); }); await sleep(2000); say('rain at night', await time());
+    await run(() => { game.sky.setHour(16.5); game.sky.setWeather('clear', 0.1); game.explore('mrt'); }); await sleep(900); await settle(4500); say('map of lines', await time());
+    for (const [line, station, what] of [['EW', 'Clementi', 'viaduct'], ['NE', 'Serangoon', 'tunnel'], ['PG', 'Cove', 'LRT']]) {
+      await run(([l, n]) => { const s = game.rail.stations.find((x) => x.name === n); game.overlook(s, game.rail.lines[l]); game.toPlatform(s.stops.find((q) => q.service.line.id === l && game.rail.after(q))); }, [line, station]);
+      await sleep(900); await settle(600); say(`${what}: waiting`, await time());
+      await until('the doors open', () => game.metro.phase === 'here' && game.metro.doors > 0.9); await run(() => game.metro.board());
+      await until('under way', () => game.metro.phase === 'ride' && game.metro.kmh > 30); say(`${what}: seat`, await time(4000));
+      for (const [i, name] of [[1, 'front'], [2, 'outside'], [3, 'above']]) { await run((i) => game.metro.setView(i), i); await sleep(900); say(`${what}: ${name}`, await time()); }
+      await run(() => game.toMap()); await sleep(900); await settle(900);
+    }
+  },
+
+  /** The MRT: every ride of the story, answered well, and then two free rides: on, faster, at the controls, off and out. */
+  async mrt() {
+    const key = (k) => page.keyboard.press(k), tap = async (what, name, by) => {
+      if (by && !phone) return key(by);
+      const b = (typeof name === 'string' ? page.locator(name) : page.getByRole('button', { name })).locator('visible=true').first();
+      await (phone ? b.tap({ timeout: 9000 }) : b.click({ timeout: 9000 })).catch((e) => wrong(`${what}: ${String(e).slice(0, 260)}`));
+    };
+    await until('the railway', () => !!game.metro);
+    if (want('choose')) { await tap('take the MRT', /Take the MRT/); await sleep(300); await snap('m_title'); if (await run(() => game.by) !== 'mrt') wrong('the title did not switch to the MRT'); }
+    for (const id of await run(() => Object.keys(game.rail.rides))) {
+      if (!want(id)) continue;
+      const t0 = Date.now();
+      await run((id) => { profile.data.by = 'mrt'; game.rideTo(id); }, id); await sleep(700); await settle(700); await snap(`m_${id}_1_ask`);
+      const i = await run(() => game.metro.tale.options.findIndex((o) => o.good));
+      await tap('answer', `.choices .choice:nth-child(${i + 1})`, `Digit${i + 1}`); await sleep(500); await snap(`m_${id}_2_right`);
+      await tap('wait for the train', '.forward', 'Enter');
+      await until(`${id}: somebody who needs the seat`, () => game.metro.tale?.seat === 'asked'); await sleep(1000); await snap(`m_${id}_3_seat`);
+      await tap('give up the seat', /Have my seat/, 'KeyE'); await sleep(300);
+      if (await run(() => game.metro.tale.seat) !== 'given') wrong(`${id}: the seat wasn't given`);
+      await until(`${id}: talk on the way`, () => game.metro.phase === 'ride' && game.metro.tale.said && game.metro.left() / game.metro.tale.total < 0.55); await sleep(900); await snap(`m_${id}_4_talk`);
+      await run(() => { window.hurry = 6; }); await finish('talk'); await run(() => { window.hurry = 1; });
+      const stars = await run(() => game.rideStars);
+      if (stars !== 3) wrong(`${id}: a good ride only got ${stars} stars`);
+      console.log(`  ${id}: ${stars} stars (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+      await settle(300);
+    }
+    if (want('free')) for (const [line, station] of [['NS', 'Bishan'], ['PG', 'Oasis']]) {
+      const n = `n_${line}`, until_ = (p, f) => until(`${line}: ${p}`, f);
+      await run(() => game.explore('mrt')); await sleep(900); await settle(1500);
+      await run(([l, s]) => game.overlook(game.rail.stations.find((x) => x.name === s), game.rail.lines[l]), [line, station]); await sleep(5000); await snap(`${n}_1_map`);
+      if (phone) { await tap('the list', '.finds'); await sleep(500); await snap(`${n}_2_list`); await tap('the list', '.finds'); await sleep(300); }
+      await tap('a train', '.found .way'); await sleep(900); await settle(900); await snap(`${n}_3_platform`);
+      await until_('doors open', () => game.metro.phase === 'here' && game.metro.doors > 0.85); await sleep(200); await snap(`${n}_4_doors`);
+      await tap('get on', /Get on/, 'KeyE'); await until_('under way', () => game.metro.phase === 'ride' && game.metro.kmh > 25); await snap(`${n}_5_seat`);
+      await tap('faster', /Faster/, 'KeyF');
+      for (const v of ['front', 'outside', 'above']) { await tap('view', '.tools button', 'KeyC'); await sleep(1800); await snap(`${n}_6_${v}`); }
+      await until_('the next station', () => game.metro.phase === 'stop'); await tap('take the controls', /Take the controls/, 'KeyR'); await until_('away again', () => game.metro.phase === 'ride');
+      // Drive to the mark: power until it's time, then brake.
+      let now = '';
+      const hold = async (k) => { if (k === now) return; for (const [name, on] of [[now, false], [k, true]]) if (name) { if (phone) await run(([n, on]) => { input.held[n] = on ? 1 : 0; }, [name, on]); else await page.keyboard[on ? 'down' : 'up'](name === 'gas' ? 'KeyW' : 'KeyS'); } now = k; };
+      for (const end = Date.now() + 170000; await run(() => game.metro.phase === 'ride');) {
+        if (Date.now() > end) { wrong(`${line}: never came to a stop`); break; }
+        const [left, v] = await run(() => [game.metro.target - game.metro.d, game.metro.speed]), need = v * v / 2 / Math.max(left - 0.2, 0.1);
+        await hold(left < -0.4 || need > 1 ? 'brake' : need < 0.75 && (v < 3 || need < 0.55) ? 'gas' : ''); await sleep(30);
+        if (!('half' in opt) && v > 9 && left > 300) { opt.half = ''; await snap(`${n}_7_drive`); }
+      }
+      delete opt.half; await hold(''); await sleep(1800); await snap(`${n}_8_stopped`);
+      await tap('get off', /Get off here/, 'KeyE'); await until_('off', () => game.metro.phase === 'off'); await sleep(2500); await snap(`${n}_9_off`);
+      await tap('another train', '.exitcard .way:last-child'); await sleep(900); await settle(600); if (await run(() => game.metro.phase) !== 'wait' && await run(() => game.metro.phase) !== 'here') wrong(`${line}: changing trains didn't work`);
+      await tap('leave', /Leave the MRT/); await sleep(900); await settle(900);
+      await run(() => game.walkOut(game.metro.station.exits[0] ?? null)); await sleep(900); await settle(900); await snap(`${n}_z_walk`);
+    }
   },
 
   async panels() {

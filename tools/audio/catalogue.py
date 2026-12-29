@@ -34,7 +34,7 @@ for _n, _t in (("estate_day", "Housing estate by day: koel, mynas, children far 
                ("school", "Children's murmur, a far-off ball, chairs."), ("canteen", "Hawker-style canteen: talk, crockery, fans, a wok."),
                ("campus", "Open campus: breeze, a fountain, passing talk."), ("city", "Downtown: traffic wash and a crossing beeping far off."),
                ("park", "Cicadas, leaves and moving water."), ("rain", "Tropical rain on roofs, soft thunder."),
-               ("bus_interior", "Upper deck: motor, air conditioning, road."), ("lab", "Research lab: ventilation, a pump, small machines.")):
+               ("bus_interior", "Upper deck: motor, air conditioning, road."), ("station", "Train platform: ventilation, escalators, footsteps, quiet talk."), ("lab", "Research lab: ventilation, a pump, small machines.")):
     _add(f"amb_{_n}", "ambience", True, 0.8, _t)
 
 for _n, _v, _t in (
@@ -45,7 +45,8 @@ for _n, _v, _t in (
         ("brake_air", 0.6, ""), ("indicator_loop", 0.4, ""), ("tap_card", 0.6, ""),
         *((f"step_{i}", 0.45, "") for i in range(1, 7)), ("whoosh_soft", 0.6, ""), ("notice_ping", 0.8, "Kaki spots something."), ("card_pick", 0.7, ""), ("card_place", 0.7, ""),
         ("loop_tick", 0.6, ""), ("loop_adjust", 0.7, ""), ("star_1", 0.8, "The three stars are the first three notes of the theme."), ("star_2", 0.8, ""), ("star_3", 0.8, ""),
-        ("success", 0.8, ""), ("gentle_fail", 0.7, ""), ("page_turn", 0.6, ""), ("camera", 0.7, ""), ("train_pass", 0.6, ""), ("thunder_far", 0.6, ""), ("splash_small", 0.6, ""),
+        ("success", 0.8, ""), ("gentle_fail", 0.7, ""), ("page_turn", 0.6, ""), ("camera", 0.7, ""), ("train_pass", 0.6, ""), ("train_doors", 0.7, "Two soft notes and the doors of a train."),
+        ("train_run_loop", 0.6, "Inside a train. Pitch with speed, 0.55 to 1.3."), ("train_tunnel_loop", 0.6, "What a tunnel adds to it."), ("thunder_far", 0.6, ""), ("splash_small", 0.6, ""),
         ("cheer_small", 0.7, ""), ("school_bell", 0.6, "")):
     _add(_n, "effect", _n.endswith("_loop"), _v, _t)
 

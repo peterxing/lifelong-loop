@@ -1,0 +1,143 @@
+{
+  "about": "What people say on the MRT version of each ride. Only the browser game has it. guest is whoever gets on and needs a seat more than you do.",
+  "rides": {
+    "preschool": {
+      "guest": "mr_suresh", "guestName": "An uncle with two bags", "brought": "bags",
+      "thanks": "Wah, thank you, Captain. You children saw that? That's how it's done.",
+      "missed": "Captain, that uncle is still standing. Never mind. Next time we look up.",
+      "lines": [
+        { "by": "kaki", "say": "Morning, Captain. One stop to Punggol. This train drives itself, so you can look after the passengers." },
+        { "by": "mdm_siti", "say": "First day. We have tissues, water, a spare shirt, and a spare for the spare." },
+        { "by": "daniel", "say": "There's no driver! Who's driving? Is it a ghost?", "face": "surprised" },
+        { "by": "mdm_siti", "say": "People in a big room watch every train. If something goes wrong, they help." },
+        { "by": "priya", "say": "I counted the stations on the purple line. Seventeen! I counted two times.", "face": "happy" },
+        { "by": "wei_jie", "say": "The doors always say sorry before they close. Listen. Beep, beep, beep." },
+        { "by": "nur_aisyah", "say": "You don't want to hold hands? You can hold my bag. Only this strap." }
+      ]
+    },
+    "primary": {
+      "guest": "mdm_chua", "guestName": "An auntie with a trolley", "brought": "trolley",
+      "thanks": "Thank you, thank you. One stop only, but my knee counts every one.",
+      "missed": "That auntie's standing, you know. I'd give her mine, but I've got the maths books.",
+      "lines": [
+        { "by": "daniel", "say": "Why did the train go to school? To stay on track.", "face": "happy" },
+        { "by": "priya", "say": "It's his only one about trains. He's told it at every stop." },
+        { "by": "wei_jie", "say": "It's got rubber tyres, like a bus. That's why it doesn't go clackety-clack." },
+        { "by": "ah_ma", "say": "From here can see into everybody's kitchen. Don't look. What is she cooking?" },
+        { "by": "nur_aisyah", "say": "He's got spelling today. He talks about tyres when there's spelling." },
+        { "by": "kaki", "say": "A quiet boy who can explain a train, Captain. Remember that when you see his spelling book." }
+      ]
+    },
+    "secondary": {
+      "guest": "mr_suresh", "guestName": "An uncle on his way home", "brought": "bag",
+      "thanks": "Thank you, Captain. Nobody looked up today until you did.",
+      "missed": "That uncle stood all the way. Everybody was looking down. Us also.",
+      "lines": [
+        { "by": "mdm_siti", "say": "They used to fight for one seat. Now look. Four phones, four worlds." },
+        { "by": "daniel", "say": "I'm not asleep. I'm revising with my eyes closed." },
+        { "by": "priya", "say": "Two stops is four minutes. I can finish one question in four minutes.", "face": "worried" },
+        { "by": "wei_jie", "say": "When it goes underground, you can see everyone's real face in the window." },
+        { "by": "nur_aisyah", "say": "So what does yours look like?" },
+        { "by": "wei_jie", "say": "Tired, lah.", "face": "tired" },
+        { "by": "kaki", "say": "That's the most he's said all week, Captain. It took a tunnel." }
+      ]
+    },
+    "jc": {
+      "guest": "mdm_chua", "guestName": "An auntie with a bad hip", "brought": "bag",
+      "thanks": "So kind. You also look tired, you know. All of you.",
+      "missed": "I should have stood up. I was counting stations. I'm always counting.",
+      "lines": [
+        { "by": "priya", "say": "If you stand at the right door, you get off beside the escalator. It saves forty seconds." },
+        { "by": "ah_ma", "say": "Forty seconds to do what?" },
+        { "by": "priya", "say": "To be early." },
+        { "by": "nur_aisyah", "say": "When did you last sleep past six?" },
+        { "by": "priya", "say": "I'm fine. I'll sleep in December.", "face": "tired" },
+        { "by": "ah_ma", "say": "Take this sweet. Keep for later. Inside here cannot eat." },
+        { "by": "kaki", "say": "She's saving forty seconds, Captain. I'd like to know what she'd do with an afternoon." }
+      ]
+    },
+    "polytechnic": {
+      "guest": "mdm_chua", "guestName": "An auntie with a heavy box", "brought": "box",
+      "thanks": "Thank you, dear. It's my grandson's school project. It weighs more than he does.",
+      "missed": "I saw her. I thought somebody else would stand up. I think everybody thought that.",
+      "lines": [
+        { "by": "daniel", "say": "Sports management. So far I've managed to get up. That's week one." },
+        { "by": "nur_aisyah", "say": "Early childhood. I get to go back to preschool, and this time I can use the big scissors.", "face": "happy" },
+        { "by": "mdm_siti", "say": "You were always watching the other children. I thought you were shy." },
+        { "by": "nur_aisyah", "say": "I was shy. I was also watching." },
+        { "by": "mdm_siti", "say": "And the café shifts? You're eating?" },
+        { "by": "nur_aisyah", "say": "I'm fine, Mak." },
+        { "by": "kaki", "say": "Everybody on this line is fine, Captain. I've started keeping count." }
+      ]
+    },
+    "ite": {
+      "guest": "mr_suresh", "guestName": "An uncle in work boots", "brought": "tools",
+      "thanks": "Thank you, boss. Twelve hours on my feet. This is the best seat in Singapore.",
+      "missed": "That man's been standing since his shift, I think. I know those boots.",
+      "lines": [
+        { "by": "mr_tan", "say": "I drive past this train every day. First time I'm inside it with you." },
+        { "by": "wei_jie", "say": "You said trains are for people who can't park, Pa." },
+        { "by": "mr_tan", "say": "I can't park at your school. I checked." },
+        { "by": "wei_jie", "say": "Hear that tapping? One wheel's got a flat spot. Somebody should tell them.", "face": "thinking" },
+        { "by": "mr_tan", "say": "You got that just from listening? Who taught you?" },
+        { "by": "wei_jie", "say": "You did. You always switched off the radio to hear the engine." },
+        { "by": "kaki", "say": "I think that's the exam he was waiting to pass, Captain." }
+      ]
+    },
+    "university": {
+      "guest": "mdm_chua", "guestName": "An auntie with a rice cooker", "brought": "cooker",
+      "thanks": "Thank you! My daughter moves into her hall today. I'm in charge of the rice cooker.",
+      "missed": "She's been carrying that rice cooker since Boon Lay. We only notice things afterwards.",
+      "lines": [
+        { "by": "daniel", "say": "First week. The campus is so far west that my phone welcomed me to Malaysia." },
+        { "by": "priya", "say": "We get off at Pioneer, then take the campus bus. Don't follow the crowd. The crowd is also lost." },
+        { "by": "daniel", "say": "You'll have lunch with me, right? Some days?" },
+        { "by": "priya", "say": "When I can. I've got a lot on.", "face": "worried" },
+        { "by": "daniel", "say": "No problem. I'm very popular. Ask anyone in this carriage.", "face": "happy" },
+        { "by": "kaki", "say": "Nobody in this carriage looked up, Captain. But that was two jokes in a row." }
+      ]
+    },
+    "research": {
+      "guest": "mr_suresh", "guestName": "An uncle with a pile of books", "brought": "books",
+      "thanks": "Much obliged. I retired from that lab. I still dream about the freezer alarm.",
+      "missed": "I should have offered. I was busy holding my lab coat like a baby.",
+      "lines": [
+        { "by": "arjun", "say": "Is this seat taken? It's my first month. I've got my own lab coat.", "face": "happy" },
+        { "by": "priya", "say": "Sit, sit. How many years have you signed up for?" },
+        { "by": "arjun", "say": "Four." },
+        { "by": "priya", "say": "That's what I said. This is year six.", "face": "tired" },
+        { "by": "arjun", "say": "What's the best part?" },
+        { "by": "priya", "say": "For one afternoon, you know something that nobody else in the world knows." },
+        { "by": "kaki", "say": "This line goes round in a circle, Captain. So does good research." }
+      ]
+    },
+    "alumni": {
+      "guest": "mdm_chua", "guestName": "An auntie with a painting", "brought": "painting",
+      "thanks": "Thank you. I'm sixty-one, and I've just finished art school. Mind the paint.",
+      "missed": "She was carrying a whole painting. We were busy being nostalgic.",
+      "lines": [
+        { "by": "daniel", "say": "Reunion. I've got a lanyard, a stapler and opinions about both.", "face": "happy" },
+        { "by": "wei_jie", "say": "They made me an engineer on Monday. My boots are the same." },
+        { "by": "nur_aisyah", "say": "I've got sixteen children. This morning one of them bit a cucumber very angrily." },
+        { "by": "priya", "say": "I've got the evening off. I'm not sure what you do with those." },
+        { "by": "hui_min", "say": "Sorry, is this right for Esplanade? I've just had an interview. Another one.", "face": "worried" },
+        { "by": "daniel", "say": "It is. Stay with us. We'll look worried with you." },
+        { "by": "kaki", "say": "A full bench, Captain. Like old times, only the knees don't fit." }
+      ]
+    },
+    "adult": {
+      "guest": "mr_suresh", "guestName": "An uncle with a school bag", "brought": "satchel",
+      "thanks": "Thank you. I've got class also. Room six. First time since I was fifteen.",
+      "missed": "That man is standing. In my day... no. In my day also nobody stood up.",
+      "lines": [
+        { "by": "ah_ma", "say": "Boy, sit. This is the school train." },
+        { "by": "wei_jie", "say": "That's right, Ah Ma. It is." },
+        { "by": "xin_yi", "say": "Papa is going to school! And he's old!", "face": "happy" },
+        { "by": "daniel", "say": "The office said they were letting me go. I said, where?" },
+        { "by": "wei_jie", "say": "How are you, really?" },
+        { "by": "daniel", "say": "Some days I'm all right. Today I've got a pencil case." },
+        { "by": "kaki", "say": "Forty-two, Captain. Same boys, same green line. Only the shoes got bigger." }
+      ]
+    }
+  }
+}

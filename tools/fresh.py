@@ -50,6 +50,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 NEWS = [("MOE", "https://www.moe.gov.sg/news", "/news/"), ("ECDA", "https://www.ecda.gov.sg/news/press-releases", "/news/"), ("ECDA", "https://www.ecda.gov.sg/news/announcements", "/news/"), ("SEAB", "https://www.seab.gov.sg/newsroom/", "/newsroom/"),
         ("SWDA", "https://www.swda.gov.sg/home/newsroom", "/home/newsroom/"), ("ITE", "https://www.ite.edu.sg/about-ite/newsroom/news-releases-and-speeches/", "/about-ite/newsroom/"), ("MSF", "https://www.msf.gov.sg/media-room", "/media-room/")]
 SETS = {"centres": "d_696c994c50745b079b3684f0e90ffc53", "schools": "d_688b934f82c1059ed0a6993d2a829089"}
+EXITS = "d_b39d3a0871985372d7e1637193335da5"  # LTA MRT Station Exit
 FOR = {"parent", "student", "teacher", "adult", "researcher", "alumni"}
 MONTHS = "January February March April May June July August September October November December".split()
 
@@ -294,8 +295,33 @@ def news():
                     now[u] = t[:220]
                     if seen is not None and u not in seen:
                         out.append((who, t[:220], u))
+    for n in stations():
+        u = f"https://data.gov.sg/datasets/{EXITS}/view#{slug(n)}"
+        now[u] = n
+        if seen is not None and u not in seen:
+            out.append(("LTA", f"{n} is on LTA's list of station exits, and the game's MRT doesn't have it yet", u))
     store(TODAY / "news.json", now)
     return out, seen is None
+
+
+def stations():
+    """Stations LTA lists that the game's MRT doesn't have. OpenStreetMap shows new lines long before they open, so it can't tell."""
+    have = load(ROOT / "web" / "public" / "a" / "map" / "rail.json")
+    if not have:
+        return []
+    short = lambda s: re.sub(r"[^a-z0-9]", "", re.sub(r"\b(mrt|lrt|station)\b", "", s.lower()))
+    known = {short(x) for s in have["stations"] for x in (s["n"], *s["c"])} | {"marinasouth"}  # built, but not open
+    try:
+        for _ in range(6):
+            d = requests.get(f"https://api-open.data.gov.sg/v1/public/api/datasets/{EXITS}/poll-download", headers=UA, timeout=45).json().get("data") or {}
+            if d.get("url"):
+                break
+            time.sleep(5)
+        names = {f["properties"]["STATION_NA"] for f in requests.get(d["url"], timeout=90).json()["features"]}
+    except (requests.RequestException, KeyError, ValueError) as e:
+        print("  LTA's list of stations not reached:", type(e).__name__)
+        return []
+    return sorted(n if re.match(r"[A-Z]{2}\d", n) else re.sub(r" (MRT|LRT) STATION$", "", n).title() for n in names if not {short(x) for x in n.split("/")} & known)
 
 
 def due(it, dates, day):

@@ -374,6 +374,19 @@
    "note": "Upper deck: motor, air conditioning, road."
   },
   {
+   "name": "amb_station",
+   "file": "amb_station.wav",
+   "kind": "ambience",
+   "seconds": 44.0,
+   "loop": true,
+   "channels": 2,
+   "loudness_lufs": -29.0,
+   "loudness_type": "integrated",
+   "true_peak_dbtp": -6.42,
+   "volume": 0.8,
+   "note": "Train platform: ventilation, escalators, footsteps, quiet talk."
+  },
+  {
    "name": "amb_lab",
    "file": "amb_lab.wav",
    "kind": "ambience",
@@ -872,6 +885,45 @@
    "loudness_type": "loudest 400 ms",
    "true_peak_dbtp": -8.01,
    "volume": 0.6
+  },
+  {
+   "name": "train_doors",
+   "file": "train_doors.wav",
+   "kind": "effect",
+   "seconds": 2.197,
+   "loop": false,
+   "channels": 1,
+   "loudness_lufs": -25.0,
+   "loudness_type": "loudest 400 ms",
+   "true_peak_dbtp": -15.58,
+   "volume": 0.7,
+   "note": "Two soft notes and the doors of a train."
+  },
+  {
+   "name": "train_run_loop",
+   "file": "train_run_loop.wav",
+   "kind": "effect",
+   "seconds": 8.0,
+   "loop": true,
+   "channels": 1,
+   "loudness_lufs": -25.0,
+   "loudness_type": "loudest 400 ms",
+   "true_peak_dbtp": -11.02,
+   "volume": 0.6,
+   "note": "Inside a train. Pitch with speed, 0.55 to 1.3."
+  },
+  {
+   "name": "train_tunnel_loop",
+   "file": "train_tunnel_loop.wav",
+   "kind": "effect",
+   "seconds": 9.0,
+   "loop": true,
+   "channels": 1,
+   "loudness_lufs": -25.0,
+   "loudness_type": "loudest 400 ms",
+   "true_peak_dbtp": -11.88,
+   "volume": 0.6,
+   "note": "What a tunnel adds to it."
   },
   {
    "name": "thunder_far",

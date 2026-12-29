@@ -20,7 +20,7 @@ export class Sky {
     this.dome.frustumCulled = false;
     this.dome.renderOrder = 40;
     scene.add(this.dome);
-    Object.assign(this, { hour: 9, wet: 0, grey: 0, wetGoal: 0, greyGoal: 0, speed: 1, exposure: 1, sunny: 1, stamp: 0 });
+    Object.assign(this, { hour: 9, wet: 0, grey: 0, wetGoal: 0, greyGoal: 0, speed: 1, exposure: 1, sunny: 1, stamp: 0, deep: new THREE.Vector3() });
     this.rain = this.makeRain();
     scene.add(this.rain);
     this.apply();
@@ -84,6 +84,14 @@ export class Sky {
     r.renderOrder = 70;
     r.visible = false;
     return r;
+  }
+
+  /** Turns the outdoors down for somewhere underground: no sun, and an even light from the lamps. k: how far, 0 to 1. */
+  sink(k) {
+    const to = (u, x, y, z) => u.value.lerp(this.deep.set(x, y, z), k);
+    to(U.uAmbUp, 0.66, 0.65, 0.61); to(U.uAmbDown, 0.47, 0.45, 0.41); to(U.uZenith, 0.20, 0.20, 0.19); to(U.uHorizon, 0.24, 0.24, 0.23); to(U.uWarm, 0.24, 0.24, 0.23); to(U.uHalo, 0, 0, 0); to(U.uSunCol, 0, 0, 0); to(U.uMoonCol, 0, 0, 0);
+    U.uNight.value = mix(U.uNight.value, 0.55, k); U.uDusk.value = mix(U.uDusk.value, 1, k); U.uWet.value *= 1 - k;
+    U.uFog.value.x *= 1 - k;
   }
 
   update(dt, eye) {

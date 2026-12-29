@@ -92,6 +92,10 @@
   "volume": 0.8
  },
  {
+  "name": "amb_station",
+  "volume": 0.8
+ },
+ {
   "name": "amb_lab",
   "volume": 0.8
  },
@@ -253,6 +257,18 @@
  },
  {
   "name": "train_pass",
+  "volume": 0.6
+ },
+ {
+  "name": "train_doors",
+  "volume": 0.7
+ },
+ {
+  "name": "train_run_loop",
+  "volume": 0.6
+ },
+ {
+  "name": "train_tunnel_loop",
   "volume": 0.6
  },
  {

@@ -58,6 +58,8 @@ export class Engine {
     this.ratio = min(devicePixelRatio, this.q.ratio[1]);
     this.slow = 0;
     this.poor = 0;
+    this.buried = this.soon = false;
+    this.dark = this.wasDark = 0;
     this.times = [];
     this.spent = 0;
     this.resize();
@@ -148,6 +150,9 @@ export class Engine {
     this.onLower?.(this.q.level);
   }
 
+  /** For the MRT. buried: the camera is underground, so the city isn't drawn. dark: how far the light has changed over, 0 to 1. soon: daylight isn't far ahead, so keep the streets coming. */
+  below(buried, dark, soon) { Object.assign(this, { buried, dark, soon }); }
+
   /** Draws one frame. near: the spot the sharp shadows and nearest streets belong to (map metres). */
   frame(dt, near, hurry = false) {
     const { camera: c, world: w, city, sky, renderer: r } = this, p = c.position, g = w.ground(p.x, -p.z);
@@ -155,11 +160,14 @@ export class Engine {
     c.near = p.y - g > 60 ? 2 : 0.25;
     c.updateProjectionMatrix();
     sky.update(dt, p);
+    if (this.dark || this.wasDark) { sky.apply(); if (this.dark) sky.sink(this.dark); this.wasDark = this.dark; }
+    city.root.visible = sky.dome.visible = !this.buried;
+    if (this.buried) sky.rain.visible = false;
     const l = Math.hypot(this.look[0], this.look[1]) || 1;
-    city.update(dt, { x: p.x, y: -p.z, high: max(0, p.y - g) }, [this.look[0] / l, this.look[1] / l], near, hurry);
-    this.focus.set(near.x, w.ground(near.x, near.y) + 1, -near.y);
+    if (!this.buried || this.soon) city.update(dt, { x: p.x, y: -p.z, high: max(0, p.y - g) }, [this.look[0] / l, this.look[1] / l], near, hurry);
+    this.focus.set(near.x, near.z ?? w.ground(near.x, near.y) + 1, -near.y);
     r.info.reset();
-    this.shadows.update(this.focus, p, sky, city.changed);
+    if (this.buried) U.uShade.value.set(0, 0); else this.shadows.update(this.focus, p, sky, city.changed);
     city.changed = false;
     r.toneMappingExposure = sky.exposure;
     this.meter.adapt(dt, hurry);

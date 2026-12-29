@@ -1,5 +1,6 @@
 // Starts the game in the browser.
 import './style.css';
+import './mrt.css';
 import { Engine } from './engine.js';
 import { Game } from './game.js';
 import { Input } from './input.js';

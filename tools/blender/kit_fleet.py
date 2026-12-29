@@ -436,3 +436,122 @@ def train_front():
 @K.asset("vehicles", "SM_TrainCar_Mid", views=TRAIN, size=(1100, 560), ao=False, extra={"rail_z": 0.0, "floor_z": FLOOR, "slide": SLIDE, "spacing_y": 23.0, "seats": TRAIN_SEATS + [[x, -y, z, yaw] for x, y, z, yaw in TRAIN_SEATS if y > 9]})
 def train_mid():
     return train("SM_TrainCar_Mid", False)
+
+
+# ---------------------------------------------------------------- the light rail
+
+LRT_DOORS = (-3.0, 3.0)
+
+
+def lrt(name):
+    """A 12 m light-rail car on rubber tyres. Nobody drives it, so there's no cab: passengers get the big front window. The back is flat, where a second car couples up."""
+    front, back = -5.88, 5.85
+    B = Carriage(front=front, back=back, width=2.76, foot=0.72, wall=2.90, rt=0.44, rf=0.52, rr=0.10, bf=2.9, bb=60, tumble=(1.8, 0.026), lean=(1.35, 0.52, 1.7, 1.9), lean_from=1.7, tuck=0.05, back_lean=0.0, brow=0.10)
+    F, END, T, D = B.sf, B.round, 0.06, 0.70
+    white, green, door_c = ll.mix("white", "steel", 0.10), "loop_green", ll.mix("teal", "white", 0.12)
+    lining, floor = ll.mix("cream", "white", 0.6), ll.mix("steel", "navy", 0.30)
+    bends = B.stations(5, 6)
+    rows = [1.30, 1.75, 2.30, B.wall] + [B.wall + B.rt * math.pi / 2 * k / 4 for k in (1, 2, 3)]
+
+    def box(side, y0, y1, z0, z1, r=0.12, seg=2):
+        f = B.left if side > 0 else B.right
+        a, b = sorted((f(y0), f(y1)))
+        return K.rrect(a, z0, b, z1, r, seg)
+    bays = [(-3.0 + D + 0.36, 3.0 - D - 0.36), (3.0 + D + 0.36, back - 0.50), (-4.72, -3.0 - D - 0.32)]
+    windows = [box(s, *q, 1.80, 2.74) for s in (1, -1) for q in bays]
+    gaps = {(s, k): box(s, y - D, y + D, FLOOR, 2.88, 0.07) for s in (1, -1) for k, y in enumerate(LRT_DOORS)}
+    rear = K.rrect(-0.86, 1.80, 0.86, 2.74, 0.12, 2)
+    holes = windows + list(gaps.values()) + [rear, [(u + END, v) for u, v in rear]]
+    regions = [([(0, 0.72), (END, 0.72), (END, 0.98), (0, 0.98)], ll.mix("charcoal", "steel", 0.35))]
+    regions += [([(0, 1.20), (END, 1.20), (END, 1.46), (0, 1.46)], green), ([(0, 1.46), (END, 1.46), (END, 1.51), (0, 1.51)], YELLOW)]
+    regions += [(box(s, a - 0.09, b + 0.09, 1.71, 2.83, 0.15), FRIT) for s in (1, -1) for a, b in bays]
+    solid, glass, extras = [], [], []
+    shield = densify(K.ccw(K.rrect(F - 1.10, 1.52, F + 1.10, 2.82, (0.30, 0.30, 0.26, 0.26), 4)), bends, rows)
+    mask = densify(K.ccw(K.rrect(F - 1.22, 1.42, F + 1.22, 3.20, (0.34, 0.34, 0.34, 0.34), 5)), bends, rows)
+    holes.append(shield)
+    regions += [(mask, FRIT), (densify(K.rrect(F - 1.30, 0.98, F + 1.30, 1.30, 0.12, 3), bends), green)]
+    extras.append(B.sheet("display_front", K.rrect(F - 0.55, 2.90, F + 0.55, 3.08, 0), us=bends, depth=-0.004, color=ll.mix("orange", "sun", 0.5), mat="LL_Screen", uv=True))
+    heads, tails = [], []
+    for s in (1, -1):
+        q = densify(K.rrect(F + s * 0.92 - 0.20, 1.20, F + s * 0.92 + 0.20, 1.31, 0.05, 3), bends)
+        solid.append(B.edge("lamp_rim", q, [(0.03, -0.001, 0), (0.02, -0.012, 20), (0, -0.006, 50)], FRIT, "LL_Gloss"))
+        heads.append(B.sheet("lamp_head", q, us=bends, depth=-0.006, color=LAMP, mat="LL_Emit"))
+        q = densify(K.rrect(F + s * 0.92 - 0.17, 1.09, F + s * 0.92 + 0.17, 1.15, 0.025, 2), bends)
+        tails.append(B.sheet("lamp_tail", q, us=bends, depth=-0.005, color=RED, mat="LL_Emit"))
+    extras += [ll.join("lamp_head", heads), ll.join("lamp_tail", tails)]
+    solid.append(ll.tube("wiper", [B.at(F + 0.1, 1.56, -0.02), B.at(F - 0.40, 2.25, -0.02)], 0.011, FRIT, sides=4))
+    solid.append(B.lip("rim", shield, RUBBER, "LL_Gloss", b=0.012, deep=T))
+    a, g = glazing(B, shield, bends, frit=0.035)
+    solid += a
+    glass.append(g)
+    along = [B.right(y) for y in (-3, 0, 3)] + [B.left(y) for y in (-3, 0, 3)]
+    whole = [(0, B.foot), (END, B.foot), (END, B.top), (0, B.top)]
+    solid.append(B.sheet("shell", whole, holes, regions, bends + along, rows, color=white, mat="LL_Gloss"))
+    solid.append(B.sheet("lining", [(0, FLOOR - 0.02), (END, FLOOR - 0.02), (END, B.wall + 0.22), (0, B.wall + 0.22)], holes, (), B.stations(2, 2) + along, [1.8, B.wall], depth=T, color=lining, flip=True))
+    solid.append(B.edge("sill", [(u, B.foot) for u in sorted(set([0, END] + bends))], [(0.0, 0, 60), (0.0, 0.16, 90)], K.dim(RUBBER, 0.8), hole=False, closed=False))
+    for q in windows + [rear]:
+        solid.append(B.lip("rim", q, RUBBER, "LL_Gloss", b=0.010, deep=T))
+        m = (min(p[0] for p in q) + max(p[0] for p in q)) / 2
+        a, g = glazing(B, q, (), [m] if max(p[0] for p in q) - min(p[0] for p in q) > 2.4 else (), 1.80, 2.74, frit=0.03)
+        solid += a
+        glass.append(g)
+    for q in gaps.values():
+        solid.append(B.lip("frame", q, ll.mix(RUBBER, "steel", 0.3), "LL_Gloss", b=0.010, deep=0.12))
+    solid += coupler(back - 0.02, 1)
+    top_, z = roof(B, sorted(set(bends + along)), ll.mix(white, "warm_grey", 0.3), crown=0.05, step=2.0)
+    solid.append(top_)
+    solid.append(K.stack("cooler", K.rrect(-0.72, -1.6, 0.72, 1.6, 0.15, 3), [(0.0, 0.0), (0.0, 0.08), (0.05, 0.14), (0.12, 0.15)], ll.mix(white, "steel", 0.35), "LL_Gloss", (0, 0, z), angle=60))
+    solid += [K.decal("vent", K.rrect(-0.46, -1.2 + k * 0.42, 0.46, -1.0 + k * 0.42, 0.03, 1), (0, 0, z + 0.153), K.dim("steel", 0.5), (0, 0, 0)) for k in range(6)]
+
+    # inside: a long bench down each side between the doors, and standing room at both ends
+    flat, lid = [(p[0], p[1]) for p in B.ring(1.2, T + 0.004, 2)], [(p[0], p[1]) for p in B.ring(3.08, 0.26, 2)]
+    solid += [K.slice_at(K.plate("floor", flat, FLOOR - 0.06, FLOOR, floor, r=0), "y", (-3, 0, 3)), K.plate("ceiling", lid, 3.08, 3.11, "white", r=0)]
+    solid += [K.slab("light", (0.12, 9.0, 0.025), (x, 0.3, 3.058), ll.mix("sun", "white", 0.72), "LL_Emit", r=0) for x in (-0.50, 0.50)]
+    L_, n = 4.0, 7
+    for s in (1, -1):
+        o = K.profile_x("bench", [(-0.26, 0.36), (-0.26, 0.45), (0.10, 0.43), (0.17, 0.92), (0.23, 0.92), (0.23, 0.36)], -L_ / 2, L_ / 2, "teal", "LL_Gloss", r=0)
+        K.slice_at(o, "x", [-L_ / 2 + L_ * i / n for i in range(1, n)])
+        ll.paint(o, "coral", where=lambda c, _, L=L_, n=n: int((c.x + L / 2) / L * n) in (0, n - 1))
+        ll.paint(o, ll.mix("warm_grey", "white", 0.4), where=lambda c, nn: nn.z < -0.5 or (nn.y < -0.9 and c.z < 0.44))
+        solid.append(K.place(o, (s * 1.06, 0, FLOOR), (0, 0, -90 * s)))
+        for y in (-L_ / 2 - 0.03, L_ / 2 + 0.03):
+            solid += [K.slab("screen", (0.48, 0.03, 0.80), (s * 1.05, y, FLOOR + 0.50), ll.mix("mint", "white", 0.4), "LL_Gloss", r=0), pole(s * 0.80, y, FLOOR, 3.08)]
+        solid.append(ll.tube("rail", [(s * 0.54, -4.6, FLOOR + 1.80), (s * 0.54, 4.9, FLOOR + 1.80)], 0.014, "steel", "LL_Metal", sides=5, caps=False))
+        for k in range(12):
+            y = -4.2 + 0.76 * k
+            solid += [K.slab("strap", (0.010, 0.028, 0.14), (s * 0.54, y, FLOOR + 1.66), "charcoal", r=0), ll.tube("loop", [(s * 0.54, y + 0.05 * math.cos(q), FLOOR + 1.62 + 0.05 * math.sin(q)) for q in (i * math.tau / 6 for i in range(6))], 0.009, YELLOW, "LL_Gloss", sides=3, closed=True)]
+        solid.append(ll.tube("grab", [B.at(F + s * 0.05, 1.42, 0.10), B.at(F + s * 0.55, 1.42, 0.10), B.at(F + s * 1.05, 1.42, 0.10)], 0.016, YELLOW, "LL_Gloss", sides=6, caps=False))
+    solid += [pole(0, y, FLOOR, 3.08, 0.018) for y in LRT_DOORS]
+    solid += [K.decal("mat", K.rrect(-1.28, y - 0.66, 1.28, y + 0.66, 0.04, 1), (0, 0, FLOOR + 0.003), ll.mix(floor, "sun", 0.35), (0, 0, 0)) for y in LRT_DOORS]
+    dark = ll.mix("charcoal", "steel", 0.22)
+    solid.append(K.slab("belly", (2.3, 11.2, 0.10), (0, 0, 0.88), K.dim(RUBBER, 0.8), r=0))
+    solid += [K.slab("gear", (w, l, h), (x, y, 0.90 - h), dark, r=0.03) for x, y, w, l, h in ((-0.55, -0.8, 0.9, 1.6, 0.40), (0.60, -0.4, 0.9, 1.9, 0.36), (-0.55, 1.1, 0.9, 1.4, 0.42), (0.60, 1.6, 0.9, 1.2, 0.38))]
+
+    moving = []
+    for s, side in ((1, "left"), (-1, "right")):
+        gang = {"a": ([], []), "b": ([], [])}
+        for k, y in enumerate(LRT_DOORS):
+            q = gaps[s, k]
+            u0, u1 = min(p[0] for p in q) + 0.012, max(p[0] for p in q) - 0.012
+            m = (u0 + u1) / 2
+            for a, b in ((u0, m - 0.004), (m + 0.004, u1)):
+                p, g = leaf(B, a, b, FLOOR + 0.012, 2.868, K.rrect(a + 0.09, 1.60, b - 0.09, 2.72, 0.10, 2), door_c, lining, d0=0.028, d1=0.058)
+                forward = ((a + b) / 2 < m) == (s > 0)
+                gang["a" if forward else "b"][0].extend(p)
+                gang["a" if forward else "b"][1].append(g)
+        for tag, (p, g) in gang.items():
+            nm = f"doors_{side}_{tag}"
+            moving.append((ll.join(nm, p), ll.join("panes", g), (s * 1.34, 0, FLOOR), nm))
+    trucks = []
+    for nm, y in (("bogie_f", -3.6), ("bogie_r", 3.6)):
+        p = [disc_wheel("tyre", 0.44, 0.30, s * 0.95, a, s, ll.mix("steel", "white", 0.2)) for s in (1, -1) for a in (-0.62, 0.62)]
+        p += [K.slab("frame", (1.5, 2.1, 0.16), (0, 0, 0.44), dark, r=0.02), K.slab("guide", (0.30, 1.8, 0.10), (0, 0, 0.20), "steel", "LL_Metal", r=0.02)]
+        o = ll.join(nm, p)
+        K.place(o, (0, y, 0))
+        trucks.append(K.pivot(o, (0, y, 0), nm))
+    return finish_vehicle(name, solid, glass, moving, trucks, extras, 0.8, 1.9)
+
+
+@K.asset("vehicles", "SM_LrtCar", views=[(28, 0.14, 1.25), (152, 0.18, 1.25), (0, 0.10, 3.0, (0, -5.6, 1.9)), (62, 0.06, 2.4, (1.4, -3.0, 2.0))], size=(1100, 620), ao=False, extra={"rail_z": 0.0, "floor_z": FLOOR, "slide": SLIDE, "spacing_y": 12.6})
+def lrt_car():
+    return lrt("SM_LrtCar")

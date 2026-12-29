@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "assets": "node tools/models.mjs && node tools/sound.mjs",
+    "assets": "node tools/models.mjs && node tools/riders.mjs && node tools/sound.mjs",
     "check": "node tools/check.mjs",
     "dev": "vite",
     "build": "vite build",

@@ -1,4 +1,4 @@
-"""The air of Singapore, made from nothing: ten seamless stereo loops.
+"""The air of Singapore, made from nothing: eleven seamless stereo loops.
 
     py tools\\audio\\render.py amb_rain       render one place
 
@@ -488,6 +488,32 @@ def bus_interior():
     s.finish(-27.5)
 
 
+def station():
+    s = Scene("amb_station", 44, dict(rt=(1.9, 1.9, 1.5, 0.7), predelay=0.018, build=0.016, width=0.78, early=0.55, hi=5200))
+    s.add(s.bed([(35, -7), (75, 0), (160, -2), (420, -8), (1100, -16), (3000, -28), (8000, -46)], 0.6, [(0.08, 0.12), (0.4, 0.05)]), -34)
+    s.add(s.bed([(400, -24), (1200, -5), (2600, 0), (5200, -8), (10000, -24), (16000, -42)], 0.7, [(0.1, 0.08)]), -44)
+    # an escalator: its motor, and the steps folding away one by one
+    motor = E.loop_tones(s.n, [(50, 0.7), (100, 1.0), (150, 0.45), (200, 0.35), (300, 0.16), (400, 0.07)], s.r) * (1 + 0.08 * drift(s.n, 0.6, s.r, True))
+    s.add(pan(motor, -0.5), -42, -10)
+    b, steps = s.blank(), 44 * 5 // 2
+    for k in range(steps):
+        c = modal(1, [(182, 0.7, 0.03), (410, 0.4, 0.02), (930, 0.12, 0.012)], secs(0.07), 0.002) + 0.35 * puff(secs(0.07), 500, 2200, 0.012, s.r)
+        put(b, (k / steps * 44 + 0.004 * s.r.normal()) * SR, pan(c * s.r.uniform(0.7, 1), -0.5), True)
+    s.add(b, -47, -8, [("lp", 2600)])
+    talk = voices.murmur(s.n, 9, "adults", s.r, rate=4.5, talk=0.42) * np.clip(0.6 + 0.5 * drift(s.n, 0.12, s.r, True), 0.05, 2)[:, None]
+    s.add(talk.astype(np.float32), -38, -4, [("hp", 190), ("lp", 2500)])
+    s.add(s.scatter(lambda r: walk_by(r, 9), 9, 3.2), -37.5, -6, [("lp", 5200)])
+    s.add(s.scatter(E.tap_card, 7, 3.5, 0.8, 9), -47, -2, [("lp", 3600)])
+
+    def far_train(r):
+        """Another line, somewhere below: air first, then a low rumble, then gone."""
+        n = secs(8.0)
+        x = noise(n, curve([(35, -6), (80, 0), (180, -4), (450, -14), (1200, -30), (4000, -56)]), r) * E.glide([(0, 0), (2.2, 0.7), (4.0, 1), (5.4, 0.6), (7.9, 0)], n)
+        return x + 0.25 * noise(n, curve([(250, -14), (600, 0), (1300, -8), (3000, -28)]), r) * E.glide([(0.4, 0), (2.6, 0.8), (4.2, 0.6), (6.6, 0)], n)
+    s.add(s.scatter(far_train, 2, 16.0, 0.5, 4), -38, -6)
+    s.finish(-29.0)
+
+
 def lab():
     s = Scene("amb_lab", 40, dict(rt=(0.7, 0.7, 0.6, 0.35), predelay=0.008, build=0.008, width=0.65, early=0.6, hi=6000))
     s.add(s.bed([(40, -8), (100, 0), (300, -3), (900, -9), (2500, -18), (7000, -34)], 0.6, [(0.08, 0.06)]), -33)
@@ -525,7 +551,7 @@ def lab():
     s.finish(-30.0)
 
 
-PLACES = {f"amb_{f.__name__}": f for f in (estate_day, estate_night, school, canteen, campus, city, park, rain, bus_interior, lab)}
+PLACES = {f"amb_{f.__name__}": f for f in (estate_day, estate_night, school, canteen, campus, city, park, rain, bus_interior, station, lab)}
 
 
 def render(name):

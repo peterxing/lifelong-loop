@@ -404,10 +404,15 @@ void main() {
 }`;
 
 const GLASS = HEAD + LIGHT + /* glsl */`
+uniform float uWithin;
 void main() {
 	vec3 n = normalize(vN), v = -normalize(vR);
 	float f = pow(1.0 - abs(dot(n, v)), 3.0), alpha = mix(0.16, 0.80, f);
 	vec3 col = mix(vec3(0.03, 0.05, 0.055) * (uAmbUp + uSunCol * 0.2), mirror(reflect(-v, n * (gl_FrontFacing ? 1.0 : -1.0)), 0.05), 0.35 + 0.6 * f);
+	// the lights are on inside, seen from outside at night
+	float lit = uWithin * uNight * uGlow;
+	col = mix(col, vec3(1.0, 0.90, 0.72) * 0.95, 0.75 * lit);
+	alpha = max(alpha, 0.52 * lit);
 ` + FINISH + '}';
 
 const SCREEN = HEAD + /* glsl */`
@@ -511,7 +516,8 @@ export const make = {
 	#endif`,
     }), side: THREE.DoubleSide, defines: { SWAY: 1 },
   }),
-  glass: () => material(GLASS, { transparent: true, depthWrite: false, side: THREE.DoubleSide }),
+  /** within: 1 for the windows of something with its lights on inside. */
+  glass: (within = 0) => material(GLASS, { uniforms: { uWithin: num(within) }, transparent: true, depthWrite: false, side: THREE.DoubleSide }),
   screen: (pic, power = 1.2) => material(SCREEN, { vertex: vertex({ vary: 'varying vec2 vU;', before: 'vU = uv;' }), uniforms: { uPic: { value: pic }, uPower: num(power) } }),
   letters: (pic) => material(LETTERS, { vertex: vertex({ vary: 'varying vec2 vU;', before: 'vU = uv;' }), uniforms: { uPic: { value: pic } } }),
   box: () => material(BOX, { vertex: vertex({ vary: 'attribute vec3 tint;\nvarying vec3 vTint, vSize;', before: 'vTint = tint; vSize = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));', after: 'objectNormal = normalize(mat3(instanceMatrix) * normal);' }), vertexColors: false }),

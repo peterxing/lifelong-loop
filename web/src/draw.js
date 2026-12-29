@@ -147,7 +147,8 @@ export class MapView {
       }
     }
     if (mini || s > 0.12) this.streets(g, w, h, mini);
-    if (game.mode === 'ride') {
+    if (game.metro) this.rails(g, w, h, mini);
+    if (game.mode === 'ride' && !game.railed) {
       const R = game.bus.route, p = [];
       for (let i = game.bus.near; i < R.length; i += 2) p.push(this.toScreen(...R[i]));
       if (R.length) p.push(this.toScreen(...R.at(-1)));
@@ -175,6 +176,39 @@ export class MapView {
     }
     const [cx, cy] = this.toScreen(...you), f = [face[0], -face[1]], r = [-f[1], f[0]];
     if (game.mode !== 'title') { dot(g, cx, cy, 12, PAPER); track(g, [[cx - f[0] * 5 - r[0] * 6, cy - f[1] * 5 - r[1] * 6], [cx + f[0] * 8, cy + f[1] * 8], [cx - f[0] * 5 + r[0] * 6, cy - f[1] * 5 + r[1] * 6]], CORAL, 4); }
+  }
+
+  /** The MRT and LRT: faint on the way by bus, bold when you're on it. */
+  rails(g, w, h, mini) {
+    const { game } = this, M = game.metro, R = game.rail, on = M.on, line = on ? M.line : null, [l, t] = this.toMap(-20, -20), [r, b] = this.toMap(w + 20, h + 20), s = this.scale;
+    if (!mini && !on && s < 0.02 && game.mode !== 'explore') return;
+    g.lineJoin = g.lineCap = 'round';
+    for (const [id, m] of Object.entries(M.net.lines)) {
+      const mine = line?.id === id, L = R.lines[id];
+      g.strokeStyle = L.color;
+      g.globalAlpha = mine ? 1 : on ? 0.35 : mini ? 0.55 : 0.8;
+      g.lineWidth = mine ? (mini ? 5 : 5) : mini ? 2.6 : clamp(s * 40, 1.6, 3);
+      g.beginPath();
+      for (const p of m.userData.parts) {
+        let pen = false;
+        for (let i = 0; i < p.length; i++) {
+          const q = p[i], n = p[i + 1] ?? q, seen = max(q[0], n[0]) > l && min(q[0], n[0]) < r && max(q[1], n[1]) > b && min(q[1], n[1]) < t;
+          if (!seen) { if (pen) g.lineTo(...this.toScreen(q[0], q[1])); pen = false; continue; }
+          const c = this.toScreen(q[0], q[1]);
+          pen ? g.lineTo(...c) : g.moveTo(...c);
+          pen = true;
+        }
+      }
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+    if (!mini && s < 0.03) return;
+    for (const st of R.stations) {
+      if (st.x < l || st.x > r || st.y < b || st.y > t || (line && !st.stops.some((q) => q.service.line === line))) continue;
+      const [x, y] = this.toScreen(st.x, st.y), me = on && st === (M.stop?.station ?? M.station);
+      dot(g, x, y, me ? 8 : 5, INK); dot(g, x, y, me ? 6 : 3.4, me ? YELLOW : PAPER);
+      if (mini && (me || on)) { g.lineWidth = 3.5; g.strokeStyle = 'rgba(251,244,228,.9)'; g.font = `600 11px Lexend, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'top'; g.strokeText(st.name, x, y + 9); words(g, st.name, x, y + 9, 11, INK, 600, 'center'); }
+    }
   }
 
   /** The real outlines, for the squares that are loaded. */

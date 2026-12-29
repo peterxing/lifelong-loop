@@ -7,7 +7,7 @@ const volume = Object.fromEntries(levels.map((a) => [a.name, a.volume])), { min,
 
 class Sound {
   constructor() {
-    Object.assign(this, { ctx: null, shelf: new Map(), tracks: [], music: '', place: '', layer: null, duckNow: 1, duckGoal: 1, duckSpeed: 2, last: new Map(), hidden: false });
+    Object.assign(this, { ctx: null, shelf: new Map(), tracks: [], music: '', place: '', layer: null, duckNow: 1, duckGoal: 1, duckSpeed: 2, around: 1, aroundNow: 1, last: new Map(), hidden: false });  // around: how much of the place is heard, such as a station from inside a train
     this.ext = document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'm4a';
   }
 
@@ -129,10 +129,11 @@ class Sound {
     if (!this.ctx) return;
     const to = (v, g, s) => (v < g ? min(g, v + s) : max(g, v - s));
     this.duckNow = to(this.duckNow, this.duckGoal, dt * this.duckSpeed);
+    this.aroundNow = to(this.aroundNow, this.around, dt * 0.9);
     this.layer?.parts.forEach((t, i) => { t.goal = min(1, max(0, this.layer.level - i)); });
     for (const t of this.tracks) {
       t.v = to(t.v, t.goal, dt * t.speed);
-      if (t.gain) t.gain.gain.value = t.v * t.base * (t.music ? profile.data.music * this.duckNow : profile.data.effects);
+      if (t.gain) t.gain.gain.value = t.v * t.base * (t.music ? profile.data.music * this.duckNow : profile.data.effects * this.aroundNow);
       if (t.stop && t.v <= 0.001) { t.node?.stop(); t.gain?.disconnect(); t.dead = true; }
     }
     if (this.tracks.some((t) => t.dead)) {
