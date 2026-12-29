@@ -41,7 +41,7 @@ if (process.argv.includes('--data')) {
   process.exit(1);
 }
 
-for (const f of ['a/map/island.json', 'a/people/kaki.glb', 'a/sound/mus_title.webm', 'a/tex/walls.webp', 'a/fonts/icons.woff2', 'card.jpg', 'loading.jpg']) if (!existsSync(join(WEB, 'public', f))) throw new Error(`public/${f} is missing. Make the assets first: see docs/BUILD.md.`);
+for (const f of ['a/map/island.json', 'a/map/rail.json', 'a/map/rail.z', 'a/people/kaki.glb', 'a/people/Riders.glb', 'a/vehicles/LrtCar.glb', 'a/sound/mus_title.webm', 'a/sound/train_doors.webm', 'a/tex/walls.webp', 'a/fonts/icons.woff2', 'card.jpg', 'loading.jpg']) if (!existsSync(join(WEB, 'public', f))) throw new Error(`public/${f} is missing. Make the assets first: see docs/BUILD.md.`);
 execFileSync(process.execPath, [join(WEB, 'node_modules/vite/bin/vite.js'), 'build'], { cwd: WEB, stdio: 'inherit' });
 
 const files = walk(DIST), total = files.reduce((n, f) => n + statSync(f).size, 0), big = files.filter((f) => statSync(f).size > 45e6);
