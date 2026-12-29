@@ -512,6 +512,16 @@
           "note": "The Ministry of Education marks the January and 2 February dates as tentative. Check them again in January."
         },
         {
+          "id": "jc-12", "for": ["parent", "student"],
+          "title": "Junior college open houses in January 2027",
+          "text": "Visit before you choose. Anglo-Chinese opens on 12 January 2027, Anderson Serangoon and Eunoia on 15 January, and National, Victoria and Millennia Institute on 16 January. St Andrew's opens the day after the O-Level results. For other colleges, check their websites.",
+          "source": "Anderson Serangoon Junior College",
+          "url": "https://www.asrjc.moe.edu.sg/open-house-2027/",
+          "quote": "Visit Anderson Serangoon Junior College on 15 January 2027, from 10am to 5pm, to explore campus life, programmes, and facilities at our Open House.",
+          "published": "2026-12-27", "confidence": "high", "new": "2026-12-30",
+          "note": "Each date is from the college's own site. Anglo-Chinese, 12pm to 5pm: https://www.acjc.moe.edu.sg/events/open-house/. Eunoia, 10am to 4pm: https://www.eunoiajc.moe.edu.sg/news/oh/. National, 10am to 2pm: https://www.nationaljc.moe.edu.sg/resources/2027-njc-open-house/. Victoria: https://www.victoriajc.moe.edu.sg/2027-openhouse/. Millennia Institute, 8am to 1pm: https://www.millenniainstitute.moe.edu.sg/about-us/open-house-2027/. St Andrew's, 9am to 3pm: https://www.standrewsjc.moe.edu.sg/events/oh/. On 30 December 2026, Tampines Meridian's page had a programme but no date, and no 2027 date was found for the others."
+        },
+        {
           "id": "jc-03", "for": ["parent", "student", "teacher"],
           "title": "The score needed for 2027, and from 2028",
           "text": "For 2027 entry, you add up your first language and five other O-Level subjects (called L1R5) and need 20 points or fewer. From 2028 it is your first language and four others (L1R4), with 16 points or fewer. A lower score is better.",
@@ -636,12 +646,12 @@
         {
           "id": "pol-02", "for": ["parent", "student"],
           "title": "Open houses from 7 to 9 January 2027",
-          "text": "Singapore, Ngee Ann and Temasek polytechnics hold open houses from 7 to 9 January 2027, just before the O-Level results. You can talk to lecturers and students about each course. Parents are welcome. Check the other polytechnics' websites for their dates.",
+          "text": "All five polytechnics hold open houses from Thursday 7 to Saturday 9 January 2027, before the O-Level results. Hours are 10am to 6pm, but on Friday Nanyang opens from 12pm to 10pm and Temasek closes at 8.30pm. Talk to lecturers and students about each course. Parents are welcome.",
           "source": "Singapore Polytechnic",
           "url": "https://www.sp.edu.sg/student-life/annual-events/sp-open-house",
           "quote": "SP Open House 2027 is happening from 7 to 9 January 2027 between 10AM to 6PM.",
-          "published": "2026-12-01", "confidence": "high",
-          "note": "Ngee Ann: https://www.np.edu.sg/openhouse. Temasek: https://www.tp.edu.sg/openhouse"
+          "published": "2026-12-01", "confidence": "high", "new": "2026-12-30",
+          "note": "Nanyang: https://www.nyp.edu.sg/open-house. Ngee Ann: https://www.np.edu.sg/openhouse. Republic: https://www.rp.edu.sg/openhouse. Temasek: https://www.tp.edu.sg/openhouse"
         },
         {
           "id": "pol-03", "for": ["parent", "student"],

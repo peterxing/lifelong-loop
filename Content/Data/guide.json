@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-29",
- "places": "2026-12-29",
+ "asOf": "2026-12-30",
+ "places": "2026-12-30",
  "stages": [
   {
    "id": "preschool",
@@ -682,6 +682,20 @@
      "until": "2027-02-03"
     },
     {
+     "id": "jc-12",
+     "title": "Junior college open houses in January 2027",
+     "text": "Visit before you choose. Anglo-Chinese opens on 12 January 2027, Anderson Serangoon and Eunoia on 15 January, and National, Victoria and Millennia Institute on 16 January. St Andrew's opens the day after the O-Level results. For other colleges, check their websites.",
+     "source": "Anderson Serangoon Junior College",
+     "url": "https://www.asrjc.moe.edu.sg/open-house-2027/",
+     "published": "2026-12-27",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "new": "2026-12-30",
+     "until": "2027-01-16"
+    },
+    {
      "id": "jc-03",
      "title": "The score needed for 2027, and from 2028",
      "text": "For 2027 entry, you add up your first language and five other O-Level subjects (called L1R5) and need 20 points or fewer. From 2028 it is your first language and four others (L1R4), with 16 points or fewer. A lower score is better.",
@@ -855,7 +869,7 @@
     {
      "id": "pol-02",
      "title": "Open houses from 7 to 9 January 2027",
-     "text": "Singapore, Ngee Ann and Temasek polytechnics hold open houses from 7 to 9 January 2027, just before the O-Level results. You can talk to lecturers and students about each course. Parents are welcome. Check the other polytechnics' websites for their dates.",
+     "text": "All five polytechnics hold open houses from Thursday 7 to Saturday 9 January 2027, before the O-Level results. Hours are 10am to 6pm, but on Friday Nanyang opens from 12pm to 10pm and Temasek closes at 8.30pm. Talk to lecturers and students about each course. Parents are welcome.",
      "source": "Singapore Polytechnic",
      "url": "https://www.sp.edu.sg/student-life/annual-events/sp-open-house",
      "published": "2026-12-01",
@@ -863,6 +877,7 @@
       "parent",
       "student"
      ],
+     "new": "2026-12-30",
      "until": "2027-01-09"
     },
     {
