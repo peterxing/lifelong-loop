@@ -148,9 +148,10 @@ export class MapView {
     }
     if (mini || s > 0.12) this.streets(g, w, h, mini);
     if (game.metro) this.rails(g, w, h, mini);
+    if (game.biked) this.cycling(g, w, h, mini);
     if (game.mode === 'ride' && !game.railed) {
-      const R = game.bus.route, p = [];
-      for (let i = game.bus.near; i < R.length; i += 2) p.push(this.toScreen(...R[i]));
+      const C = game.biked ? game.cycle : null, R = C ? C.way : game.bus.route, p = [];
+      for (let i = C ? C.near : game.bus.near; i < R.length; i += 2) p.push(this.toScreen(...R[i]));
       if (R.length) p.push(this.toScreen(...R.at(-1)));
       track(g, p, GREEN, mini ? 5.5 : 4);
       if (p.length) { dot(g, ...p.at(-1), 8, DEEP); dot(g, ...p.at(-1), 5, YELLOW); }
@@ -176,6 +177,18 @@ export class MapView {
     }
     const [cx, cy] = this.toScreen(...you), f = [face[0], -face[1]], r = [-f[1], f[0]];
     if (game.mode !== 'title') { dot(g, cx, cy, 12, PAPER); track(g, [[cx - f[0] * 5 - r[0] * 6, cy - f[1] * 5 - r[1] * 6], [cx + f[0] * 8, cy + f[1] * 8], [cx - f[0] * 5 + r[0] * 6, cy - f[1] * 5 + r[1] * 6]], CORAL, 4); }
+  }
+
+  /** While you're on a bike: every cycling path and shared path that's really there. */
+  cycling(g, w, h, mini) {
+    const P = this.game.cycle.paths, s = this.scale;
+    if (!P.lines.length) { P.load().then(() => { this.dirty = true; }).catch(() => {}); return; }
+    const [l, t] = this.toMap(-20, -20), [r, b] = this.toMap(w + 20, h + 20);
+    g.lineJoin = g.lineCap = 'round'; g.strokeStyle = mini ? '#d0573a' : '#ff8a5c'; g.lineWidth = mini ? 2.6 : clamp(s * 26, 1.1, 3.2); g.globalAlpha = mini ? 0.9 : 0.95;
+    g.beginPath();
+    for (const { p } of P.inside(l, b, r, t)) for (let i = 0; i < p.length; i += 2) { const q = this.toScreen(p[i], p[i + 1]); i ? g.lineTo(...q) : g.moveTo(...q); }
+    g.stroke();
+    g.globalAlpha = 1;
   }
 
   /** The MRT and LRT: faint on the way by bus, bold when you're on it. */

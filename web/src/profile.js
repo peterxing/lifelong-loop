@@ -8,7 +8,7 @@ export const ruleName = (r) => RULES.find(([k]) => k === r)?.[1] ?? r;
 const fresh = () => ({ knows: 0.32, tries: 0, right: 0, since: 0, gap: 1, last: '' });
 const start = () => ({
   version: 1, stages: {}, beliefs: Object.fromEntries(RULES.map(([k]) => [k, fresh()])), ticked: [], role: '', captainB: false, adapt: true, seenHelp: false, finale: false,
-  learning: 0, hours: 0, wellbeing: 0, helped: 0, music: 0.7, effects: 0.9, text: 1, calm: matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false, steer: true, by: 'bus', quality: -1, least: 3,
+  learning: 0, hours: 0, wellbeing: 0, helped: 0, music: 0.7, effects: 0.9, text: 1, calm: matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false, steer: true, by: 'bus', bikeCam: 0, bell: false, rode: 0, paths: [], quality: -1, least: 3,
 });
 
 export const profile = {
@@ -31,8 +31,8 @@ export const profile = {
   },
   /** Start the journey again. Settings and the family checklist stay. */
   restart() {
-    const { ticked, role, captainB, adapt, music, effects, text, calm, steer, by, quality, least } = this.data;
-    this.data = { ...start(), ticked, role, captainB, adapt, music, effects, text, calm, steer, by, quality, least };
+    const { ticked, role, captainB, adapt, music, effects, text, calm, steer, by, bikeCam, rode, paths, quality, least } = this.data;
+    this.data = { ...start(), ticked, role, captainB, adapt, music, effects, text, calm, steer, by, bikeCam, rode, paths, quality, least };
     this.save();
   },
   forget() { for (const [k] of RULES) this.data.beliefs[k] = fresh(); this.save(); },

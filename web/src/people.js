@@ -41,7 +41,7 @@ export class Person {
     body.layers.enable(NEAR);
     old[0].parent.add(body);
     for (const o of old) o.removeFromParent();
-    this.bones = Object.fromEntries(['head', 'neck'].map((n) => [n, old[0].skeleton.bones.find((b) => b.name === n)]));
+    this.bones = Object.fromEntries(old[0].skeleton.bones.map((b) => [b.name, b]));
     this.mixer = new THREE.AnimationMixer(copy);
     this.clips = p.clips;
     this.morphs = p.morphs ?? {};
@@ -148,7 +148,8 @@ export class Person {
     if (!this.mixer || this.hidden) return;
     const far = eye ? hypot(eye.x - this.x, -eye.z - this.y) : 0;
     if (far > 90) return;
-    this.mixer.update(dt);
+    if (this.pose) this.pose(dt); else this.mixer.update(dt);  // someone on a bike is posed by the bike
+    if (!dt) return;  // while time stands still the pose isn't made afresh, so a turn of the head would be added again and again
     // Turn the head and neck towards whoever they're watching.
     let yaw = 0, pitch = 0;
     if (this.watching && !this.watching.gone) {

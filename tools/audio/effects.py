@@ -226,6 +226,75 @@ def tap_card(r):
     return mix(0.24, (0, tone(B5, 0.075), 0.9), (0.088, tone(E6, 0.125), 1.0))
 
 
+# ---------------------------------------------------------------- the bike
+
+def bell_dome(r, level, life=1.0):
+    """One tap on a small brass dome. A, a fifth above the bus bell, so the two ring well together."""
+    n, f = secs(1.5 * min(life, 1) + 0.05), hz(A6)
+    y = modal(f, [(0.5, 0.05, 0.10 * life), (1, 0.80, 0.95 * life), (1.0027, 0.45, 1.15 * life), (2.31, 0.30, 0.50 * life), (2.318, 0.16, 0.44 * life), (4.02, 0.09, 0.20 * life)], n, 0.0009)
+    return (y + 0.16 * puff(n, 1500, 5200, 0.005, r)) * level
+
+
+def bike_bell(r):
+    """Tring-tring! The thumb goes down, a little wheel spins a hammer round inside the dome, and the lever springs back."""
+    out = np.zeros(secs(2.1))
+    for start, hits, gap in ((0.012, 9, 0.030), (0.40, 11, 0.027)):
+        for i in range(hits):
+            put(out, (start + i * gap * (1 + 0.035 * i) + 0.0012 * r.normal()) * SR, bell_dome(r, (1.0, 0.7)[i % 2] * (1 - 0.045 * i) * r.uniform(0.9, 1.05), 1.0 if i == hits - 1 else 0.42), False)
+    lever = modal(1, [(720, 0.5, 0.018), (1580, 0.3, 0.012)], secs(0.06)) + 0.4 * puff(secs(0.06), 900, 3600, 0.008, r)
+    return room(filt(mix(2.1, (0, fades(out, 0, 0.5), 1), (0.0, lever, 0.20), (0.385, lever, 0.14)), [("high", 5600, -3.0)]), -19, 0.45, "outdoors", extra=0.1)
+
+
+def bike_bell_stuck(r):
+    """The same bell when it won't: a rusty creak from the lever, a click, and a dome with a thumb on it."""
+    n = secs(0.20)
+    t = times(n)
+    creak = np.sin(TAU * np.cumsum(glide([(0, 610), (0.09, 830), (0.19, 760)], n)) / SR) * np.clip(np.sin(TAU * np.cumsum(glide([(0, 38), (0.19, 66)], n)) / SR), 0, 1) ** 2 * glide([(0.01, 0), (0.05, 1), (0.15, 0.7), (0.19, 0)], n)
+    creak = filt(creak + 0.12 * noise(n, curve([(400, -20), (1500, 0), (4000, -10)]), r) * glide([(0.01, 0), (0.05, 1), (0.18, 0)], n), [("hp", 380), ("lp", 3600)])
+    tock = modal(1, [(310, 0.7, 0.035), (890, 0.4, 0.022), (1760, 0.5, 0.060), (4060, 0.10, 0.018)], secs(0.16), 0.0010) + 0.30 * puff(secs(0.16), 700, 3200, 0.010, r)
+    return room(mix(0.62, (0, creak, 0.34), (0.185, tock, 1.0), (0.325, tock, 0.38)), -20, 0.3, "outdoors", extra=0.05)
+
+
+def bike_roll_loop(r):
+    """Tyres on a path, and a well-oiled chain. Made to be pitched with speed, from 0.7 to 1.3."""
+    n = 7 * SR
+    tyre = noise(n, curve([(60, -20), (140, -7), (320, 0), (700, -3), (1500, -11), (3200, -21), (7000, -38), (14000, -56)]), r, loop=True) * (1 + 0.12 * drift(n, 2.2, r, loop=True))
+    grit = noise(n, curve([(900, -26), (2200, -6), (3600, 0), (6000, -7), (11000, -24)]), r, loop=True) * np.clip(0.55 + 0.5 * drift(n, 11.0, r, loop=True), 0.05, 2.4)
+    turn = 1 + 0.10 * np.sin(TAU * (21 * np.arange(n) / n)) + 0.05 * np.sin(TAU * (42 * np.arange(n) / n + 0.3))  # three turns of the wheel a second
+    chain = noise(n, curve([(700, -24), (1500, -4), (2100, 0), (2900, -6), (5000, -26)]), r, loop=True) * np.clip(np.sin(TAU * (7 * 26 * np.arange(n) / n)), 0, 1) ** 3
+    return tyre * turn + 0.10 * grit + 0.055 * chain
+
+
+def bike_tick_loop(r):
+    """Freewheeling: two little pawls clicking over a ring of teeth. Pitched with speed, from 0.25 to 1.7."""
+    n = 2 * SR
+    out = np.zeros(n)
+    for k in range(84):
+        f = (1.0, 0.93)[k % 2] * (1 + 0.012 * r.normal())
+        c = modal(f, [(1420, 0.55, 0.012), (2650, 0.46, 0.009), (4300, 0.12, 0.006), (620, 0.28, 0.016)], secs(0.03), 0.0018) + 0.18 * puff(secs(0.03), 1500, 4600, 0.006, r, 0.0018)
+        put(out, (k + 0.35 * (k % 2) * 0.12 + 0.012 * r.normal()) * n / 84 + 200, c * (1.0, 0.72)[k % 2] * (1 + 0.14 * np.sin(TAU * k / 14)) * r.uniform(0.86, 1.08), True)
+    return out
+
+
+def bike_brake(r):
+    """Rubber on a rim: a breath of friction and the ghost of a squeak, and it's stopped."""
+    n = secs(0.62)
+    rub = noise(n, curve([(200, -16), (600, -2), (1300, 0), (2600, -8), (6000, -26)]), r) * glide([(0, 0), (0.05, 0.9), (0.30, 1), (0.50, 0.35), (0.60, 0)], n) * (1 + 0.25 * drift(n, 26, r))
+    f = glide([(0, 1080), (0.14, 1190), (0.40, 1120), (0.60, 960)], n)
+    ph = np.cumsum(f) / SR
+    squeak = (np.sin(TAU * ph + 0.5 * drift(n, 40, r)) + 0.35 * np.sin(TAU * 2 * ph) + 0.12 * np.sin(TAU * 3 * ph)) * glide([(0.05, 0), (0.16, 0.6), (0.34, 1), (0.48, 0.3), (0.57, 0)], n) * (1 + 0.30 * drift(n, 60, r))
+    return mix(0.62, (0, rub, 0.30), (0, squeak, 0.13))
+
+
+def bike_stand(r):
+    """The kickstand: a push, the spring, and a foot of metal meeting the path."""
+    ping = modal(1, [(980, 0.5, 0.10), (1690, 0.4, 0.075), (2930, 0.2, 0.045), (4380, 0.08, 0.03)], secs(0.2), 0.0008) + 0.30 * puff(secs(0.2), 1200, 4600, 0.010, r)
+    t = times(secs(0.17))
+    spring = np.sin(TAU * np.cumsum(420 + 260 * t / 0.17) / SR) * np.exp(-t / 0.05) * (1 + 0.7 * np.sin(TAU * 64 * t))
+    foot = modal(1, [(168, 1, 0.075), (322, 0.6, 0.055), (760, 0.35, 0.05), (1540, 0.16, 0.035)], secs(0.24), 0.0015) + 0.40 * puff(secs(0.24), 350, 2400, 0.026, r)
+    return room(mix(0.60, (0.0, puff(secs(0.05), 400, 2200, 0.016, r), 0.25), (0.035, ping, 0.42), (0.05, spring, 0.13), (0.205, foot, 1.0), (0.262, foot, 0.32)), -21, 0.3, "outdoors", extra=0.05)
+
+
 # ---------------------------------------------------------------- moving about
 
 def step(r, k):
@@ -460,7 +529,8 @@ LOUD = {  # loudest 400 ms, LUFS
     "ui_hover": -36, "ui_click": -28, "ui_back": -28, "ui_open": -26, "ui_close": -27, "ui_tab": -30, "ui_type": -36, "ui_error": -26, "ui_toggle": -29,
     "bell_bus": -17, "door": -22, "horn": -20, "engine": -23, "brake_air": -24, "indicator": -32, "tap_card": -25, "step": -31, "whoosh": -26, "notice_ping": -21,
     "card": -28, "loop_tick": -33, "loop_adjust": -26, "star_1": -21, "star_2": -20.5, "star_3": -18.5, "success": -19, "gentle_fail": -21, "page_turn": -28, "camera": -26,
-    "train_pass": -20, "train_doors": -25, "train_run": -25, "train_tunnel": -25, "thunder_far": -22, "splash": -25, "cheer_small": -20, "school_bell": -21, "blip": -23}
+    "train_pass": -20, "train_doors": -25, "train_run": -25, "train_tunnel": -25, "thunder_far": -22, "splash": -25, "cheer_small": -20, "school_bell": -21, "blip": -23,
+    "bike_bell": -20, "bike_bell_stuck": -27, "bike_roll": -27, "bike_tick": -31, "bike_brake": -29, "bike_stand": -26}
 
 
 def finish(name, x, loop=False):

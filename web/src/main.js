@@ -1,6 +1,7 @@
 // Starts the game in the browser.
 import './style.css';
 import './mrt.css';
+import './bike.css';
 import { Engine } from './engine.js';
 import { Game } from './game.js';
 import { Input } from './input.js';
@@ -77,7 +78,7 @@ async function start() {
   let last = performance.now(), shown = false;
   const tick = (now) => {
     requestAnimationFrame(tick);
-    const ms = now - last, dt = Math.min(0.25, ms / 1000);
+    const ms = Math.max(0, now - last), dt = Math.min(0.25, ms / 1000);  // the clock can step back a little, and nothing here can run backwards
     last = now;
     input.read(game, dt);
     game.update(dt);

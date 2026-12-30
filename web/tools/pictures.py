@@ -44,7 +44,8 @@ def rest():
 
 
 def fonts():
-    codes = sorted({int(c, 16) for c in re.findall(r"0x([ef][0-9a-f]{3})", (ROOT / "Source/LifelongLoop/Private/LLUI.cpp").read_text(encoding="utf8"))} | {0xe5d0, 0xe5d1, 0xe5cf, 0xe5ce, 0xe5db, 0xe5d8, 0xe04f, 0xe9f4, 0xe5d4, 0xe80d, 0xe1bd, 0xe1b1, 0xe1b9, 0xea28, 0xe89e, 0xe157, 0xe55c, 0xe56b, 0xe5c9, 0xe312, 0xe30b, 0xe034})
+    # what the Windows version's screens use, and everything named in the browser's own list
+    codes = sorted({int(c, 16) for f in ("Source/LifelongLoop/Private/LLUI.cpp", "web/src/kit.js") for c in re.findall(r"0x([ef][0-9a-f]{3})", (ROOT / f).read_text(encoding="utf8"))} | {0xe5d0, 0xe5d1, 0xe5cf, 0xe5ce, 0xe5db, 0xe5d8, 0xe04f, 0xe9f4, 0xe5d4, 0xe80d, 0xe1bd, 0xe1b1, 0xe1b9, 0xea28, 0xe89e, 0xe157, 0xe55c, 0xe56b, 0xe5c9, 0xe312, 0xe30b, 0xe034})
     latin = [*range(0x20, 0x7F), *range(0xA0, 0x180), 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x2032, 0x20AC, 0x2190, 0x2191, 0x2192, 0x2193, 0x2212, 0x2248, 0x2264, 0x2265, 0x00D7]
     for src, name, chars in (("Lexend-Regular.ttf", "lexend-400", latin), ("Lexend-Medium.ttf", "lexend-500", latin), ("Lexend-SemiBold.ttf", "lexend-600", latin), ("Lexend-Bold.ttf", "lexend-700", latin), ("YoungSerif-Regular.ttf", "young-serif", latin), ("MaterialIconsRound-Regular.otf", "icons", codes)):
         o = subset.Options(flavor="woff2", layout_features=["kern", "liga", "mark", "mkmk", "ccmp"] if name != "icons" else [], hinting=False, desubroutinize=True, notdef_outline=True)

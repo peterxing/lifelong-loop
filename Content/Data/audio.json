@@ -288,6 +288,30 @@
   "volume": 0.6
  },
  {
+  "name": "bike_bell",
+  "volume": 0.8
+ },
+ {
+  "name": "bike_bell_stuck",
+  "volume": 0.8
+ },
+ {
+  "name": "bike_roll_loop",
+  "volume": 0.6
+ },
+ {
+  "name": "bike_tick_loop",
+  "volume": 0.6
+ },
+ {
+  "name": "bike_brake",
+  "volume": 0.6
+ },
+ {
+  "name": "bike_stand",
+  "volume": 0.7
+ },
+ {
   "name": "blip_child_00",
   "volume": 0.6
  },

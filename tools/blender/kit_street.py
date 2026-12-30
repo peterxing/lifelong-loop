@@ -163,6 +163,7 @@ if __name__ == "__main__":
     import kit_street_play  # noqa: F401  (dragon and modern playgrounds, swings, fitness bar, hoop)
     import kit_street_road  # noqa: F401  (poles, lamps, signals, linkway, bridge, lift lobby, plaza)
     import kit_street_social  # noqa: F401  (benches, bins, hawker furniture, chess table, kiosk)
+    import kit_bike  # noqa: F401  (the Loop bike, its riders' helmet and hands, and the sign where you park)
     import kit_fleet  # noqa: F401  (city bus, metro)
     import kit_rides  # noqa: F401  (motorbike, bicycle, mobility scooter, bumboat)
     import kit_vehicles  # noqa: F401  (cars, taxi, van, lorry)

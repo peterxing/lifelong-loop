@@ -1,0 +1,38 @@
+/* Riding a bike. The handlebars fill the bottom of the picture, so what people say goes along the top, near where you're looking. */
+.bike .low, .touch .ride.bike .low, .touch .roam.bike .low { top: var(--gap); bottom: auto; left: calc(2 * var(--gap) + 23rem); right: calc(2 * var(--gap) + 23.5rem); width: auto; max-width: none; translate: none; }
+.roam.bike .low { right: calc(2 * var(--gap) + 11rem); } .touch .roam.bike .low { top: calc(var(--gap) + 8rem); right: var(--gap); }
+.bike .said { max-width: 40rem; padding: .7rem 1.4rem .85rem; } .roam.bike .said { display: none; } .bike .said .link { color: var(--yellow); } .bike .prompt { display: flex; gap: .9rem; align-items: center; font-size: 1.25rem; padding: .6rem 1.4rem; text-wrap: balance; } .bike .prompt kbd { font-size: .8em; }
+.bike .speed { padding: .6rem 1.2rem .8rem; transition: background .2s, color .2s; } .bike .speed .big { align-items: center; } .bike .speed .big b { font-size: 3rem; min-width: 1.2em; } .bike .speed.toofast { background: var(--yellow); color: var(--ink); }
+.limit { display: inline-grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: #fff; color: #161616; border: .34rem solid #d32f2f; font-weight: 700; font-size: 1.05rem; line-height: 1; margin-left: .5rem; font-variant-numeric: tabular-nums; }
+.bike .keys { position: absolute; left: var(--gap); bottom: calc(var(--gap) + 7.6rem); flex-direction: column; justify-content: flex-start; padding: .7rem 1.1rem; pointer-events: none; }
+.viewpick { position: absolute; right: var(--gap); top: calc(var(--gap) + 3.6rem); }
+.biking .toasts { top: calc(var(--gap) + 5.6rem); }
+
+.trip { max-height: calc(100% - 2 * var(--gap) - 8.4rem); overflow: hidden; } .trip .over .ic { color: var(--yellow); } .trip .over span { white-space: pre; } .trip h2 { font-size: 1.5rem; margin-bottom: .4rem; } .trip .tale { margin: .2rem 0 .1rem; } .trip .link { color: var(--yellow); } .trip .beside { font-weight: 500; margin-top: .5rem; min-height: 1.4em; } .trip .b { margin-top: .7rem; background: rgb(255 255 255 / .13); }
+.bike .how { position: absolute; left: 50%; bottom: var(--gap); translate: -50% 0; } .bike .finder.paths { display: none; z-index: 5; bottom: var(--gap); } .bike .finder.paths.open { display: flex; } .choosing :is(.trip, .keys, .speed, .how, .touchpad, .low) { visibility: hidden; } .paths .results b { display: flex; justify-content: space-between; gap: .5rem; } .paths .results b .ic { color: var(--green); } .paths > .b { align-self: flex-start; }
+
+.pedal.ring { background: var(--paper); color: var(--ink); width: 4.6rem; height: 4.6rem; display: grid; place-items: center; font-size: 1.7rem; } .pedal.ring.now { background: var(--yellow); animation: ring .5s infinite; } .calm .pedal.ring.now { animation: none; } @keyframes ring { 25% { rotate: 12deg; } 75% { rotate: -12deg; } }
+.bike .touchpad .side { align-items: flex-end; gap: .7rem; } .bike .touchpad .side .b { width: 3.4rem; height: 3.4rem; }
+.touch .roam.bike .how { bottom: auto; top: calc(var(--gap) + 4rem); left: auto; right: var(--gap); translate: none; } .touch .bike .how .sky { display: none; } .touch .roam.bike .mini { display: none; } .touch .roam.bike .speed { left: calc(var(--gap) + 23.6rem); right: auto; top: var(--gap); bottom: auto; padding: .3rem .9rem .4rem; } .touch .bike .speed .big b { font-size: 1.9rem; } .touch .bike .limit { width: 2.2rem; height: 2.2rem; border-width: .28rem; font-size: .9rem; }
+
+.menu .travel .pick { flex-wrap: nowrap; }
+.told .seal { width: 12.4rem; padding: 1.2rem; margin: .2rem 0; outline-offset: -.95rem; gap: .1rem; } .told .seal strong { font-size: 1.4rem; } .told .page:first-child { gap: .55rem; } .told .page > p { margin: 0; }
+
+@media (min-width: 860px) and (max-width: 1240px) and (min-height: 521px) and (min-aspect-ratio: 106/100) {
+  .ride.bike .where { width: 17.5rem; } .ride.bike .corner .b span { display: none; } .ride.bike .corner .b.glass:not(.round) { padding: 0 .9rem; } .bike .how .sky { display: none; }
+  .bike .low, .touch .ride.bike .low { left: calc(2 * var(--gap) + 17.5rem); right: calc(2 * var(--gap) + 13.5rem); } .roam.bike .low, .touch .roam.bike .low { left: calc(2 * var(--gap) + 23rem); bottom: auto; } .roam.bike .mini { top: auto; bottom: var(--gap); }
+}
+@media (max-aspect-ratio: 105/100), (max-width: 859px) and (min-height: 521px) {
+  .bike .low, .touch .ride.bike .low, .touch .roam.bike .low { top: calc(var(--gap) + 8.3rem); left: var(--gap); right: var(--gap); } .biking .toasts { top: calc(var(--gap) + 9rem); }
+  .viewpick { top: auto; bottom: calc(var(--gap) + 8.5rem); } .bike .prompt { font-size: 1.08rem; padding: .5rem 1.1rem; }
+  .trip { width: calc(100vw - 2 * var(--gap) - 10.6rem); padding: .7rem 1rem .8rem; } .trip h2 { font-size: 1.2rem; margin: .15rem 0; } .trip .tale, .trip .tale + p { display: none; } .roam.bike .said { display: block; } .trip .beside { margin-top: 0; font-size: .85rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; } .trip .b { margin-top: .4rem; min-height: 2.1rem; }
+  .touch .roam.bike .speed { left: auto; right: var(--gap); top: calc(var(--gap) + 3.6rem); } .touch .roam.bike .low { top: calc(var(--gap) + 14.1rem); } .touch .roam.bike .how { top: calc(var(--gap) + 10.2rem); left: var(--gap); right: var(--gap); width: auto; padding: .35rem .5rem; }
+  .bike .finder.paths { top: calc(var(--gap) + 3.6rem); bottom: 20%; right: var(--gap); width: auto; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 106/100) {
+  .bike .low, .touch .ride.bike .low, .touch .roam.bike .low { left: calc(2 * var(--gap) + 20rem + env(safe-area-inset-left)); right: calc(2 * var(--gap) + 13rem + env(safe-area-inset-right)); max-width: none; bottom: auto; top: var(--gap); } .bike .prompt { font-size: 1.05rem; padding: .4rem 1rem; }
+  .bike .keys { display: none; } .trip .tale, .trip .tale + p { display: none; } .roam.bike .said { display: block; } .trip h2 { font-size: 1.2rem; margin: .1rem 0; } .trip .b { margin-top: .3rem; min-height: 2rem; }
+  .touch .roam.bike .speed { left: auto; right: calc(var(--gap) + env(safe-area-inset-right)); top: calc(var(--gap) + 3.1rem); } .touch .roam.bike .how { top: auto; bottom: .7rem; left: 50%; right: auto; translate: -50% 0; padding: .3rem .5rem; } .bike .finder.paths { top: var(--gap); }
+  .pedal.ring { width: 4rem; height: 4rem; } .viewpick { display: none; }
+  .passport .travel .pick { flex-wrap: nowrap; gap: .3rem; } .passport .travel .b { padding: .3rem .5rem; gap: .25rem; font-size: .84rem; }
+}

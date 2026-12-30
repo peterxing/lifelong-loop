@@ -7,12 +7,14 @@ import { Ground } from './ground.js';
 const PART = 250;                                   // buildings are grouped in squares this wide, so what's out of view can be skipped
 const LIFT = 0.05;                                  // roads and paths float this far above the ground
 const BAY = [3.3, 3.3, 3.3, 3.6, 3.2, 2.4, 3.0, 4.0, 5.0, 3.4, 4.0, 3.4, 5.0, 3.6, 4.0], FLOOR = [2.8, 2.8, 2.8, 3.1, 3.2, 3.8, 4.0, 4.6, 5.0, 3.6, 4.0, 3.3, 2.9, 3.6, 3.6];
-const HDB_WIN = 0, HDB_COR = 1, HDB_END = 2, SHOPFRONT = 13, VOID_DECK = 14, CONCRETE = 16, ROOF = 17, TILE = 18, METAL = 19, SOLAR = 20, DECK = 21, TRACK = 22, MARK = 23;
+const HDB_WIN = 0, HDB_COR = 1, HDB_END = 2, SHOPFRONT = 13, VOID_DECK = 14, PLAIN = 15, CONCRETE = 16, ROOF = 17, TILE = 18, METAL = 19, SOLAR = 20, DECK = 21, TRACK = 22, MARK = 23;
 const SOLID = 1, SLAB = 2, HIP = 4, GABLE = 8, SHOP = 16, HDB = 32, BOXES = 64, NUMBER = 128;
 export const PICTURE = 0, ASPHALT = 1, PAVING = 2, CYCLE = 3, WHITE = 4, YELLOW = 5, AREA = 6, KERB = 7, CEMENT = 8, DRAIN = 9;
+const BRIDGE = 4;                                    // kinds of path: 0 footpath, 1 cycling path, 3 small road, 4 footbridge
 const { hypot, min, max, floor, ceil, round, abs, sin, cos, atan2, PI } = Math;
 const hex = (h) => [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4), 16)];
 const times = (c, k) => [min(255, c[0] * k), min(255, c[1] * k), min(255, c[2] * k)];
+const deckThick = (z) => min(1.5, max(0.4, z - 2.25));  // a hollow bridge is thinner where it's low, so there's room for a head below it
 
 // ------------------------------------------------------------------ growing lists of vertices
 class Mesh {
@@ -207,8 +209,9 @@ class City {
   building(b) {
     const { rings, flags, layer, rnd, shade, h, g, g0, col, roof, ang } = b, ring = rings[0], low = g0 - 0.6, top = g + h, z0 = b.z0 > 0.5 ? g + b.z0 : low;
     this.at(ring[0], ring[1]);
-    const shape = fill(rings);
-    if (flags & SLAB && !(flags & SOLID)) {
+    const shape = fill(rings), dark = min(1, shade + (flags & SLAB ? b.z0 / 40 : 0));
+    // Roofs, canopies and platforms are plain. The upper part of a tower has windows, like the rest of it.
+    if (flags & SLAB && !(flags & SOLID) && (layer >= PLAIN || h - b.z0 < 2.5)) {
       this.ring(CONCRETE, ring, z0, top, col, 0.8, 1, 0);
       this.flat(ROOF, shape, top, roof, 1);
       this.flat(CONCRETE, shape, z0, col, 0.5, false);
@@ -220,8 +223,8 @@ class City {
       body = g + 3.7;
       this.ring(SHOPFRONT, ring, low, body, [255, 255, 255], shade * 0.8, shade, rnd, 1);
     }
-    this.ring(layer, ring, body, top, col, shade, min(1, shade + h / 40 + 0.1), rnd);
-    for (let k = 1; k < rings.length; k++) this.ring(layer, reversed(rings[k]), z0, top, col, shade * 0.7, 1, rnd);
+    this.ring(layer, ring, body, top, col, dark, min(1, shade + h / 40 + 0.1), rnd);
+    for (let k = 1; k < rings.length; k++) this.ring(layer, reversed(rings[k]), z0, top, col, dark * 0.7, 1, rnd);
     if (flags & SLAB) this.flat(CONCRETE, shape, z0, col, 0.55, false);
     if (flags & (HIP | GABLE)) this.pitched(b.corners, top, roof, col, rnd, flags & HIP);
     else this.roof(rings, shape, top, roof, times(col, 0.98), h > 8 && shape.area > 120);
@@ -277,18 +280,21 @@ class City {
   }
 
   // ---------------------------------------------------------------- bridges, viaducts and covered walkways
+  /** kind 6 is a bridge you can pass under, however low. 7 to 9: with a wall below one end, or both, where the solid ramp begins. */
   deck(kind, w, p) {
+    const hollow = kind > 5, ends = hollow ? kind - 6 : 0;
+    if (hollow) kind = 0;
     const [thick, rail, col, railCol, top] = [[1.5, 0.95, hex('CFC9BC'), 0, DECK], [0.6, 1.05, hex('D8D2C5'), hex('9FB8AE'), CONCRETE], [1.7, 1.1, hex('D3CDC0'), 0, TRACK], [0.3, 0, hex('A49A8A'), 0, TRACK], [0, 0, 0, 0, 0], [0.6, 1.05, hex('D8D2C5'), hex('9FB8AE'), CONCRETE]][kind];
     const s = resample(p, 12), n = s.length / 5, edge = railCol || col;
     if (n < 2) return;
     const gz = [], Z = [];
     for (let i = 0; i < n; i++) { gz.push(this.g(s[i * 5], s[i * 5 + 1])); Z.push(gz[i] + s[i * 5 + 2]); }
     const P = (i, off, z) => [s[i * 5] + s[i * 5 + 3] * off, s[i * 5 + 1] + s[i * 5 + 4] * off, z], h = w / 2;
+    const lo = (k) => hollow ? Z[k] - deckThick(s[k * 5 + 2]) : s[k * 5 + 2] < 3 ? gz[k] - 0.4 : Z[k] - thick;
     let along = 0;
     for (let i = 0; i + 1 < n; i++) {
       const j = i + 1, x = s[i * 5], y = s[i * 5 + 1], l = hypot(s[j * 5] - x, s[j * 5 + 1] - y), nx = -(s[j * 5 + 1] - y) / l, ny = (s[j * 5] - x) / l, u0 = along * 0.25, u1 = (along += l) * 0.25;
       this.at(x, y);
-      const lo = (k) => s[k * 5 + 2] < 3 ? gz[k] - 0.4 : Z[k] - thick;
       const strip = (a, za, b, zb, k, c) => this.quad(...P(i, a, za(i)), ...P(i, b, zb(i)), ...P(j, b, zb(j)), ...P(j, a, za(j)), 0, 0, 1, c, 255, 255, k, 0, u0, 0, u1, w * 0.25);
       const on = (k) => Z[k], over = (k) => Z[k] + rail, line = (k) => Z[k] + 0.14;
       strip(h, on, -h, on, top, top === DECK ? [92, 94, 102] : col);
@@ -302,7 +308,9 @@ class City {
         strip(h, over, q, over, CONCRETE, edge);
         strip(-q, over, -h, over, CONCRETE, edge);
       }
-      if (s[i * 5 + 2] > 2 || s[j * 5 + 2] > 2) this.quad(...P(i, -h, lo(i)), ...P(i, h, lo(i)), ...P(j, h, lo(j)), ...P(j, -h, lo(j)), 0, 0, -1, times(col, 0.9), 115, 115, CONCRETE, 0, u0, 0, u1, w * 0.25);
+      if (hollow || s[i * 5 + 2] > 2 || s[j * 5 + 2] > 2) this.quad(...P(i, -h, lo(i)), ...P(i, h, lo(i)), ...P(j, h, lo(j)), ...P(j, -h, lo(j)), 0, 0, -1, times(col, 0.9), 115, 115, CONCRETE, 0, u0, 0, u1, w * 0.25);
+      if (ends & 1 && !i) this.quad(...P(i, -h, gz[i] - 0.4), ...P(i, h, gz[i] - 0.4), ...P(i, h, lo(i)), ...P(i, -h, lo(i)), ny, -nx, 0, times(col, 0.94), 130, 130, CONCRETE, 0, 0, 0, w * 0.25, 0.5);
+      if (ends & 2 && j === n - 1) this.quad(...P(j, h, gz[j] - 0.4), ...P(j, -h, gz[j] - 0.4), ...P(j, -h, lo(j)), ...P(j, h, lo(j)), -ny, nx, 0, times(col, 0.94), 130, 130, CONCRETE, 0, 0, 0, w * 0.25, 0.5);
       if (top === TRACK) for (const o of [0.75, -0.75]) strip(o + 0.05, line, o - 0.05, line, METAL, [158, 153, 148]);
     }
     if (kind === 5) this.canopy(w + 0.5, p, 2.7, hex('E5E0D4'), true);
@@ -542,10 +550,10 @@ class Floor {
   }
 
   cap(list, x, y, a, r, kind, col) {
-    const c = this.dot(x, y, col, kind);
+    const c = this.dot(x, y, col, kind), n = r > 1.8 ? 6 : 4;
     let last = this.dot(x + cos(a - PI / 2) * r, y + sin(a - PI / 2) * r, col, kind);
-    for (let k = 1; k <= 6; k++) {
-      const q = this.dot(x + cos(a - PI / 2 + k * PI / 6) * r, y + sin(a - PI / 2 + k * PI / 6) * r, col, kind);
+    for (let k = 1; k <= n; k++) {
+      const q = this.dot(x + cos(a - PI / 2 + k * PI / n) * r, y + sin(a - PI / 2 + k * PI / n) * r, col, kind);
       this.m.tri(c, last, q, list);
       last = q;
     }
@@ -844,11 +852,21 @@ export function build(buffer, ground, x0, y0) {
       }
     }
   }
+  // Every path, for riding and walking on: where each stretch starts and ends (x, y and height), half its width and its kind.
+  // keep is the same with the paths of the squares next door, where they run on into this one: nothing with a trunk or a post may stand there.
+  const ways = [], wayBox = [], keep = [], keepBox = [], spare = (kind, half, p) => { for (let i = 0; i + 5 < p.length; i += 3) { keep.push(p[i], p[i + 1], p[i + 2], p[i + 3], p[i + 4], p[i + 5], half, kind); keepBox.push(boundsOf(p.slice(i, i + 6), 3, max(half + 0.6, 2.4))); } };
+  const way = (kind, half, p) => { spare(kind, half, p); for (let i = 0; i + 5 < p.length; i += 3) { ways.push(p[i], p[i + 1], p[i + 2], p[i + 3], p[i + 4], p[i + 5], half, kind); wayBox.push(boundsOf(p.slice(i, i + 6), 3, half + 0.6)); } };
   for (let k = 0; k < nPath; k++) {
     const kind = u8(), w = u8() / 10, p = line(u8());
+    if (kind > 4) {  // from next door: 5 a footpath, 6 a cycling path, 7 a footbridge
+      if (kind === 7) for (let i = 2; i < p.length; i += 3) p[i] = 5;
+      spare(kind === 7 ? BRIDGE : kind - 5, w / 2, p);
+      continue;
+    }
+    if (kind !== 2) way(kind, w / 2, p);
     if (kind === 2) { road.ribbon(road.pave, p, w / 2 + 0.9, w / 2 + 0.9, CEMENT); road.ribbon(road.pave, p, w / 2 - 0.3, w / 2 - 0.3, DRAIN); }
     else if (kind === 3) road.ribbon(road.road, p, w / 2, w / 2, ASPHALT, w / 2);
-    else road.ribbon(road.pave, p, w / 2, w / 2, kind ? CYCLE : PAVING);
+    else road.ribbon(road.pave, p, w / 2, w / 2, kind ? CYCLE : PAVING, w / 2);
   }
   for (const r of roads) if (r.q && r.rank >= 3 && r.rank <= 7) for (const q of r.q) road.ribbon(road.pave, q, r.w / 2 + 0.2, r.oneWay ? r.w / 2 : r.w / 2 + 0.2, KERB, r.w / 2 + 0.2);
   for (const r of roads) if (r.q) for (const q of r.q) road.ribbon(road.road, q, r.w / 2, r.w / 2, ASPHALT, r.w / 2);
@@ -862,16 +880,27 @@ export function build(buffer, ground, x0, y0) {
       continue;
     }
     city.deck(kind, w, p);
+    if (kind === 1 || kind === 5) way(BRIDGE, w / 2 - 0.22, p);
     if (kind === 3) continue;
     for (let i = 0; i + 5 < p.length; i += 3) {
       const lo = min(p[i + 2], p[i + 5]), hi = max(p[i + 2], p[i + 5]);
-      if (hi > 3.2 && lo < 8.4) {
+      if ((hi > 3.2 || kind > 5) && lo < 8.4) {
         deckBox.push(boundsOf(p.slice(i, i + 6), 3, w / 2 + 6));
-        decks.push(p[i], p[i + 1], p[i + 3], p[i + 4], w / 2, lo - (kind === 0 ? 1.5 : kind === 2 ? 1.7 : 0.6));
+        decks.push(p[i], p[i + 1], p[i + 3], p[i + 4], w / 2, lo - (kind > 5 ? deckThick(lo) : kind === 0 ? 1.5 : kind === 2 ? 1.7 : 0.6));
       }
     }
   }
-  for (let k = 0; k < nPost; k++) { const x = i16() / 10, y = i16() / 10, h = u16() / 10, kind = u8(), ang = turn(); city.pillar(x, y, h, kind, ang, u8() / 5); }
+  // room says how close to the middle of a path is too close, and low how high a path may be before it doesn't matter.
+  const keepGrid = index(keepBox), onPath = (x, y, room, low = 2.5) => {
+    const c = min(39, max(0, floor((y + 500) / 50))) * 40 + min(39, max(0, floor((x + 500) / 50)));
+    for (let i = keepGrid.count[c]; i < keepGrid.count[c + 1]; i++) {
+      const q = keepGrid.list[i] * 8, ax = keep[q], ay = keep[q + 1], dx = keep[q + 3] - ax, dy = keep[q + 4] - ay, t = min(1, max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+      if (hypot(x - ax - dx * t, y - ay - dy * t) < room(keep[q + 6], keep[q + 7]) && keep[q + 2] + (keep[q + 5] - keep[q + 2]) * t < low) return true;
+    }
+    return false;
+  };
+  const piers = [], stands = (x, y, wide, top) => { if (onPath(x, y, (half, kind) => (kind === 3 ? 0 : wide + 0.9))) return false; piers.push(x, y, wide, top); return true; };
+  for (let k = 0; k < nPost; k++) { const x = i16() / 10, y = i16() / 10, h = u16() / 10, kind = u8(), ang = turn(), cap = u8() / 5; if (!kind || stands(x, y, [0, 1.05, 0.38, 0.9][kind], g(x, y) + h)) city.pillar(x, y, h, kind, ang, cap); }
   for (let k = 0; k < nArea; k++) { const col = rgb(); road.area(col, pts(u8())); }
   for (let k = 0; k < nCross; k++) { const x = i16() / 10, y = i16() / 10, ang = turn(); road.crossing(x, y, ang, u8() / 10, u8()); }
 
@@ -890,12 +919,14 @@ export function build(buffer, ground, x0, y0) {
     lights.push(x, y, ang, half, px, py, g(px, py) + 0.05);
   }
 
-  // trees, already sorted by kind
+  // trees, already sorted by kind. The few that would stand on a path, or grow up through a footbridge, are left out.
   const trees = new Float32Array(nTree * 5), kinds = new Uint32Array(19), k0 = at, k1 = at + nTree, k2 = k1 + nTree, k3 = k2 + nTree, k4 = k3 + nTree * 2;
+  let stand = 0;
   for (let i = 0; i < nTree; i++) {
     const x = v.getUint16(k3 + i * 2, true) / 64, y = v.getUint16(k4 + i * 2, true) / 64;
+    if (onPath(x, y, (half) => half + 0.3, b[k0 + i] < 14 ? 9 : 2.5)) continue;
     kinds[b[k0 + i] + 1]++;
-    trees.set([x, y, g(x, y) - 0.05, b[k1 + i] / 256 * PI * 2, b[k2 + i] / 100], i * 5);
+    trees.set([x, y, g(x, y) - 0.05, b[k1 + i] / 256 * PI * 2, b[k2 + i] / 100], stand++ * 5);
   }
   for (let i = 0; i < 18; i++) kinds[i + 1] += kinds[i];
 
@@ -916,7 +947,7 @@ export function build(buffer, ground, x0, y0) {
       }
     }
     for (; nTrack > 0; nTrack--) { const lrt = u8() & 1, n = u8(); city.rails(lrt, Array.from({ length: n }, () => [...xy(), i16() / 100])); }
-    for (; nPier > 0; nPier--) { const lrt = u8() & 1, half = u8() / 10, ang = turn(), [x, y] = xy(); city.pier(lrt, x, y, i16() / 100, half, ang); }
+    for (; nPier > 0; nPier--) { const lrt = u8() & 1, half = u8() / 10, ang = turn(), [x, y] = xy(), z = i16() / 100; if (stands(x, y, lrt ? 0.55 : 0.95, z - (lrt ? 1.8 : 2.6))) city.pier(lrt, x, y, z, half, ang); }
     for (; nHall > 0; nHall--) {
       const lrt = u8() & 1, n = u8(), m = u8(), hue = u8() / 255, plats = Array.from({ length: m }, () => [u8(), [], []]), L = [], R = [], Z = [];
       for (let i = 0; i < n; i++) { L.push(xy()); R.push(xy()); Z.push(i16() / 100); for (const p of plats) { p[1].push(xy()); p[2].push(xy()); } }
@@ -930,13 +961,14 @@ export function build(buffer, ground, x0, y0) {
   }
 
   const pack = (T, a) => { const t = new T(a); moved.push(t.buffer); return t; }, packGrid = (q) => (moved.push(q.count.buffer, q.list.buffer), q);
+  const lit = lamps.filter((_, i) => { const k = i - i % 4; return !onPath(lamps[k], lamps[k + 1], (half, kind) => (kind === 1 ? half + 0.1 : kind === 3 ? 0 : 0.45)); });
   moved.push(trees.buffer, kinds.buffer);
   return [{
     parts: city.parts.map((m) => m.done(moved)), letters: city.letters.done(moved), floor: road.done(moved), names, stops, trees, kinds,
     outline: pack(Float32Array, outline), blocks: pack(Uint32Array, blocks), tall: pack(Float32Array, tall), blockGrid: packGrid(blockGrid),
     line: pack(Float32Array, line3), edges: pack(Uint32Array, edges), segs: pack(Uint32Array, segs), segGrid: packGrid(index(segBox)),
-    decks: pack(Float32Array, decks), deckGrid: packGrid(index(deckBox)),
-    lamps: pack(Float32Array, lamps), shelters: pack(Float32Array, shelters), poles: pack(Float32Array, poles), lights: pack(Float32Array, lights),
+    decks: pack(Float32Array, decks), deckGrid: packGrid(index(deckBox)), ways: pack(Float32Array, ways), wayGrid: packGrid(index(wayBox)),
+    lamps: pack(Float32Array, lit), piers: pack(Float32Array, piers), shelters: pack(Float32Array, shelters), poles: pack(Float32Array, poles), lights: pack(Float32Array, lights),
   }, moved];
 }
 

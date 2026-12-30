@@ -57,6 +57,10 @@ try { // The game itself: it starts, and finds a preschool from today's list.
   check('and every MRT station', await page.evaluate(() => game.rail?.stations.length ?? 0) >= 187, `${await page.evaluate(() => game.rail?.stations.length ?? 0)} stations`);
   await page.evaluate(() => { game.setTravel('mrt'); const s = game.rail.stations.find((q) => q.name === 'Dhoby Ghaut'); game.toPlatform(s.stops.find((q) => game.rail.after(q))); });
   await page.waitForFunction(() => game.metro.phase === 'here', null, { timeout: 90000 }).then(() => check('and a train comes', true), () => check('and a train comes', false));
+  await page.evaluate(() => game.rideTo('preschool', 'bike'));
+  await page.waitForFunction(() => game.mode === 'ride' && game.cycle?.on && !game.waiting && game.fade < 0.01, null, { timeout: 90000 }).catch(() => {});
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(6000); await page.keyboard.up('KeyW');
+  check('and the bike goes', await page.evaluate(() => game.cycle?.on && game.cycle.s > 5), `${await page.evaluate(() => Math.round(game.cycle?.s ?? 0))} m in six seconds`);
   check('no errors in the game', !said.length, said[0]);
 } catch (e) { check('the game starts', false, String(e).slice(0, 200)); }
 await browser.close();

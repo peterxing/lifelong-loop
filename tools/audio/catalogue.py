@@ -47,7 +47,9 @@ for _n, _v, _t in (
         ("loop_tick", 0.6, ""), ("loop_adjust", 0.7, ""), ("star_1", 0.8, "The three stars are the first three notes of the theme."), ("star_2", 0.8, ""), ("star_3", 0.8, ""),
         ("success", 0.8, ""), ("gentle_fail", 0.7, ""), ("page_turn", 0.6, ""), ("camera", 0.7, ""), ("train_pass", 0.6, ""), ("train_doors", 0.7, "Two soft notes and the doors of a train."),
         ("train_run_loop", 0.6, "Inside a train. Pitch with speed, 0.55 to 1.3."), ("train_tunnel_loop", 0.6, "What a tunnel adds to it."), ("thunder_far", 0.6, ""), ("splash_small", 0.6, ""),
-        ("cheer_small", 0.7, ""), ("school_bell", 0.6, "")):
+        ("cheer_small", 0.7, ""), ("school_bell", 0.6, ""),
+        ("bike_bell", 0.8, "Tring-tring, a fifth above the bus bell."), ("bike_bell_stuck", 0.8, "The same bell when it won't ring."), ("bike_roll_loop", 0.6, "Tyres on a path. Pitch with speed, 0.7 to 1.3."),
+        ("bike_tick_loop", 0.6, "Freewheeling. Pitch with speed, 0.25 to 1.7."), ("bike_brake", 0.6, ""), ("bike_stand", 0.7, "The kickstand.")):
     _add(_n, "effect", _n.endswith("_loop"), _v, _t)
 
 for _who in ("child", "teen", "woman", "man", "elder", "kaki"):

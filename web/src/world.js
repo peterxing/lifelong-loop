@@ -162,8 +162,8 @@ export class World {
     return hit;
   }
 
-  /** How high the road or ground under a spot is, choosing the level nearest to a height. */
-  surface(x, y, near) {
+  /** How high the road or ground under a spot is, choosing the level nearest to a height. With paths, footbridges count too. */
+  surface(x, y, near, paths = false) {
     const g = this.ground(x, y);
     let best = g, gap = abs(near - g);
     for (const c of this.around(x, y)) {
@@ -173,8 +173,49 @@ export class World {
         const [d, t] = seg(x - c.x, y - c.y, L[p], L[p + 1], L[p + 3], L[p + 4]), z = g + L[p + 2] + (L[p + 5] - L[p + 2]) * t;
         if (d < c.edges[e * 10 + 7] / 20 + 0.6 && abs(z - near) < gap) { gap = abs(z - near); best = z; }
       }
+      if (paths) for (const s of c.near(c.wayGrid, x, y)) {
+        const q = s * 8, W = c.ways;
+        if (max(W[q + 2], W[q + 5]) < 0.05) continue;
+        const [d, t] = seg(x - c.x, y - c.y, W[q], W[q + 1], W[q + 3], W[q + 4]), z = g + W[q + 2] + (W[q + 5] - W[q + 2]) * t;
+        if (d < W[q + 6] + 0.3 && abs(z - near) < gap) { gap = abs(z - near); best = z; }
+      }
     }
     return best;
+  }
+
+  /** The nearest path within so many metres: kind 0 is a footpath, 1 a cycling path, 3 a small road and 4 a footbridge. Give a height to skip other levels. */
+  nearestPath(x, y, far, near) {
+    let best = far, hit = null;
+    const g = this.ground(x, y), r = far > 0.6 ? Math.ceil(far / 50) * 50 : 0;
+    for (const c of this.around(x, y)) {
+      for (let gx = -r; gx <= r; gx += 50) for (let gy = -r; gy <= r; gy += 50) for (const s of c.near(c.wayGrid, x + gx, y + gy)) {
+        const q = s * 8, W = c.ways, [d, t] = seg(x - c.x, y - c.y, W[q], W[q + 1], W[q + 3], W[q + 4]);
+        if (d >= best) continue;
+        const h = W[q + 2] + (W[q + 5] - W[q + 2]) * t;
+        if (near !== undefined && abs(g + h - near) > 1.6) continue;
+        best = d;
+        hit = { d, h, kind: W[q + 7], half: W[q + 6], dir: unit(W[q + 3] - W[q], W[q + 4] - W[q + 1]), x: c.x + W[q] + (W[q + 3] - W[q]) * t, y: c.y + W[q + 1] + (W[q + 4] - W[q + 1]) * t };
+      }
+    }
+    return hit;
+  }
+
+  /** Trees, shrubs and the pillars of bridges near a spot: x, y and how wide each is from its middle. z: how high you are, to ride over what's below a footbridge. */
+  trunks(x, y, r, z) {
+    const out = this.piers(x, y, r, z);
+    for (const c of this.around(x, y)) {
+      const T = c.trees, X = x - c.x, Y = y - c.y;
+      if (X < -r || Y < -r || X > 1000 + r || Y > 1000 + r) continue;
+      for (let i = 0, n = c.kinds[14] * 5; i < n; i += 5) if (abs(T[i] - X) < r && abs(T[i + 1] - Y) < r) out.push([c.x + T[i], c.y + T[i + 1], 0.24 * T[i + 4]]);
+    }
+    return out;
+  }
+
+  /** Only the pillars that hold up bridges and viaducts. */
+  piers(x, y, r, z) {
+    const out = [];
+    for (const c of this.around(x, y)) { const P = c.piers; for (let i = 0; i < P.length; i += 4) if (abs(c.x + P[i] - x) < r && abs(c.y + P[i + 1] - y) < r && P[i + 3] > z + 0.3) out.push([c.x + P[i], c.y + P[i + 1], P[i + 2]]); }
+    return out;
   }
 
   /** A place so far along a road and so far to its left: position, direction and height above the ground. */
@@ -239,17 +280,38 @@ export class World {
     return top;
   }
 
-  /** How high a camera may be before it meets the underside of a bridge above this level. */
-  overhead(x, y, level) {
+  /** How high a camera may be before it meets the underside of a bridge above this level. room: bridges lower than this don't count. */
+  overhead(x, y, level, room = 3) {
     let top = 1e6;
     const g = this.ground(x, y);
     for (const c of this.around(x, y)) {
       for (const k of c.near(c.deckGrid, x, y)) {
         const q = k * 6, D = c.decks, away = seg(x - c.x, y - c.y, D[q], D[q + 1], D[q + 2], D[q + 3])[0] - D[q + 4], under = g + D[q + 5];
-        if (away < 6 && under > level + 3) { const t = min(1, max(0, (away - 1.5) / 4.5)); top = min(top, under - 0.5 + 4 * t * t * (3 - 2 * t)); }
+        if (away < 6 && under > level + room) { const t = min(1, max(0, (away - 1.5) / 4.5)); top = min(top, under - 0.5 + 4 * t * t * (3 - 2 * t)); }
       }
     }
     return top;
+  }
+
+  /** Inside the side of a road on its way up to a bridge, with no way through underneath? Then this is the way out: metres east and north. */
+  ramp(x, y, z) {
+    const g = this.ground(x, y);
+    let deep = 0, out = null;
+    for (const c of this.around(x, y)) {
+      for (const s of c.near(c.segGrid, x, y)) {
+        const id = c.segs[s], e = id >> 8, p = (c.edges[e * 10] + (id & 255)) * 3, L = c.line;
+        if (max(L[p + 2], L[p + 5]) < 0.5) continue;
+        const X = x - c.x, Y = y - c.y, [d, t] = seg(X, Y, L[p], L[p + 1], L[p + 3], L[p + 4]), h = L[p + 2] + (L[p + 5] - L[p + 2]) * t, inside = c.edges[e * 10 + 7] / 20 + 0.4 - d;
+        if (inside <= deep || h >= 3 || g + h <= z + 0.55) continue;
+        const ex = X - L[p] - (L[p + 3] - L[p]) * t, ey = Y - L[p + 1] - (L[p + 4] - L[p + 1]) * t, [nx, ny] = d > 0.05 ? [ex / d, ey / d] : left(unit(L[p + 3] - L[p], L[p + 4] - L[p + 1]));
+        deep = inside; out = [nx * (inside + 0.01), ny * (inside + 0.01)];
+      }
+      for (const k of c.near(c.deckGrid, x, y)) {
+        const q = k * 6, D = c.decks;
+        if (D[q + 5] > 1.7 && seg(x - c.x, y - c.y, D[q], D[q + 1], D[q + 2], D[q + 3])[0] < D[q + 4] + 0.5) return null;
+      }
+    }
+    return out;
   }
 
   // ---------------------------------------------------------------- where people stand

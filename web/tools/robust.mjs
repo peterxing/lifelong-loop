@@ -46,6 +46,14 @@ const ready = (page) => page.waitForFunction(() => window.game && !game.waiting 
   await page.evaluate(() => { game.open(''); profile.data.music = 0.6; game.rideTo('preschool'); }); await page.waitForTimeout(900); await ready(page);
   await page.evaluate(() => { profile.data.music = 0; sound.setMusic(''); game.skipRide(); }); await page.waitForTimeout(900); await ready(page);
   v = await loud(1500); check('people talk in little sounds', v > 0.003, `peak ${v}`);
+  // On the bike: tyres, then the bell, which won't ring the first time.
+  await page.evaluate(() => { profile.data.voices = 0; sound.setPlace(''); game.rideTo('jc', 'bike'); }); await page.waitForTimeout(900); await ready(page);
+  await page.evaluate(() => { sound.setPlace(''); sound.setMusic(''); }); await page.waitForTimeout(3500);
+  const still = await loud(900); await page.keyboard.down('KeyW'); await page.waitForTimeout(5000);
+  v = await loud(1200); check('riding a bike has sound', v > still * 1.5 && v <= 1, `peak ${v}, standing still ${still}`);
+  await page.keyboard.up('KeyW'); await page.keyboard.press('KeyH'); await page.waitForTimeout(900); await page.keyboard.press('KeyH');
+  const ring = await loud(700); check('and a bell', ring > v, `peak ${ring}`);
+  await page.evaluate(() => { game.rideTo('preschool', 'bus'); }); await page.waitForTimeout(900); await ready(page);
   await page.evaluate(() => { profile.data.effects = 0; }); await page.waitForTimeout(1500);
   v = await loud(1200); check('turning both sliders down is silent', v < 0.004, `peak ${v}`);
   check('no errors with sound on', !said.length, said[0]);
@@ -110,11 +118,23 @@ const ready = (page) => page.waitForFunction(() => window.game && !game.waiting 
 { // The railway never arrives: the bus still runs, and nobody is offered a train.
   const { page, said, c } = await open('?test&nosave&q=0', { before: (p) => p.route(/map\/rail\.(json|z)/, (r) => r.abort('connectionreset')) });
   await ready(page); await page.waitForTimeout(6000);
-  check('without the railway, the title only offers the bus', await page.evaluate(() => !game.metro && game.by === 'bus' && !/MRT<|Take the MRT/.test(document.querySelector('.menu').innerHTML)));
+  check("without the railway, the title doesn't offer the MRT", await page.evaluate(() => !game.metro && game.by === 'bus' && !/MRT</.test(document.querySelector('.menu').innerHTML)));
   await page.evaluate(() => { profile.data.by = 'mrt'; game.start(); }); await page.waitForTimeout(900); await ready(page);
   check('and the journey goes by bus', await page.evaluate(() => game.mode === 'ride' && !game.railed && game.bus.remaining > 100));
   await page.evaluate(() => game.explore()); await page.waitForTimeout(900); await ready(page); await page.keyboard.press('4'); await page.waitForTimeout(800);
   check('and exploring has no MRT', await page.evaluate(() => game.travel === 'fly' && !/>MRT</.test(document.querySelector('.how').innerHTML)));
+  check('without errors of its own', !said.filter((s) => !/Failed to load|net::/.test(s)).length, said.find((s) => !/Failed to load|net::/.test(s)));
+  await c.close();
+}
+
+{ // The bike's rides never arrive: the bus still runs, and nobody is offered a bike.
+  const { page, said, c } = await open('?test&nosave&q=0', { before: (p) => p.route(/map\/(bike\.json|cycle\.z)/, (r) => r.abort('connectionreset')) });
+  await ready(page); await page.waitForTimeout(9000);
+  check("without its rides, the title doesn't offer the bike", await page.evaluate(() => !game.cycle.rides && !/Bike</.test(document.querySelector('.menu').innerHTML)));
+  await page.evaluate(() => { profile.data.by = 'bike'; game.start(); }); await page.waitForTimeout(900); await ready(page);
+  check('and the journey goes by bus', await page.evaluate(() => game.mode === 'ride' && !game.biked && game.bus.remaining > 100));
+  await page.evaluate(() => game.explore()); await page.waitForTimeout(900); await ready(page); await page.keyboard.press('5'); await page.waitForTimeout(800);
+  check('and exploring has no bike', await page.evaluate(() => game.travel === 'fly' && !/>Cycle</.test(document.querySelector('.how').innerHTML)));
   check('without errors of its own', !said.filter((s) => !/Failed to load|net::/.test(s)).length, said.find((s) => !/Failed to load|net::/.test(s)));
   await c.close();
 }

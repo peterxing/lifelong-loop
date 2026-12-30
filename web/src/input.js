@@ -2,11 +2,11 @@
 import { sound } from './sound.js';
 
 const { min, max, abs, hypot } = Math, clamp = (v, lo, hi) => min(hi, max(lo, v));
-const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: 'e', KeyQ: 'q', ShiftLeft: 'shift', ShiftRight: 'shift', Space: 'space', Enter: 'enter', NumpadEnter: 'enter', Digit1: '1', Digit2: '2', Digit3: '3', Numpad1: '1', Numpad2: '2', Numpad3: '3', Digit4: '4', Numpad4: '4', KeyF: 'f', KeyH: 'h', KeyC: 'c', KeyK: 'k', KeyB: 'b', KeyR: 'r', KeyM: 'm', KeyP: 'p', Escape: 'esc' };
+const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: 'e', KeyQ: 'q', ShiftLeft: 'shift', ShiftRight: 'shift', Space: 'space', Enter: 'enter', NumpadEnter: 'enter', Digit1: '1', Digit2: '2', Digit3: '3', Numpad1: '1', Numpad2: '2', Numpad3: '3', Digit4: '4', Numpad4: '4', Digit5: '5', Numpad5: '5', KeyF: 'f', KeyH: 'h', KeyC: 'c', KeyK: 'k', KeyB: 'b', KeyR: 'r', KeyM: 'm', KeyP: 'p', Escape: 'esc' };
 
 export class Input {
   constructor(canvas) {
-    Object.assign(this, { canvas, down: new Set(), hits: new Set(), move: [0, 0], look: [0, 0], up: 0, zoom: 0, gas: 0, brake: 0, use: false, door: false, horn: false, camera: false, fast: false, touch: matchMedia('(pointer: coarse)').matches, stick: [0, 0], held: { gas: 0, brake: 0, up: 0, down: 0 }, turn: [0, 0], wheel: 0, pads: new Map(), pinch: 0, padWas: {}, tap: null, press0: null });
+    Object.assign(this, { canvas, down: new Set(), hits: new Set(), move: [0, 0], look: [0, 0], up: 0, zoom: 0, gas: 0, brake: 0, use: false, door: false, horn: false, bell: false, camera: false, fast: false, touch: matchMedia('(pointer: coarse)').matches, stick: [0, 0], held: { gas: 0, brake: 0, up: 0, down: 0 }, turn: [0, 0], wheel: 0, pads: new Map(), pinch: 0, padWas: {}, tap: null, press0: null });
     const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range';
     addEventListener('keydown', (e) => {
       sound.wake();
@@ -77,7 +77,7 @@ export class Input {
     this.move = free ? [clamp(on('right') - on('left') + axis(0) + this.stick[0], -1, 1), clamp(on('up') - on('down') - axis(1) + this.stick[1], -1, 1)] : [0, 0];
     this.up = free ? on('e') - on('q') + button(7) - button(6) + this.held.up - this.held.down : 0;
     this.gas = free ? clamp(max(on('up') ? 1 : 0, button(7), this.held.gas), 0, 1) : 0;
-    this.brake = free ? clamp(max(on('down') || (on('space') && game.mode === 'explore') ? 1 : 0, button(6), this.held.brake), 0, 1) : 0;
+    this.brake = free ? clamp(max(on('down') || (on('space') && (game.mode === 'explore' || game.biked)) ? 1 : 0, button(6), this.held.brake), 0, 1) : 0;
     this.look = free ? [this.turn[0] + axis(2) * 120 * dt, this.turn[1] + axis(3) * 90 * dt] : [0, 0];
     this.zoom = free ? clamp(this.wheel, -3, 3) : 0;
     this.turn = [0, 0];
@@ -85,6 +85,7 @@ export class Input {
     this.use = free && this.hit('e', 'enter', 'space');
     this.door = free && this.hit('f');
     this.horn = free && this.hit('h');
+    this.bell = free && (this.hit('h') || (this.hit('b') && !this.hit('c')));  // one button of a gamepad is both b and c
     this.camera = free && this.hit('c');
     this.fast = on('shift') || button(4) > 0.5;
     if (free && game.fade < 0.3) this.choose(game);
@@ -112,7 +113,7 @@ export class Input {
       case 'recall': if (n >= 0) game.answerRecall(n); else if (go) game.afterRecall(); break;
       case 'stamp': if (go) game.afterStamp(); break;
       case 'explore':
-        if (n >= 0) game.setTravel(['fly', 'drive', 'walk'][n]); else if (this.hit('4')) game.setTravel('mrt');
+        if (n >= 0) game.setTravel(['fly', 'drive', 'walk'][n]); else if (this.hit('4')) game.setTravel('mrt'); else if (this.hit('5')) game.setTravel('cycle');
         else if (rail) { if (go || this.hit('e')) rail.phase === 'here' ? rail.board() : rail.getOff(); if (this.hit('f')) rail.faster(); if (this.hit('r')) rail.takeControls(); }
         break;
     }

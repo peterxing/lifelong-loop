@@ -1,0 +1,141 @@
+{
+  "about": "What people say on the bicycle version of each ride. Only the browser game has it. who: the friends riding ahead (someone+someone is a grown-up with a child on the back seat). path: what the way there is called. sound: what's around you.",
+  "rides": {
+    "preschool": {
+      "who": ["mdm_siti+nur_aisyah"], "path": "along Punggol Waterway", "sound": "amb_park",
+      "lines": [
+        { "by": "kaki", "say": "Morning, Captain. Legs today. I've got the basket, so I'm in charge of looking." },
+        { "by": "nur_aisyah", "say": "I've got a helmet. My bag hasn't got a helmet.", "face": "worried" },
+        { "by": "mdm_siti", "say": "First day. I told her I won't cry. I told myself also." },
+        { "by": "nur_aisyah", "say": "Mak, that duck isn't keeping left.", "face": "surprised" },
+        { "by": "mdm_siti", "say": "Never mind the duck. Hold on with two hands." },
+        { "by": "kaki", "say": "She hasn't asked if she can go home, Captain. Her mother has. Twice." }
+      ]
+    },
+    "primary": {
+      "who": ["daniel", "wei_jie"], "path": "beside Punggol Reservoir", "sound": "amb_park",
+      "lines": [
+        { "by": "daniel", "say": "Why did the bicycle fall over? Because it was two-tyred.", "face": "happy" },
+        { "by": "wei_jie", "say": "He's told it at every bench since my house." },
+        { "by": "wei_jie", "say": "Stop pedalling and listen. That ticking is the freewheel. It's very small teeth.", "face": "happy" },
+        { "by": "daniel", "say": "He can tell you how it works. He just can't spell it." },
+        { "by": "wei_jie", "say": "It's inside the wheel. Nobody needs to spell it.", "face": "worried" },
+        { "by": "kaki", "say": "A boy who can hear what a wheel is saying, Captain. Somebody should put that on a report card." }
+      ]
+    },
+    "secondary": {
+      "who": ["nur_aisyah", "wei_jie"], "path": "round Toa Payoh", "sound": "amb_estate_day",
+      "lines": [
+        { "by": "kaki", "say": "After school, Captain. Nobody's racing. That's how you know they're tired." },
+        { "by": "nur_aisyah", "say": "You brought a bicycle pump to school. Where's your maths book?" },
+        { "by": "wei_jie", "say": "The pump's more use." },
+        { "by": "nur_aisyah", "say": "Ms Lee asked me if you're all right." },
+        { "by": "wei_jie", "say": "What did you say?", "face": "worried" },
+        { "by": "nur_aisyah", "say": "I said, ask him. He'll tell you he's looking at something." },
+        { "by": "kaki", "say": "At fifteen you don't look at the person, Captain. You look at the road, and say it sideways." }
+      ]
+    },
+    "jc": {
+      "who": ["priya", "nur_aisyah"], "path": "down the Siglap canal", "sound": "amb_estate_day",
+      "lines": [
+        { "by": "priya", "say": "If I cycle, I don't have to talk to anyone. No offence." },
+        { "by": "nur_aisyah", "say": "None taken. I'll not talk beside you." },
+        { "by": "priya", "say": "This path takes me four minutes and ten seconds. I've checked." },
+        { "by": "nur_aisyah", "say": "And if you stop?" },
+        { "by": "priya", "say": "I've never stopped.", "face": "tired" },
+        { "by": "nur_aisyah", "say": "There's a heron down there. It's doing nothing at all. It looks great.", "face": "happy" },
+        { "by": "kaki", "say": "She slowed down for the heron, Captain. Only a little. I've made a note of it." }
+      ]
+    },
+    "polytechnic": {
+      "who": ["daniel", "nur_aisyah"], "path": "through Tampines", "sound": "amb_estate_day",
+      "lines": [
+        { "by": "daniel", "say": "Sports management. First practical. I'm managing this bicycle.", "face": "happy" },
+        { "by": "nur_aisyah", "say": "You've rung that bell eleven times. There's nobody in front." },
+        { "by": "daniel", "say": "I'm warming it up. It only works every second time." },
+        { "by": "nur_aisyah", "say": "I'm at the café at five, and I've got a report due at midnight." },
+        { "by": "daniel", "say": "So when do you eat?" },
+        { "by": "nur_aisyah", "say": "At the café. I know what's fresh." },
+        { "by": "kaki", "say": "He asked, Captain. She made it a joke. They've swapped jobs, those two." }
+      ]
+    },
+    "ite": {
+      "who": ["mr_tan", "wei_jie"], "path": "through Ang Mo Kio", "sound": "amb_estate_day",
+      "lines": [
+        { "by": "mr_tan", "say": "I pumped all the tyres last night. Yours too, Captain." },
+        { "by": "wei_jie", "say": "He pumped them three times. I was asleep. Then I wasn't." },
+        { "by": "mr_tan", "say": "These brakes are good. Who did them?" },
+        { "by": "wei_jie", "say": "Me." },
+        { "by": "mr_tan", "say": "The cable's very neat." },
+        { "by": "wei_jie", "say": "Thanks, Pa.", "face": "happy" },
+        { "by": "kaki", "say": "'The cable's very neat.' I've translated that, Captain. It means he's proud." }
+      ]
+    },
+    "university": {
+      "who": ["priya", "daniel"], "path": "over the hill at NTU", "sound": "amb_campus",
+      "lines": [
+        { "by": "kaki", "say": "We're on the road now, Captain. Keep left, and let the cars go round us." },
+        { "by": "daniel", "say": "Everybody told me to bring a bicycle. Nobody told me to bring legs." },
+        { "by": "priya", "say": "It's only uphill till year two." },
+        { "by": "daniel", "say": "You're going straight to the lab after this?" },
+        { "by": "priya", "say": "After this. And after dinner. And after that.", "face": "tired" },
+        { "by": "daniel", "say": "There's a supper place. It's downhill from everything. I've checked." },
+        { "by": "priya", "say": "Thursday. Maybe Thursday." },
+        { "by": "kaki", "say": "That was a yes, Captain. It came in a very small box." }
+      ]
+    },
+    "research": {
+      "who": ["priya", "arjun"], "path": "through one-north", "sound": "amb_campus",
+      "lines": [
+        { "by": "kaki", "say": "Lights on, Captain. White in front, red behind. Those two won't notice it's dark." },
+        { "by": "arjun", "say": "I cycle because the bus is full of people who know what they're doing.", "face": "worried" },
+        { "by": "priya", "say": "They don't. They've just got lanyards." },
+        { "by": "arjun", "say": "My experiment didn't work again today." },
+        { "by": "priya", "say": "What did you find out?" },
+        { "by": "arjun", "say": "That it doesn't work when it's warm." },
+        { "by": "priya", "say": "Then it isn't failing. It's telling you something. Write that down.", "face": "happy" }
+      ]
+    },
+    "alumni": {
+      "who": ["nur_aisyah", "daniel", "wei_jie", "priya"], "path": "round Marina Bay", "sound": "amb_city",
+      "lines": [
+        { "by": "wei_jie", "say": "I've checked all five bicycles. If anything squeaks, it's Daniel." },
+        { "by": "daniel", "say": "It's my knees." },
+        { "by": "nur_aisyah", "say": "We always said we'd cycle round the whole island.", "face": "happy" },
+        { "by": "priya", "say": "We've done four hundred metres." },
+        { "by": "daniel", "say": "That's four hundred more than last year.", "face": "happy" },
+        { "by": "priya", "say": "It's beautiful here. I work fifteen minutes away, and I'd forgotten.", "face": "thinking" },
+        { "by": "kaki", "say": "Nobody's looked at a phone since the Merlion, Captain. I'm not going to mention it." }
+      ]
+    },
+    "adult": {
+      "who": ["wei_jie+xin_yi", "daniel"], "path": "beside the Geylang River", "sound": "amb_city",
+      "lines": [
+        { "by": "xin_yi", "say": "Papa, faster! That uncle is going past us, and he's holding a chicken!", "face": "happy" },
+        { "by": "wei_jie", "say": "Papa is old. Papa's bicycle is also old." },
+        { "by": "daniel", "say": "The form asked for my job. I wrote my old one. Then I crossed it out." },
+        { "by": "wei_jie", "say": "What did you put?" },
+        { "by": "daniel", "say": "'Student.' It looked all right, actually.", "face": "thinking" },
+        { "by": "xin_yi", "say": "Papa, your bell is stuck!", "face": "worried" },
+        { "by": "kaki", "say": "Thirty-seven years, Captain, and somebody always has to be told. Press it two times." }
+      ]
+    }
+  },
+  "slips": {
+    "dash": "Captain, we stop and look before a road. Every time, even when it's empty.",
+    "scare": "You gave them a fright. Ring early, slow down, then go past.",
+    "bump": "Aiyo. Slowly, Captain. I'm in the front.",
+    "fast": "That's fast for a path, Captain. People step out without looking."
+  },
+  "told": {
+    "bell": "The bell's stuck. Press it two times.",
+    "foot": "It's a footpath here. Ten kilometres an hour at most, and people go first.",
+    "thanks": "They heard us coming. That's all anybody wants.",
+    "box": "Shared bikes are parked in the yellow box. Stop inside it, then scan the code."
+  },
+  "ends": {
+    "3": "Kind to everyone, and parked like a book on a shelf.",
+    "2": "Nicely ridden, Captain.",
+    "1": "We're here, and so is everybody we met on the way."
+  }
+}

@@ -1,4 +1,4 @@
-// Shrinks the game's sound for the web:  node tools/sound.mjs
+// Shrinks the game's sound for the web:  node tools/sound.mjs [bike_ mus_ride]    only names that start like this
 //
 // Art/audio/*.wav  ->  public/a/sound/<name>.webm (Opus) and <name>.m4a (AAC, for browsers without Opus).
 import { execFile } from 'node:child_process';
@@ -12,7 +12,7 @@ const run = promisify(execFile);
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..'), SRC = join(WEB, '..', 'Art', 'audio'), OUT = join(WEB, 'public', 'a', 'sound');
 mkdirSync(OUT, { recursive: true });
 const known = new Set(JSON.parse(readFileSync(join(WEB, '..', 'Content', 'Data', 'audio.json'), 'utf8')).map((a) => a.name));
-const files = readdirSync(SRC).filter((f) => f.endsWith('.wav') && known.has(basename(f, '.wav')));
+const want = process.argv.slice(2), files = readdirSync(SRC).filter((f) => f.endsWith('.wav') && known.has(basename(f, '.wav')) && (!want.length || want.some((w) => f.startsWith(w))));
 let done = 0;
 async function work() {
   for (let f; (f = files.pop());) {

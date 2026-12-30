@@ -1,7 +1,8 @@
 // Plays the browser game by itself and takes pictures:
-//   node tools/robot.mjs <out folder> tour|stops|panels|play|touch|mrt|speed [name ...] [--q=1] [--size=1280x720] [--url=http://localhost:5731/] [--browser=firefox|webkit]
+//   node tools/robot.mjs <out folder> tour|stops|panels|play|touch|mrt|bike|paths|speed [name ...] [--q=1] [--size=1280x720] [--url=http://localhost:5731/] [--browser=firefox|webkit]
 // tour: one picture of every screen. stops: every stop and room. panels: everything that opens over the game.
-// play: the whole journey with the keyboard, start to finish. touch: the first stop with fingers. mrt: every ride by train, and two free ones. speed: how long frames take.
+// play: the whole journey with the keyboard, start to finish. touch: the first stop with fingers. mrt: every ride by train, and two free ones.
+// bike: every ride by bike, and free ones. paths: a while on each of the island's named cycling paths. speed: how long frames take.
 // Needs the dev server (npm run dev) and Microsoft Edge. Exits with 1 if anything went wrong.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,7 +18,9 @@ const context = await browser.newContext({ viewport: { width: w, height: h }, ha
 const page = await context.newPage(), began = Date.now();
 await page.addInitScript(() => performance.setResourceTimingBufferSize(9000));  // or the count of what was downloaded stops at 250 files
 const wrong = (s) => { problems.push(s); console.log('  PROBLEM', s); };
-page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver Message/.test(m.text())) wrong(`[${m.type()}] ${m.text().slice(0, 900)}`); });
+// What Firefox says about its own way of doing things isn't a fault in the game.
+const chatter = /GPU stall|GL Driver Message|lazy initialization|no further warnings will be reported|WEBGL_debug_renderer_info is deprecated|KHR_parallel_shader_compile|Depth texture comparison requests/;
+page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !chatter.test(m.text())) wrong(`[${m.type()}] ${m.text().slice(0, 900)}`); });
 page.on('pageerror', (e) => wrong(`[page] ${String(e.stack ?? e).slice(0, 1200)}`));
 page.on('requestfailed', (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText)) wrong(`[net] ${r.url()} ${r.failure()?.errorText}`); });
 page.on('response', (r) => { if (r.status() >= 400) wrong(`[net] ${r.status()} ${r.url()}`); });
@@ -121,6 +124,9 @@ const jobs = {
       for (const [i, name] of [[1, 'front'], [2, 'outside'], [3, 'above']]) { await run((i) => game.metro.setView(i), i); await sleep(900); say(`${what}: ${name}`, await time()); }
       await run(() => game.toMap()); await sleep(900); await settle(900);
     }
+    await run(() => game.rideTo('alumni', 'bike')); await sleep(900); await settle(900); await page.keyboard.down('KeyW'); await sleep(3000); say('bike: eyes', await time(5000));
+    for (const [i, name] of [[1, 'behind'], [2, 'further']]) { await run((i) => game.cycle.setView(i), i); await sleep(900); say(`bike: ${name}`, await time()); }
+    await page.keyboard.up('KeyW');
   },
 
   /** The MRT: every ride of the story, answered well, and then two free rides: on, faster, at the controls, off and out. */
@@ -131,7 +137,7 @@ const jobs = {
       await (phone ? b.tap({ timeout: 9000 }) : b.click({ timeout: 9000 })).catch((e) => wrong(`${what}: ${String(e).slice(0, 260)}`));
     };
     await until('the railway', () => !!game.metro);
-    if (want('choose')) { await tap('take the MRT', /Take the MRT/); await sleep(300); await snap('m_title'); if (await run(() => game.by) !== 'mrt') wrong('the title did not switch to the MRT'); }
+    if (want('choose')) { await tap('take the MRT', /^MRT$/); await sleep(300); await snap('m_title'); if (await run(() => game.by) !== 'mrt') wrong('the title did not switch to the MRT'); }
     for (const id of await run(() => Object.keys(game.rail.rides))) {
       if (!want(id)) continue;
       const t0 = Date.now();
@@ -175,6 +181,109 @@ const jobs = {
       await tap('leave', /Leave the [ML]RT/); await sleep(900); await settle(900);
       await run(() => game.walkOut(game.metro.station.exits[0] ?? null)); await sleep(900); await settle(900); await snap(`${n}_z_walk`);
     }
+  },
+
+  /** By bike: every ride of the story, ridden with care, and then free ones: along a path, from the list, off the path, and on foot again. */
+  async bike() {
+    const key = (k) => page.keyboard.press(k), tap = async (what, name, by) => {
+      if (by && !phone) return key(by);
+      const b = (typeof name === 'string' ? page.locator(name) : page.getByRole('button', { name })).locator('visible=true').first();
+      await (phone ? b.tap({ timeout: 9000, force: name === '.pedal.ring' }) : b.click({ timeout: 9000 })).catch((e) => wrong(`${what}: ${String(e).slice(0, 260)}`));  // the bell never keeps still when it wants to be rung
+    };
+    let gas = false, brake = false;
+    const hold = async (g, b) => {
+      if (g !== gas) { gas = g; if (phone) await run((v) => { input.held.gas = v; }, +g); else await page.keyboard[g ? 'down' : 'up']('KeyW'); }
+      if (b !== brake) { brake = b; if (phone) await run((v) => { input.held.brake = v; }, +b); else await page.keyboard[b ? 'down' : 'up']('KeyS'); }
+    };
+    const look = () => run(() => { const c = game.cycle, b = c.bike, t = c.tale; return { mode: game.mode, phase: c.phase, hint: c.hint, s: c.s, share: c.s / c.total, left: c.left, v: b.speed, gate: c.gate ? c.gate.a - c.s : 99, heard: !!c.block?.heard, rung: c.rung, said: c.said, off: Math.abs(c.off), up: b.z - game.world.ground(b.x, b.y), high: t && c.spot(c.s).h, done: t?.done, slips: c.slips.join(), wall: game.world.insideBlock(b.x, b.y) }; });
+    await until('the rides', () => !!game.cycle.rides);
+    if (want('choose')) { await tap('go by bike', /^Bike$/); await sleep(300); await snap('b_title'); if (await run(() => game.by) !== 'bike') wrong('the title did not switch to the bike'); }
+    for (const id of await run(() => Object.keys(game.cycle.rides))) {
+      if (!want(id)) continue;
+      const t0 = Date.now(), shots = new Set(), pic = async (n) => { if (!shots.has(n)) { shots.add(n); await snap(`b_${id}_${n}`); } };
+      await run((id) => { profile.data.by = 'bike'; game.rideTo(id); }, id); await sleep(700); await settle(700); await pic('1_start');
+      await run((h) => { window.hurry = h; }, Number(opt.hurry ?? 2));
+      let off = 0, stuck = 0, last = -1;
+      for (const end = Date.now() + 400000; ;) {
+        const q = await look();
+        if (q.mode !== 'ride' || !q.phase || q.done) break;
+        if (Date.now() > end || stuck > 400) { wrong(`${id}: the bike got stuck ${Math.round(q.left)} m from the end`); await snap(`stuck_${id}`); await run(() => game.skipRide()); break; }
+        const room = q.v * q.v / 5 + 1.6, stop = (q.hint === 'gate' && q.gate < room + 5.5) || q.hint === 'scan' || (q.left < room - 1.2);
+        await hold(!stop, stop && q.v > 0.05);
+        if (q.hint === 'bell' && !q.heard && q.rung > 0.6) { await pic('2_bell'); await tap('the bell', '.pedal.ring', 'KeyH'); }
+        if (q.hint === 'gate' && q.v < 0.4) await pic('3_stop');
+        if (q.said && q.share > 0.4 && q.v > 3) await pic('4_talk');
+        if (q.hint === 'scan' && q.v < 0.1) { await pic('5_box'); await tap('scan', /Scan the code/, 'KeyF'); await sleep(200); }
+        off = Math.max(off, q.off); stuck = Math.abs(q.s - last) < 0.02 ? stuck + 1 : 0; last = q.s;
+        if (q.wall) wrong(`${id}: inside a wall at ${Math.round(q.s)} m`);
+        if (Math.abs(q.up - q.high) > 0.7) wrong(`${id}: ${(q.up - q.high).toFixed(1)} m off the path at ${Math.round(q.s)} m`);
+        await sleep(30);
+      }
+      await hold(false, false); await run(() => { window.hurry = 4; });
+      await finish('talk'); await run(() => { window.hurry = 1; });
+      const [stars, slips] = await run(() => [game.rideStars, game.cycle.slips.join()]);
+      if (stars !== 3) wrong(`${id}: a careful ride only got ${stars} stars`);
+      console.log(`  ${id}: ${stars} stars, at most ${off.toFixed(1)} m off the line${slips ? `, slips: ${slips}` : ''} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+      await settle(300);
+    }
+    if (want('free')) {
+      const where = () => run(() => { const b = game.cycle.bike; return [b.x, b.y]; }), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      await run(() => game.explore('fly')); await sleep(900); await settle(900);
+      await tap('cycle', /^Cycle/, 'Digit5'); await sleep(900); await settle(1200);
+      if (await run(() => game.travel) !== 'cycle') wrong('exploring did not change to the bike');
+      await snap('c_1_start');
+      const kindly = async (what, f) => { for (const end = Date.now() + 120000; !(await run(f)); await sleep(80)) { if (Date.now() > end) { wrong(`never happened: ${what}`); return; } if (await run(() => game.cycle.hint === 'bell' && !game.cycle.block?.heard && game.cycle.rung > 0.6)) await tap('the bell', '.pedal.ring', 'KeyH'); } };
+      const a = await where(); await hold(true, false); await kindly('six seconds of riding', () => game.cycle.trip.t > 6); await snap('c_2_riding'); await kindly('fifteen seconds of riding', () => game.cycle.trip.t > 15); const b = await where();
+      if (far(a, b) < 30) wrong(`fifteen seconds of pedalling only went ${far(a, b).toFixed(0)} m`);
+      if (!(await run(() => [0, 1, 2].includes(game.cycle.kind)))) wrong('the bike left the path by itself');
+      await hold(false, true); await until('standing still', () => Math.abs(game.cycle.bike.speed) < 0.1); await hold(false, false);
+      await tap('choose a path', /Choose a path/); await sleep(500); await snap('c_3_list');
+      await page.locator('.paths .find').fill('rail corridor'); await sleep(300); await snap('c_4_found');
+      await tap('the path', '.paths .results button'); await sleep(900); await settle(1500); await snap('c_5_path');
+      if (!/Rail Corridor/.test(await run(() => game.cycle.paths.near(...game.cycle.at, 9)?.line.name ?? ''))) wrong('the list went to a different path');
+      const from = await run(() => game.cycle.trip.d); await hold(true, false); await kindly('off along the path', () => game.cycle.trip.d > 25); await hold(false, false);
+      if (from > 1) wrong('the new ride did not start from nothing');
+      for (const v of ['behind', 'far']) { await tap('view', '.touchpad .side .b', 'KeyC'); await sleep(1500); await snap(`c_6_${v}`); }
+      await tap('view', '.touchpad .side .b', 'KeyC'); await sleep(500);
+      await run(() => game.open('map')); await sleep(1300); await snap('c_7_map'); await run(() => game.open('')); await sleep(300);
+      for (const [how, k] of [['drive', 1], ['walk', 2], ['cycle', 5], ['fly', 3], ['cycle', 5]]) { await run((how) => game.setTravel(how), how); await sleep(1200); await settle(500); if (await run(() => game.travel) !== how) wrong(`could not change to ${how} (${k})`); if (await run(() => game.cycle.on) !== (how === 'cycle')) wrong(`the bike is ${how === 'cycle' ? 'missing' : 'still there'} in ${how}`); }
+      await snap('c_8_again');
+    }
+  },
+
+  /** Every named path, by someone who only pedals: where the bike gets stuck, leaves the path or runs into something. --metres=600. --part=0 --of=3 shares the work out. */
+  async paths() {
+    const part = Number(opt.part ?? 0), of = Number(opt.of ?? 1), most = Number(opt.metres ?? 600), tally = { stuck: 0, astray: 0, bumped: 0, ended: 0 };
+    await until('the paths', () => !!game.cycle.rides); await run(() => game.explore('fly', [2350, -9750])); await sleep(900); await settle(300);
+    const names = await run(async () => {
+      const c = game.cycle, update = c.update.bind(c);
+      await c.paths.load();
+      window.log = null;
+      c.update = (dt, I) => {
+        const L = window.log;
+        if (c.trip) c.trip.more = 1e9;  // nobody else about
+        update(dt, I);
+        if (!L || !c.trip) return;
+        const b = c.bike, at = `${Math.round(c.trip.d)} m (${Math.round(b.x)}, ${Math.round(b.y)})`;
+        L.t += dt; L.still = Math.abs(b.speed) < 0.3 && L.t > 3 ? L.still + dt : 0; L.grass = c.kind === 5 && !(c.trail.on && c.trail.gap < 2) ? L.grass + dt : 0;
+        if (c.ending) L.ended = at;
+        if (L.still > 3) L.stuck ??= at;
+        if (L.grass > 2.2) L.astray ??= at;
+        if (c.slips.at(-1) === 'bump' && c.slips.length > L.slips) L.bumped ??= at;
+        L.slips = c.slips.length;
+      };
+      return c.list.map((q) => q.n);
+    });
+    for (const n of names.filter((n, i) => (only.length ? want(n) : i % of === part))) {
+      await run((n) => { window.hurry = 1; window.log = null; game.rideFrom(game.cycle.list.find((q) => q.n === n)); }, n);
+      await sleep(600); await until(`the start of ${n}`, () => game.cycle.trip?.d < 1); await settle(400);
+      await run(() => { window.log = { t: 0, still: 0, grass: 0, slips: 0 }; input.down.add('up'); window.hurry = 4; });
+      await page.waitForFunction((m) => log.stuck || log.t > 300 || game.cycle.trip.d > m || (log.ended && !game.cycle.ending), most, { timeout: 240000 }).catch(() => wrong(`${n}: never finished`));
+      const L = await run(() => { const L = window.log; window.log = null; input.down.clear(); window.hurry = 1; return { ...L, d: Math.round(game.cycle.trip.d) }; });
+      if (L.ended) { tally.ended++; console.log(`  ${n}: ends after ${L.ended}`); if (L.stuck) delete L.stuck; }
+      for (const k of ['stuck', 'astray', 'bumped']) if (L[k]) { tally[k]++; wrong(`${n}: ${k} at ${L[k]}`); if (k === 'stuck') await snap(`stuck_${n.replace(/\W+/g, '_')}`); }
+    }
+    console.log(`  ${JSON.stringify(tally)}`);
   },
 
   async panels() {

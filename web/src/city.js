@@ -253,6 +253,20 @@ export class City {
     return all ? here / all : 1;
   }
 
+  /** Is this spot open water? The picture of the ground is clear there. */
+  water(x, y) {
+    const c = this.shown.get(this.world.key(x, y)), n = 500;
+    if (!c?.pic || !this.world.wet.has(c.key)) return false;
+    if (!c.clear) {
+      const k = document.createElement('canvas'), g = k.getContext('2d', { willReadFrequently: true });
+      k.width = k.height = n;
+      g.drawImage(c.pic.image, 0, 0, n, n);
+      const d = g.getImageData(0, 0, n, n).data;
+      c.clear = new Uint8Array(n * n).map((_, i) => d[i * 4 + 3]);
+    }
+    return c.clear[min(n - 1, floor((1000 - (y - c.y)) / 2)) * n + min(n - 1, floor((x - c.x) / 2))] < 128;
+  }
+
   // ---------------------------------------------------------------- trees, lamps, shelters, traffic lights
   async kit() {
     const { mats } = this, kit = {}, load = async (name, whole) => { kit[name] = await model('street/' + name, whole); };

@@ -5,7 +5,7 @@ import { FLOOR, run } from './rail.js';
 import { MyTrain } from './mytrain.js';
 import { Net } from './net.js';
 import { parcel } from './parcels.js';
-import { Person, lean } from './people.js';
+import { Person, lean, turnTo } from './people.js';
 import { profile } from './profile.js';
 import { sound } from './sound.js';
 import { Halt } from './station.js';
@@ -17,7 +17,7 @@ const { min, max, abs, sin, cos, hypot, atan2, PI, floor } = Math, rad = PI / 18
 const clamp = (v, lo, hi) => min(hi, max(lo, v)), smooth = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, mix3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 const norm = (v) => { const l = hypot(...v) || 1; return v.map((c) => c / l); }, sub = (a, b) => a.map((v, i) => v - b[i]);
 const aim = (yaw, pitch) => [cos(yaw * rad) * cos(pitch * rad), sin(yaw * rad) * cos(pitch * rad), sin(pitch * rad)];
-const SEAT = { mrt: [-0.98, 2.36, 0.1], lrt: [-0.80, 2.32, 0.1] }, FRONT = { mrt: [0, 2.62, 10.95], lrt: [0, 2.42, 5.0] };
+const SEAT = { mrt: [-0.98, 2.36, 0.1], lrt: [-0.80, 2.32, 0.1] }, BESIDE = { mrt: [0.02, 2.62, -2.55], lrt: [0, 2.5, -2.95] }, FRONT = { mrt: [0, 2.62, 10.95], lrt: [0, 2.42, 5.0] };
 export const VIEWS = ['From your seat', 'Out of the front', 'From outside', 'From above'];
 export const mrtStory = mrt;
 
@@ -257,13 +257,45 @@ export class Metro {
     if (t?.seat !== 'asked') return;
     t.seat = 'given';
     t.seatClock = 0;
-    this.train.story = this.train.story.filter((p) => p !== t.guest);
-    const spot = this.train.seat(t.guest, -1, 3), lap = /box|cooker|books|painting/.test(t.T.brought);
-    if (t.parcel) { t.parcel.position.set(lap ? spot.x + 0.30 : -0.60, FLOOR + (lap ? 0.60 : 0), lap ? spot.z : 0.50); t.parcel.rotation.y = PI * 0.5; }
+    const g = t.guest.group, k = t.kaki.group, lap = /box|cooker|books|painting/.test(t.T.brought), had = t.parcel?.position.clone();
+    t.swap = { from: [g.position.x, g.position.z], turn: g.rotation.y, down: false, lap, had, held: t.parcel?.rotation.y, kaki: [k.position.x, k.position.z, k.rotation.y] };
+    t.guest.play('walk', true, 0.15, 1.5);
     t.guest.face('happy');
     for (const p of t.friends) p.look(t.guest);
     t.by = t.T.guest; t.said = t.T.thanks; t.wait = 4.2;
     sound.play('success', 0.6);
+  }
+
+  /** While you step back to the end of the bench, they come over, turn round and sit down in your place. */
+  swapPlaces(dt) {
+    const t = this.tale, s = t.swap, at = t.seatClock += dt, part = (a, b) => smooth(clamp((at - a) / (b - a), 0, 1));
+    if (!s) return;
+    const g = t.guest, before = [-0.52, 0.06], walk = part(0, 0.62);
+    if (at < 0.55) {
+      const to = atan2(before[0] - s.from[0], before[1] - s.from[1]);
+      g.group.position.set(mix(s.from[0], before[0], walk), FLOOR, mix(s.from[1], before[1], walk));
+      g.group.rotation.y = s.turn + turnTo(s.turn, to) * walk;
+    } else {
+      if (!s.down) {
+        s.down = true;
+        s.stood = [g.group.position.x, g.group.position.y, g.group.position.z, g.group.rotation.y];
+        this.train.story = this.train.story.filter((p) => p !== g);
+        this.train.seat(g, -1, 3, 'sit_idle', 0.42);
+        s.sat = [g.group.position.x, g.group.position.y, g.group.position.z, g.group.rotation.y];
+      }
+      const k = part(0.55, 1.1), [x, y, z] = mix3(s.stood.slice(0, 3), s.sat.slice(0, 3), k);
+      g.group.position.set(x, y, z);
+      g.group.rotation.y = s.stood[3] + turnTo(s.stood[3], s.sat[3]) * k;
+    }
+    if (t.parcel) {
+      const k = part(0.1, 1), seat = this.service.line.kind === 'mrt' ? -1.18 : -0.97, [x, y, z] = mix3([s.had.x, s.had.y, s.had.z], s.lap ? [seat + 0.30, FLOOR + 0.60, 0] : [-0.60, FLOOR, 0.50], k);
+      t.parcel.position.set(x, y, z);
+      t.parcel.rotation.y = s.held + turnTo(s.held, PI * 0.5) * k;
+    }
+    const k = part(0.1, 1.3), c = t.kaki.group, [x, z] = mix3(s.kaki.slice(0, 2), [0.3, 1.5], k);
+    c.position.x = x; c.position.z = z;
+    c.rotation.y = s.kaki[2] + turnTo(s.kaki[2], PI) * k;
+    if (at > 1.4) t.swap = null;
   }
 
   updateTale(dt) {
@@ -271,6 +303,7 @@ export class Metro {
     t.kaki && (t.kaki.group.position.y += sin(this.clock * 1.9) * 0.0006);
     if (this.phase === 'here' && !t.ask && this.doors > 0.95 && this.rest > 1.1) this.board();
     if (!this.aboard || this.glide) return;
+    if (t.seat === 'given') this.swapPlaces(dt);
     const total = t.total, way = clamp(1 - this.left() / total, 0, 1), L = t.T.lines;
     // Someone who needs the seat more gets on: with you, or at the stop in between.
     if (!t.seat && ((this.phase === 'ride' && way > 0.24) || (this.phase === 'stop' && this.stop !== t.to && this.rest > 1.5))) {
@@ -394,8 +427,8 @@ export class Metro {
   hush() { this.whirr(0); this.rumble(0); }
 
   // ---------------------------------------------------------------- where you look from
-  /** Where your eyes are when you sit down, or stand up for somebody. */
-  seat() { const k = this.service.line.kind, up = this.tale?.seat === 'given'; return up ? [-0.64, FLOOR + 1.5, 0.45] : SEAT[k]; }
+  /** Where your eyes are: in your seat, or at the end of the bench once you've stood up for somebody. */
+  seat() { const k = this.service.line.kind, t = this.tale; return t?.seat === 'given' ? mix3(SEAT[k], BESIDE[k], smooth(clamp(t.seatClock / 1.25, 0, 1))) : SEAT[k]; }
   lookSeat() { return this.train.way(this.train.mine, ...norm(this.facing(0, this.seat()))); }
 
   /** What to look at from your seat, in the car's own space: the friends across the aisle, leaning towards whoever is talking. Without them, the window. */
@@ -403,9 +436,9 @@ export class Metro {
     const t = this.tale, car = this.train.cars[this.train.mine]?.group, near = !t && this.game.tall ? this.company : null, all = (t ? t.friends : near?.length ? [near[floor(this.clock / 11) % near.length]] : null)?.filter((p) => p.bones);  // an upright screen has room for one stranger at a time
     let to = [1, -0.045, 0.16];
     if (car && all?.length) {
-      const local = (p) => { const [x, y, z] = p.head(), v = car.worldToLocal(this.spare.set(x, z, -y)); return [v.x, v.y, v.z]; }, heads = all.map(local), mid = [0, 1, 2].map((i) => heads.reduce((n, q) => n + q[i], 0) / heads.length), who = t?.said ? t.by : '', at = !who ? null : who === t.T.guest ? t.guest : all.find((p) => p.id === story.withAge(who, t.id)), lean_ = this.game.tall ? 0.85 : 0.22;
-      let goal = at && at.bones ? mix3(mid, local(at), at === t.guest ? 1 : lean_) : mid;
-      if (t?.seat === 'asked' && t.guest.bones) goal = mix3(mid, local(t.guest), 0.6);
+      const local = (p) => { const [x, y, z] = p.head(), v = car.worldToLocal(this.spare.set(x, z, -y)); return [v.x, v.y, v.z]; }, heads = all.map(local), stood = t?.seat === 'given' && t.guest.bones, them = [0, 1, 2].map((i) => heads.reduce((n, q) => n + q[i], 0) / heads.length), mid = stood ? mix3(them, local(t.guest), 0.5) : them, who = t?.said ? t.by : '', at = !who ? null : who === t.T.guest ? t.guest : all.find((p) => p.id === story.withAge(who, t.id)), lean_ = this.game.tall ? 0.85 : stood ? 0.34 : 0.22;
+      let goal = at && at.bones ? mix3(mid, local(at), at === t.guest && !stood ? 1 : lean_) : mid;
+      if (t?.seat === 'asked' && t.guest.bones) goal = mix3(mid, local(t.guest), this.game.tall ? 0.92 : 0.6);
       to = sub([goal[0], goal[1] - 0.2, goal[2]], eye);
     }
     to = norm(to);

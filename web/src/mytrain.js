@@ -119,18 +119,22 @@ export class MyTrain {
       const own = (s) => gap === 0 && (this.story.length || skip.length ? abs(s.z) < 2 : s.s < 0 && abs(s.z) < 1.2), seats = SEATS[kind].filter((s) => !own(s)), stride = 5;
       for (let i = 0; i < min(many, seats.length); i++) { const q = seats[(i * stride + c * 2) % seats.length], name = sit[k++ % sit.length]; put(car, name, q.x, q.z, FLOOR + BENCH - (people[name.slice(4)]?.seat ?? 0.365), -q.s * PI / 2); }
       const poles = kind === 'mrt' ? [7.95, 2.65, -2.65, -7.95] : [3, -3];
-      for (let i = 0; i < [1, 2, 4, 5][level] && gap < 2 && stand.length; i++) { const z = poles[(i + c) % poles.length] + (i % 2 ? 0.42 : -0.38); if (gap === 0 && abs(z) < 3.4 && i < 2 && kind === 'mrt') continue; put(car, stand[(k + i) % stand.length], (i % 2 ? 0.42 : -0.38), z, FLOOR, i * 2.1 + c); }
+      for (let i = 0; i < [1, 2, 4, 5][level] && gap < 2 && stand.length; i++) {
+        const z = poles[(i + c) % poles.length] + (i % 2 ? 0.42 : -0.38);
+        if (gap === 0 && abs(z) < 3.6 && (this.game.metro?.tale || (i < 2 && kind === 'mrt'))) continue;  // room for you to stand, and in the story for whoever gets on
+        put(car, stand[(k + i) % stand.length], (i % 2 ? 0.42 : -0.38), z, FLOOR, i * 2.1 + c);
+      }
     });
   }
 
   /** Puts someone from the story on the middle bench. side: 1 for the left. n: which seat, from the back. */
-  seat(person, side, n, clip = 'sit_idle') {
+  seat(person, side, n, clip = 'sit_idle', fade = 0) {
     const car = this.cars[this.mine], mids = SEATS[this.line.kind].filter((s) => s.s === side && abs(s.z) < 2).sort((a, b) => a.z - b.z), q = mids[min(mids.length - 1, n)];
     car.group.add(person.group);
     person.group.position.set(q.x, FLOOR + BENCH - person.seat, q.z);
     person.group.rotation.set(0, -q.s * PI / 2, 0);
     person.seated = clip;
-    person.play(clip, true, 0);
+    person.play(clip, true, fade);
     person.local = { x: q.x, z: q.z, turn: -q.s * PI / 2 };
     this.story.push(person);
     return q;

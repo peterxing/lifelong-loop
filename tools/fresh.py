@@ -51,6 +51,11 @@ NEWS = [("MOE", "https://www.moe.gov.sg/news", "/news/"), ("ECDA", "https://www.
         ("SWDA", "https://www.swda.gov.sg/home/newsroom", "/home/newsroom/"), ("ITE", "https://www.ite.edu.sg/about-ite/newsroom/news-releases-and-speeches/", "/about-ite/newsroom/"), ("MSF", "https://www.msf.gov.sg/media-room", "/media-room/")]
 SETS = {"centres": "d_696c994c50745b079b3684f0e90ffc53", "schools": "d_688b934f82c1059ed0a6993d2a829089"}
 EXITS = "d_b39d3a0871985372d7e1637193335da5"  # LTA MRT Station Exit
+# What the bike rides teach, in the Land Transport Authority's own words.
+RULES = "https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html"
+TAUGHT = ["Always give way to pedestrians", "Gently alert others before overtaking", "Keep left on paths unless overtaking", "Stop and look out for traffic before riding across the road", "Wear a helmet when cycling on roads",
+          "Look out for the QR code located near the parking area and scan it to end your trip"]
+LIMITS = ["Cycling Path Typically red (or dark grey), marked with 'Cyclist' logo MAX SPEED: 25KM/H", "Shared Path Paths marked with 'Cyclist' and Pedestrian' logos MAX SPEED: 25KM/H", "Footpath Unmarked paths beside roads and within HDB estates MAX SPEED: 10KM/H"]
 FOR = {"parent", "student", "teacher", "adult", "researcher", "alumni"}
 MONTHS = "January February March April May June July August September October November December".split()
 
@@ -300,8 +305,44 @@ def news():
         now[u] = n
         if seen is not None and u not in seen:
             out.append(("LTA", f"{n} is on LTA's list of station exits, and the game's MRT doesn't have it yet", u))
+    for said, u in cycling():
+        now[u] = said
+        if seen is not None and u not in seen:
+            out.append(("Bike", said, u))
     store(TODAY / "news.json", now)
     return out, seen is None
+
+
+def cycling():
+    """What the bike rides teach, and the official words behind it: whatever isn't on its page any more, with a link."""
+    out, page_, sheet = [], fetch(RULES), None
+    if page_["text"]:
+        out += [(f"LTA's rules no longer say \"{q}\", and the game's bike rides teach it", f"{RULES}#{slug(q)}") for q in TAUGHT if bare(q) not in page_["bare"]]
+        try:  # the speed limits are on a sheet that gets a new name each time it's updated
+            a = BeautifulSoup(requests.get(RULES, headers=UA, timeout=45).content, "lxml").find("a", href=re.compile(r"where_devices_are_allowed"))
+            sheet = fetch(urljoin(RULES, a["href"])) if a else None
+        except requests.RequestException:
+            pass
+        if sheet and sheet["text"]:
+            out += [(f"LTA's sheet of speed limits no longer says \"{q}\", and the game's bike rides teach it", f"{RULES}#{slug(q)}") for q in LIMITS if bare(q) not in sheet["bare"]]
+        else:
+            print("  LTA's sheet of speed limits not reached")
+    else:
+        print("  LTA's rules for cyclists not reached:", page_["why"])
+    known = load(ROOT / "web" / "src" / "bike-facts.json", {})
+    facts = [*known.get("rides", {}).values(), *known.get("paths", {}).values(), *([known["connector"]] if known else [])]
+    quotes = defaultdict(list)
+    for f in facts:
+        quotes[f["url"]].append(f["quote"])
+    with ThreadPoolExecutor(8) as pool:
+        pages = dict(zip(quotes, pool.map(lambda u: fetch(u, quotes[u]), quotes)))
+    told = set()
+    for f in facts:
+        p = pages[f["url"]]
+        if f["card"] not in told and (p["status"] in (404, 410) or (p["text"] and bare(f["quote"]) not in p["bare"])):
+            told.add(f["card"])
+            out.append((f"The page behind a bike ride's fact has changed. The game says: \"{f['card']}\"", f["url"] + "#" + slug(f["card"])[:60]))
+    return out
 
 
 def stations():

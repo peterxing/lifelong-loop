@@ -15,6 +15,8 @@ export class Traffic {
     this.cars = [];
     this.focus = [0, 0];
     this.big = null;
+    this.bike = null;       // the player on a bike: x, y, direction and speed
+    this.crossing = null;   // points across a road that someone is about to cross
     this.group = new THREE.Group();
     game.engine.scene.add(this.group);
   }
@@ -43,6 +45,8 @@ export class Traffic {
       if (!h || h.road.covered || h.road.len < 12) continue;
       const e = h.road, forward = e.oneWay || random() < 0.5, lane = floor(random() * max(1, e.oneWay ? e.lanes : floor(e.lanes / 2))), p = w.onEdge(e, h.along, w.laneSide(e, lane, forward));
       if (this.big && hypot(p.x - this.big[0], p.y - this.big[1]) < 30) continue;
+      if (this.bike && hypot(p.x - this.bike[0], p.y - this.bike[1]) < 24) continue;
+      if (this.crossing?.some(([x, y]) => hypot(p.x - x, p.y - y) < 16)) continue;
       if (this.cars.some((o) => o !== c && o.edge && hypot(o.x - p.x, o.y - p.y) < 13.5)) continue;
       Object.assign(c, { edge: e, forward, along: h.along, lane, speed: 7, x: p.x, y: p.y, dir: forward ? p.dir : [-p.dir[0], -p.dir[1]], fresh: false });
       c.turn = facing(...c.dir);
@@ -90,9 +94,24 @@ export class Traffic {
         if (a > 0 && a < gap + 3 && abs(oy * dx - ox * dy) < 2.5) gap = min(gap, a - c.long / 2 - 2);
       }
     }
+    for (const [x, y] of this.crossing ?? []) {
+      const ox = x - c.x, oy = y - c.y, a = ox * dx + oy * dy - c.long / 2;
+      if (a > 0.5 && a < gap + 2 && abs(oy * dx - ox * dy) < 1.8) gap = min(gap, a - 2);
+    }
+    // A bike: hang back until there's room, then go round it with space to spare.
+    let wide = 0, pass = 99;
+    if (this.bike) {
+      const [bx, by, bd, bv] = this.bike, ox = bx - c.x, oy = by - c.y, a = ox * dx + oy * dy, o = oy * dx - ox * dy, shift = c.shift ?? 0, same = bd[0] * dx + bd[1] * dy > 0.4;
+      if (a > -c.long / 2 - 3 && a < 30 && o > -1 && o < 3.6 && same) {
+        wide = min(1.9, max(0, 2.35 - (o - shift)));
+        if (o < 1.9 && a > c.long / 2) gap = min(gap, a - c.long / 2 - 1.5);
+        pass = bv + 3.2;
+      }
+    }
+    c.shift = (c.shift ?? 0) + max(-0.9 * dt, min(1.3 * dt, wide - (c.shift ?? 0)));
     const [state, far] = this.game.city.signalAhead(c.x + dx * c.long / 2, c.y + dy * c.long / 2, dx, dy, 45);
     if (state === 0 || (state === 1 && far > c.speed * 1.4)) gap = min(gap, far - 1);
-    const goal = min(c.want, limit(c.edge.rank), sqrt(max(0, 5.2 * (gap - 2.2))));
+    const goal = min(c.want, limit(c.edge.rank), pass, sqrt(max(0, 5.2 * (gap - 2.2))));
     c.speed = goal > c.speed ? min(goal, c.speed + 2 * dt) : max(goal, c.speed - 6 * dt);
     c.along += (c.forward ? 1 : -1) * c.speed * dt;
     if (c.along > c.edge.len || c.along < 0) {
@@ -102,7 +121,7 @@ export class Traffic {
       c.along = c.forward ? over : c.edge.len - over;
       c.lane = min(c.lane, max(0, (c.edge.oneWay ? c.edge.lanes : floor(c.edge.lanes / 2)) - 1));
     }
-    const p = w.onEdge(c.edge, c.along, w.laneSide(c.edge, c.lane, c.forward)), tx = p.x - c.x, ty = p.y - c.y, jump = hypot(tx, ty);
+    const p = w.onEdge(c.edge, c.along, w.laneSide(c.edge, c.lane, c.forward) - (c.forward ? 1 : -1) * c.shift), tx = p.x - c.x, ty = p.y - c.y, jump = hypot(tx, ty);
     // Ease across lane shifts and corners instead of snapping.
     const k = jump > 12 ? 1 : min(1, (c.speed * dt + jump * 3 * dt) / max(jump, 0.001));
     c.x += tx * k; c.y += ty * k;

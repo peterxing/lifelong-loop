@@ -1,7 +1,7 @@
 {
   "name": "Lifelong Loop",
   "short_name": "Lifelong Loop",
-  "description": "Cross Singapore by learning bus or MRT, from preschool to coming back as an adult.",
+  "description": "Cross Singapore by learning bus, MRT or bike, from preschool to coming back as an adult.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

@@ -5,6 +5,7 @@ import { MapView, SimView } from './draw.js';
 import { button, choice, clock, dial, h, icon, kindName, link, niceDate, pick, pill, row, signed, stars } from './kit.js';
 import { panels } from './panels.js';
 import { profile } from './profile.js';
+import { bikeScreens } from './screens-bike.js';
 import { railScreens } from './screens-mrt.js';
 import { WEEKS } from './sim.js';
 import { sound } from './sound.js';
@@ -21,6 +22,7 @@ const DIALS = [
 ];
 export const KINDS = [['preschool', 'Preschools'], ['primary', 'Primary'], ['secondary', 'Secondary'], ['jc', 'JC and MI'], ['sped', 'Special education'], ['polytechnic', 'Polytechnics'], ['ite', 'ITE'], ['university', 'Universities'], ['adult', 'Adult learning'], ['library', 'Libraries'], ['town', 'Towns']];
 export const kindLabel = (k) => KINDS.find(([id]) => id === k)?.[1] ?? '';
+const GO = { bus: 'bus', mrt: 'train', bike: 'bike' };
 
 export class Screens {
   constructor(root, game, input) {
@@ -41,7 +43,7 @@ export class Screens {
 
   key() {
     const g = this.game;
-    return [g.mode, g.stageId, g.room, g.mode === 'design' ? `${g.slot}${g.picks}` : '', g.mode === 'notice' && g.noticePick, g.mode === 'recall' && g.recallPick, g.travel, g.mode === 'walk' ? g.roomsDone : '', g.mode === 'explore' && this.chosen?.n, this.input.touch, g.metro?.scene, g.mode === 'title' && !!g.rail].join('|');
+    return [g.mode, g.stageId, g.room, g.mode === 'design' ? `${g.slot}${g.picks}` : '', g.mode === 'notice' && g.noticePick, g.mode === 'recall' && g.recallPick, g.travel, g.mode === 'walk' ? g.roomsDone : '', g.mode === 'explore' && this.chosen?.n, this.input.touch, g.metro?.scene, g.cycle?.scene, /title|explore/.test(g.mode) && `${!!g.rail}${!!g.cycle?.rides}`].join('|');
   }
 
   update(dt) {
@@ -79,7 +81,7 @@ export class Screens {
   }
 
   build() {
-    const g = this.game, rail = g.railed ? (g.mode === 'ride' ? 'railRide' : 'railRoam') : g.mode === 'explore' && g.travel === 'mrt' ? 'railMap' : '', now = `${rail}|${g.mode}|${g.room}|${g.stageId}|${g.metro?.phase === 'off'}`, fresh = now !== this.built;
+    const g = this.game, rail = g.railed ? (g.mode === 'ride' ? 'railRide' : 'railRoam') : g.biked ? (g.mode === 'ride' ? 'bikeRide' : 'bikeRoam') : g.mode === 'explore' && g.travel === 'mrt' ? 'railMap' : '', now = `${rail}|${g.mode}|${g.room}|${g.stageId}|${g.metro?.phase === 'off'}`, fresh = now !== this.built;
     this.built = now;
     this.live = [];
     const s = this[rail || (g.mode === 'finale' ? 'talk' : g.mode)]();
@@ -91,6 +93,7 @@ export class Screens {
     this.host.replaceChildren(s);
     document.body.dataset.mode = g.mode;
     document.body.classList.toggle('touch', this.input.touch);
+    document.body.classList.toggle('biking', !!g.biked);
     const say = s.querySelector('[data-say]');
     if (fresh && say) this.quiet.textContent = say.textContent;
     if (this.after) { const e = s.querySelector(this.after); this.after = ''; e?.focus({ preventScroll: true }); }
@@ -101,26 +104,26 @@ export class Screens {
 
   corner(skip) {
     const g = this.game;
-    return h('div.corner', skip && button(g.mode !== 'ride' ? 'Skip' : g.railed ? 'Skip the ride' : 'Skip the drive', { icon: 'skip', kind: 'glass', key: 'K' }, () => (g.mode === 'ride' ? g.skipRide() : g.skipTalk())),
+    return h('div.corner', skip && button(g.mode !== 'ride' ? 'Skip' : g.railed || g.biked ? 'Skip the ride' : 'Skip the drive', { icon: 'skip', kind: 'glass', key: 'K' }, () => (g.mode === 'ride' ? g.skipRide() : g.skipTalk())),
       button('', { icon: 'book', kind: 'glass', tip: 'Onboarding guide' }, () => this.openGuide(g.stageId)), button('', { icon: 'map', kind: 'glass', tip: 'Map (M)' }, () => g.open('map')), button('', { icon: 'menu', kind: 'glass', tip: 'Menu (Esc)' }, () => g.open('pause')));
   }
   openGuide(stage) { if (stage) this.guideStage = stage; this.game.open('guide'); }
 
   // ---------------------------------------------------------------- title
-  /** Between stops you can drive the bus or take the train. The choice is remembered. */
+  /** Between stops you can drive the bus, take the train or ride a bike. The choice is remembered. */
   travelPick() {
-    const g = this.game;
-    return g.rail && h('div.travel', h('span', 'Between stops'), pick('How to travel between stops', [['bus', 'Drive the bus', 'bus'], ['mrt', 'Take the MRT', 'train']], g.by, (v) => { profile.data.by = v; profile.save(); const go = this.host.querySelector('.b.go .ic'); go?.replaceWith(icon(v === 'mrt' ? 'train' : 'bus')); }));
+    const g = this.game, ways = [['bus', 'Bus', 'bus'], g.rail && ['mrt', 'MRT', 'train'], g.cycle?.rides && ['bike', 'Bike', 'bike']].filter(Boolean);
+    return ways.length > 1 && h('div.travel', h('span', 'Between stops, go by'), pick('How to travel between stops', ways, g.by, (v) => { profile.data.by = v; profile.save(); const go = this.host.querySelector('.b.go .ic'); go?.replaceWith(icon(GO[v])); }));
   }
 
   title() {
     const g = this.game, begun = profile.begun, next = story.stages.find((s) => !profile.data.stages[s.id]?.finished);
     const route = h('ol.route', { 'aria-label': 'The ten stops' }, story.stages.map((s, i) => {
       const got = profile.starsFor(s.id), most = story.scenesFor(s.id).length * 3, done = profile.data.stages[s.id]?.finished;
-      return h('li', h(`button.stop${done ? '.done' : ''}`, { type: 'button', 'aria-label': `Drive to stop ${i + 1}, ${s.name}. ${got ? `${got} of ${most} stars so far` : s.age}`, onclick: () => { sound.wake(); g.rideTo(s.id); } }, h('span.dot', done && icon('check')), h('b', s.name), h('small', got ? `${got} of ${most} stars` : s.age)));
+      return h('li', h(`button.stop${done ? '.done' : ''}`, { type: 'button', 'aria-label': `Go to stop ${i + 1}, ${s.name}. ${got ? `${got} of ${most} stars so far` : s.age}`, onclick: () => { sound.wake(); g.rideTo(s.id); } }, h('span.dot', done && icon('check')), h('b', s.name), h('small', got ? `${got} of ${most} stars` : s.age)));
     }));
-    return h('main.screen.title', h('div.lead', h('h1', { 'data-say': '' }, 'Lifelong Loop'), h('p.sub', 'Cross Singapore by bus or MRT, from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.'),
-      h('div.menu', button(begun && next ? `Continue to ${next.name}` : begun ? 'Ride again from stop 1' : 'Start the journey', { icon: g.by === 'mrt' ? 'train' : 'bus', kind: 'go', key: 'Enter', wide: true, big: true, auto: true }, () => g.start()), this.travelPick(),
+    return h('main.screen.title', h('div.lead', h('h1', { 'data-say': '' }, 'Lifelong Loop'), h('p.sub', 'Cross Singapore by bus, MRT or bike, from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.'),
+          h('div.menu', button(begun && next ? `Continue to ${next.name}` : begun ? 'Ride again from stop 1' : 'Start the journey', { icon: GO[g.by], kind: 'go', key: 'Enter', wide: true, big: true, auto: true }, () => g.start()), this.travelPick(),
         button('Explore the island', { icon: 'explore', kind: 'glass', wide: true }, () => g.explore()), button('Onboarding guide for families', { icon: 'book', kind: 'glass', wide: true }, () => this.openGuide(this.guideStage)),
         h('div.few', button('Settings', { icon: 'settings', kind: 'glass', small: true }, () => g.open('settings')), button('Credits', { icon: 'info', kind: 'glass', small: true }, () => g.open('credits'))))),
     h('div.line', h('span.badge', { 'aria-hidden': 'true' }, 'LL'), route), h('p.credit', 'Map © ', h('a', { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener' }, 'OpenStreetMap contributors'), '. Building heights, schools and preschools: data.gov.sg. The people and their stories are made up.'));
@@ -216,7 +219,7 @@ export class Screens {
     return h('div.screen.walk', marks.map((m) => m.e),
       h('section.card.where.dark', h('p.over.yellow', `Stop ${story.stageIndex(s.id) + 1}  ·  ${s.name}  ·  ${s.age}`), h('h2', { 'data-say': '' }, s.title), h('p', s.place), list), this.corner(false),
       h('div.low', this.show(button('Step closer and listen', { icon: 'chat', kind: 'go', key: touch ? '' : 'E', big: true, auto: true }, () => g.openRoom(g.nearRoom)), () => g.nearRoom >= 0)),
-      done > 0 && h('div.leave', button(done === g.rooms.length ? (g.by === 'mrt' ? 'Back to the MRT' : 'Back to the bus') : 'Leave early', { icon: g.by === 'mrt' ? 'train' : 'bus', kind: done === g.rooms.length ? 'go' : 'glass', key: touch ? '' : 'B', big: done === g.rooms.length }, () => g.leaveStage())),
+      done > 0 && h('div.leave', button(done === g.rooms.length ? { mrt: 'Back to the MRT', bike: 'Back to the bike' }[g.by] ?? 'Back to the bus' : 'Leave early', { icon: GO[g.by], kind: done === g.rooms.length ? 'go' : 'glass', key: touch ? '' : 'B', big: done === g.rooms.length }, () => g.leaveStage())),
       touch ? h('div.touchpad', this.stick('Walk')) : h('p.keys.walkkeys', { 'aria-hidden': 'true' }, 'Walk with W A S D. Shift to run. Hold the mouse button to look round. Or click a room.'));
   }
 
@@ -295,16 +298,18 @@ export class Screens {
   }
 
   stamp() {
-    const g = this.game, s = g.stage, at = story.stageIndex(s.id), most = story.scenesFor(s.id).length * 3, got = profile.starsFor(s.id), driven = profile.data.stages[s.id]?.ride ?? 0, G = story.guide.stages.find((x) => x.id === s.id), next = story.stages[at + 1];
-    return h('div.screen.middle', h('section.card.scroll.passport', h('div.page', h('h2', { 'data-say': '' }, 'Learning passport'), h('div.seal', h('b', `STOP ${at + 1}`), h('strong', s.name), h('span', s.age), h('em', `${got} of ${most} stars`)), driven > 0 && h('p.note', `and ${driven} of 3 for getting here`),     h('p', h('b', `${profile.totalStars()} stars in all`)), next && this.travelPick()),
-      h('div.page', h('h2', 'If this stop is next for your family'), G?.facts.filter((f) => !story.past(f)).slice(0, 3).map((f) => h('article.fact', h('b', f.title), h('p', f.text), h('p', link(f.source, f.url)))), h('p.small', `Checked on ${niceDate(story.guide.asOf)}. Dates and fees change, so follow the link before you decide.`),
-            h('div.end', button('Open the full guide', { icon: 'book' }, () => this.openGuide(s.id)), button(next ? `Next stop: ${next.name}` : 'Back to where it began', { icon: g.by === 'mrt' && next ? 'train' : 'bus', kind: 'go.forward', key: 'Enter', auto: true }, () => g.afterStamp())))));
+    const g = this.game, s = g.stage, at = story.stageIndex(s.id), most = story.scenesFor(s.id).length * 3, got = profile.starsFor(s.id), driven = profile.data.stages[s.id]?.ride ?? 0, G = story.guide.stages.find((x) => x.id === s.id), next = story.stages[at + 1], heard = g.cycle?.heard?.id === s.id && g.cycle.heard;
+    const told = heard && h('article.fact.heard', h('b', 'What Kaki told you on the ride'), h('p', heard.card), h('p', link(heard.source, heard.url))), low = matchMedia('(max-height: 520px)').matches;  // a phone on its side has no room for it under the stamp
+    return h('div.screen.middle', h(`section.card.scroll.passport${told && !low ? '.told' : ''}`, h('div.page', h('h2', { 'data-say': '' }, 'Learning passport'), h('div.seal', h('b', `STOP ${at + 1}`), h('strong', s.name), h('span', s.age), h('em', `${got} of ${most} stars`)), driven > 0 && h('p.note', `and ${driven} of 3 for getting here`), h('p', h('b', `${profile.totalStars()} stars in all`)), next && this.travelPick(),
+      !low && told),
+      h('div.page', h('h2', 'If this stop is next for your family'), G?.facts.filter((f) => !story.past(f)).slice(0, 3).map((f) => h('article.fact', h('b', f.title), h('p', f.text), h('p', link(f.source, f.url)))), h('p.small', `Checked on ${niceDate(story.guide.asOf)}. Dates and fees change, so follow the link before you decide.`), low && told,
+            h('div.end', button('Open the full guide', { icon: 'book' }, () => this.openGuide(s.id)), button(next ? `Next stop: ${next.name}` : 'Back to where it began', { icon: next ? GO[g.by] : 'bus', kind: 'go.forward', key: 'Enter', auto: true }, () => g.afterStamp())))));
   }
 
   // ---------------------------------------------------------------- exploring
   /** Along the bottom: ways to get about, the time of day and the weather. */
   howBar(t) {
-    const g = this.game, touch = this.input.touch, ways = [['fly', 'Fly', '1', 'fly'], ['drive', 'Drive', '2', 'bus'], ['walk', 'Walk', '3', 'walk'], ...(g.rail ? [['mrt', 'MRT', '4', 'train']] : [])];
+    const g = this.game, touch = this.input.touch, ways = [['fly', 'Fly', '1', 'fly'], ['drive', 'Drive', '2', 'bus'], ['walk', 'Walk', '3', 'walk'], ...(g.rail ? [['mrt', 'MRT', '4', 'train']] : []), ...(g.cycle?.rides ? [['cycle', 'Cycle', '5', 'bike']] : [])];
     const rain = button('Rain', { icon: 'rain', kind: 'glass', small: true, on: g.sky.wetGoal > 0 }, () => { const on = g.sky.wetGoal === 0; g.sky.setWeather(on ? 'rain' : 'clear', 3); sound.setPlace(on ? 'amb_rain' : 'amb_estate_day'); rain.classList.toggle('on', on); rain.setAttribute('aria-pressed', String(on)); });
     return h('div.how.card.dark', h('div.pick', ways.map(([k, n, key, pic]) => button(n, { icon: pic, kind: 'glass', on: t === k, small: true, key: touch ? '' : key }, () => g.setTravel(k)))), h('div.sky', icon('sun'), dial('Time of day', { low: 5.5, high: 22, value: g.sky.hour, says: clock, step: 0.05, hideLabel: true }, (v) => g.sky.setHour(v)), this.text('span.now', () => clock(g.sky.hour)), rain));
   }
@@ -346,4 +351,4 @@ export class Screens {
     return b;
   }
 }
-Object.assign(Screens.prototype, railScreens);
+Object.assign(Screens.prototype, railScreens, bikeScreens);

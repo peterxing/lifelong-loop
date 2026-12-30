@@ -34,6 +34,7 @@ from shapely.strtree import STRtree
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "osm"))
 import build_city as bc  # noqa: E402
+import ramps  # noqa: E402
 from prepare import X0, Y0, on_roads, pieces, seed  # noqa: E402
 
 OUT = ROOT / "web" / "public" / "a" / "map"
@@ -248,20 +249,48 @@ def strip(home, group, kind, width, p, z=None):
     """A ribbon, handed out in pieces to the squares they lie in."""
     if len(p) < 2:
         return
-    for q, h in chop(p, np.zeros(len(p)) if z is None else z):
+    line = list(chop(p, np.zeros(len(p)) if z is None else z))
+    for n, (q, h) in enumerate(line):
         c = home(*q.mean(0))
+        k = kind if kind < HOLLOW_DECK else HOLLOW_DECK + (kind - HOLLOW_DECK & (n == 0) + 2 * (n + 1 == len(line)))  # its end walls belong to the first and last pieces
         if c is not None:
-            getattr(c, group).append(struct.pack("<BBB", kind, min(255, round(width * 10)), len(q)) + c.pts(q, None if z is None else h))
+            getattr(c, group).append(struct.pack("<BBB", k, min(255, round(width * 10)), len(q)) + c.pts(q, None if z is None else h))
 
 
-ROAD_DECK, PATH_DECK, RAIL_DECK, RAIL_BED, CANOPY, PATH_DECK_ROOFED = range(6)
-PIER = {ROAD_DECK: (32, 1.5, 1), PATH_DECK: (16, 0.6, 2), PATH_DECK_ROOFED: (16, 0.6, 2), RAIL_DECK: (34, 1.7, 3)}  # spacing, thickness, kind of post
+ROAD_DECK, PATH_DECK, RAIL_DECK, RAIL_BED, CANOPY, PATH_DECK_ROOFED, HOLLOW_DECK = range(7)  # hollow: a road you can pass under. Add 1 for a wall where it starts, 2 for one where it ends
+PIER = {ROAD_DECK: (32, 1.5, 1), PATH_DECK: (16, 0.6, 2), PATH_DECK_ROOFED: (16, 0.6, 2), RAIL_DECK: (34, 1.7, 3), **{HOLLOW_DECK + k: (32, 1.5, 1) for k in range(4)}}  # spacing, thickness, kind of post
 _g = None
+
+
+def doubled(all_b):
+    """Some buildings are on the map twice, once whole and once in parts, and their walls flicker through each other.
+    Gives the raised parts to leave out, because another building fills their place already, and how far to set back the rest."""
+    P = [max(bc.polys(b["poly"] if b["poly"].is_valid else b["poly"].buffer(0)), key=lambda q: q.area, default=Polygon()) for b in all_b]
+    tree, clash, out, back = STRtree(P), {}, set(), {}
+    for i, b in enumerate(all_b):
+        if b["z0"] <= 3 or b["cls"] == "roof" or P[i].is_empty:
+            continue
+        for k in tree.query(P[i], predicate="intersects"):
+            c = all_b[k]
+            if k == i or k in out or c["cls"] == "roof" or c["cls"] == "station" and c["up"] or min(b["h"], c["h"]) - max(b["z0"], c["z0"]) < 1:
+                continue
+            both = P[i].intersection(P[k]).area
+            hidden = c["z0"] < b["z0"] + 0.5 and c["h"] > b["h"] - 0.5
+            same = c["z0"] <= 3 and both > 0.94 * P[k].area and c["h"] > 0.6 * b["h"] or c["cls"] == "hdb" and b["z0"] < 5
+            if both > 0.96 * P[i].area and (hidden or same):
+                out.add(i)
+                break
+            if both > 0.15 * min(P[i].area, P[k].area) and P[i].exterior.intersection(P[k].exterior.buffer(0.12)).length > 3:
+                clash.setdefault(i, []).append(k)
+    for i in sorted(clash.keys() - out, key=lambda i: -P[i].area):  # the widest stays where it is, and the others stand behind it one by one
+        behind = [back.get(k, 0) for k in clash[i] if k not in out and (all_b[k]["z0"] <= 3 or k in back)]
+        back[i] = max(behind, default=-0.15) + 0.15
+    return out, back
 
 
 def tile(args):
     global _g
-    path, osm, edges, lights, stops, trees, rail, laid, under = args
+    path, osm, edges, lights, stops, trees, over, mended, walls, rail, laid, under = args
     _g = _g or bc.Ground(osm / "terrain.npz")
     t = pickle.load(open(path, "rb"))
     i, j = t["ij"]
@@ -281,6 +310,9 @@ def tile(args):
 
     # buildings, trimmed clear of the road so the bus never meets a wall in its lane
     roads, all_b = t.get("roads", []), t.get("buildings", [])
+    for r in roads:
+        if (new := mended.get(ramps.key_of(r))) is not None:
+            r["p"], r["z"], r["n"] = *new, None
     for b in all_b:
         b["shade"] = shade(b)
     big = [LineString(r["p"]) for r in roads if r["rank"] >= 4 and len(r["p"]) > 1]
@@ -289,11 +321,14 @@ def tile(args):
     up_tracks = [(LineString(k["p"]), k) for k in t.get("tracks", []) if len(k["p"]) > 1 and k["z"].max() > 4]
     slots = [q[:2] for q in under if len(q) == 3]
     stree, under = STRtree([q for q, _ in slots]) if slots else None, [q for q in under if len(q) == 2]
+    out, back = doubled(all_b)
     for n, b in enumerate(all_b):
         c = home(*b["c"])
-        if c is None:
+        if c is None or n in out:
             continue
         p = b["poly"] if b["poly"].is_valid else b["poly"].buffer(0)
+        if back.get(n):
+            p = p.buffer(-back[n], join_style="mitre")
         if p.geom_type != "Polygon":
             p = max(bc.polys(p), key=lambda q: q.area, default=None)
         if p is None or p.is_empty:
@@ -369,7 +404,9 @@ def tile(args):
     for r in roads:
         for a, k, up in runs(np.maximum(r["z"][:-1], r["z"][1:]) > 0.28):
             if up:
-                deck(ROAD_DECK, r["w"] + 0.8, r["p"][a:k + 1], r["z"][a:k + 1], 32 if r["rank"] >= 5 else 24)
+                for p, z, hollow in ramps.parts(r, a, k + 1):
+                    shut = [h < 3.05 and ramps.spot(q) in walls for q, h in ((p[0], z[0]), (p[-1], z[-1]))]
+                    deck(HOLLOW_DECK + shut[0] + 2 * shut[1] if hollow else ROAD_DECK, r["w"] + 0.8, p, z, 32 if r["rank"] >= 5 else 24)
             elif r["svc"] in ("parking_aisle", "driveway", "drive-through") and not r["covered"]:
                 strip(home, "paths", 3, r["w"], r["p"][a:k + 1])  # no traffic goes there, so the game's roads leave them out
     # drains: too narrow for the picture of the ground, so they're laid like paths
@@ -388,6 +425,9 @@ def tile(args):
                 strip(home, "paths", 1 if w["cls"] == "cycleway" else 0, w["w"], q)
                 if w["covered"] and w["z"].max() < 0.3:
                     strip(home, "decks", CANOPY, w["w"] + 1.1, q, np.full(len(q), 2.65))
+    for k, c in cells.items():
+        for kind, w, q in over.get(k, []):
+            c.paths.append(struct.pack("<BBB", kind, min(255, round(w * 10)), len(q)) + c.pts(q))
     # depots, the monorail and the rest: whatever rail.py hasn't laid
     new = cKDTree(laid) if len(laid) else None
     for k in t.get("tracks", []):
@@ -507,6 +547,30 @@ def tile(args):
     return (i, j), made, np.asarray(full.resize((128, 128), Image.BOX)), boxes
 
 
+def next_door(paths):
+    """A path belongs to the square its middle is in, but it may run on into others. They need to know, so that no tree or pillar is put on it there.
+    5 is a footpath, 6 a cycling path and 7 a footbridge."""
+    over, cell = {}, lambda x, y: (int((x - X0) // CELL), int((y - Y0) // CELL))
+    for p, _, z, cls, _, w in paths:
+        if len(p) < 2:
+            continue
+        for a, k, up in runs(np.maximum(z[:-1], z[1:]) > 0.3):
+            kind, wide = (7, max(2.2, w)) if up else (6 if cls == "cycleway" else 5, w)
+            for q, _ in chop(p[a:k + 1], np.zeros(k + 1 - a)):
+                own, last = cell(*q.mean(0)), {}
+                for i in range(len(q) - 1):
+                    (x0, y0), (x1, y1) = cell(*(q[i:i + 2].min(0) - 3)), cell(*(q[i:i + 2].max(0) + 3))
+                    for c in ((x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)):
+                        if c == own:
+                            continue
+                        if c in last and last[c][1] == i:
+                            last[c][1] = i + 1
+                        else:
+                            last[c] = [i, i + 1]
+                            over.setdefault(c, []).append((kind, wide, q, last[c]))
+    return {c: [(kind, wide, q[a:b + 1]) for kind, wide, q, (a, b) in v] for c, v in over.items()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--osm", type=Path, default=ROOT.parent / "_ll-cache" / "osm")
@@ -519,6 +583,9 @@ def main():
     from drive_routes import Map
     world = ROOT / "Content" / "World"
     m = Map(world)
+    mend = ramps.Mend(a.osm, print)
+    walls = {q for q, n in mend.ends().items() if n == 1}
+    over = next_door(mend.paths)
 
     # road pieces, and how much of each end to leave bare for the junction
     wide = {}
@@ -533,7 +600,7 @@ def main():
     at = lambda x, y: (int((x - X0) // 2000), int((y - Y0) // 2000))
     for k, e in enumerate(m.edges):
         q = m.pts[e[2]:e[2] + e[3]]
-        parts = list(chop(q[:, :2], q[:, 2]))
+        parts = list(chop(*mend.line(q[:, :2], q[:, 2])))
         for n, (p, z) in enumerate(parts):  # a long road is several pieces, joined at junctions of its own
             first, last, mid = n == 0, n + 1 == len(parts), p.mean(0)
             by_tile.setdefault(at(*mid), []).append(dict(p=p, z=z, mid=mid, rank=e[7], flags=e[8], lanes=e[6], w=e[5], a=e[0] if first else extra - 1, b=e[1] if last else extra, name=m.names[e[10]], trim=(trim(e[0], k) if first else 0, trim(e[1], k) if last else 0)))
@@ -570,11 +637,17 @@ def main():
         x, y = X0 + i * 2000, Y0 + j * 2000
         m = (laid[:, 0] > x - d) & (laid[:, 0] < x + 2000 + d) & (laid[:, 1] > y - d) & (laid[:, 1] < y + 2000 + d)
         return ({k: v for k, v in by_rail.items() if k[0] // 2 == i and k[1] // 2 == j}, laid[m], [q for q in under if q[0].intersects(box(x - d, y - d, x + 2000 + d, y + 2000 + d))])
+
+    def ramp(i, j, d=60):
+        x, y = X0 + i * 2000, Y0 + j * 2000
+        close = lambda p: (p[:, 0] > x - d).any() and (p[:, 0] < x + 2000 + d).any() and (p[:, 1] > y - d).any() and (p[:, 1] < y + 2000 + d).any()
+        return {k: v for k, v in mend.changed.items() if close(v[0])}, {q for q in walls if x - 2000 < q[0] < x + 4000 and y - 2000 < q[1] < y + 4000}
     if a.rail:
         files = [f for f in files if near(*ij(f), 0)[0] or len(near(*ij(f), 0)[1])]
     if a.only:
         files = [f for f in files if f.stem[2:] in a.only]
-    jobs = [(f, a.osm, by_tile.get(ij(f), []), by_light.get(ij(f), []), by_stop.get(ij(f), []), trees.get(ij(f), body[:0]), *near(*ij(f))) for f in files]
+    beside = lambda i, j: {(x, y): over[x, y] for x in (2 * i, 2 * i + 1) for y in (2 * j, 2 * j + 1) if (x, y) in over}
+    jobs = [(f, a.osm, by_tile.get(ij(f), []), by_light.get(ij(f), []), by_stop.get(ij(f), []), trees.get(ij(f), body[:0]), beside(*ij(f)), *ramp(*ij(f)), *near(*ij(f))) for f in files]
     far = np.zeros((NY // 2 * 128, NX // 2 * 128, 4), np.uint8)
     far[..., :3] = (52, 96, 92)
     cells, boxes = {}, []
