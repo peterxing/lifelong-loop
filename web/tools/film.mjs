@@ -37,7 +37,12 @@ function clock() {
   film.ready = async () => { for (let k = 0; k < 3000; k++) { await film.shown(); if (window.game && !game.waiting && !game.middle && game.fade < 0.01) return; } throw new Error('the game never got ready'); };
   film.settled = () => { const n = game.near(), c = game.city, r = Math.min(film.reach ?? engine.q.reach, engine.q.reach); return !c.jobs.length && !game.pending && c.ready(n.x, n.y, r) >= 1 && c.marksReady(n.x, n.y, r); };
   /** After a cut: let the streets arrive and the light meter settle, without time passing. */
-  film.settle = async () => { for (let k = 0; k < 900 && !film.settled(); k++) { film.step(0); await film.shown(); } for (let k = 0; k < 14; k++) engine.frame(0, game.near(), true); };
+  film.settle = async () => {
+    for (let k = 0; k < 900 && !film.settled(); k++) { film.step(0); await film.shown(); }
+    game.city.skyAt.time = -9;  // the plain stand-ins for far-off towers are only sorted out twice a second, and no time is passing
+    film.step(0);
+    for (let k = 0; k < 14; k++) engine.frame(0, game.near(), true);
+  };
   film.next = async (k, count, ms, late = 0) => {
     film.t = k * ms / 1000 + late + 0.0166; film.share = k / Math.max(1, count - 1); film.k = k;  // late: cuts fall between frames, so a scene's first frame isn't quite its first moment. Half a frame on top, so everything rounds the same way
     film.each?.(film.t, film.share);

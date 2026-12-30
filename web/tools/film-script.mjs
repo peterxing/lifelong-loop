@@ -1,6 +1,6 @@
 // The promo's script: what happens in each scene, when it cuts, and the words on top. tools/film.mjs films it.
 // Every "begin" runs inside the game's own page. It sets the scene up, then film.each(seconds, share) runs before every frame.
-export const BPM = 108, BEAT = 60 / BPM, FPS = 30, TOTAL = 84;
+export const BPM = 108, BEAT = 60 / BPM, FPS = 30, TOTAL = 96;
 /** The page's size, how many real pixels each of its pixels gets, how much sharper than that the city is drawn, and how big the game's own text is. */
 export const FORMATS = { wide: { w: 1280, h: 720, scale: 1.5, sharp: 1.34, text: 1.3 }, tall: { w: 540, h: 960, scale: 2, sharp: 1.25, text: 1.12 } };
 
@@ -45,13 +45,96 @@ async function drive(tall) {
   film.each = (t) => { b.speed = Math.max(b.speed, 9 + t * 1.2); game.toasts = []; };
 }
 
-/** The same street from the kerb, as the bus goes by. */
-async function pass(tall) {
-  await window.film.scenes.drive(tall);
-  film.shift = 0;
-  const b = game.bus, d = b.dir, l = [-d[1], d[0]], o = [b.x, b.y, b.z], at = (s, side, up) => [o[0] + d[0] * s + l[0] * side, o[1] + d[1] * s + l[1] * side, o[2] + up];
-  film.each = () => { b.speed = 12; };
-  film.cam = () => { const t = film.t; return { at: at(29 + t * 1.2, -4.6, 0.95 + t * 0.1), to: [b.x + d[0] * 3, b.y + d[1] * 3, b.z + (tall ? 3.4 : 2.5)], fov: tall ? 54 : 72 }; };
+/** Out of Clementi on the green line: close to the driver's window, then back and up until the whole train is on the bend. */
+async function train(tall) {
+  game.explore('mrt');
+  await film.ready();
+  const M = game.metro, R = game.rail, v = R.services.find((s) => s.line.id === 'EW' && s.sign === 'Pasir Ris'), d0 = 19362, pace = 22, from = v.stops.findLast((s) => s.d < d0);
+  game.trains.clock = 36000;  // the same trains about, whenever it's filmed
+  M.wait(from);
+  await M.train.ready;
+  M.arrived(); M.phase = 'stop'; M.depart(); M.setHalt(null); M.setView(2);
+  M.d = d0; M.leg = { r: { at: (t) => t * pace, total: 1e9 }, t: 0, from: d0 };
+  game.sky.setHour(10.4);
+  await film.shown();
+  // where the camera is: metres in front of the nose, out to the right and above the rails, and how far back along the train it looks
+  const a = tall ? [11, 5.6, 3.2, 8, 50] : [12, 9, 3, 13, 70], z = tall ? [29, 13.5, 11.5, 36, 46] : [33, 30, 14, 26, 61];
+  film.near = () => { const o = R.at(v, M.d + v.half); return { x: o.x, y: o.y }; };
+  film.cam = () => {
+    const [ahead, out, up, back, fov] = film.mix(a, z, film.ease(film.t, 0.1, 2.5)), o = R.at(v, M.d + v.half + ahead), at = [o.x + o.dy * out, o.y - o.dx * out, o.z + up], m = R.at(v, M.d + v.half - back);
+    return { at, to: [m.x, m.y, m.z + 1.9], fov };
+  };
+}
+
+/** Someone gets on who needs a seat more than you do, on the way to night class. */
+async function seat() {
+  game.rideTo('adult', 'mrt');
+  await film.ready();
+  const M = game.metro, t = M.tale, T = 60 / 108;
+  game.sky.setWeather('clear'); game.sky.setHour(16.6);
+  M.answer(t.options.findIndex((o) => o.good)); M.goOn();
+  t.seat = 'later';  // not until the train's well away
+  window.hurry = 6;
+  while (M.phase !== 'ride' || 1 - M.left() / t.total < 0.3) await film.shown();
+  window.hurry = 1;
+  t.seat = '';
+  while (t.seat !== 'asked') await film.shown();
+  await new Promise((r) => setTimeout(r, 700));
+  let given = false;
+  film.each = (s) => { game.toasts = []; if (!given && s >= 1.75 * T) { given = true; M.giveSeat(); } };
+}
+
+/** Dusk, and the whole network lights up over the island, a line at a time. */
+async function lines(tall) {
+  game.explore('mrt');
+  await film.ready();
+  const T = 60 / 108, R = game.rail, N = game.metro.net, all = Object.values(N.lines), ids = Object.keys(N.lines), look = N.beads.geometry.attributes.look, some = (x) => Math.min(1, Math.max(0, x));
+  // each line has a sixteenth of a bar to itself before the next one starts, and slows down as it gets to the end
+  const begins = ids.map((_, i) => (0.5 + i * 0.25) * T), takes = 1.25 * T, drawn = (x) => 1 - (1 - some(x)) ** 2, moment = (share) => 1 - Math.sqrt(1 - share);
+  N.pick(null);
+  N.trains.visible = false;
+  game.fly = null;
+  game.sky.setHour(19.12);
+  // from this high the gaps that mean "underground" only look like noise
+  for (const m of all) { m.geometry.attributes.uv.array.fill(0); m.geometry.attributes.uv.needsUpdate = true; m.material.uniforms.uWide.value = tall ? 4.6 : 4.4; }
+  // a station's bead appears as its line gets there
+  const size = R.stations.map((s) => (new Set(s.stops.map((q) => q.service.line)).size > 1 ? 9.5 : 5.5)), when = R.stations.map((s) => Math.min(...all.map((m, i) => {
+    if (!s.stops.some((q) => q.service.line.id === ids[i])) return Infinity;
+    const p = m.geometry.attributes.position, n = p.count / 2;
+    let best = 1e12, at = 0;
+    for (let k = 0; k < n; k++) { const d = (p.getX(k * 2) - s.x) ** 2 + (p.getZ(k * 2) + s.y) ** 2; if (d < best) { best = d; at = k; } }
+    return begins[i] + takes * moment(at / n);
+  })));
+  film.each = (t) => {
+    all.forEach((m, i) => m.geometry.setDrawRange(0, 6 * Math.round(m.geometry.index.count / 6 * drawn((t - begins[i]) / takes))));
+    R.stations.forEach((s, i) => { const k = (t - when[i]) / 0.2; look.setW(s.i, k <= 0 ? 0 : size[i] * (1 + 1.1 * Math.max(0, 1 - k))); });
+    look.needsUpdate = true;
+  };
+  const a = tall ? [[900, -13600, 4200], [700, -7600, 0], 48] : [[700, -14300, 8200], [300, -5400, 0], 60], z = tall ? [[-700, -12600, 24500], [-400, -900, 0], 50] : [[-1500, -19000, 25000], [-1300, -3500, 0], 64];
+  film.near = () => ({ x: 1500, y: -8500 });
+  film.cam = () => { const k = film.ease(film.t, -0.7, 2.9); return { at: film.mix(a[0], z[0], k), to: film.mix(a[1], z[1], k), fov: film.mix(a[2], z[2], k) }; };
+}
+
+/** By bike past the Merlion, with friends in front: they come up the path and ride by. */
+async function bike(tall) {
+  game.rideTo('alumni', 'bike');
+  await film.ready();
+  const C = game.cycle, b = C.bike, w = game.world, up = ([x, y, z]) => [x, y, z + w.ground(x, y)];
+  for (const q of C.walkers) q.p.remove();
+  C.walkers = [];
+  game.traffic.setCount(0);
+  game.sky.setWeather('clear'); game.sky.setHour(tall ? 11.3 : 9.2);  // with the sun out of the picture
+  const p = C.flow(tall ? 351 : 350);
+  b.place(p.x, p.y, p.dir, w.ground(p.x, p.y) + 0.05); b.foot = 0; b.speed = 5.6; C.near = p.i; C.track();
+  C.friends.forEach((f, i) => { f.gap = 3.6 + i * 3.4; f.s = C.s + f.gap; f.v = 5.6; });
+  C.told.foot = true;
+  C.setView(1);
+  input.down.add('up');
+  film.each = () => { game.toasts = []; C.said = ''; C.wait = 9; b.speed = Math.max(b.speed, 5.4); };
+  film.near = () => ({ x: b.x, y: b.y });
+    // wide: from beside the water, so the riders go by on the right and the words have the paving to themselves. Tall: from the other side, so they cross in front of the Merlion
+    const a = up(tall ? [2338.8, -8810.7, 1.5] : [2350, -8808.6, 1.5]), z = up(tall ? [2338.3, -8810.3, 1.5] : [2350.3, -8809.4, 1.5]), from = up(tall ? [2354, -8830.6, 7.7] : [2358.6, -8839, 4.9]), to = up(tall ? [2355.6, -8829, 7.4] : [2356.4, -8839, 4.5]);
+    film.cam = () => { const k = film.ease(film.t, -0.6, 2.8); return { at: film.mix(a, z, k), to: film.mix(from, to, k), fov: tall ? 46 : 78 }; };
 }
 
 /** The same four people at 5, 10, 15, 18, 21, 30 and 42, on the Promontory, while the sun goes across. */
@@ -211,18 +294,21 @@ const NOTES = '.speech .go, kbd, .here { display: none !important; }', LESS = '.
 export const SCENES = [
   { name: 'city', from: 0, to: 12, begin: city },
   { name: 'drive', from: 12, to: 16, begin: drive, ui: true, before: 2, css: { wide: '.speed { display: none !important; }', tall: '.touchpad { opacity: .92; }' } },
-  { name: 'pass', from: 16, to: 20, begin: pass },
-  { name: 'grow', from: 20, to: 36, begin: grow },
-  { name: 'talk', from: 36, to: 42, begin: talk, ui: true, css: NOTES },
-  { name: 'design', from: 42, to: 48, begin: design, ui: true, css: { wide: `${NOTES} .board .steps, .board .kaki, .board .end { display: none !important; }`, tall: NOTES + LESS } },
-  { name: 'loop', from: 48, to: 52, begin: loop, ui: true, css: NOTES },
-  { name: 'result', from: 52, to: 56, begin: result, ui: true, css: { wide: `${NOTES} .board .steps, .board .end { display: none !important; }`, tall: NOTES + LESS } },
-  { name: 'guide', from: 56, to: 64, begin: guide, ui: true, css: { wide: `${NOTES} ${NO_TITLE} .veil { padding: 40px 44px 40px 470px !important; }`, tall: `${NOTES} ${NO_TITLE} .veil { padding: 348px 28px 130px !important; }` } },
-  { name: 'find', from: 64, to: 72, begin: find, ui: true, css: { wide: `${NOTES} .found, .low, .mini { display: none !important; }`, tall: `${NOTES} .found, .low, .mini, .finds, .touchpad { display: none !important; } .finder { top: 326px !important; bottom: 170px !important; }` } },
-  { name: 'end', from: 72, to: TOTAL, begin: end },
+  { name: 'train', from: 16, to: 19, begin: train },
+  { name: 'seat', from: 19, to: 24, begin: seat, ui: true, css: `${NOTES} .where, .tools, .mini { display: none !important; }` },
+  { name: 'bike', from: 24, to: 28, begin: bike },
+  { name: 'grow', from: 28, to: 44, begin: grow },
+  { name: 'talk', from: 44, to: 50, begin: talk, ui: true, css: NOTES },
+  { name: 'design', from: 50, to: 56, begin: design, ui: true, css: { wide: `${NOTES} .board .steps, .board .kaki, .board .end { display: none !important; }`, tall: NOTES + LESS } },
+  { name: 'loop', from: 56, to: 60, begin: loop, ui: true, css: NOTES },
+  { name: 'result', from: 60, to: 64, begin: result, ui: true, css: { wide: `${NOTES} .board .steps, .board .end { display: none !important; }`, tall: NOTES + LESS } },
+  { name: 'guide', from: 64, to: 72, begin: guide, ui: true, css: { wide: `${NOTES} ${NO_TITLE} .veil { padding: 40px 44px 40px 470px !important; }`, tall: `${NOTES} ${NO_TITLE} .veil { padding: 348px 28px 130px !important; }` } },
+  { name: 'find', from: 72, to: 80, begin: find, ui: true, css: { wide: `${NOTES} .found, .low, .mini { display: none !important; }`, tall: `${NOTES} .found, .low, .mini, .finds, .touchpad { display: none !important; } .finder { top: 326px !important; bottom: 170px !important; }` } },
+  { name: 'lines', from: 80, to: 84, begin: lines },
+  { name: 'end', from: 84, to: TOTAL, begin: end },
 ];
 /** Pieces that several scenes begin with. */
-export const SHARED = { drive, room, ready };
+export const SHARED = { room, ready };
 
 /** Draws the words. Runs in an empty page with a clear background: draw(seconds) puts everything where it belongs at that moment. */
 export function words([format, beat, base]) {
@@ -248,13 +334,16 @@ export function words([format, beat, base]) {
     [-2, 5.7, low, [-2, 'This is Singapore,'], [1.4, '<em>in your browser.</em>']],
     [6.3, 11.7, low, [6.3, '128,000 buildings,'], [7.3, tall ? 'mapped from<br>OpenStreetMap.' : 'mapped from OpenStreetMap.']],
     [12.2, 15.8, low, [12.2, 'You drive'], [12.7, '<em>the learning bus.</em>']],
-    [16.1, 19.8, low, [16.1, tall ? 'Ten stops,<br>from preschool' : 'Ten stops, from preschool'], [17.1, tall ? 'to coming back<br>as an adult.' : 'to coming back as an adult.']],
-    [20.3, 23.85, tall ? 'top' : 'low small', [20.3, 'Four friends get on'], [21.3, '<em>at age five.</em>']],
-    [42.1, 47.9, above(486), [42.1, 'Design a better one.']],
-    [48.1, 51.9, tall ? above(346) : 'up small', [48.1, 'Test it for ten weeks.']],
-    [52.6, 55.8, above(500), [52.6, 'Did it help everyone?']],
-    [56.3, 63.8, tall ? 'top' : 'mid', [56.3, 'Real answers'], [56.9, '<em>for families.</em>'], [58.4, '<span class="note">Fees, dates and forms, each linked to its official page.</span>']],
-    [64.2, 71.8, tall ? 'top' : 'right', [64.2, tall ? 'Find a school<br>near you,' : 'Find a school near you,'], [67, '<em>then fly there.</em>']],
+    [16.15, 18.9, low, [16.15, 'Or take'], [16.6, '<em>the MRT.</em>']],
+    [19.2, 23.8, tall ? 'top' : 'up', [19.2, 'Someone needs'], [19.7, '<em>your seat.</em>']],
+    [24.15, 27.8, low, [24.15, 'Or ride a bike'], [24.6, '<em>past the Merlion.</em>']],
+    [28.3, 31.85, tall ? 'top' : 'low small', [28.3, 'Four friends get on'], [29.3, '<em>at age five.</em>']],
+    [50.1, 55.9, above(486), [50.1, 'Design a better one.']],
+    [56.1, 59.9, tall ? above(346) : 'up small', [56.1, 'Test it for ten weeks.']],
+    [60.6, 63.8, above(500), [60.6, 'Did it help everyone?']],
+    [64.3, 71.8, tall ? 'top' : 'mid', [64.3, 'Real answers'], [64.9, '<em>for families.</em>'], [66.4, '<span class="note">Fees, dates and forms, each linked to its official page.</span>']],
+    [72.2, 79.8, tall ? 'top' : 'right', [72.2, tall ? 'Find a school<br>near you,' : 'Find a school near you,'], [75, '<em>then fly there.</em>']],
+    [80.15, 83.85, low, [80.15, tall ? 'Nine MRT<br>and LRT lines,' : 'Nine MRT and LRT lines,'], [81, '<em>187 stations.</em>']],
   ].map(([from, to, place, ...lines]) => {
     const [cls, y] = place.split(':'), box = el(`cap ${cls}`, ''), rows = lines.map(([when, html]) => [when, el('', html, box)]);
     if (y) box.style.top = `${y}px`;
@@ -262,14 +351,14 @@ export function words([format, beat, base]) {
   });
   const swap = el(`cap ${tall ? 'over' : 'low small'}`, '');   // the second line of the design scene
   if (tall) swap.style.top = '540px';
-  const SWAPS = [[42.5, 44, 'What it looks at.'], [44, 46, 'What it does.'], [46, 47.9, 'Who decides.']];
-  if (!tall) CAPS[5].box.style.bottom = '112px';
-  const age = el(`cap ${low} age`, '<small>Age</small><b></b>'), AGES = [[24, 10], [26, 15], [28, 18], [30, 21], [32, 30], [34, 42]], flash = el('flash', '');
+  const SWAPS = [[50.5, 52, 'What it looks at.'], [52, 54, 'What it does.'], [54, 55.9, 'Who decides.']];
+  if (!tall) CAPS.find((c) => c.from === 50.1).box.style.bottom = '112px';
+  const age = el(`cap ${low} age`, '<small>Age</small><b></b>'), AGES = [[32, 10], [34, 15], [36, 18], [38, 21], [40, 30], [42, 42]], flash = el('flash', '');
   // A little dark behind the words, in the same corner, that stays while they change.
   const shade = document.createElement('div'); shade.className = 'shade'; document.body.prepend(shade);
   const SHADES = tall
-    ? [[0, 6, 'top'], [6, 12, 'top'], [12, 16, 'top'], [16, 20, 'top'], [20, 36, 'top'], [42, 48, 'over', 452, 150], [48, 52, 'over', 312, 108], [52.3, 56, 'over', 470, 118], [64, 72, 'top', 0, 322]]
-    : [[0, 12, 'low'], [12, 16, 'low'], [16, 20, 'low'], [20, 36, 'low'], [42, 48, 'low'], [48, 52, 'up'], [52.3, 56, 'low'], [64, 72, 'right']];
+    ? [[0, 6, 'top'], [6, 12, 'top'], [12, 16, 'top'], [16, 19, 'top'], [19, 24, 'top'], [24, 28, 'top'], [28, 44, 'top'], [50, 56, 'over', 452, 150], [56, 60, 'over', 312, 108], [60.3, 64, 'over', 470, 118], [72, 80, 'top', 0, 322], [80, 84, 'top', 0, 380]]
+    : [[0, 12, 'low'], [12, 16, 'low'], [16, 19, 'low'], [19, 24, 'up'], [24, 28, 'low'], [28, 44, 'low'], [50, 56, 'low'], [56, 60, 'up'], [60.3, 64, 'low'], [72, 80, 'right'], [80, 84, 'low']];
   const PAINT = {
     low: 'inset: auto auto 0 0; width: 1000px; height: 430px; background: radial-gradient(ellipse 100% 100% at 0% 100%, rgb(11 47 41 / .82), rgb(11 47 41 / .5) 42%, transparent 72%)',
     up: 'inset: 0 auto auto 0; width: 900px; height: 330px; background: radial-gradient(ellipse 100% 100% at 0% 0%, rgb(11 47 41 / .84), rgb(11 47 41 / .5) 45%, transparent 74%)',
@@ -278,28 +367,28 @@ export function words([format, beat, base]) {
     over: 'left: 0; right: 0; background: linear-gradient(transparent, rgb(11 47 41 / .66) 34%, rgb(11 47 41 / .66) 68%, transparent)',
   };
   const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f7c66"/><circle cx="32" cy="32" r="17.5" fill="none" stroke="#ffc53d" stroke-width="7"/><g fill="#fbf4e4" stroke="#0f7c66" stroke-width="3"><circle cx="32" cy="14.5" r="8"/><circle cx="47.2" cy="40.8" r="8"/><circle cx="16.8" cy="40.8" r="8"/></g></svg>';
-  const card = el('card', `${icon}<h1>${tall ? 'Lifelong<br>Loop' : 'Lifelong Loop'}</h1><p class="go">Play free in your browser</p><p class="url">peterxing.github.io/lifelong-loop</p><p class="no">No download. No account.</p><p class="fine">Map © OpenStreetMap contributors. The people and their stories are made up. No school or agency took part in or endorses the game.</p>`), parts = [...card.children];
+  const card = el('card', `${icon}<h1>${tall ? 'Lifelong<br>Loop' : 'Lifelong Loop'}</h1><p class="go">Play free in your browser</p><p class="url">peterxing.github.io/lifelong-loop</p><p class="no">No download. No account.</p><p class="fine">Map © OpenStreetMap contributors. Contains data from LTA, MOE, ECDA and HDB under the Singapore Open Data Licence. The people and their stories are made up. No school, agency or train company took part in or endorses the game.</p>`), parts = [...card.children];
   const rise = (e, b, when, far = 16) => { const k = out((b - when) / 0.75); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * far}px)`; };
   window.draw = (seconds) => {
     const b = (seconds + 0.0166) / beat;  // half a frame ahead, like the pictures
     for (const { from, to, box, rows } of CAPS) { const on = b >= from && b < to; box.style.visibility = on ? 'visible' : 'hidden'; if (on) { box.style.opacity = clamp((to - b) / 0.4); for (const [when, e] of rows) rise(e, b, when); } }
     const s = SWAPS.find(([from, to]) => b >= from && b < to);
     swap.style.visibility = s ? 'visible' : 'hidden';
-    if (s) { swap.innerHTML = `<div><em>${s[2]}</em></div>`; const k = out((b - s[0]) / 0.4); swap.firstChild.style.transform = `translateY(${(1 - k) * 12}px)`; swap.style.opacity = min(k, s[1] > 47 ? clamp((s[1] - b) / 0.4) : 1); }
-    const a = AGES.findLast(([from]) => b >= from), old = a && b < 35.85;
+    if (s) { swap.innerHTML = `<div><em>${s[2]}</em></div>`; const k = out((b - s[0]) / 0.4); swap.firstChild.style.transform = `translateY(${(1 - k) * 12}px)`;     swap.style.opacity = min(k, s[1] > 55 ? clamp((s[1] - b) / 0.4) : 1); }
+        const a = AGES.findLast(([from]) => b >= from), old = a && b < 43.85;
     age.style.visibility = old ? 'visible' : 'hidden';
-    if (old) { age.lastChild.textContent = a[1]; const k = out((b - a[0]) / 0.45); age.lastChild.style.transform = `scale(${1.16 - 0.16 * k})`; age.style.opacity = clamp((35.85 - b) / 0.35); }
-    const shot = [20, 24, 26, 28, 30, 32, 34].findLast((x) => b >= x);
+        if (old) { age.lastChild.textContent = a[1]; const k = out((b - a[0]) / 0.45); age.lastChild.style.transform = `scale(${1.16 - 0.16 * k})`; age.style.opacity = clamp((43.85 - b) / 0.35); }
+        const shot = [28, 32, 34, 36, 38, 40, 42].findLast((x) => b >= x);
     flash.style.opacity = shot === undefined ? 0 : 0.62 * max(0, 1 - (b - shot) / 0.5) ** 2;
     const z = SHADES.find(([from, to]) => b >= from && b < to);
-    shade.style.cssText = z ? `${PAINT[z[2]]}; ${z.length > 3 ? `top: ${z[3]}px; height: ${z[4]}px;` : ''} opacity: ${[0, 6, 12, 16, 20].includes(z[0]) ? 1 : clamp((b - z[0]) / 0.5)}` : 'display: none';
-    card.style.display = b >= 72 ? 'flex' : 'none';
-    if (b >= 72) { card.style.opacity = clamp((b - 72) / 0.6); [72.1, 72.3, 73.4, 74.2, 74.8, 75.6].forEach((when, i) => { rise(parts[i], b, when); if (i === 5) parts[i].style.opacity *= 0.85; }); }
+        shade.style.cssText = z ? `${PAINT[z[2]]}; ${z.length > 3 ? `top: ${z[3]}px; height: ${z[4]}px;` : ''} opacity: ${[0, 6, 12, 16, 19, 24, 28].includes(z[0]) ? 1 : clamp((b - z[0]) / 0.5)}` : 'display: none';
+        card.style.display = b >= 84 ? 'flex' : 'none';
+        if (b >= 84) { card.style.opacity = clamp((b - 84) / 0.6); [84.1, 84.3, 85.4, 86.2, 86.8, 87.6].forEach((when, i) => { rise(parts[i], b, when); if (i === 5) parts[i].style.opacity *= 0.85; }); }
   };
 }
 
 /** The picture people see before they press play: a moment from a scene, in beats, with the name on it. */
-export const COVER = { scene: 'grow', beat: 25 };
+    export const COVER = { scene: 'grow', beat: 33 };
 export function cover([format, base, picture]) {
   const tall = format === 'tall';
   document.head.innerHTML = `<style>@font-face { font-family: Lexend; font-weight: 500; src: url('${base}a/fonts/lexend-500.woff2'); } @font-face { font-family: 'Young Serif'; src: url('${base}a/fonts/young-serif.woff2'); }
@@ -307,5 +396,5 @@ export function cover([format, base, picture]) {
     body::before { content: ''; position: absolute; inset: 0; background: ${tall ? 'linear-gradient(rgb(11 47 41 / .66), rgb(11 47 41 / .52) 34%, transparent 50%)' :     'radial-gradient(ellipse 64% 130% at 0% 78%, rgb(11 47 41 / .9), rgb(11 47 41 / .68) 50%, transparent 82%)'}; }
         main { position: absolute; ${tall ? 'left: 0; right: 0; top: 206px; text-align: center' : 'left: 58px; bottom: 66px'}; text-shadow: 0 2px 20px rgb(11 47 41 / .6); }
         h1 { font: 400 ${tall ? 72 : 110}px/.98 'Young Serif', serif; letter-spacing: -.015em; } p { font: 500 ${tall ? 27 : 32}px/1.3 Lexend, sans-serif; color: #ffc53d; margin-top: ${tall ? 9 : 24}px; }</style>`;
-  document.body.innerHTML = `<main><h1>${tall ? 'Lifelong Loop' : 'Lifelong<br>Loop'}</h1><p>Drive the learning bus<br>through Singapore</p></main>`;
+  document.body.innerHTML = `<main><h1>${tall ? 'Lifelong Loop' : 'Lifelong<br>Loop'}</h1><p>Cross Singapore<br>by bus, MRT or bike</p></main>`;
 }

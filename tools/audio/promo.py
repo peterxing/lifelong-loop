@@ -2,8 +2,9 @@
 
     py tools\\audio\\promo.py            writes ..\\_ll-cache\\film\\promo.wav
 
-The tune is the game's own. It sets out on a kalimba, gets on the bus, grows up one instrument at a time with the four
-friends, and comes home on the bell. The effects come from Art/audio, which render.py makes.
+The tune is the game's own. It sets out on a kalimba, gets on the bus, changes to the train, grows up one instrument at a
+time with the four friends, lights up the whole network a note for each line, and comes home on the bell. The effects come
+from Art/audio, which render.py makes.
 """
 from pathlib import Path
 
@@ -15,81 +16,98 @@ from dsp import ROOT, SR, db, filt, loudness, master, put, rng_for, true_peak_db
 from music import drum
 from theme import Song, arc, arpeggio, away, comp, express, graces, hold, lengths, move, parse, progression, roll, strum, theme, voice
 
-BPM, BEATS = 108, 84
+BPM, BEATS = 108, 96
 SECONDS = BEATS * 60 / BPM
+# Where each scene begins, as in film-script.mjs. SEAT starts a beat early, on the door chime, which leads into the bar after it. PASS is the bikes going by.
+DRIVE, TRAIN, SEAT, PASS, GROW, TALK, DESIGN, LOOP, RESULT, GUIDE, FIND, LINES, HOME = 12, 16, 19, 24, 28, 44, 50, 56, 60, 64, 72, 80, 84
+LIT = [LINES + 0.5 + 0.25 * k for k in range(9)]  # each line of the network lights up on a note of its own
 at = lambda beat: beat * 60 / BPM
 
 
 def music():
-    s = Song("promo", BPM, 21, loop=False, seconds=SECONDS, room=dict(rt=(2.0, 1.9, 1.5, 0.8), predelay=0.014, width=0.74, early=0.6))
-    prog = progression("Dadd9 | A7/C# | Bm7 | Em9 | A7 A7sus4 | "                     # the bus, the city, the drive
+    s = Song("promo", BPM, 24, loop=False, seconds=SECONDS, room=dict(rt=(2.0, 1.9, 1.5, 0.8), predelay=0.014, width=0.74, early=0.6))
+    prog = progression("Dadd9 | A7/C# | Bm7 | Em9 | "                                # the bus, the city, the drive
+                       "Gmaj9 | Bm7 Em9 | A7 A7sus4 | "                               # the train, the seat, the bikes going by
                        "Dadd9 | A7/C# | Bm7 | Gmaj9 A7sus4 | "                        # growing up
                        "Bm9 | Bm9 Em9 | F#m7 Gmaj9 | Em9 A7sus4 | Dadd9 | "           # homework, a better helper, ten weeks, the result
-                       "Gmaj9 | A/G | F#m7 Bm7 | Em9 A7 | Dadd9 | Em9 A7 | Dadd9")    # the guide, finding a school, home
+                       "Gmaj9 | A/G | F#m7 Bm7 | Em9 | A7sus4 A7 | "                  # the guide, finding a school, the network
+                       "Dadd9 | Em9 A7 | Dadd9")                                      # home
     span = lambda a, b: ([p for p in prog if a <= p[0] < b], [x for p, x in zip(prog, v) if a <= p[0] < b])
+    between = lambda notes, a, b: [n for n in notes if a <= n[0] < b]
 
-    opening = express([n for n in theme(0, 0, 0.78, pickup=False) if n[0] < 12])
-    bus = express(parse("G5:1.5 F#5:.5 E5:1 B4:1 | C#5:1.5 E5:.5 D5:1 D5:.5 E5:.5", 12, 0.84))
-    five = express(parse("F#5:1 F#5:.5 E5:.5 D5:1 A5:1", 20, 0.76))
-    ages = {10: parse("G5:1 G5:.5 F#5:.5", 24, 0.8), 15: parse("E5:1 D5:.5 E5:.5", 26, 0.8), 18: parse("F#5:1 F#5:.5 E5:.5", 28, 0.8), 21: parse("D5:1 B5:1", 30, 0.8), 30: parse("A5:1.5 G5:.5", 32, 0.82), 42: parse("F#5:1 D5:.5 E5:.5", 34, 0.86)}
+    opening = express([n for n in theme(0, 0, 0.78, pickup=False) if n[0] < DRIVE])
+    bus = express(parse("G5:1.5 F#5:.5 E5:1 B4:1", DRIVE, 0.84)) + parse("B5:1 A5:.5 B5:.5 D6:1", TRAIN, 0.84) + express(parse("C#5:1.5 E5:.5 D5:1 D5:.5 E5:.5", PASS, 0.84))
+    kind = parse("A5:1.5 F#5:.5 G5:1 F#5:.5 E5:.5", TRAIN + 4, 0.56)
+    five = express(parse("F#5:1 F#5:.5 E5:.5 D5:1 A5:1", GROW, 0.76))
+    ages = {10: parse("G5:1 G5:.5 F#5:.5", GROW + 4, 0.8), 15: parse("E5:1 D5:.5 E5:.5", GROW + 6, 0.8), 18: parse("F#5:1 F#5:.5 E5:.5", GROW + 8, 0.8), 21: parse("D5:1 B5:1", GROW + 10, 0.8), 30: parse("A5:1.5 G5:.5", GROW + 12, 0.82), 42: parse("F#5:1 D5:.5 E5:.5", GROW + 14, 0.86)}
     grown = [n for a in ages.values() for n in a]
-    joke = parse("r:.5 D5:.5 C#5:.5 B4:1.5 r:1 | r:.5 D5:.5 C#5:.5 B4:.5", 36, 0.66)
-    picks = parse("r:.5 B4:.25 E5:1.25 | r:.5 C#5:.25 F#5:1.25 r:.5 D5:.25 B5:1.25", 42, 0.78, bar=2.0)
-    won = parse("D5:.5 E5:.5 F#5:1.5 A5:1.5", 52, 0.84)
-    read = express(away(56, 0, 0.72)[:4])
-    seek = express(parse("A5:2 F#5:1 E5:1 | D5:1.5 E5:.5 C#5:1 D5:.5 E5:.5", 64, 0.78))
-    home = express(parse("F#5:1.5 E5:.5 D5:1 A5:1 | G5:1.5 F#5:.5 E5:1 C#5:1 | D5:4", 72, 0.9))
-    v = voice(prog, 4, 53, 72, tune=opening + bus + five + grown + joke + picks + won + read + seek + home)
+    joke = parse("r:.5 D5:.5 C#5:.5 B4:1.5 r:1 | r:.5 D5:.5 C#5:.5 B4:.5", TALK, 0.66)
+    picks = parse("r:.5 B4:.25 E5:1.25 | r:.5 C#5:.25 F#5:1.25 r:.5 D5:.25 B5:1.25", DESIGN, 0.78, bar=2.0)
+    won = parse("D5:.5 E5:.5 F#5:1.5 A5:1.5", RESULT, 0.84)
+    read = express(away(GUIDE, 0, 0.72)[:4])
+    seek = express(parse("A5:2 F#5:1 E5:1 | D5:1.5 E5:.5 B4:2", FIND, 0.78))
+    climb = [(b, 0.3 if k < 8 else 1.4, m, 0.36 + 0.045 * k) for k, (b, m) in enumerate(zip(LIT, (74, 76, 78, 81, 83, 86, 88, 90, 93)))]
+    pickup = parse("D5:.5 E5:.5", HOME - 1, 0.8)
+    home = express(parse("F#5:1.5 E5:.5 D5:1 A5:1 | G5:1.5 F#5:.5 E5:1 C#5:1 | D5:4", HOME, 0.9))
+    v = voice(prog, 4, 53, 72, tune=opening + bus + kind + five + grown + joke + picks + won + read + seek + pickup + home)
 
     # 1. alone on a kalimba, with a cushion that lifts as the camera does
     left = parse("D4:1.5 A4:1.5 F#4:1 | C#4:1.5 A4:1.5 E4:1 | B3:1.5 F#4:1.5 D4:1", 0, 0.52)
-    s.add("kalimba", s.play(I.kalimba, opening + left + joke + parse("D5:.25 F#5:.25 A5:.25 D6:.25 E6:.25 F#6:.25 A6:.25 D7:2", 80, 0.62), ms=8, where=0.06), -20.5, send=-10, delay=(1.5, 0.3, -17))
-    s.add("music box", s.play(I.music_box, move([n for n in opening if n[0] >= 4] + home, 0, 12, 0.62), ms=7, where=-0.2), -28, send=-7)
+    s.add("kalimba", s.play(I.kalimba, opening + left + kind + joke + climb + parse("D5:.25 F#5:.25 A5:.25 D6:.25 E6:.25 F#6:.25 A6:.25 D7:2", HOME + 8, 0.62), ms=8, where=0.06), -20.5, send=-10, delay=(1.5, 0.3, -17))
+    s.add("music box", s.play(I.music_box, move([n for n in opening if n[0] >= 4] + kind + home, 0, 12, 0.62), ms=7, where=-0.2), -28, send=-7)
     # 2. on the bus: a whistle, a strummed guitar and a band that's pleased to be going somewhere
-    s.add("whistle", s.sing(I.whistle, graces(bus) + ages[42] + seek + home, late=5, where=0.07), -20.6, send=-11, delay=(1.5, 0.28, -18), bands=[("hp", 350), ("high", 5000, -2)])
+    s.add("whistle", s.sing(I.whistle, graces(bus) + ages[42] + seek + pickup + home, late=5, where=0.07), -20.6, send=-11, delay=(1.5, 0.28, -18), bands=[("hp", 350), ("high", 5000, -2)])
     beat = [(0, 1.0, 1.0, "D"), (1, 0.45, 0.62, "D"), (1.5, 0.5, 0.52, "U"), (2.5, 0.5, 0.60, "U"), (3, 0.45, 0.72, "D"), (3.5, 0.5, 0.5, "U")]
-    strums = strum(*span(12, 20), beat, vel=0.62) + arc(strum(*span(26, 36), beat, vel=0.62), [(26, 0.6), (36, 1)]) + strum(*span(52, 56), beat, vel=0.62) + arc(strum(*span(64, 80), beat, vel=0.62), [(64, 0.6), (72, 1)]) + strum(*span(80, 84), [(0, 3.5, 1.0, "D")], vel=0.6, spread=0.05)
+    strums = between(strum(*span(DRIVE, TRAIN + 4), beat, vel=0.62), DRIVE, SEAT) + strum(*span(PASS, GROW), beat, vel=0.62) + arc(strum(*span(GROW + 6, TALK), beat, vel=0.62), [(GROW + 6, 0.6), (TALK, 1)]) + strum(*span(RESULT, GUIDE), beat, vel=0.62)
+    strums += arc(strum(*span(FIND, HOME + 8), beat, vel=0.62), [(FIND, 0.6), (LINES, 0.8), (HOME, 1)]) + strum(*span(HOME + 8, BEATS), [(0, 3.5, 1.0, "D")], vel=0.6, spread=0.05)
     s.add("guitar", s.play(I.nylon, strums, ms=4, where=0.38), -25.5, send=-14, bands=[("hp", 150), ("peak", 275, -2, 0.9)])
     inside = [0, None, 2, 1, None, 3, None, 2, 0, None, 3, 1, None, 2, 3, None]
-    busy = [n for a, b, g in ((12, 20, 0.9), (30, 36, 0.8), (52, 56, 1.0), (72, 80, 1.0)) for n in move(arpeggio(*span(a, b), inside, 0.25, 0.3, 0.5), 0, 0, g)]
+    rails = [0, 2, None, 0, 2, 3, None, 2]  # two wheels, a gap, two wheels
+    busy = [n for a, b, g in ((DRIVE, TRAIN, 0.9), (PASS, GROW, 0.9), (GROW + 10, TALK, 0.8), (RESULT, GUIDE, 1.0), (HOME, HOME + 8, 1.0)) for n in move(arpeggio(*span(a, b), inside, 0.25, 0.3, 0.5), 0, 0, g)]
+    busy += between(arpeggio(*span(TRAIN, TRAIN + 4), rails, 0.25, 0.3, 0.56), TRAIN, SEAT) + arc(arpeggio(*span(LINES, HOME), rails, 0.25, 0.3, 0.5), [(LINES, 0.5), (HOME, 1.2)])
     s.add("marimba inside", s.play(I.marimba, busy, ms=4, where=-0.32, spread=0.3), -27, send=-14, bands=[("hp", 150), ("peak", 320, -2, 0.8)])
     # 3. growing up: every age hands the tune on
     s.add("toy piano", s.play(I.toy_piano, five, ms=8, where=0.05), -20, send=-12)
-    s.add("glock", s.play(I.glock, move(five, 0, 12, 0.5) + parse("D5:1 r:1 E5:1 r:1 | F#5:1 r:1 A5:1 r:1 | B5:1 r:1 D6:1 r:1", 24, 0.62) + move(won, 0, 12, 0.7) + move(home, 0, 12, 0.6), ms=5, where=0.24), -26, send=-10)
-    s.add("marimba", s.play(I.marimba, ages[10] + picks + move(home, 0, 0, 0.6), ms=5, where=-0.08), -20.4, send=-13)
+    s.add("glock", s.play(I.glock, move(five, 0, 12, 0.5) + parse("D5:1 r:1 E5:1 r:1 | F#5:1 r:1 A5:1 r:1 | B5:1 r:1 D6:1 r:1", GROW + 4, 0.62) + move(won, 0, 12, 0.7) + move(climb, 0, 0, 0.9) + move(home, 0, 12, 0.6), ms=5, where=0.24), -26, send=-10)
+    s.add("marimba", s.play(I.marimba, ages[10] + picks + move(climb, 0, -12, 0.9) + move(home, 0, 0, 0.6), ms=5, where=-0.08), -20.4, send=-13)
     s.add("guitar tune", s.play(I.nylon, ages[15], ms=6, bright=1.35), -20, send=-12, bands=[("hp", 150)])
     s.add("epiano tune", s.play(I.epiano, ages[18] + read, ms=8, late=4), -21, send=-12, cho=0.24, tremolo=(3.6, 0.10))
-    s.add("solo string", s.sing(I.solo_string, ages[21] + ages[30], late=8, where=0.12), -20.5, send=-9, bands=[("hp", 170), ("peak", 2600, -2, 1.0)])
-    s.add("strings tune", s.play(I.strings, ages[42] + won + move(seek, 0, -12, 0.7) + home, ms=9, bright=1.1, attack=0.12, release=0.6), -21.5, send=-10, bands=[("hp", 230), ("high", 3500, -2)])
+    s.add("solo string", s.sing(I.solo_string, move(kind, 0, -12, 0.8) + ages[21] + ages[30], late=8, where=0.12), -20.5, send=-9, bands=[("hp", 170), ("peak", 2600, -2, 1.0)])
+    s.add("strings tune", s.play(I.strings, ages[42] + won + move(seek, 0, -12, 0.7) + pickup + home, ms=9, bright=1.1, attack=0.12, release=0.6), -21.5, send=-10, bands=[("hp", 230), ("high", 3500, -2)])
     # 4. homework: tiptoes. Then the pulse of the loop, which fills up week by week
-    toes = parse("B2:1 r:1 F#2:1 r:1 | B2:1 r:1", 36, 0.72)
-    dots = [(b, 0.3, m, x * (1.25 if b % 2 == 0 else 1.0 if b % 1 == 0 else 0.8)) for b, _, m, x in arpeggio(*span(42, 52), [0, 0, 2, 0, 0, 3, 0, 2], 0.5, 0.3, 0.6)]
-    s.add("pizz", s.play(I.pizz, toes + dots + parse("D3:.5 r:1.5 D3:.5 r:1.5", 20, 0.7), ms=5, where=-0.05), -23.5, send=-12, delay=(0.75, 0.3, -16), bands=[("hp", 60)])
-    run = arpeggio(*span(48, 52), [0, 1, 2, 3, 4, 3, 2, 1], 0.25, 0.3, 0.6)
-    s.add("sparkle", s.play(I.marimba, arc(run, [(48, 0.5), (52, 1.1)]), ms=4, where=0.3, spread=0.3), -25, send=-12, bands=[("hp", 200)])
-    chords = comp(*span(28, 36), [(0, 1.6, 1.0), (1.75, 0.6, 0.55, (1, 2, 3))], every=2, vel=0.5) + comp(*span(42, 52), [(0, 1.5, 1.0), (1.5, 0.45, 0.6, (1, 2, 3))], every=2, vel=0.45) + comp(*span(56, 72), [(0, 1.45, 1.0), (1.5, 1.45, 0.62, (1, 2, 3)), (3, 0.95, 0.74, (0, 1, 2))], vel=0.5)
+    toes = parse("B2:1 r:1 F#2:1 r:1 | B2:1 r:1", TALK, 0.72)
+    dots = [(b, 0.3, m, x * (1.25 if b % 2 == 0 else 1.0 if b % 1 == 0 else 0.8)) for b, _, m, x in arpeggio(*span(DESIGN, RESULT), [0, 0, 2, 0, 0, 3, 0, 2], 0.5, 0.3, 0.6)]
+    s.add("pizz", s.play(I.pizz, toes + dots + parse("D3:.5 r:1.5 D3:.5 r:1.5", GROW, 0.7), ms=5, where=-0.05), -23.5, send=-12, delay=(0.75, 0.3, -16), bands=[("hp", 60)])
+    run = arpeggio(*span(LOOP, RESULT), [0, 1, 2, 3, 4, 3, 2, 1], 0.25, 0.3, 0.6)
+    s.add("sparkle", s.play(I.marimba, arc(run, [(LOOP, 0.5), (RESULT, 1.1)]), ms=4, where=0.3, spread=0.3), -25, send=-12, bands=[("hp", 200)])
+    chords = comp(*span(TRAIN + 4, PASS), [(0, 1.9, 1.0)], every=2, vel=0.4) + comp(*span(GROW + 8, TALK), [(0, 1.6, 1.0), (1.75, 0.6, 0.55, (1, 2, 3))], every=2, vel=0.5) + comp(*span(DESIGN, RESULT), [(0, 1.5, 1.0), (1.5, 0.45, 0.6, (1, 2, 3))], every=2, vel=0.45)
+    chords += comp(*span(GUIDE, LINES), [(0, 1.45, 1.0), (1.5, 1.45, 0.62, (1, 2, 3)), (3, 0.95, 0.74, (0, 1, 2))], vel=0.5)
     s.add("epiano", s.play(I.epiano, roll(chords, 0.012), ms=8, late=4, where=-0.12), -26, send=-13, cho=0.3, tremolo=(3.4, 0.16), bands=[("hp", 150), ("peak", 290, -2.5, 0.9)])
     # 5. the floor and the roof
-    bed = arc(hold(*span(4, 20), 0.5), [(4, 0.25), (12, 1.0), (13, 0.7), (20, 0.6)]) + arc(hold(*span(28, 36), 0.5), [(28, 0.4), (36, 1)]) + arc(hold(*span(46, 56), 0.5), [(46, 0.3), (52, 1.0), (56, 0.7)]) + arc(hold(*span(56, 84), 0.5), [(56, 0.5), (66, 0.7), (72, 1.1), (80, 1.1), (84, 0.8)])
+    bed = arc(hold(*span(4, GROW), 0.5), [(4, 0.25), (DRIVE, 1.0), (DRIVE + 1, 0.7), (TRAIN, 0.85), (TRAIN + 4, 0.55), (PASS, 0.7), (GROW, 0.6)]) + arc(hold(*span(GROW + 8, TALK), 0.5), [(GROW + 8, 0.4), (TALK, 1)]) + arc(hold(*span(DESIGN + 4, GUIDE), 0.5), [(DESIGN + 4, 0.3), (RESULT, 1.0), (GUIDE, 0.7)])
+    bed += arc(hold(*span(GUIDE, BEATS), 0.5), [(GUIDE, 0.5), (FIND + 2, 0.7), (LINES, 0.6), (LINES + 2, 0.95), (HOME, 1.15), (HOME + 8, 1.15), (BEATS, 0.8)])
     s.add("strings", s.play(I.strings, bed, ms=14, bright=0.85, attack=0.4, release=1.2), -26.5, send=-10, bands=[("hp", 190), ("peak", 330, -2.5, 0.8)])
-    s.add("choir", s.play(I.aah, arc(hold(*span(70, 84), 0.5), [(70, 0.2), (72, 0.9), (84, 0.8)]), ms=18, release=1.4), -29, send=-8, bands=[("hp", 220), ("peak", 330, -2, 0.8)])
-    bass = parse("E2:1.5 B2:.5 E2:1 G2:.5 E2:.5 | A2:1.5 A2:.5 E2:1 A2:.5 B2:.5", 12, 0.78) + parse("C#3:1 r:.5 C#3:.5 A2:1 r:.5 A2:.5 | B2:1 r:.5 B2:.5 F#2:1 r:.5 F#2:.5 | G2:1.5 G2:.5 A2:1 E2:1", 24, 0.74)
-    bass += parse("E2:1.5 E2:.5 | F#2:1.5 F#2:.5 | G2:1.5 G2:.5 | E2:1.5 E2:.5 | A2:1 E2:1 | D3:1.5 D3:.5 | A2:1 D3:.5 A2:.5", 42, 0.76, bar=2.0) + parse("G2:3 D3:1 | G2:3 A2:1", 56, 0.7) + parse("F#2:1.5 F#2:.5 B2:1.5 B2:.5 | E2:1.5 E2:.5 A2:1.5 A2:.5", 64, 0.76)
-    bass += parse("D3:1.5 D3:.5 A2:1 D3:.5 A2:.5 | E2:1.5 B2:.5 A2:1 C#3:1 | D2:4", 72, 0.84)
+    s.add("choir", s.play(I.aah, arc(hold(*span(LINES, BEATS), 0.5), [(LINES, 0.3), (LINES + 2, 0.6), (HOME, 1.0), (BEATS, 0.8)]), ms=18, release=1.4), -29, send=-8, bands=[("hp", 220), ("peak", 330, -2, 0.8)])
+    bass = parse("E2:1.5 B2:.5 E2:1 G2:.5 E2:.5 | G2:.5 G2:.5 D3:.5 G2:.5 G2:.5 D3:.5 r:1 | B2:1.5 F#2:.5 E2:1.5 E2:.5 | A2:1.5 A2:.5 E2:1 A2:.5 B2:.5", DRIVE, 0.78) + parse("C#3:1 r:.5 C#3:.5 A2:1 r:.5 A2:.5 | B2:1 r:.5 B2:.5 F#2:1 r:.5 F#2:.5 | G2:1.5 G2:.5 A2:1 E2:1", GROW + 4, 0.74)
+    bass += parse("E2:1.5 E2:.5 | F#2:1.5 F#2:.5 | G2:1.5 G2:.5 | E2:1.5 E2:.5 | A2:1 E2:1 | D3:1.5 D3:.5 | A2:1 D3:.5 A2:.5", DESIGN, 0.76, bar=2.0) + parse("G2:3 D3:1 | G2:3 A2:1", GUIDE, 0.7) + parse("F#2:1.5 F#2:.5 B2:1.5 B2:.5 | E2:1.5 E2:.5 B2:1 E2:1", FIND, 0.76)
+    bass += arc(parse("A2:.5 A2:.5 A2:.5 A2:.5 A2:.5 A2:.5 A2:.5 A2:.5", LINES, 0.8), [(LINES, 0.5), (HOME, 0.95)]) + parse("D3:1.5 D3:.5 A2:1 D3:.5 A2:.5 | E2:1.5 B2:.5 A2:1 C#3:1 | D2:4", HOME, 0.84)
     s.add("bass", s.play(I.upright, lengths(bass, 0.94), ms=5, variants=3), -21.8, send=-24, bands=[("peak", 230, -1.5, 1.0)])
-    s.add("low", s.play(I.warm_bass, move([n for n in bass if n[0] >= 72 or 12 <= n[0] < 20 or 48 <= n[0] < 56], 0, 0, 0.8)), -27.5, send=-30, bands=[("lp", 300)])
-    # 6. percussion grows up too
-    s.add("shaker", s.hits(I.shaker, drum("x-o-x-o-", 4, 2, 0.5, 0.45) + drum("x-o-x-o-x-o-xoo-", 12, 2, 0.25, 0.5) + drum("x-o-x-o-", 24, 1, 0.5, 0.5) + drum("x-o-x-o-x-o-xoo-", 28, 2, 0.25, 0.5) + drum("x-o-x-o-", 42, 1.5, 0.5, 0.45) + drum("x-o-x-o-x-o-xoo-", 48, 2, 0.25, 0.5) + drum("x-o-x-o-", 56, 2, 0.5, 0.42) + drum("x-o-x-o-x-o-xoo-", 64, 4, 0.25, 0.52), where=0.36), -35.5, send=-16)
-    s.add("kick", s.hits(I.kick, drum("x..xx...", 12, 2, 0.5, 0.66) + drum("x...x...", 24, 1, 0.5, 0.55) + drum("x..xx...", 28, 2, 0.5, 0.66) + drum("x...", 42, 2.5, 0.5, 0.6) + drum("x..xx...", 52, 1, 0.5, 0.72) + drum("x...x...", 64, 2, 0.5, 0.6) + drum("x..xx...|x..xx.o.", 72, 2, 0.5, 0.74) + [(80, 0.95)]), -24.8, send=-28)
-    s.add("brush", s.hits(I.brush, drum("..x...x.|..x...x-", 12, 2, 0.5, 0.6) + drum("..x...x.", 28, 2, 0.5, 0.55) + drum("..x...x.", 48, 2, 0.5, 0.6) + drum("..x...x.|..x..xxx", 64, 2, 0.5, 0.55) + drum("..x...x.|..x...x-", 72, 2, 0.5, 0.65), late=4, where=0.05), -29, send=-12)
-    s.add("claps", s.hits(I.clap, drum("......x.|......xx", 12, 2, 0.5, 0.6) + drum("..x...x.", 32, 1, 0.5, 0.55) + drum("..x...xx", 52, 1, 0.5, 0.66) + drum("..x...x.|..x...xx", 72, 2, 0.5, 0.66), where=-0.2), -30, send=-11)
-    s.add("snaps", s.hits(I.snap, drum("..x...x.", 26, 0.5, 0.5, 0.6) + drum("..x...x.", 56, 2, 0.5, 0.45), where=0.2), -33, send=-12)
-    s.add("tambourine", s.hits(I.tambourine, drum(".o.x.o.x", 32, 1, 0.5, 0.5) + drum(".o.x.o.x", 72, 2, 0.5, 0.55), where=0.5), -35, send=-13)
-    s.add("hand drum", s.hits(I.hand_drum, drum("x..x.oo.", 48, 2, 0.5, 0.6) + drum("x..x.ooo", 68, 1, 0.5, 0.7), where=-0.3), -29.5, send=-11, bands=[("hp", 90)])
-    s.add("tick", s.hits(I.block, drum("x...x...", 36, 1.5, 0.5, 0.5), where=0.4, f=1174.7), -34, send=-11)
-    s.add("tock", s.hits(I.block, drum("..x...x.", 36, 1.5, 0.5, 0.45), where=-0.4, f=880.0), -34, send=-11)
-    s.add("swells", s.hits(I.swell, [(at_ - 2.25 * BPM / 60, g) for at_, g in ((12, 0.8), (36, 0.5), (52, 0.7), (72, 1.0))], ms=0), -30, send=-9)
-    s.add("gender", s.play(I.gender, parse("D5+A5:4", 12, 0.5) + parse("D5+A5:4", 72, 0.75) + parse("D5+A5:4", 80, 0.75), ms=8, where=-0.2), -27, send=-6)
+    s.add("low", s.play(I.warm_bass, move([n for n in bass if n[0] >= LINES or DRIVE <= n[0] < SEAT or PASS <= n[0] < GROW or LOOP <= n[0] < GUIDE], 0, 0, 0.8)), -27.5, send=-30, bands=[("lp", 300)])
+    # 6. percussion grows up too. On the train it's brushes, the way a snare plays a railway
+    s.add("shaker", s.hits(I.shaker, drum("x-o-x-o-", 4, 2, 0.5, 0.45) + drum("x-o-x-o-x-o-xoo-", DRIVE, 1, 0.25, 0.5) + drum("x-o-x-o-", TRAIN + 4, 1, 0.5, 0.36) + drum("x-o-x-o-x-o-xoo-", PASS, 1, 0.25, 0.5) + drum("x-o-x-o-", GROW + 4, 1, 0.5, 0.5) + drum("x-o-x-o-x-o-xoo-", GROW + 8, 2, 0.25, 0.5)
+                           + drum("x-o-x-o-", DESIGN, 1.5, 0.5, 0.45) + drum("x-o-x-o-x-o-xoo-", LOOP, 2, 0.25, 0.5) + drum("x-o-x-o-", GUIDE, 2, 0.5, 0.42) + drum("x-o-x-o-x-o-xoo-", FIND, 5, 0.25, 0.52), where=0.36), -35.5, send=-16)
+    s.add("kick", s.hits(I.kick, drum("x..xx...", DRIVE, 1, 0.5, 0.66) + drum("x.", TRAIN, 0.75, 0.5, 0.66) + drum("x..xx...", PASS, 1, 0.5, 0.66) + drum("x...x...", GROW + 4, 1, 0.5, 0.55) + drum("x..xx...", GROW + 8, 2, 0.5, 0.66) + drum("x...", DESIGN, 2.5, 0.5, 0.6)
+                         + drum("x..xx...", RESULT, 1, 0.5, 0.72) + drum("x...x...", FIND, 2, 0.5, 0.6) + drum("x.x.x.xx", LINES, 1, 0.5, 0.6) + drum("x..xx...|x..xx.o.", HOME, 2, 0.5, 0.74) + [(HOME + 8, 0.95)]), -24.8, send=-28)
+    build = [(b, g * (0.45 + 0.75 * (b - LINES) / 4)) for b, g in drum("o-x-o-x-o-x-oxxx", LINES, 1, 0.25, 0.6)]
+    s.add("brush", s.hits(I.brush, drum("..x...x.", DRIVE, 1, 0.5, 0.6) + drum("o-x-", TRAIN, 0.75, 0.25, 0.62) + drum("..x...x-", PASS, 1, 0.5, 0.6) + drum("..x...x.", GROW + 8, 2, 0.5, 0.55) + drum("..x...x.", LOOP, 2, 0.5, 0.6) + drum("..x...x.", FIND, 2, 0.5, 0.55) + build + drum("..x...x.|..x...x-", HOME, 2, 0.5, 0.65), late=4, where=0.05), -29, send=-12)
+    s.add("claps", s.hits(I.clap, drum("......x.", DRIVE, 1, 0.5, 0.6) + drum("......xx", PASS, 1, 0.5, 0.6) + drum("..x...x.", GROW + 12, 1, 0.5, 0.55) + drum("..x...xx", RESULT, 1, 0.5, 0.66) + drum("..x...x.|..x...xx", HOME, 2, 0.5, 0.66), where=-0.2), -30, send=-11)
+    s.add("snaps", s.hits(I.snap, drum("..x...x.", GROW + 6, 0.5, 0.5, 0.6) + drum("..x...x.", GUIDE, 2, 0.5, 0.45), where=0.2), -33, send=-12)
+    s.add("tambourine", s.hits(I.tambourine, drum(".o.x.o.x", GROW + 12, 1, 0.5, 0.5) + drum(".o.x.o.x", HOME, 2, 0.5, 0.55), where=0.5), -35, send=-13)
+    s.add("hand drum", s.hits(I.hand_drum, drum("x..x.oo.", LOOP, 2, 0.5, 0.6) + drum("x..x.ooo", FIND + 4, 1, 0.5, 0.7), where=-0.3), -29.5, send=-11, bands=[("hp", 90)])
+    s.add("tick", s.hits(I.block, drum("x...x...", TALK, 1.5, 0.5, 0.5), where=0.4, f=1174.7), -34, send=-11)
+    s.add("tock", s.hits(I.block, drum("..x...x.", TALK, 1.5, 0.5, 0.45), where=-0.4, f=880.0), -34, send=-11)
+    s.add("swells", s.hits(I.swell, [(at_ - 2.25 * BPM / 60, g) for at_, g in ((DRIVE, 0.8), (TALK, 0.5), (RESULT, 0.7), (HOME, 1.1))], ms=0), -30, send=-9)
+    s.add("gender", s.play(I.gender, parse("D5+A5:4", DRIVE, 0.5) + parse("D5+A5:4", HOME, 0.75) + parse("D5+A5:4", HOME + 8, 0.75), ms=8, where=-0.2), -27, send=-6)
     return s.finish(-16.0, warmth=0.35, fade=1.2, keep=True)
 
 
@@ -123,31 +141,47 @@ def effects(x):
     air = sum(filt(r.normal(0, 0.2, n).astype(np.float32), [("hp", lo), ("lp", hi)]) * np.exp(-((t - c) / 0.17) ** 2).astype(np.float32) for lo, hi, c in ((180, 500, 0.28), (400, 1100, 0.45), (250, 700, 0.66)))
     air *= db(-33) / (np.sqrt(np.mean(air ** 2)) + 1e-9)
     put(x, at(2.2) * SR, np.stack([air, np.roll(air, 700)], 1).astype(np.float32), False)
-    play("engine_run_loop", 12, -8, 0.0, 1.25, at(4.4), [(0, 0.2), (0.1, 1), (0.94, 1), (1, 0)])
-    play("engine_run_loop", 16, -1, 0.25, 1.35, at(4), [(0, 0.12), (0.55, 0.35), (0.88, 1), (1, 0.4)])
+    play("engine_run_loop", DRIVE, -8, 0.0, 1.25, at(4.4), [(0, 0.2), (0.1, 1), (0.94, 1), (1, 0)])
+    # the train, close by and then further off as the camera backs away
+    play("train_run_loop", TRAIN, -1, 0.25, 1.2, at(3.4), [(0, 0.5), (0.12, 1), (0.55, 0.6), (0.9, 0.3), (1, 0)])
+    play("whoosh_soft", TRAIN + 0.1, -12, 0.2, 0.7)
+    # then you're inside it: the doors have just closed behind somebody
+    play("train_doors", SEAT, -3, 0.35)
+    play("train_run_loop", SEAT, -10, 0.0, 1.0, at(PASS - SEAT), [(0, 0.3), (0.2, 1), (0.95, 1), (1, 0)])
+    play("ui_click", SEAT + 1.75, -9, 0.1)
+    play("success", SEAT + 1.8, -11, 0.0)
+    # past the Merlion: tyres and a freewheel, nearer and nearer, and a bell to say hello
+    play("bike_roll_loop", PASS, -5, 0.15, 1.1, at(4.1), [(0, 0.25), (0.5, 0.6), (0.85, 1), (1, 0.3)])
+    play("bike_tick_loop", PASS + 0.6, -9, 0.3, 1.25, at(3.3), [(0, 0), (0.3, 0.5), (0.8, 1), (1, 0)])
+    play("bike_bell", PASS + 0.5, -6, 0.25)
+    play("bike_bell", PASS + 2.5, -10, 0.45, 1.06)
     # a photograph a year
-    for b in (20, 24, 26, 28, 30, 32, 34):
-        play("camera", b, -9, 0.0)
+    for b in (0, 4, 6, 8, 10, 12, 14):
+        play("camera", GROW + b, -9, 0.0)
     # Daniel, being a genius
     r = rng_for("promo", "blips")
-    for b, chars in ((36.0, 36), (36.0 + 1.15 * BPM / 60, 57)):
+    for b, chars in ((TALK, 36), (TALK + 1.15 * BPM / 60, 57)):
         for k in range(int(chars / 66 / 0.085)):
             play(f"blip_child_{int(r.integers(12)):02d}", b + 0.1 + k * 0.085 * BPM / 60, -10, -0.15, float(0.96 + r.random() * 0.1))
-    for b in (42.75, 44.75, 46.75):
-        play("card_place", b, -8, 0.3)
-    for b in (44, 46):
-        play("page_turn", b, -14, 0.3)
+    for b in (0.75, 2.75, 4.75):
+        play("card_place", DESIGN + b, -8, 0.3)
+    for b in (2, 4):
+        play("page_turn", DESIGN + b, -14, 0.3)
     for k in range(9):
-        play("loop_tick", 48.25 + 0.4 * k, -10, 0.2, 0.9 + 0.045 * k)
-    play("cheer_small", 52.1, -13)
-    play("page_turn", 56, -10)
+        play("loop_tick", LOOP + 0.25 + 0.4 * k, -10, 0.2, 0.9 + 0.045 * k)
+    play("cheer_small", RESULT + 0.1, -13)
+    play("page_turn", GUIDE, -10)
     for k in range(9):
-        play("ui_tab", 56.8 + 0.4 * k, -12, -0.2, 1 + 0.03 * k)
+        play("ui_tab", GUIDE + 0.8 + 0.4 * k, -12, -0.2, 1 + 0.03 * k)
     for k in range(8):
-        play(f"ui_type_{k % 3 + 1}", 64.7 + 0.2 * k, -11, -0.3)
-    play("ui_click", 67, -9, -0.3)
-    play("whoosh_soft", 67.05, -7, 0.1, 0.42)
-    play("bell_bus", 80.5, -8, 0.1)
+        play(f"ui_type_{k % 3 + 1}", FIND + 0.7 + 0.2 * k, -11, -0.3)
+    play("ui_click", FIND + 3, -9, -0.3)
+    play("whoosh_soft", FIND + 3.05, -7, 0.1, 0.42)
+    # back and up over the island, with a small click as each line begins
+    play("whoosh_soft", LINES + 0.1, -10, -0.1, 0.36)
+    for k, b in enumerate(LIT):
+        play("loop_tick", b, -13, -0.4 + 0.1 * k, 1 + 0.06 * k)
+    play("bell_bus", HOME + 8.5, -8, 0.1)
     return x
 
 
