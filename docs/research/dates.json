@@ -92,5 +92,6 @@
  "ovs-13": { "review": "2027-06-15" },
  "ovs-14": { "until": "2027-12-31", "review": "2027-06-15" },
  "ovs-17": { "until": "2027-12-31", "review": "2027-06-15" },
+ "overseas:check-what-a-government-school-costs": { "until": "2027-12-31", "review": "2027-10-15" },
  "help:chat-youth-mental-health-service-imh": { "review": "2027-01-02" }
 }

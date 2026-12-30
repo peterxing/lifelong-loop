@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-30",
- "places": "2026-12-30",
+ "asOf": "2026-12-31",
+ "places": "2026-12-31",
  "stages": [
   {
    "id": "preschool",
@@ -2204,6 +2204,11 @@
     {
      "text": "Get a place on a full-time course first. You need it before you can apply for a Student's Pass.",
      "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal"
+    },
+    {
+     "text": "Check what a government school costs. In 2027 it is about S$609 to S$1,049 a month for primary and S$1,112 to S$2,212 for secondary, depending on your country.",
+     "url": "https://www.moe.gov.sg/financial-matters/fees",
+     "until": "2027-12-31"
     },
     {
      "text": "Apply for your Student's Pass online 2 to 3 months before the course begins.",
