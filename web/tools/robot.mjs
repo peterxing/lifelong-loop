@@ -203,6 +203,7 @@ const jobs = {
       const t0 = Date.now(), shots = new Set(), pic = async (n) => { if (!shots.has(n)) { shots.add(n); await snap(`b_${id}_${n}`); } };
       await run((id) => { profile.data.by = 'bike'; game.rideTo(id); }, id); await sleep(700); await settle(700); await pic('1_start');
       await run((h) => { window.hurry = h; }, Number(opt.hurry ?? 2));
+      await run(() => { const c = game.cycle; window.drawn = 0; window.since = c.clock; c.bike.tell = function (...a) { const was = this.shown; Object.getPrototypeOf(this).tell.apply(this, a); drawn += this.shown !== was; }; });
       let off = 0, stuck = 0, last = -1;
       for (const end = Date.now() + 400000; ;) {
         const q = await look();
@@ -221,9 +222,10 @@ const jobs = {
       }
       await hold(false, false); await run(() => { window.hurry = 4; });
       await finish('talk'); await run(() => { window.hurry = 1; });
-      const [stars, slips] = await run(() => [game.rideStars, game.cycle.slips.join()]);
+      const [stars, slips, often] = await run(() => [game.rideStars, game.cycle.slips.join(), drawn / (game.cycle.clock - since)]);
       if (stars !== 3) wrong(`${id}: a careful ride only got ${stars} stars`);
-      console.log(`  ${id}: ${stars} stars, at most ${off.toFixed(1)} m off the line${slips ? `, slips: ${slips}` : ''} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+      if (often > 4) wrong(`${id}: the handlebar display was redrawn ${often.toFixed(0)} times a second, so its number must be flickering`);
+      console.log(`  ${id}: ${stars} stars, at most ${off.toFixed(1)} m off the line, display redrawn ${often.toFixed(1)} times a second${slips ? `, slips: ${slips}` : ''} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
       await settle(300);
     }
     if (want('free')) {

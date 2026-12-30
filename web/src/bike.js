@@ -270,6 +270,7 @@ export class Bike {
   makeDial() {
     const c = document.createElement('canvas');
     c.width = 296; c.height = 216;
+    c.getContext('2d', { willReadFrequently: true });  // drawn by the processor: handing over one drawn on the graphics card holds up the whole picture
     const t = new THREE.CanvasTexture(c);
     t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     const mat = make.screen(t, 1.1);

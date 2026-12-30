@@ -30,7 +30,7 @@ const OUT = ['mr_yeo', 'ms_goh', 'mr_singh', 'hui_min', 'dr_farid', 'prof_ong', 
 
 export class Cycle {
   constructor(game) {
-    Object.assign(this, { game, phase: '', bike: null, friends: [], walkers: [], props: [], tale: null, way: null, S: [], bends: [], total: 0, s: 0, off: 0, near: 0, kind: TRACK, feel: 0, rides: null, list: [], cam: profile.data.bikeCam ?? 0, yaw: 0, pitch: 0, hold: 0, chase: 0, glance: 0, rings: 0, rung: 9, hit: 0, cool: 0, over: 0, slips: [], said: '', by: '', wait: 0, block: null, blocked: 0, gate: null, told: {}, trip: null, grip: 0, free: 0, trunks: [], piers: [], drag: 0, clock: 0, hint: '', outing: 0 });
+    Object.assign(this, { game, phase: '', bike: null, friends: [], walkers: [], props: [], tale: null, way: null, S: [], bends: [], total: 0, s: 0, off: 0, near: 0, kind: TRACK, feel: 0, rides: null, list: [], cam: profile.data.bikeCam ?? 0, yaw: 0, pitch: 0, hold: 0, chase: 0, glance: 0, rings: 0, rung: 9, hit: 0, cool: 0, over: 0, slips: [], said: '', by: '', wait: 0, block: null, blocked: 0, gate: null, told: {}, trip: null, grip: 0, free: 0, trunks: [], piers: [], drag: 0, clock: 0, hint: '', outing: 0, reads: 0 });
     this.rolling = sound.loop('bike_roll_loop'); this.ticking = sound.loop('bike_tick_loop');
     this.paths = new Paths();
     this.trail = new Trail(this.paths, game);
@@ -67,7 +67,7 @@ export class Cycle {
     if (b.who?.id !== g.captain) g.need(b.seat(g.captain));
     if (!b.pal) { const k = new Person(g, 'kaki'); g.need(k.ready); b.bring(k); }
     b.see(this.cam === 0);
-    Object.assign(this, { yaw: 0, pitch: 0, hold: 0, chase: b.heading, glance: 0, rings: 0, rung: 9, hit: 0, cool: 0, over: 0, slips: [], feel: 0, grip: 1, free: 0, drag: 0, trunks: [], said: '', wait: 2, ending: false, fin: 0 });
+    Object.assign(this, { yaw: 0, pitch: 0, hold: 0, chase: b.heading, glance: 0, rings: 0, rung: 9, hit: 0, cool: 0, over: 0, slips: [], feel: 0, grip: 1, free: 0, drag: 0, trunks: [], said: '', wait: 2, ending: false, fin: 0, reads: 0 });
         this.outing++;
         this.trail.off();
   }
@@ -556,7 +556,8 @@ export class Cycle {
     } else this.travel(dt);
     this.fin = this.ending ? 3 : max(0, this.fin - dt);
     this.hint = this.tale?.done ? '' : this.tale?.inside ? 'scan' : this.gate && !this.gate.looked ? 'gate' : this.gate && this.s < this.gate.b ? 'go' : this.block && (this.blocked > 0.2 || this.rel(this.block)[0] < 15) ? 'bell' : this.tale && this.left < 60 ? 'box' : !this.tale && this.fin > 0 ? 'end' : '';
-    b.tell(b.kmh, limit, this.tale ? (this.left > 950 ? `${(this.left / 1000).toFixed(1)} km` : `${max(0, Math.round(this.left / 10) * 10)} m`) : `${(this.trip.d / 1000).toFixed(1)} km`);
+    if (abs(abs(b.kmh) - this.reads) > 0.65) this.reads = Math.round(abs(b.kmh));  // a steady pace between two numbers doesn't flicker
+    b.tell(this.reads, limit, this.tale ? (this.left > 950 ? `${(this.left / 1000).toFixed(1)} km` : `${max(0, Math.round(this.left / 10) * 10)} m`) : `${(this.trip.d / 1000).toFixed(1)} km`);
     if (this.drag > 0.6 && before > 4.2 && !this.squealed) { this.squealed = true; sound.play('bike_brake', 0.5); }
     if (this.drag < 0.2) this.squealed = false;
     this.hum();
@@ -616,7 +617,7 @@ export class Cycle {
       const f = smooth(clamp(b.foot, 0, 1)), sway = calm ? 0 : sin(b.crank) * b.pump * 0.010 + sin(b.crank) * b.up * 0.020, bob = calm ? 0 : abs(cos(b.crank)) * b.pump * 0.006 + abs(cos(b.crank)) * b.up * 0.022, tip = -b.tilt.rotation.z, at = [0.0 + sway, (1.505 + b.up * 0.06) * size - f * 0.02 + bob, (-0.425 + b.up * 0.16) * size];
       const p = b.spot(at[0] + sin(tip * 0.7) * at[1] * 0.75, at[1] * (tall ? 1.06 : 1), at[2] - (tall ? 0.16 : 0), true);
       this.turning = lean(this.turning ?? 0, b.steer / rad * 0.45, dt, 4);
-      const yaw = deg + this.yaw + this.turning + this.look() * (calm ? 0 : 0.5),       pitch = (tall ? -19 : -16) + b.pitch / rad * 0.75 + this.pitch;
+      const yaw = deg + this.yaw + this.turning + this.look() * (calm ? 0 : 0.5), pitch = (tall ? -19 : -16) + b.pitch / rad * 0.75 + this.pitch;
             return { at: p, look: aim(yaw, pitch), fov: g.across((tall ? 75 : 84) + quick * 5), roll: calm ? 0 : tip * 0.42, ease: 1e9 };  // on an upright screen, not so wide that you'd see your own shoulders
     }
     // Behind, swinging round after the bike.

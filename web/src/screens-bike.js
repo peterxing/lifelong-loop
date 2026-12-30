@@ -11,9 +11,9 @@ const far = (m) => (m > 950 ? `${(m / 1000).toFixed(1)} km` : `${max(0, round(m 
 export const bikeScreens = {
   /** How fast, how fast you may go here, and what you're riding on. */
   bikeSpeed() {
-    const c = this.game.cycle, limit = h('span.limit', { role: 'img' }), box = h('section.card.speed.dark', h('p.big', this.text('b', () => String(round(Math.abs(c.kmh)))), h('span', 'km/h'), limit), this.text('p', () => GROUND[c.kind].name));
+    const c = this.game.cycle, limit = h('span.limit', { role: 'img' }), box = h('section.card.speed.dark', h('p.big', this.text('b', () => String(c.reads)), h('span', 'km/h'), limit), this.text('p', () => GROUND[c.kind].name));
     this.bind(() => c.limit, (v) => { limit.hidden = !v; limit.textContent = v; limit.setAttribute('aria-label', `up to ${v} kilometres an hour here`); });
-    this.bind(() => !!c.limit && c.kmh > c.limit + 1.5, (over) => box.classList.toggle('toofast', over));
+    this.bind(() => !!c.limit && c.reads > c.limit + 1.5, (over) => box.classList.toggle('toofast', over));
     return box;
   },
 
@@ -63,10 +63,10 @@ export const bikeScreens = {
 
   // ---------------------------------------------------------------- anywhere you like
   bikeRoam() {
-    const g = this.game, c = g.cycle, T = c.trip, touch = this.input.touch, W = g.world,     title = h('h2', { 'data-say': '' }), fact = h('p.tale'), source = h('p'), tells = h('p'), from = h('p.small');
+    const g = this.game, c = g.cycle, T = c.trip, touch = this.input.touch, W = g.world, title = h('h2', { 'data-say': '' }), fact = h('p.tale'), source = h('p'), tells = h('p'), from = h('p.small');
     this.bind(() => T.path || W.streetName(...c.at) || W.placeName(...c.at), (v) => { title.textContent = v; });
-        this.bind(() => T.fact, (f) => { fact.hidden = source.hidden = !f; if (f) { fact.textContent = tells.textContent = f.card; source.replaceChildren(link(f.source, f.url)); from.replaceChildren(link(f.source, f.url)); } });
-        const kaki = this.show(h('div.said', h('b', story.nameOf('kaki')), tells, from), () => T.fact && T.tell > 0 && !c.hint);  // for screens with no room for it on the card
+    this.bind(() => T.fact, (f) => { fact.hidden = source.hidden = !f; if (f) { fact.textContent = tells.textContent = f.card; source.replaceChildren(link(f.source, f.url)); from.replaceChildren(link(f.source, f.url)); } });
+    const kaki = this.show(h('div.said', h('b', story.nameOf('kaki')), tells, from), () => T.fact && T.tell > 0 && !c.hint);  // for screens with no room for it on the card
     const learn = this.text('p.beside', () => (T.place ? `${T.side}: ${T.place.n}` : T.seen.size ? `${T.seen.size} ${T.seen.size === 1 ? 'place' : 'places'} to learn passed so far` : ''));
     const list = this.pathList(), choose = button('Choose a path', { icon: 'route', kind: 'glass', small: true, wide: true }, () => list.open(!this.choosing));
     const s = h(`div.screen.roam.bike${c.cam ? '' : '.eyes'}${this.choosing ? '.choosing' : ''}`,
