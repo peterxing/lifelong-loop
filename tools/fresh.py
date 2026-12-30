@@ -272,7 +272,7 @@ def check(day, only=None, weekly=False):
         return results
     dead = []
     if weekly:
-        studies = list(dict.fromkeys([o["proof"]["url"] for o in load(ROOT / "Content/Data/opportunities.json")]))
+        studies = list(dict.fromkeys([o["proof"]["url"] for o in [*load(ROOT / "Content/Data/opportunities.json"), *load(ROOT / "web" / "src" / "overseas.json", {}).get("scenes", [])]]))
         with ThreadPoolExecutor(8) as pool:
             dead = [p["url"] for p in pool.map(fetch, studies) if p["status"] in (404, 410)]
     fresh_news, first = news()
@@ -309,8 +309,23 @@ def news():
         now[u] = said
         if seen is not None and u not in seen:
             out.append(("Bike", said, u))
+    for said, u in arriving():
+        now[u] = said
+        if seen is not None and u not in seen:
+            out.append(("Plane", said, u))
     store(TODAY / "news.json", now)
     return out, seen is None
+
+
+def arriving():
+    """What the arrivals hall teaches about immigration, and the official words behind it: whatever isn't on its page any more, with a link."""
+    out = []
+    for step in load(ROOT / "web" / "src" / "overseas.json", {}).get("arrivals", {}).get("steps", []):
+        for r in step.get("fact", {}).get("rests", []):
+            p = fetch(r["url"], [r["quote"]])
+            if p["status"] in (404, 410) or (p["text"] and bare(r["quote"]) not in p["bare"]):
+                out.append((f"The page behind the fact in the arrivals hall no longer says \"{r['quote']}\". The game says: \"{step['fact']['text']}\"", r["url"] + "#" + slug(r["quote"])[:60]))
+    return out
 
 
 def cycling():

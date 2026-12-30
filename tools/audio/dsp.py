@@ -529,6 +529,21 @@ def master(x, loop, lufs, ceiling=-1.5, measure=loudness):
     return y, worst
 
 
+def still_start(x, early=None):
+    """Turn a loop round so that its join can't tick on the web. It's a circle, so it can begin anywhere.
+
+    Browsers drop the first 24 samples of a sound that was shrunk to Opus, and the shrinking blurs its last few. So this looks
+    for a place where the sound is all but silent both just before the join and just after those 24 samples. early: music
+    has a first beat, so it may only begin up to this many seconds before it.
+    """
+    p = np.square(x, dtype=np.float64)
+    p = ndimage.uniform_filter1d(p if x.ndim == 1 else p.max(1), 9, mode="wrap")
+    still = np.roll(p, 2) + np.roll(p, -24)
+    if early:
+        still[:len(x) - secs(early)] = np.inf
+    return np.roll(x, -int(still.argmin()), 0)
+
+
 def write(name, x, loop=False, folder=OUT):
     """Save as 48 kHz 16-bit WAV with a whisper of triangular dither (seeded, so it is repeatable)."""
     folder.mkdir(parents=True, exist_ok=True)

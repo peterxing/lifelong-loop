@@ -106,8 +106,10 @@ npm install
 npm run assets                      # models and passengers (from Art) and sound (from Art\audio, after render.py)
 py ..\tools\osm\fetch_rail.py       # today's MRT and LRT lines, stations and exits, into ..\_ll-cache\osm
 py tools\rail.py                    # lays the railway: heights, tunnels, platforms and timetables
+py tools\air.py                     # the airport: runways, taxiways, paint, lights, stands, and a way in and out for 18 flights
 py tools\map.py                     # the island as 951 squares, 1 km each (from ..\_ll-cache\osm and Content\World)
-py tools\bike.py                    # finds the cycling paths and lays the ten rides by bike
+node tools\flights.mjs              # a timetable in which no two planes ever meet
+py tools\bike.py                    # finds the cycling paths and lays the eleven rides by bike
 py tools\pictures.py                # textures, fonts and icons
 
 npm run dev                         # play it at http://localhost:5731
@@ -123,6 +125,8 @@ When a new station or line opens, run `fetch_rail.py` and `rail.py` again, then 
 
 The rides by bike start with `RIDES` in `bike.py`. `py tools\bike.py --plot <folder>` draws each one from above, and `--only jc` tries just one without saving it. What people say on the way is in `web\src\bike.json`, and the facts about each path are in `web\src\bike-facts.json`, each with the sentence it rests on. `ramps.py`, which `map.py` and `bike.py` both use, brings a road down where a path crosses it and lifts a bridge where a path goes under it. Run it by itself to see how many places that changes. If you change it, run `map.py` and then `bike.py`.
 
+The stop for students from overseas isn't in `Content/Data`, because only this version has it. Everything said there is in `web\src\overseas.json`: the flight in, the arrivals hall, and a stage with four scenes in the same form as the other ten. The studies behind those scenes, with their limits, are in `docs\research\overseas.json`. The planes and the airport's own models come from `tools\blender\kit_planes.py` and `kit_airport.py`, which also write the measurements in `web\src\planes.json` and `arrivals.json`. Run `node tools\flights.mjs` again whenever `planes.json`, `web\src\flights.js` or `air.py` changes. `py tools\air.py --plot <folder>` draws the airport from above, and `py tools\map.py --rides` lays only the rides by bus again.
+
 A robot tests this version too. It needs Microsoft Edge, and the dev server running:
 
 ```powershell
@@ -130,8 +134,9 @@ node tools\robot.mjs shots tour                          # a picture of every sc
 node tools\robot.mjs shots stops                         # every stop, room and the ending
 node tools\robot.mjs shots play                          # the whole journey with the keyboard
 node tools\robot.mjs shots touch --size=390x844 --dpr=2  # the first stop with fingers
-node tools\robot.mjs shots mrt                           # all ten rides by train, and two free ones
-node tools\robot.mjs shots bike                          # all ten rides by bike, and some free ones
+node tools\robot.mjs shots mrt                           # every story ride by train, and two free ones
+node tools\robot.mjs shots bike                          # every story ride by bike, and some free ones
+node tools\robot.mjs shots air                           # from overseas, start to finish, and flying in Explore
 node tools\robot.mjs shots paths --q=0 --size=640x360    # the start of all 120 named cycling paths (25 minutes)
 node tools\robot.mjs shots speed --smooth                # how long frames take
 node tools\robust.mjs                                    # sound, saving, dropped connections, no 3D (needs the preview server)
@@ -154,7 +159,7 @@ py tools\fresh.py ship                  # sends only those files to the site, ch
 
 A fact counts as checked when its page still has the exact sentence we rest on, and every figure in our words. The facts are in `docs\research\pathways.json`. `docs\research\dates.json` says when each one runs out, or is due for another look. Once a fact is past its last day, the game says so by itself. A fact marked `"new": "2026-12-28"` gets a tag for two weeks. If the live game isn't right with the new files, `ship` puts the old ones back.
 
-`places` needs `world.pkl` and `preschools.geojson` from the map steps, and `ship` needs GitHub's command line tool, `gh`. The check also says when the Land Transport Authority lists a station the game's MRT doesn't have, when it changes a cycling rule the game teaches, and when a page behind one of the cycling facts no longer says so. Streets, buildings, railways and the Windows version only change when you make them again.
+`places` needs `world.pkl` and `preschools.geojson` from the map steps, and `ship` needs GitHub's command line tool, `gh`. The check also says when the Land Transport Authority lists a station the game's MRT doesn't have, when it changes a cycling rule the game teaches, when a page behind one of the cycling facts no longer says so, and when the Immigration & Checkpoints Authority changes what the arrivals hall teaches. Streets, buildings, railways and the Windows version only change when you make them again.
 
 ## Make the promo video again
 

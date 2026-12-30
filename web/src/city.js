@@ -15,7 +15,7 @@ export const ORDER = { close: -4, trees: -3, blocks: -2, ground: 10, water: 11, 
 export const facing = (dx, dy) => Math.atan2(dx, -dy);   // models look south; this turns them to look along (dx, dy)
 
 /** Many copies of one thing in a single draw. */
-class Flock {
+export class Flock {
   constructor(city, geo, mat, { shadow = 0, order = 0 } = {}) {
     Object.assign(this, { city, geo, mat, shadow, order, room: 0, n: 0, mesh: null });
   }

@@ -5,6 +5,7 @@ import { MapView, SimView } from './draw.js';
 import { button, choice, clock, dial, h, icon, kindName, link, niceDate, pick, pill, row, signed, stars } from './kit.js';
 import { panels } from './panels.js';
 import { profile } from './profile.js';
+import { airScreens } from './screens-air.js';
 import { bikeScreens } from './screens-bike.js';
 import { railScreens } from './screens-mrt.js';
 import { WEEKS } from './sim.js';
@@ -43,7 +44,7 @@ export class Screens {
 
   key() {
     const g = this.game;
-    return [g.mode, g.stageId, g.room, g.mode === 'design' ? `${g.slot}${g.picks}` : '', g.mode === 'notice' && g.noticePick, g.mode === 'recall' && g.recallPick, g.travel, g.mode === 'walk' ? g.roomsDone : '', g.mode === 'explore' && this.chosen?.n, this.input.touch, g.metro?.scene, g.cycle?.scene, /title|explore/.test(g.mode) && `${!!g.rail}${!!g.cycle?.rides}`].join('|');
+    return [g.mode, g.stageId, g.room, g.mode === 'design' ? `${g.slot}${g.picks}` : '', g.mode === 'notice' && g.noticePick, g.mode === 'recall' && g.recallPick, g.travel, g.mode === 'walk' ? g.roomsDone : '', g.mode === 'explore' && this.chosen?.n, this.input.touch, g.metro?.scene, g.cycle?.scene, g.pilot?.scene, g.arrivals?.scene, /title|explore/.test(g.mode) && `${!!g.rail}${!!g.cycle?.rides}${!!g.planes}`].join('|');
   }
 
   update(dt) {
@@ -81,7 +82,7 @@ export class Screens {
   }
 
   build() {
-    const g = this.game, rail = g.railed ? (g.mode === 'ride' ? 'railRide' : 'railRoam') : g.biked ? (g.mode === 'ride' ? 'bikeRide' : 'bikeRoam') : g.mode === 'explore' && g.travel === 'mrt' ? 'railMap' : '', now = `${rail}|${g.mode}|${g.room}|${g.stageId}|${g.metro?.phase === 'off'}`, fresh = now !== this.built;
+    const g = this.game, rail = g.flying ? (g.pilot.phase === 'watch' ? 'airWatch' : g.mode === 'ride' ? 'airRide' : 'airRoam') : g.landed ? 'hall' : g.railed ? (g.mode === 'ride' ? 'railRide' : 'railRoam') : g.biked ? (g.mode === 'ride' ? 'bikeRide' : 'bikeRoam') : g.mode === 'explore' && g.travel === 'mrt' ? 'railMap' : '', now = `${rail}|${g.mode}|${g.room}|${g.stageId}|${g.metro?.phase === 'off'}`, fresh = now !== this.built;
     this.built = now;
     this.live = [];
     const s = this[rail || (g.mode === 'finale' ? 'talk' : g.mode)]();
@@ -94,6 +95,7 @@ export class Screens {
     document.body.dataset.mode = g.mode;
     document.body.classList.toggle('touch', this.input.touch);
     document.body.classList.toggle('biking', !!g.biked);
+    document.body.classList.toggle('flying', !!g.flying);
     const say = s.querySelector('[data-say]');
     if (fresh && say) this.quiet.textContent = say.textContent;
     if (this.after) { const e = s.querySelector(this.after); this.after = ''; e?.focus({ preventScroll: true }); }
@@ -104,7 +106,7 @@ export class Screens {
 
   corner(skip) {
     const g = this.game;
-    return h('div.corner', skip && button(g.mode !== 'ride' ? 'Skip' : g.railed || g.biked ? 'Skip the ride' : 'Skip the drive', { icon: 'skip', kind: 'glass', key: 'K' }, () => (g.mode === 'ride' ? g.skipRide() : g.skipTalk())),
+    return h('div.corner', skip && button(g.mode !== 'ride' ? 'Skip' : g.landed ? 'Skip' : g.flying ? 'Skip the flight' : g.railed || g.biked ? 'Skip the ride' : 'Skip the drive', { icon: 'skip', kind: 'glass', key: 'K' }, () => (g.mode === 'ride' ? g.skipRide() : g.skipTalk())),
       button('', { icon: 'book', kind: 'glass', tip: 'Onboarding guide' }, () => this.openGuide(g.stageId)), button('', { icon: 'map', kind: 'glass', tip: 'Map (M)' }, () => g.open('map')), button('', { icon: 'menu', kind: 'glass', tip: 'Menu (Esc)' }, () => g.open('pause')));
   }
   openGuide(stage) { if (stage) this.guideStage = stage; this.game.open('guide'); }
@@ -117,13 +119,14 @@ export class Screens {
   }
 
   title() {
-    const g = this.game, begun = profile.begun, next = story.stages.find((s) => !profile.data.stages[s.id]?.finished);
+    const g = this.game, begun = profile.begun, next = g.nextUp;
     const route = h('ol.route', { 'aria-label': 'The ten stops' }, story.stages.map((s, i) => {
       const got = profile.starsFor(s.id), most = story.scenesFor(s.id).length * 3, done = profile.data.stages[s.id]?.finished;
       return h('li', h(`button.stop${done ? '.done' : ''}`, { type: 'button', 'aria-label': `Go to stop ${i + 1}, ${s.name}. ${got ? `${got} of ${most} stars so far` : s.age}`, onclick: () => { sound.wake(); g.rideTo(s.id); } }, h('span.dot', done && icon('check')), h('b', s.name), h('small', got ? `${got} of ${most} stars` : s.age)));
     }));
     return h('main.screen.title', h('div.lead', h('h1', { 'data-say': '' }, 'Lifelong Loop'), h('p.sub', 'Cross Singapore by bus, MRT or bike, from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.'),
           h('div.menu', button(begun && next ? `Continue to ${next.name}` : begun ? 'Ride again from stop 1' : 'Start the journey', { icon: GO[g.by], kind: 'go', key: 'Enter', wide: true, big: true, auto: true }, () => g.start()), this.travelPick(),
+        g.planes && button(profile.data.stages.overseas?.finished ? 'Fly in from overseas again' : 'Coming from overseas? Fly in', { icon: 'landing', kind: 'glass.abroad', wide: true }, () => g.rideTo('overseas')),
         button('Explore the island', { icon: 'explore', kind: 'glass', wide: true }, () => g.explore()), button('Onboarding guide for families', { icon: 'book', kind: 'glass', wide: true }, () => this.openGuide(this.guideStage)),
         h('div.few', button('Settings', { icon: 'settings', kind: 'glass', small: true }, () => g.open('settings')), button('Credits', { icon: 'info', kind: 'glass', small: true }, () => g.open('credits'))))),
     h('div.line', h('span.badge', { 'aria-hidden': 'true' }, 'LL'), route), h('p.credit', 'Map © ', h('a', { href: 'https://www.openstreetmap.org/copyright', target: '_blank', rel: 'noopener' }, 'OpenStreetMap contributors'), '. Building heights, schools and preschools: data.gov.sg. The people and their stories are made up.'));
@@ -133,19 +136,19 @@ export class Screens {
   ride() {
     const g = this.game, s = g.stage, b = g.bus, total = max(1, g.rideStart), touch = this.input.touch, keys = [['W', 'Go'], ['S', 'Brake'], ['A D', 'Steer'], ['F', 'Doors'], ['C', 'View'], ['H', 'Horn']];
     const bar = h('span');
-    this.bind(() => round(clamp(1 - b.remaining / total, 0, 1) * 200), (v) => { bar.style.width = `${v / 2}%`; });
+    this.bind(() => round(clamp(1 - g.togo / total, 0, 1) * 200), (v) => { bar.style.width = `${v / 2}%`; });
     const mini = h('canvas.mini', { role: 'img', 'aria-label': 'Map of the way to the stop' }), map = new MapView(mini, g, { mini: true });
     mini.addEventListener('click', () => g.open('map'));
     let clockIt = 0;
     this.live.push((dt) => { if ((clockIt -= dt) < 0) { clockIt = 0.08; map.draw(); } });
     return h('div.screen.ride',
-      h('section.card.where.dark', h('p.over', pill('LL', 'green'), `Stop ${story.stageIndex(s.id) + 1} of ${story.stages.length}`), h('h2', { 'data-say': '' }, s.name), h('p.place', s.place), h('div.bar', bar), this.text('p.strong', () => { const m = b.remaining; return m > 950 ? `${(m / 1000).toFixed(1)} km to go` : `${max(0, round(m / 10) * 10)} m to go`; })),
+      h('section.card.where.dark', h('p.over', pill('LL', 'green'), story.stopLabel(s.id)), h('h2', { 'data-say': '' }, s.name), h('p.place', s.place), h('div.bar', bar), this.text('p.strong', () => { const m = g.togo; return m > 950 ? `${(m / 1000).toFixed(1)} km to go` : `${max(0, round(m / 10) * 10)} m to go`; })),
       this.corner(true),
       h('section.card.speed.dark', h('p.big', this.text('b', () => String(round(abs(b.kmh)))), h('span', 'km/h')), this.text('p', () => (b.doorsOpen ? 'Doors open' : b.doorsShut ? 'Doors shut' : 'Doors moving')), this.text('p', () => { const n = b.bumps + b.reds; return n ? (n === 1 ? 'One bump or red light' : `${n} bumps or red lights`) : 'A smooth ride so far'; })),
       mini,
       h('div.low',
         this.show(touch ? button('Open the doors', { icon: 'door', kind: 'go', big: true }, () => this.input.press('f')) : h('p.prompt', 'Press F to open the doors'), () => g.atStop && !b.doorsOpen && b.doorGoal < 0.5),
-        this.show(this.text('p.ahead', () => `Stop in the yellow box, ${max(1, round(b.remaining))} m ahead`), () => !g.atStop && b.remaining < 90 && b.remaining > 1),
+        this.show(this.text('p.ahead', () => `Stop in the yellow box, ${max(1, round(b.remaining))} m ahead`), () => !g.atStop && !g.later && b.remaining < 90 && b.remaining > 1),
         this.show(h('div.said', this.text('b', () => story.nameOf(g.rideBy || 'kaki')), this.text('p', () => g.rideLine)), () => g.rideLine),
         !touch && h('p.keys', { 'aria-hidden': 'true' }, keys.map(([k, t]) => h('span', h('kbd', k), t)))),
       touch && this.pedals());
@@ -217,7 +220,7 @@ export class Screens {
       });
     });
     return h('div.screen.walk', marks.map((m) => m.e),
-      h('section.card.where.dark', h('p.over.yellow', `Stop ${story.stageIndex(s.id) + 1}  ·  ${s.name}  ·  ${s.age}`), h('h2', { 'data-say': '' }, s.title), h('p', s.place), list), this.corner(false),
+      h('section.card.where.dark', h('p.over.yellow', `${story.stopLabel(s.id, false)}  ·  ${s.name}  ·  ${s.age}`), h('h2', { 'data-say': '' }, s.title), h('p', s.place), list), this.corner(false),
       h('div.low', this.show(button('Step closer and listen', { icon: 'chat', kind: 'go', key: touch ? '' : 'E', big: true, auto: true }, () => g.openRoom(g.nearRoom)), () => g.nearRoom >= 0)),
       done > 0 && h('div.leave', button(done === g.rooms.length ? { mrt: 'Back to the MRT', bike: 'Back to the bike' }[g.by] ?? 'Back to the bus' : 'Leave early', { icon: GO[g.by], kind: done === g.rooms.length ? 'go' : 'glass', key: touch ? '' : 'B', big: done === g.rooms.length }, () => g.leaveStage())),
       touch ? h('div.touchpad', this.stick('Walk')) : h('p.keys.walkkeys', { 'aria-hidden': 'true' }, 'Walk with W A S D. Shift to run. Hold the mouse button to look round. Or click a room.'));
@@ -298,9 +301,9 @@ export class Screens {
   }
 
   stamp() {
-    const g = this.game, s = g.stage, at = story.stageIndex(s.id), most = story.scenesFor(s.id).length * 3, got = profile.starsFor(s.id), driven = profile.data.stages[s.id]?.ride ?? 0, G = story.guide.stages.find((x) => x.id === s.id), next = story.stages[at + 1], heard = g.cycle?.heard?.id === s.id && g.cycle.heard;
+    const g = this.game, s = g.stage, most = story.scenesFor(s.id).length * 3, got = profile.starsFor(s.id), driven = profile.data.stages[s.id]?.ride ?? 0, G = story.guide.stages.find((x) => x.id === s.id), next = story.nextStop(s.id), heard = g.cycle?.heard?.id === s.id && g.cycle.heard;
     const told = heard && h('article.fact.heard', h('b', 'What Kaki told you on the ride'), h('p', heard.card), h('p', link(heard.source, heard.url))), low = matchMedia('(max-height: 520px)').matches;  // a phone on its side has no room for it under the stamp
-    return h('div.screen.middle', h(`section.card.scroll.passport${told && !low ? '.told' : ''}`, h('div.page', h('h2', { 'data-say': '' }, 'Learning passport'), h('div.seal', h('b', `STOP ${at + 1}`), h('strong', s.name), h('span', s.age), h('em', `${got} of ${most} stars`)), driven > 0 && h('p.note', `and ${driven} of 3 for getting here`), h('p', h('b', `${profile.totalStars()} stars in all`)), next && this.travelPick(),
+    return h('div.screen.middle', h(`section.card.scroll.passport${told && !low ? '.told' : ''}`, h('div.page', h('h2', { 'data-say': '' }, 'Learning passport'), h('div.seal', h('b', story.stopLabel(s.id, false).toUpperCase()), h('strong', s.name), h('span', s.age), h('em', `${got} of ${most} stars`)), driven > 0 && h('p.note', `and ${driven} of 3 for getting here`), h('p', h('b', `${profile.totalStars()} stars in all`)), next && this.travelPick(),
       !low && told),
       h('div.page', h('h2', 'If this stop is next for your family'), G?.facts.filter((f) => !story.past(f)).slice(0, 3).map((f) => h('article.fact', h('b', f.title), h('p', f.text), h('p', link(f.source, f.url)))), h('p.small', `Checked on ${niceDate(story.guide.asOf)}. Dates and fees change, so follow the link before you decide.`), low && told,
             h('div.end', button('Open the full guide', { icon: 'book' }, () => this.openGuide(s.id)), button(next ? `Next stop: ${next.name}` : 'Back to where it began', { icon: next ? GO[g.by] : 'bus', kind: 'go.forward', key: 'Enter', auto: true }, () => g.afterStamp())))));
@@ -309,7 +312,7 @@ export class Screens {
   // ---------------------------------------------------------------- exploring
   /** Along the bottom: ways to get about, the time of day and the weather. */
   howBar(t) {
-    const g = this.game, touch = this.input.touch, ways = [['fly', 'Fly', '1', 'fly'], ['drive', 'Drive', '2', 'bus'], ['walk', 'Walk', '3', 'walk'], ...(g.rail ? [['mrt', 'MRT', '4', 'train']] : []), ...(g.cycle?.rides ? [['cycle', 'Cycle', '5', 'bike']] : [])];
+    const g = this.game, touch = this.input.touch, ways = [['fly', 'Above', '1', 'explore'], ['drive', 'Drive', '2', 'bus'], ['walk', 'Walk', '3', 'walk'], ...(g.rail ? [['mrt', 'MRT', '4', 'train']] : []), ...(g.cycle?.rides ? [['cycle', 'Cycle', '5', 'bike']] : []), ...(g.planes ? [['plane', 'Plane', '6', 'fly']] : [])];
     const rain = button('Rain', { icon: 'rain', kind: 'glass', small: true, on: g.sky.wetGoal > 0 }, () => { const on = g.sky.wetGoal === 0; g.sky.setWeather(on ? 'rain' : 'clear', 3); sound.setPlace(on ? 'amb_rain' : 'amb_estate_day'); rain.classList.toggle('on', on); rain.setAttribute('aria-pressed', String(on)); });
     return h('div.how.card.dark', h('div.pick', ways.map(([k, n, key, pic]) => button(n, { icon: pic, kind: 'glass', on: t === k, small: true, key: touch ? '' : key }, () => g.setTravel(k)))), h('div.sky', icon('sun'), dial('Time of day', { low: 5.5, high: 22, value: g.sky.hour, says: clock, step: 0.05, hideLabel: true }, (v) => g.sky.setHour(v)), this.text('span.now', () => clock(g.sky.hour)), rain));
   }
@@ -351,4 +354,4 @@ export class Screens {
     return b;
   }
 }
-Object.assign(Screens.prototype, railScreens, bikeScreens);
+Object.assign(Screens.prototype, railScreens, bikeScreens, airScreens);

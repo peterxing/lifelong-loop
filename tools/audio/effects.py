@@ -1,4 +1,4 @@
-"""Every short sound in Lifelong Loop: buttons, the bus, footsteps, rewards and voices.
+"""Every short sound in Lifelong Loop: buttons, the bus, footsteps, rewards and voices. The airport's are in flight.py.
 
 Anything with a pitch uses notes from D major pentatonic (D E F# A B), which fits every piece of music in
 the game. All of these are mono, so the game can place them in the world.
@@ -530,7 +530,9 @@ LOUD = {  # loudest 400 ms, LUFS
     "bell_bus": -17, "door": -22, "horn": -20, "engine": -23, "brake_air": -24, "indicator": -32, "tap_card": -25, "step": -31, "whoosh": -26, "notice_ping": -21,
     "card": -28, "loop_tick": -33, "loop_adjust": -26, "star_1": -21, "star_2": -20.5, "star_3": -18.5, "success": -19, "gentle_fail": -21, "page_turn": -28, "camera": -26,
     "train_pass": -20, "train_doors": -25, "train_run": -25, "train_tunnel": -25, "thunder_far": -22, "splash": -25, "cheer_small": -20, "school_bell": -21, "blip": -23,
-    "bike_bell": -20, "bike_bell_stuck": -27, "bike_roll": -27, "bike_tick": -31, "bike_brake": -29, "bike_stand": -26}
+    "bike_bell": -20, "bike_bell_stuck": -27, "bike_roll": -27, "bike_tick": -31, "bike_brake": -29, "bike_stand": -26,
+    "jet_cabin": -25, "jet_engine": -23, "jet_pass": -25, "wheels_down": -23, "wheels_touch": -21, "runway_roll": -25, "thrust_reverse": -21,
+    "cabin_chime": -24, "papi_good": -31, "gate_open": -25, "belt": -28, "case_down": -25}
 
 
 def finish(name, x, loop=False):
@@ -565,7 +567,10 @@ def make(name):
     for stem, fn in (("ui_type_", ui_type), ("step_", step), ("star_", star)):
         if name.startswith(stem):
             return fn(r, int(name[-1]) - 1)
-    return globals()[name](r)
+    if name in globals():
+        return globals()[name](r)
+    import flight  # it borrows the helpers above, so it can only be fetched once they exist
+    return getattr(flight, name)(r)
 
 
 def render(names):

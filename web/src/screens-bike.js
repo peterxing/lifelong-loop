@@ -53,7 +53,7 @@ export const bikeScreens = {
     const g = this.game, c = g.cycle, t = c.tale, s = g.stage, bar = h('span');
     this.bind(() => round(Math.min(1, max(0, c.s / c.total)) * 200), (v) => { bar.style.width = `${v / 2}%`; });
     return h(`div.screen.ride.bike${c.cam ? '' : '.eyes'}`,
-      h('section.card.where.dark', h('p.over', pill('LL', 'green'), `Stop ${story.stageIndex(s.id) + 1} of ${story.stages.length}`), h('h2', { 'data-say': '' }, s.name), h('p.place', `By bike ${t.T.path}`), h('div.bar', bar), this.text('p.strong', () => (t.done ? "We're here" : `${far(c.left)} to go`))),
+      h('section.card.where.dark', h('p.over', pill('LL', 'green'), story.stopLabel(s.id)), h('h2', { 'data-say': '' }, s.name), h('p.place', `By bike ${t.T.path}`), h('div.bar', bar), this.text('p.strong', () => (t.done ? "We're here" : `${far(c.left)} to go`))),
       this.corner(true), this.bikeSpeed(), this.mini(), this.bikeKeys(),
       h('div.low', this.show(h('div.said', this.text('b', () => story.nameOf(c.by || 'kaki')), this.text('p', () => c.said)), () => c.said), this.bikeHints()),
       !this.input.touch && this.bikeView(), this.input.touch && this.bikePedals());

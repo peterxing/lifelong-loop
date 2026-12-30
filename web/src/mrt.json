@@ -1,6 +1,20 @@
 {
   "about": "What people say on the MRT version of each ride. Only the browser game has it. guest is whoever gets on and needs a seat more than you do.",
   "rides": {
+    "overseas": {
+      "guest": "mdm_chua", "guestName": "An auntie back from her holiday", "brought": "bags",
+      "thanks": "Thank you, dear. Thirteen hours in a middle seat, and this one's much better.",
+      "missed": "That auntie's been standing the whole time. At home I'd have jumped up. I didn't know if I was allowed.",
+      "lines": [
+        { "by": "linh", "say": "I've got a ticket, a map, and a map of the map." },
+        { "by": "kaki", "say": "It's a good line to start on, Captain. From here, there's only one way to go." },
+        { "by": "bima", "say": "At home, if I'm lost, I just ask somebody. Can I ask somebody?", "face": "worried" },
+        { "by": "daniel", "say": "You can. They'll look surprised. Then they'll walk you there.", "face": "happy" },
+        { "by": "linh", "say": "It's so quiet in here. Is everyone all right?", "face": "worried" },
+        { "by": "daniel", "say": "They're on level forty-two of something." },
+        { "by": "kaki", "say": "She's written down three questions, Captain, and asked none of them. I've been watching the pen." }
+      ]
+    },
     "preschool": {
       "guest": "mr_suresh", "guestName": "An uncle with two bags", "brought": "bags",
       "thanks": "Wah, thank you, Captain. You children saw that? That's how it's done.",

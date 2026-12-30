@@ -85,5 +85,12 @@
  "ite:if-you-missed-the-first-round": { "until": "2027-02-04" },
  "ite:the-move-is-quick-n-level": { "until": "2027-01-11" },
  "adult:if-you-stop-work-to-study": { "review": "2027-03-15" },
+ "ovs-03": { "until": "2027-12-31", "review": "2027-06-15" },
+ "ovs-08": { "until": "2027-01-14", "review": "2027-01-08" },
+ "ovs-09": { "until": "2027-07-31", "review": "2027-07-01" },
+ "ovs-10": { "until": "2027-05-31", "review": "2027-04-15" },
+ "ovs-13": { "review": "2027-06-15" },
+ "ovs-14": { "until": "2027-12-31", "review": "2027-06-15" },
+ "ovs-17": { "until": "2027-12-31", "review": "2027-06-15" },
  "help:chat-youth-mental-health-service-imh": { "review": "2027-01-02" }
 }

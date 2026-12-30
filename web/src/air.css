@@ -1,0 +1,33 @@
+/* Flying, the flight board and the arrivals hall. */
+.air .speed .path { display: flex; align-items: center; gap: .7rem; margin-top: .45rem; } .papi { display: flex; gap: .34rem; } .papi i { width: .95rem; height: .95rem; border-radius: 50%; background: #fff; box-shadow: 0 0 .5rem rgb(255 255 255 / .75); transition: background .2s; } .papi i.red { background: #ff3b2a; box-shadow: 0 0 .5rem rgb(255 59 42 / .8); } .air .speed .path p { font-weight: 600; font-size: 1rem; opacity: 1; }
+.air .where .over .ic { color: var(--yellow); font-size: 1.3rem; } .air .prompt { display: flex; gap: .9rem; align-items: center; } .air .prompt kbd { font-size: .8em; }
+canvas.mini.chart { background: #07151a; border-color: rgb(11 47 41 / .88); }
+.air .how { position: absolute; left: 50%; bottom: var(--gap); translate: -50% 0; } .watch .how { position: static; translate: none; }
+@media (min-width: 860px) and (min-height: 521px) { .roam.air:not(.watch) .low { bottom: calc(var(--gap) + 5.2rem); } }
+.air .trip .b { margin-top: .7rem; } .flying .toasts { top: calc(var(--gap) + .2rem); }
+.ride.air .said { max-width: 44rem; }
+@media (min-width: 860px) and (min-height: 521px) { .air.inside :is(.speed, canvas.mini), .air.seated canvas.mini { display: none; } .air.inside .low, .roam.air.inside:not(.watch) .low { bottom: auto; top: var(--gap); max-width: calc(100vw - 2 * var(--gap) - 47rem); flex-direction: column-reverse; } .air.inside .said { max-width: 32rem; } .air.inside .keys { flex-wrap: wrap; justify-content: center; } }
+
+.flights .note { font-size: .88rem; margin: .1rem 0 .5rem; } .departures { flex: 1; } .departures li button { display: grid; grid-template-columns: 1.7rem 1fr auto; align-items: center; column-gap: .55rem; text-align: left; } .departures li .ic { grid-row: 1 / 3; color: var(--green); font-size: 1.35rem; } .departures li b { grid-column: 2; } .departures li span { grid-column: 3; grid-row: 1; font-size: .82rem; color: var(--soft); } .departures li small { grid-column: 2 / 4; }
+.departures li button.on :is(span, small, .ic) { color: inherit; }
+.found.flight { color: var(--paper); background: var(--glass); } .found.flight h3 { margin: .45rem 0 .2rem; } .found.flight p { font-size: .97rem; } .found.flight .over span { color: var(--yellow); font-weight: 600; } .found.flight .over .pill { color: #fff; } .found.flight .pair { display: flex; gap: .5rem; margin-top: .8rem; } .found.flight .pair .b { background: rgb(255 255 255 / .13); }
+
+.halls h2 { font-size: 1.6rem; margin: 0; text-wrap: balance; } .halls .over { color: var(--green); font-weight: 600; } .halls .end { align-items: center; } .halls .end .small { margin: 0 auto 0 0; font-size: .86rem; }
+.hall .board.halls { height: auto; max-height: calc(100% - 2 * var(--gap) - 4.4rem); }
+.ways { display: grid; gap: .7rem; } .way { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .05rem .7rem; align-items: center; text-align: left; padding: .85rem 1.1rem; border-radius: 1.1rem; background: #fff8e8; box-shadow: inset 0 0 0 1.5px var(--line); } .way:hover { background: var(--yellow); } .way .ic { grid-row: 1 / 3; font-size: 1.9rem; color: var(--green); } .way b { font-size: 1.15rem; } .way span { grid-column: 2; font-size: .95rem; color: var(--soft); } .way:hover :is(span, .ic) { color: var(--ink); } .way kbd { grid-row: 1 / 3; grid-column: 3; }
+
+.menu .b.abroad { background: rgb(255 255 255 / .14); } .menu .b.abroad .ic { color: var(--yellow); }
+
+@media (min-width: 860px) and (max-width: 1240px) and (min-height: 521px) and (min-aspect-ratio: 106/100) { .ride.air .where { width: 17.5rem; } .air .how .sky { display: none; } }
+@media (max-aspect-ratio: 105/100), (max-width: 859px) and (min-height: 521px) {
+  .air .prompt { font-size: 1.08rem; padding: .5rem 1.1rem; } .air .where { width: calc(100vw - 2 * var(--gap) - 13.6rem); padding: .7rem 1rem .8rem; } .air .where.trip { width: calc(100vw - 2 * var(--gap) - 11.3rem); } .air .where h2 { font-size: 1.2rem; margin: .15rem 0; } .air .trip .b { margin-top: .4rem; min-height: 2.1rem; } .air .trip .beside { font-size: .85rem; }
+  .air .speed { bottom: auto; left: auto; right: var(--gap); top: calc(var(--gap) + 3.6rem); padding: .3rem .9rem .5rem; } .air .speed .big b { font-size: 1.9rem; } .air canvas.mini { display: none; }
+  .touch .air .low, .touch .roam.air:not(.watch) .low, .air .low { bottom: calc(var(--gap) + 11rem); max-width: calc(100vw - 2 * var(--gap)); } .air .how { bottom: var(--gap); } .air .how .sky { display: none; } .touch .roam.air:not(.watch) .how { bottom: auto; top: calc(var(--gap) + 11.4rem); left: var(--gap); right: var(--gap); translate: none; width: auto; padding: .35rem .5rem; }
+  .watch .low { bottom: var(--gap) !important; } .watch .found.flight { bottom: calc(var(--gap) + 10rem); left: var(--gap); right: var(--gap); width: auto; top: auto; } .air .viewpick { bottom: calc(var(--gap) + 8.5rem); }
+  .hall .board.halls { max-height: 62%; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 106/100) {
+  .air .low, .touch .ride.air .low, .touch .roam.air:not(.watch) .low { bottom: auto; top: var(--gap); left: calc(2 * var(--gap) + 15rem + env(safe-area-inset-left)); right: calc(2 * var(--gap) + 13rem + env(safe-area-inset-right)); width: auto; max-width: none; translate: none; } .ride.air .where, .air .where.trip { width: 15rem; padding: .7rem 1rem .8rem; } .air .where h2 { font-size: 1.2rem; margin: .1rem 0; } .air .trip .beside { font-size: .82rem; } .air .prompt { font-size: 1.05rem; padding: .4rem 1rem; } .air .said { font-size: 1.02rem; padding: .5rem 1rem .6rem; }
+  .air .speed { left: auto; right: calc(var(--gap) + env(safe-area-inset-right)); top: calc(var(--gap) + 3.1rem); bottom: auto; padding: .25rem .8rem .4rem; } .air .speed .big b { font-size: 1.7rem; } .air canvas.mini { display: none; } .air .viewpick, .air .keys { display: none; } .air .how { bottom: .7rem; padding: .3rem .5rem; } .air .how .sky { display: none; }
+  .watch .low { top: auto; bottom: .6rem; left: 50%; right: auto; translate: -50% 0; width: max-content; } .watch .found.flight { top: calc(var(--gap) + 3.4rem); bottom: auto; padding: .7rem 1rem; }
+}

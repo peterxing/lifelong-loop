@@ -52,7 +52,7 @@ export const railScreens = {
     this.bind(() => round((m.aboard ? clamp(1 - m.left() / t.total, 0, 1) : 0) * 200), (v) => { bar.style.width = `${v / 2}%`; });
     const guest = t.T.guestName;
     return h('div.screen.ride.rail',
-      h('section.card.where.dark', h('p.over', code(t.to.code, t.to.service.line.color), `Stop ${story.stageIndex(s.id) + 1} of ${story.stages.length}`), h('h2', { 'data-say': '' }, s.name), h('p.place', `By ${railKind(t.to.service.line)} to ${to.name}`), h('div.bar', bar),
+      h('section.card.where.dark', h('p.over', code(t.to.code, t.to.service.line.color), story.stopLabel(s.id)), h('h2', { 'data-say': '' }, s.name), h('p.place', `By ${railKind(t.to.service.line)} to ${to.name}`), h('div.bar', bar),
         this.text('p.strong', () => (m.aboard ? (m.stoppedAt === t.to ? "We're here" : `${far(m.left())} to go`) : m.phase === 'boarding' ? 'All aboard' : t.ask ? 'Which platform?' : m.phase === 'here' ? 'Doors open' : 'Your train is coming in'))),
       this.corner(true),
       t.ask && this.question(),

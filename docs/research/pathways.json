@@ -1476,6 +1476,186 @@
         "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture-Mid-Career-Training-Allowance.html",
         "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture_Credit.html"
       ]
+    },
+    {
+      "id": "overseas",
+      "name": "International students",
+      "ages": "Any age, coming from another country",
+      "facts": [
+        {
+          "id": "ovs-01", "for": ["student", "parent"],
+          "title": "Who needs a Student's Pass",
+          "text": "If you are a foreigner, you need a Student's Pass to study full-time. You do not need one if you hold a valid Dependant's Pass, Long-Term Visit Pass or Immigration Exemption Order and your course is not religious. Some short courses of 30 days or less do not need one either.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal",
+          "quote": "If you are a foreigner, you must apply for or renew a Student's Pass to pursue full-time studies in Singapore.",
+          "published": "2026-10-29", "confidence": "high",
+          "note": "A visitor's short course must end within 30 days or before the visit pass ends, whichever is shorter, and meet the other conditions on the page. If another pass ends during the course, the student must then apply for a Student's Pass."
+        },
+        {
+          "id": "ovs-02", "for": ["student", "parent"],
+          "title": "Apply 2 to 3 months before your course",
+          "text": "Once a school offers you a place, apply online to the Immigration & Checkpoints Authority (ICA) 2 to 3 months before the course begins. It is best to do this before you fly. For universities and polytechnics, ICA takes about 1 week, or 2 weeks if you need a visa. Some cases take longer.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning",
+          "quote": "When to apply: 2 to 3 months before the course begins.",
+          "published": "2026-11-25", "confidence": "high"
+        },
+        {
+          "id": "ovs-03", "for": ["student", "parent"],
+          "title": "What the Student's Pass costs",
+          "text": "You pay S$45 when you apply, and this is not refunded. After approval you pay S$60 for the Student's Pass, and S$30 more if you also need a multiple-journey visa. You pay online. Pay by the deadline, or your application may be withdrawn.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+          "quote": "S$60 issuance fee for STP",
+          "published": "2026-11-25", "confidence": "high",
+          "note": "The S$45 fee is on https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student%27s-pass-application-renewal/institutes-of-higher-learning"
+        },
+        {
+          "id": "ovs-07", "for": ["student", "parent"],
+          "title": "SG Arrival Card: free, and within 3 days of landing",
+          "text": "Fill in the SG Arrival Card within 3 days before you land, counting the day you land. Use the website or MyICA app of the Immigration & Checkpoints Authority (ICA). It is free. With only an approval letter, choose \"Foreign Visitors\". ICA does not back any company that charges for this.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration",
+          "quote": "You must submit the SGAC within 3 days (including the day of arrival) before you arrive in Singapore.",
+          "published": "2026-11-25", "confidence": "high",
+          "note": "The card includes a health declaration. People who already hold a Student's Pass choose the other option, for citizens, permanent residents and long-term pass holders."
+        },
+        {
+          "id": "ovs-04", "for": ["student", "parent"],
+          "title": "What to have ready at immigration",
+          "text": "Have your passport, SG Arrival Card and In-Principle Approval letter ready. You must show the letter. If you need a visa, it is in the letter. The letter does not promise entry: an officer of the Immigration & Checkpoints Authority (ICA) decides, then gives you a Visit Pass.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+          "quote": "You must present your IPA letter at the immigration checkpoint when you arrive, but this does not guarantee entry into Singapore.",
+          "published": "2026-11-25", "confidence": "high",
+          "note": "To use the automated lanes, the passport must be valid for more than 6 months and the SG Arrival Card must be sent in already: https://ask.gov.sg/ica/questions/clos83fsw00315k0wck6rs8dg"
+        },
+        {
+          "id": "ovs-16", "for": ["student", "parent"],
+          "title": "You can use the automated lanes",
+          "text": "Everyone aged 6 and above can use the automated lanes at Changi, even on a first visit, with no need to sign up. With a child under 6, use the Special Assistance Lanes. Your Visit Pass comes by email after you pass through, so give a correct email address in your SG Arrival Card.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/immigration-and-clearance/automated-lanes-at-the-passenger-halls",
+          "quote": "All travellers, including first-time foreign visitors, are eligible to use the automated lanes at the Passenger Halls, without the need for prior enrolment before arrival.",
+          "published": "2026-11-25", "confidence": "high",
+          "note": "The emailed Visit Pass is called an e-Pass and shows the last day you may stay: https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/short-term-visit-pass/electronic-visit-pass-(e-pass)-retrieval-for-short-term-visitors. New students must still show their approval letter."
+        },
+        {
+          "id": "ovs-17", "for": ["student", "parent"],
+          "title": "From Changi into the city",
+          "text": "By MRT, take the train from Changi Airport and change at Tanah Merah for the city. You can tap in and out with a contactless bank card. On a bus you can also pay cash, with the exact fare. A taxi from the airport adds S$6 to the meter, or S$8 from 5pm to midnight.",
+          "source": "LTA",
+          "url": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/plan_your_journey.html",
+          "quote": "Tap in and tap out using the same payment card or device to ensure that you are charged the correct fare",
+          "published": "unknown", "confidence": "high",
+          "note": "A bank card from outside Singapore adds an admin fee. Changing at Tanah Merah: https://www.ntu.edu.sg/about-us/visiting-ntu. Taxi charges: https://www.lta.gov.sg/content/ltagov/en/getting_around/point_to_point_transport_and_cross_border_services/taxi_fares_payment_methods.html"
+        },
+        {
+          "id": "ovs-05", "for": ["student", "parent"],
+          "title": "Do not arrive too early, and watch your Visit Pass",
+          "text": "Arrive no more than 1 month before your course starts. The approval letter is not a pass, so you stay on a Visit Pass until your Student's Pass is issued. Check the day your Visit Pass ends. If you cannot finish the steps by then, apply to extend it. Staying too long is an offence.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+          "quote": "You should arrive in Singapore no more than 1 month before your course starts.",
+          "published": "2026-11-25", "confidence": "high"
+        },
+        {
+          "id": "ovs-06", "for": ["student", "parent"],
+          "title": "How to get the Student's Pass itself",
+          "text": "Log in to the Immigration & Checkpoints Authority (ICA) website and do the tasks listed, such as a medical check-up if asked. Then pay. A letter says if you must also go in person, by appointment or on a day your school sets. ICA then emails you how to get your digital pass.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+          "quote": "Once you have completed all formalities and ICA has issued your STP, you will receive an email from ICA (via FileSG) with instructions on how to retrieve your digital STP.",
+          "published": "2026-11-25", "confidence": "high"
+        },
+        {
+          "id": "ovs-13", "for": ["student", "parent"],
+          "title": "Working while you study",
+          "text": "Check if your school is on the Ministry of Manpower's list. If it is, and you study full-time on a Student's Pass, you can work without a work pass: up to 16 hours a week in term, and in the holidays. Internships run by your school are fine too, if they count towards graduating.",
+          "source": "MOM",
+          "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students",
+          "quote": "If you are holding a Student's Pass in Singapore issued by ICA, you are only allowed to work if you meet specific requirements.",
+          "published": "unknown", "confidence": "high",
+          "note": "The list of schools is on the same page. Anyone else needs a work pass."
+        },
+        {
+          "id": "ovs-12", "for": ["student", "parent"],
+          "title": "New address or passport? Say so within 14 days",
+          "text": "If your address or passport changes, you must tell the Immigration & Checkpoints Authority (ICA) within 14 days. You do this online. For a new address, have papers such as your tenancy agreement, or a phone, internet or utilities bill.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder",
+          "quote": "you must notify ICA within 14 days of any changes to your passport details, residential address, personal particulars, and photograph",
+          "published": "2026-11-25", "confidence": "high"
+        },
+        {
+          "id": "ovs-11", "for": ["student", "parent"],
+          "title": "You need a local sponsor for some schools",
+          "text": "To get a Student's Pass for a government school or the Institute of Technical Education (ITE), you need a local sponsor. This is a Singapore citizen or permanent resident aged 21 or older, not a company. If one of your parents or step-parents is one, that parent must be the sponsor.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/government--government-aided--independent-schools",
+          "quote": "The sponsor must be a Singapore Citizen (SC) or Permanent Resident (PR) aged 21 or older.",
+          "published": "2026-11-25", "confidence": "high",
+          "note": "The same rule for ITE: https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student%27s-pass-application-renewal/institutes-of-technical-education"
+        },
+        {
+          "id": "ovs-08", "for": ["parent"],
+          "title": "Joining a government school in 2027",
+          "text": "To join Primary 2 to 4 or Secondary 1 to 2 in 2027, a child takes the Supplementary Admissions Exercise for International Students (S-AEIS). Apply from 7 to 13 January for primary, 8 to 14 January for secondary. Tests in Singapore are from 1 to 5 March 2027. A place is not guaranteed.",
+          "source": "MOE",
+          "url": "https://www.moe.gov.sg/international-students/s-aeis",
+          "quote": "Admission is not guaranteed and is subject to your child's performance in the tests.",
+          "published": "2026-12-23", "confidence": "high",
+          "note": "That the tests are held in Singapore is on https://www.moe.gov.sg/international-students"
+        },
+        {
+          "id": "ovs-09", "for": ["parent"],
+          "title": "Planning for a government school place in 2028",
+          "text": "The Admissions Exercise for International Students (AEIS) is for Primary 2 to 5 and Secondary 1 to 3 in the next school year. For 2028, applications open in July 2027, with tests in September or October 2027. The dates may still change. A place is not guaranteed.",
+          "source": "MOE",
+          "url": "https://www.moe.gov.sg/international-students/aeis",
+          "quote": "The application period for the 2027 AEIS for admission in 2028 will start in July 2027.",
+          "published": "2026-12-28", "confidence": "high"
+        },
+        {
+          "id": "ovs-10", "for": ["parent"],
+          "title": "Primary 1 for children from overseas",
+          "text": "Citizens and permanent residents come first, so a place in Primary 1 is not guaranteed. Parents must first fill in an online form to show interest. For school in 2027 this was from 19 to 25 May 2026. You cannot choose the school, and there are no appeals if you miss the last day.",
+          "source": "MOE",
+          "url": "https://www.moe.gov.sg/primary/p1-registration/international-students",
+          "quote": "Admission is not guaranteed due to limited vacancies, as priority is given to SC and PR children.",
+          "published": "2026-04-29", "confidence": "high",
+          "note": "That parents cannot choose the school is on https://www.moe.gov.sg/primary/p1-registration/international-students/indicate-interest"
+        },
+        {
+          "id": "ovs-14", "for": ["parent"],
+          "title": "A parent or grandparent can apply to stay too",
+          "text": "One parent or one grandparent of a student on a Student's Pass may apply for a Long-Term Visit Pass, to live in Singapore. Their sponsor must be a citizen or permanent resident aged 21 or above. It costs S$45 to apply. The answer usually comes within 6 weeks.",
+          "source": "ICA",
+          "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/long-term-visit-pass/long-term-visit-pass-application-renewal",
+          "quote": "Only 1 applicant—either the parent or grandparent—may apply.",
+          "published": "2026-11-25", "confidence": "high"
+        }
+      ],
+      "checklist": [
+        {"text": "Get a place on a full-time course first. You need it before you can apply for a Student's Pass.", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal"},
+        {"text": "Apply for your Student's Pass online 2 to 3 months before the course begins.", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"},
+        {"text": "Read your approval letter and do what it asks, such as a medical check-up.", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"},
+        {"text": "Send in your SG Arrival Card within 3 days before you land. It is free.", "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"},
+        {"text": "Do not pack a vape. Vaping is illegal in Singapore, and the fine can be S$10,000.", "url": "https://www.gov.sg/stopvaping-penalties/"},
+        {"text": "At Changi, show your passport and approval letter, and note the day your Visit Pass ends.", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"},
+        {"text": "Pay, go to your appointment if you are asked to, and download your digital Student's Pass.", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"}
+      ],
+      "changes": [
+        "Lessons in government schools are in English, so a child may need time to get used to them.",
+        "Your Student's Pass is digital. You keep it on your phone, not as a card.",
+        "You get around by train and bus, tapping in and out with a bank card or travel card."
+      ],
+      "changesSources": [
+        "https://www.moe.gov.sg/international-students/studying-in-singapore",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder",
+        "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/plan_your_journey.html"
+      ]
     }
   ]
 }

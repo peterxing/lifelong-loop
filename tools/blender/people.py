@@ -2609,7 +2609,18 @@ CROWD = [
     dict(name="crowd_haziq", display="Haziq", group="crowd", age=27, height=1.72, man=1, rolls=True, skin="BE885C", hair_color="261D1A", eye_color="4A2A1A", face=dict(smile=.022, brow_t=1.12), hair=("side", dict(part_az=-32, volume=1.10, seed=17)),
          wear=[("trousers", dict(color="46597C", leg=.018)), ("tee", dict(color="E4694F", sleeve=.40, trim="FBF1D8", tris=960)), SNEAKERS("E4694F"), ("wheelchair", {})]),
 ]
-CAST = [GOH, CAP_A, CAP_B, *FRIENDS, *ADULTS, *CROWD]
+# The ones who fly in, the person who looks after them, and Wei Jie in his airport clothes. Only the browser game has them.
+OVERSEAS = [
+    dict(name="linh", display="Linh", group="overseas", age=19, height=1.58, man=0, skin="EDC09B", hair_color="231D1C", eye_color="3A241A", lip_color="B0545A", marks=["studs"], face=dict(eye_w=1.03, eye_tilt=4.0, brow_arch=.003, cheek=1.04, smile=.017), hair=("pony", dict(tie="E0B24A", length=1.0, height=34, bangs=True)),
+         wear=[("trousers", dict(color="3D4A63", leg=.018)), ("tee", dict(color="F6EBD3", sleeve=.36)), ("coat", dict(color="4F9F88", length=.030, button=.00, low=.030, mid=.034, v=.060, lapel="shawl", knobs=2, knob="F6EBD3", width=.030, pockets=("hip",))), SNEAKERS("E0B24A"), ("backpack", dict(color="E0A63C", trim="F6EBD3"))]),
+    dict(name="bima", display="Bima", group="overseas", age=19, height=1.71, man=1, skin="A9764C", hair_color="1E1817", eye_color="3E2416", face=dict(brow_t=1.14, nose_w=1.10, smile=.024, ear=1.06), hair=("boy", dict(messy=1.45, tuft=.9, seed=31)),
+         wear=[("trousers", dict(color="4B4238", leg=.018)), ("tee", dict(color="F4EFE4", sleeve=.36)), ("shirt", dict(color="6B3F2B", sleeve=.52, pockets=0, long=.010, button="E8CF9B")), ("flowers", dict(colors=("E8CF9B", "D09A4C", "F1E3C2"), count=22, size=.0165)), SNEAKERS("6B3F2B"), ("backpack", dict(color="39506B", trim="E8CF9B"))]),
+    dict(name="ms_pereira", display="Ms Pereira", group="overseas", age=49, height=1.63, man=0, stout=.16, skin="CF9A71", hair_color="4A352B", eye_color="5A4326", grey=.35, face=dict(smile=.024, cheek=1.06, brow_arch=.004), lines=.6, hair=("curly", dict(line=[(0, 34), (30, 32), (50, 24), (66, 4), (82, -4), (104, -6), (120, -24), (180, -40)], size=.066, thick=.050, count=112, top=1.16, seed=14)), extras=[("glasses", dict(color="2C8FA8", wide=.096, tall=.080, square=2.3))],
+         wear=[("trousers", dict(color="F1E7D3", leg=.026)), ("tee", dict(color="F6EBD3", sleeve=.36)), ("coat", dict(color="D9694F", length=.030, button=.03, low=.045, mid=.045, v=.056, lapel=None, knobs=1, knob="F6EBD3", pockets=("hip",))), ("lanyard", dict(color="2C8FA8", drop=.02)), FLATS("7A4636"), ("watch", dict(strap_="7A4636"))]),
+    {**WEI, "name": "wei_jie_crew", "display": "Wei Jie", "group": "overseas", "age": 21, "height": 1.73, "man": 1, "hair": ("boy", dict(messy=.8, tuft=.5, seed=13)),
+     "wear": [("trousers", dict(color="39435A", leg=.020)), ("tee", dict(color="E9EDEE", sleeve=.40)), ("vest", dict(color="F28A2E", trim="D8742A", v=.040, bands=[(.965, .034, "E6EBED"), (1.085, .034, "E6EBED")])), ("lanyard", dict(color="24406B", drop=.01)), ("shoes", dict(kind="boot", color="3A3430", sole="1E1B1A"))]},
+]
+CAST = [GOH, CAP_A, CAP_B, *FRIENDS, *ADULTS, *CROWD, *OVERSEAS]
 WARDROBE = dict(tee=tee, trousers=trousers, apron=apron, shoes=shoes, socks=socks, plaster=plaster, skirt=skirt, shirt=shirt, inner_sleeves=inner_sleeves, pin=pin, coat=coat, vest=vest, pinafore=pinafore, kurung=kurung,
                 lanyard=lanyard, backpack=backpack, satchel=satchel, tie=tie, hoodie=hoodie, tied_sleeves=tied_sleeves, watch=watch, flowers=flowers, brooch=brooch, wheelchair=wheelchair, collar_over=collar_over)
 HAIR = dict(bob=hair_bob, boy=hair_boy, curly=hair_curly, plait=hair_plait, side=hair_side, pony=hair_pony, pigtails=hair_pigtails, bun=hair_bun, long=hair_long)

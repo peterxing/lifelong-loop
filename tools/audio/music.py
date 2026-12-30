@@ -179,6 +179,79 @@ def ride():
     return s.finish(-18.0)
 
 
+# ---------------------------------------------------------------- mus_fly
+
+def fly():
+    """Coming in at dusk, a long way from home.
+
+    The theme sets out from D and reaches a fifth, then a sixth, then an octave. Here it takes the whole flight to do it
+    once: a phrase on a zither, then a long look out of the window, then the next phrase. Up here the bass stays on D, with
+    nothing under it. In the middle comes the second tune, the one that walks down: home, thought of on a single string.
+    The octave only arrives when the city's lights do, two thirds of the way through, and the bass finds the ground.
+
+    Two of the voices are after instruments from Vietnam and two after a gamelan's, for the two students on board. They play
+    our tune, on our scale. The great gong does what it does at home: it marks where one cycle ends and the next begins.
+    """
+    s = Song("mus_fly", 64, 24, room=dict(rt=(3.9, 3.6, 2.6, 1.2), predelay=0.03, width=0.80, build=0.03, early=0.25), rubato=[(0, 64, 0.045)])
+    prog = progression(bars("Dadd9 | G69/D | D69 | A9sus4/D | Bm9/D | Gmaj9/D | Em9/D | D/F#", "Gmaj9 | A/G | F#m7 | Bm9 | Em9 | Gm6 | D/A | A9sus4",
+                            "Dadd9 | Gmaj9 | Em9 | A7 Bm7 | Gmaj9 | D/F# | Em9 | A9sus4"))
+    line = theme(0, 0, 0.74)
+
+    def rest_on(notes, beats):
+        """Stay on the last note while the clouds go by."""
+        b, _, m, x = notes[-1]
+        return notes[:-1] + [(b, beats, m, x)]
+
+    fifth, sixth = express(rest_on(cut(line, -1, 7), 2.5)), express(rest_on(move(cut(line, 7, 15), 8), 2.0))
+    octave, home = express(move(cut(line, 15, 23), 48)), express(move(cut(line, 23, 32), 48))
+    far = away(32, 0, 0.74)
+    far = express(cut(far, 32, 40) + cut(far, 48, 64), 1.2)  # and two bars with nobody singing at all
+    answers = parse("r:8 | r:1 A5:1 D6:2 | r:1 B5:1 E6:2 | r:8 | r:1 B5:1 E6:2 | r:1 A5:1 F#6:2 | r:8 | r:1 A5:1 E6:2 | r:1 B5:1 F#6:2 | r:32 | r:1 B5:1 D6:2 | r:1 A5:1 F#6:2 | r:1 G5:1 B5:2 | r:4", 0, 0.5)
+    tunes = fifth + sixth + far + octave + home + answers
+    v, high = voice(prog, 4, 52, 71, loop=True, tune=tunes), voice(prog, 2, 67, 84, loop=True, tune=tunes)
+    # the sky: glass high up, warm air underneath, and very little in between, where people talk
+    s.add("glass", s.play(I.glass_pad, arc(hold(prog, high, 0.6), [(0, 0.8), (30, 0.9), (48, 0.75), (59, 0.7), (63, 0.45), (64, 1.0), (80, 0.9), (96, 0.8)]), ms=30, attack=2.0, release=3.0), -26, send=-8,
+          bands=[("hp", 130), ("peak", 1000, -2.5, 0.8)])
+    s.add("warm pad", s.play(I.warm_pad, arc(hold(prog, [x[:3] for x in v], 0.5), [(0, 0.7), (32, 0.9), (59, 0.8), (60, 0.5), (63, 0.4), (64, 1.0), (84, 0.9), (96, 0.7)]), ms=30, fc=480, attack=1.6, release=2.4), -27.5, send=-10,
+          bands=[("hp", 95), ("peak", 270, -2.5, 0.8)])
+    # the two students
+    s.add("zither", s.play(I.dan_tranh, fifth + sixth, ms=10, where=-0.12), -22, send=-9, delay=(1.5, 0.34, -14), bands=[("hp", 220), ("high", 3200, -3)])
+    # a hand drawn across all the strings, up into the lights and down into the start. No F sharp: that note is what arrives
+    slides = [(62.05 + 0.1 * i, 1.2, midi(m), 0.20 + 0.03 * i) for i, m in enumerate("A4 B4 D5 E5 A5 B5 D6 E6 A6".split())]
+    slides += [(93.8 + 0.11 * i, 1.0, midi(m), 0.32 - 0.02 * i) for i, m in enumerate("A6 E6 D6 B5 A5 E5 D5 B4".split())]
+    s.add("across the strings", s.play(I.dan_tranh, slides, ms=4, where=-0.25, spread=0.4), -30, send=-7, bands=[("hp", 300), ("high", 3200, -3)])
+    s.add("one string", s.sing(I.dan_bau, far, late=10, where=0.10), -21.5, send=-8, delay=(1.5, 0.30, -16), bands=[("hp", 240), ("high", 3000, -2)])
+    s.add("bronze", s.play(I.gender, answers, ms=16, where=0.28, spread=0.3), -28, send=-5, delay=(1.5, 0.35, -13), bands=[("hp", 240)])
+    s.add("gong", s.play(I.gong, [(0, 8, midi("D2"), 0.8), (32, 8, midi("G2"), 0.5), (64, 8, midi("D2"), 0.95)], ms=0, where=0.0), -27, send=-12)
+    # one light on the end of the wing, and then all of the city's
+    blink = [(b + o, 0.3, midi("A6"), x) for b in range(2, 64, 4) if b // 4 != 13 for o, x in ((0, 0.34), (0.27, 0.22))]
+    s.add("wing light", s.play(I.glock, blink, ms=0, loose=0.03, where=0.55), -38, send=-4, delay=(1.0, 0.35, -9))
+    r = rng_for("fly", "lights")
+    when = np.sort(np.concatenate([r.uniform(62, 72, 13), r.uniform(68, 84, 20), r.uniform(82, 95, 8)]))
+    lights = [(float(b), 1.0, int(r.choice([81, 88, 93] if 76 <= b < 78 else [81, 86, 88, 90, 93, 95, 98])), float(r.uniform(0.25, 0.6))) for b in when]
+    s.add("city lights", s.play(I.glock, lights, ms=0, where=0.0, spread=1.2), -32.5, send=-4, delay=(0.75, 0.45, -8))
+    # everybody has the octave, and one string on its own brings it home
+    s.add("strings tune", s.play(I.strings, octave + move(octave, 0, -12, 0.7) + move(home, 0, -12, 0.55), ms=12, bright=1.0, attack=0.16, release=0.9), -20.5, send=-10, bands=[("hp", 200), ("high", 3500, -2)])
+    s.add("kalimba tune", s.play(I.kalimba, octave + move(home, 0, 0, 0.7), ms=8, where=0.12), -25, send=-9, delay=(1.5, 0.3, -17))
+    s.add("bronze tune", s.play(I.gender, move(octave, 0, 12, 0.6), ms=12, where=-0.25), -29.5, send=-6)
+    s.add("home", s.sing(I.dan_bau, home, late=8, where=0.05), -21.5, send=-8, delay=(1.5, 0.30, -16), bands=[("hp", 240), ("high", 3000, -2)])
+    bed = arc(hold(*part(prog, v, 48, 96), 0.5), [(48, 0.25), (59, 0.75), (60, 0.45), (63, 0.35), (64, 1.0), (78, 1.0), (88, 0.7), (95, 0.25)])
+    s.add("strings", s.play(I.strings, bed, ms=16, bright=0.75, attack=0.9, release=1.8), -27, send=-9, bands=[("hp", 190), ("peak", 330, -2.5, 0.8)])
+    s.add("voices", s.play(I.ooh, arc(hold(*part(prog, v, 64, 92), 0.5), [(64, 0.9), (76, 1.0), (91, 0.4)]), ms=20, attack=0.7, release=1.6), -31, send=-7, bands=[("hp", 220), ("peak", 700, -2, 0.9)])
+    run = arpeggio(*part(prog, v, 64, 92), [0, 2, 5, 3, 6, 5, 3, 2], 0.5, 0.9, 0.42)
+    s.add("kalimba run", s.play(I.kalimba, arc(run, [(64, 0.6), (70, 1.0), (82, 0.9), (91, 0.3)]), ms=9, where=0.35, spread=0.25), -30, send=-8, delay=(0.75, 0.35, -12), bands=[("hp", 180)])
+    # the bass: one long D while we're in the air, then it starts to walk, and then there's ground
+    air = parse("D2:28 F#2:4 | G2:4 G2:4 | F#2:4 B1:4 | E2:4 G2:4 | A2:4 A1:4*0.6", 0, 0.6, bar=8)
+    s.add("low", s.play(I.warm_bass, lengths(air, 1.04), ms=15, attack=0.45, sag=14.0), -25.5, send=-16, bands=[("lp", 460)])
+    ground = parse("D2:1.5 D2:.5 A2:1 D3:1 | G2:1.5 G2:.5 D2:1 G2:1 | E2:1.5 E2:.5 B2:1 E2:1 | A2:2 B2:2 | G2:3 D2:1 | F#2:3 D2:1 | E2:3 B1:1 | A1:3.5 r:.5", 64, 0.7)
+    s.add("ground", s.play(I.warm_bass, lengths(ground, 0.95), ms=8, late=3), -23.5, send=-24, bands=[("lp", 900)])
+    s.add("pulse", s.hits(I.kick, drum("x..-x...", 64, 5, 0.5, 0.5), t60=0.40), -29, send=-18, bands=[("lp", 1200)])
+    s.add("shaker", s.hits(I.shaker, drum("--o---o-", 64, 6, 0.5, 0.5), where=0.35), -42, send=-14)
+    s.add("clouds", s.hits(I.sweep, [(b, 0.5) for b in (6, 22, 38, 54)], ms=0, seconds=3.4, rise=0.55), -47, send=-6, bands=[("lp", 3200)])
+    s.add("swell", s.hits(I.swell, [(61.2, 0.8)], ms=0, seconds=2.6, tail=2.2), -34, send=-9)
+    return s.finish(-18.0, warmth=0.25, early=0.1)
+
+
 # ---------------------------------------------------------------- mus_preschool
 
 def preschool():
@@ -601,7 +674,7 @@ def finale():
     return s.finish(-16.0, warmth=0.4, fade=1.8)
 
 
-PIECES = {"mus_title": title, "mus_ride": ride, "mus_preschool": preschool, "mus_school": school, "mus_campus": campus, "mus_research": research,
+PIECES = {"mus_title": title, "mus_ride": ride, "mus_fly": fly, "mus_preschool": preschool, "mus_school": school, "mus_campus": campus, "mus_research": research,
           "mus_city": city, "mus_notice": notice, "mus_loop_sim": loop_sim, "mus_reward": reward, "mus_finale": finale}
 
 

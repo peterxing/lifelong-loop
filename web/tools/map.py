@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "tools" / "osm"))
 import build_city as bc  # noqa: E402
 import ramps  # noqa: E402
 from prepare import X0, Y0, on_roads, pieces, seed  # noqa: E402
+from stops import every_stop  # noqa: E402
 
 OUT = ROOT / "web" / "public" / "a" / "map"
 CELL, NX, NY = 1000, 56, 34
@@ -259,7 +260,39 @@ def strip(home, group, kind, width, p, z=None):
 
 ROAD_DECK, PATH_DECK, RAIL_DECK, RAIL_BED, CANOPY, PATH_DECK_ROOFED, HOLLOW_DECK = range(7)  # hollow: a road you can pass under. Add 1 for a wall where it starts, 2 for one where it ends
 PIER = {ROAD_DECK: (32, 1.5, 1), PATH_DECK: (16, 0.6, 2), PATH_DECK_ROOFED: (16, 0.6, 2), RAIL_DECK: (34, 1.7, 3), **{HOLLOW_DECK + k: (32, 1.5, 1) for k in range(4)}}  # spacing, thickness, kind of post
-_g = None
+_air = None
+
+
+class Airfield:
+    """What air.py found: where the paving lies, and what has to make way for it."""
+
+    def __init__(self, path):
+        d = pickle.load(open(path, "rb"))
+        self.__dict__.update({k: d[k] for k in ("apron", "shoulder", "taxi", "run", "all", "clear", "term")})
+        self.rise, self.x0, self.y0, self.c = d["rise"], *d["grid"]
+        self.arms = STRtree([LineString(p).buffer(2.5) for p in d["arms"]])
+        for g in (self.all, self.clear, self.term):
+            shapely.prepare(g)
+
+    def near(self, x, y, size, d=260):
+        return self.clear.intersects(box(x - d, y - d, x + size + d, y + size + d))
+
+    def raised(self, x, y):
+        """How far the ground at a spot went up when it was made level."""
+        fx, fy = (x - self.x0) / self.c, (y - self.y0) / self.c
+        i, j = int(fx), int(fy)
+        u, v, h = fx - i, fy - j, self.rise
+        a, b, c, d = h[j, i], h[j, i + 1], h[j + 1, i], h[j + 1, i + 1]
+        return float(a + (b - a) * u + (d - b) * v if u >= v else a + (d - c) * u + (c - a) * v)
+
+    def terminal(self, b, p):
+        """A terminal is a tall hall with lower piers. The map gives both one height. Nothing for what isn't one, and an empty list for what's inside one."""
+        if p.intersection(self.term).area < 0.6 * p.area:
+            return None
+        if p.area < 20000 or "Terminal" not in b["t"].get("name", "") and b["z0"] <= 3:
+            return []
+        hall = p.buffer(-34, join_style="mitre").buffer(34.5, join_style="mitre").intersection(p)
+        return [(q, 23.5) for q in bc.polys(hall) if q.area > 60] + [(q, 14.5) for q in bc.polys(p.difference(hall.buffer(0.05))) if q.area > 60]
 
 
 def doubled(all_b):
@@ -289,11 +322,12 @@ def doubled(all_b):
 
 
 def tile(args):
-    global _g
+    global _air
     path, osm, edges, lights, stops, trees, over, mended, walls, rail, laid, under = args
-    _g = _g or bc.Ground(osm / "terrain.npz")
+    _air = _air or Airfield(osm / "air.pkl")
     t = pickle.load(open(path, "rb"))
     i, j = t["ij"]
+    air = _air if _air.near(X0 + i * 2000, Y0 + j * 2000, 2000) else None
     cells = {(x, y): Cell(x, y) for x in (2 * i, 2 * i + 1) for y in (2 * j, 2 * j + 1)}
     for k, v in rail.items():
         cells[k].rail = v
@@ -315,6 +349,10 @@ def tile(args):
             r["p"], r["z"], r["n"] = *new, None
     for b in all_b:
         b["shade"] = shade(b)
+        if air:  # the ground is level now, so whatever stands on it moves with it
+            up = air.raised(*b["c"])
+            b["g"] += up
+            b["g0"] += up
     big = [LineString(r["p"]) for r in roads if r["rank"] >= 4 and len(r["p"]) > 1]
     near = STRtree(big) if big else None
     hit, _, strips, _ = on_roads([b["poly"] for b in all_b], roads, 0.7) if roads and all_b else ({}, None, None, None)
@@ -335,6 +373,10 @@ def tile(args):
             continue
         close = near is not None and len(near.query(Point(b["c"]).buffer(40), predicate="intersects")) > 0
         layer, flags, col, roof = dress(b, close)
+        if air and (parts := air.terminal(b, p)) is not None:
+            for q, h in parts:
+                building(c, b, q, SOLID, LAYERS.index("Office"), bc.lin("CFE3E4"), bc.lin("E9E7DF"), 0, h)
+            continue
         gap = shapely.union_all(strips[hit[n]]) if n in hit else None
         if stree is not None and not (b["cls"] == "station" and b["up"]):  # let the trains through anything that stands in their way
             cut = [slots[k][0] for k in stree.query(p, predicate="intersects") if b["g"] + b["h"] > slots[k][1] - 2.7 and b["g"] + b["z0"] < slots[k][1] + 4.5]
@@ -412,10 +454,12 @@ def tile(args):
     # drains: too narrow for the picture of the ground, so they're laid like paths
     for pts, kind, w in t.get("waterlines", []):
         if 2.5 <= w < 6 and kind not in ("river",) and len(pts) > 1:
-            strip(home, "paths", 2, w, pts)
+            dry = LineString(pts).difference(air.all.buffer(1.5)) if air else None  # under the runways, not over them
+            for q in [np.asarray(p.coords) for p in getattr(dry, "geoms", [dry]) if p.length > 3] if air else [pts]:
+                strip(home, "paths", 2, w, q)
     for w in t.get("paths", []):
-        if len(w["p"]) < 2:
-            continue
+        if len(w["p"]) < 2 or air and len(air.arms.query(LineString(w["p"]), predicate="contains")) + len(air.arms.query(LineString(w["p"]), predicate="within")):
+            continue  # jet bridges are drawn with the planes
         for a, k, up in runs(np.maximum(w["z"][:-1], w["z"][1:]) > 0.3):
             q, z = w["p"][a:k + 1], w["z"][a:k + 1]
             if up:
@@ -494,6 +538,10 @@ def tile(args):
             c.lights.append(c.pts([(x, y)]) + turn(math.atan2(dy, dx)) + bytes([min(255, round(half * 10))]))
 
     # trees: kind, turn, size, x, y
+    if len(trees) and air:  # none on an airfield, except along the roads to it
+        x, y = X0 + i * 2000 + trees["x"] / 32.0, Y0 + j * 2000 + trees["y"] / 32.0
+        streets = shapely.union_all([LineString(r["p"]).buffer(r["w"] / 2 + 16) for r in roads if r["rank"] >= 3 and len(r["p"]) > 1])
+        trees = trees[~shapely.contains_xy(air.clear.difference(streets.difference(air.all.buffer(14))), x, y)]
     if len(trees):
         x, y = trees["x"] / 32.0, trees["y"] / 32.0
         for (cx, cy), c in cells.items():
@@ -523,6 +571,17 @@ def tile(args):
         if (kind in ("river", "canal") or w >= 3) and len(pts) > 1 and (w >= 6 or kind == "river"):
             fill(LineString(pts).buffer(w / 2, cap_style="flat"), 0)
     alpha = np.asarray(mask.resize((S, S), Image.BOX))
+    if air:
+        for shape, tone in ((air.shoulder, (128, 129, 128)), (air.apron, (181, 178, 170)), (air.taxi, (110, 111, 116)), (air.run, (92, 93, 99))):
+            m = Image.new("L", (S * 2, S * 2), 0)
+            d = ImageDraw.Draw(m)
+            for p in bc.polys(shape.intersection(box(ox - 20, oy - 20, ox + 2020, oy + 2020))):
+                d.polygon(xy(p.exterior.coords), fill=255)
+                for h in p.interiors:
+                    d.polygon(xy(h.coords), fill=0)
+            k = np.asarray(m.resize((S, S), Image.BOX))[..., None] / 255.0
+            colour = colour * (1 - k) + np.array(tone, np.float32) * k
+            alpha = np.maximum(alpha, (k[..., 0] * 255).astype(np.uint8))
     full = Image.fromarray(np.dstack([np.clip(colour, 0, 255), alpha]).astype(np.uint8), "RGBA")
     made = []
     for (cx, cy), c in cells.items():
@@ -571,11 +630,27 @@ def next_door(paths):
     return {c: [(kind, wide, q[a:b + 1]) for kind, wide, q, (a, b) in v] for c, v in over.items()}
 
 
+def bus_rides(m):
+    """The way the bus goes to each stop. The road from the airport is long, so the middle of it is left out: skip says which points to jump between."""
+    rides = {}
+    for s in every_stop():
+        f, to = m.stops[s["from"]], m.stops[s["to"]]
+        chain, way = m.route(f, to)
+        streets = list(dict.fromkeys(q for k, _ in chain if (q := m.names[m.edges[k][10]])))
+        rides[s["id"]] = dict(way=[[round(float(v), 1) for v in p] for p in way], streets=streets, x=to["x"], y=to["y"], dx=to["dx"], dy=to["dy"], half=to["h"], name=to["n"], code=to["c"], start=f["n"])
+        if "skip" in s:
+            far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(np.array(way)[:, :2], axis=0).T))])
+            rides[s["id"]]["skip"] = [int(np.searchsorted(far, s["skip"][0])), int(np.searchsorted(far, far[-1] - s["skip"][1]))]
+    return rides
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--osm", type=Path, default=ROOT.parent / "_ll-cache" / "osm")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--rail", action="store_true", help="only the squares the railway crosses, when only the railway has changed")
+    ap.add_argument("--air", action="store_true", help="only the squares round the airfields, when only air.py has changed")
+    ap.add_argument("--rides", action="store_true", help="no squares at all: only find the bus's way to each stop again")
     ap.add_argument("--workers", type=int, default=5)
     a = ap.parse_args()
     for d in ("c", "g"):
@@ -583,6 +658,11 @@ def main():
     from drive_routes import Map
     world = ROOT / "Content" / "World"
     m = Map(world)
+    if a.rides:
+        d = json.loads((OUT / "island.json").read_text(encoding="utf8"))
+        d["rides"] = bus_rides(m)
+        (OUT / "island.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+        return print({k: f"{sum(math.dist(p, q) for p, q in zip(v['way'], v['way'][1:])):.0f} m" for k, v in d["rides"].items()})
     mend = ramps.Mend(a.osm, print)
     walls = {q for q, n in mend.ends().items() if n == 1}
     over = next_door(mend.paths)
@@ -646,10 +726,16 @@ def main():
         files = [f for f in files if near(*ij(f), 0)[0] or len(near(*ij(f), 0)[1])]
     if a.only:
         files = [f for f in files if f.stem[2:] in a.only]
+    airfield = Airfield(a.osm / "air.pkl")
+    if a.air:
+        files = [f for f in files if airfield.near(X0 + ij(f)[0] * 2000, Y0 + ij(f)[1] * 2000, 2000)]
     beside = lambda i, j: {(x, y): over[x, y] for x in (2 * i, 2 * i + 1) for y in (2 * j, 2 * j + 1) if (x, y) in over}
     jobs = [(f, a.osm, by_tile.get(ij(f), []), by_light.get(ij(f), []), by_stop.get(ij(f), []), trees.get(ij(f), body[:0]), beside(*ij(f)), *ramp(*ij(f)), *near(*ij(f))) for f in files]
+    part = a.only or a.rail or a.air
     far = np.zeros((NY // 2 * 128, NX // 2 * 128, 4), np.uint8)
     far[..., :3] = (52, 96, 92)
+    if part and (OUT / "far.webp").exists():
+        far = np.array(Image.open(OUT / "far.webp").convert("RGBA"))
     cells, boxes = {}, []
     with ProcessPoolExecutor(a.workers) as pool:
         for n, ((i, j), made, small, bx) in enumerate(pool.map(tile, jobs)):
@@ -660,21 +746,16 @@ def main():
             if n % 40 == 0:
                 print(f"{n + 1}/{len(jobs)} tiles, {len(cells)} squares", flush=True)
     size = lambda g: sum(f.stat().st_size for f in OUT.glob(g)) / 1e6
-    if a.only or a.rail:
-        return print("partial run:", len(cells), "squares", {k: (OUT / "c" / f"{k}.z").stat().st_size for k in list(cells)[:12]})
     im = Image.fromarray(far, "RGBA")
     im.save(OUT / "far.webp", quality=76, method=6, exact=True)
     im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(OUT / "far-small.webp", quality=74, method=6, exact=True)
-    (OUT / "skyline.z").write_bytes(deflate(b"".join(boxes)))
-    h = m.h.astype(np.int32)
+    h = m.h.astype(np.int32) + np.round(airfield.rise / 0.05).astype(np.int32)  # level under the runways
     delta = np.diff(h, axis=1, prepend=0).astype("<i2")
     (OUT / "terrain.z").write_bytes(deflate(struct.pack("<iifff", m.nx, m.ny, m.x0, m.y0, m.c) + delta.tobytes()))
-    rides = {}
-    for s in json.load(open(ROOT / "Content" / "Data" / "stops.json", encoding="utf8")):
-        f, to = m.stops[s["from"]], m.stops[s["to"]]
-        chain, way = m.route(f, to)
-        streets = list(dict.fromkeys(q for k, _ in chain if (q := m.names[m.edges[k][10]])))
-        rides[s["id"]] = dict(way=[[round(float(v), 1) for v in p] for p in way], streets=streets, x=to["x"], y=to["y"], dx=to["dx"], dy=to["dy"], half=to["h"], name=to["n"], code=to["c"], start=f["n"])
+    if part:
+        return print("partial run:", len(cells), "squares", {k: (OUT / "c" / f"{k}.z").stat().st_size for k in list(cells)[:12]})
+    (OUT / "skyline.z").write_bytes(deflate(b"".join(boxes)))
+    rides = bus_rides(m)
     marks = [dict(id=q["id"], name=q["name"], file=q["file"].replace("SM_LM_", "").replace(".glb", ""), x=q["origin"][0], y=q["origin"][1], h=q["height"], about=q["about"], **({"axis": q["wheel_axis"]} if "wheel_axis" in q else {})) for q in json.load(open(ROOT / "Content" / "Data" / "landmarks.json", encoding="utf8"))]
     json.dump(dict(x0=X0, y0=Y0, cell=CELL, nx=NX, ny=NY, cells=sorted(cells), wet=sorted(k for k, v in cells.items() if v[2]), rides=rides, landmarks=marks), open(OUT / "island.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(json.load(open(world / "places.json", encoding="utf8")), open(OUT / "places.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))

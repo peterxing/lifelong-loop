@@ -2,6 +2,7 @@
 import './style.css';
 import './mrt.css';
 import './bike.css';
+import './air.css';
 import { Engine } from './engine.js';
 import { Game } from './game.js';
 import { Input } from './input.js';

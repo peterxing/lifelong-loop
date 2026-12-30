@@ -1,8 +1,8 @@
 // Plays the browser game by itself and takes pictures:
-//   node tools/robot.mjs <out folder> tour|stops|panels|play|touch|mrt|bike|paths|speed [name ...] [--q=1] [--size=1280x720] [--url=http://localhost:5731/] [--browser=firefox|webkit]
+//   node tools/robot.mjs <out folder> tour|stops|panels|play|touch|mrt|bike|air|paths|speed [name ...] [--q=1] [--size=1280x720] [--url=http://localhost:5731/] [--browser=firefox|webkit]
 // tour: one picture of every screen. stops: every stop and room. panels: everything that opens over the game.
 // play: the whole journey with the keyboard, start to finish. touch: the first stop with fingers. mrt: every ride by train, and two free ones.
-// bike: every ride by bike, and free ones. paths: a while on each of the island's named cycling paths. speed: how long frames take.
+// bike: every ride by bike, and free ones. air: from overseas, start to finish, and flying in Explore. paths: a while on each of the island's named cycling paths. speed: how long frames take.
 // Needs the dev server (npm run dev) and Microsoft Edge. Exits with 1 if anything went wrong.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -51,7 +51,7 @@ const snap = async (name) => {
 };
 const finish = async (mode, ms = 0) => { await page.waitForFunction((m) => game.mode === m, mode, { timeout: 60000 }).catch(async () => wrong(`never reached ${mode}, still in ${await run(() => game.mode)}`)); if (ms) await sleep(ms); };
 /** Waits for something to be true in the game. */
-const until = async (what, f, ms = 240000) => { for (const end = Date.now() + ms; !(await run(f)); await sleep(60)) if (Date.now() > end) { wrong(`never happened: ${what}`); return; } };
+const until = async (what, f, ms = 240000, a) => { for (const end = Date.now() + ms; !(await run(f, a)); await sleep(60)) if (Date.now() > end) { wrong(`never happened: ${what}`); return; } };
 
 await page.goto(`${opt.url ?? 'http://localhost:5731/'}?test&nosave&q=${opt.q ?? 1}${opt.hash ? '#' + opt.hash : ''}`);
 await settle(1500);
@@ -60,6 +60,7 @@ console.log(`up after ${((Date.now() - began) / 1000).toFixed(1)} s, ${await fet
 
 /** Answers for the current room: the good one everywhere. */
 const good = () => run(() => ({ notice: game.what.notice.options.findIndex((o) => o.good), picks: game.what.picks.map((p) => p.options.findIndex((o) => o.good)) }));
+const STOPS = ['preschool', 'primary', 'secondary', 'jc', 'polytechnic', 'ite', 'university', 'research', 'alumni', 'adult', 'overseas'];
 
 const jobs = {
   async tour() {
@@ -141,7 +142,7 @@ const jobs = {
     for (const id of await run(() => Object.keys(game.rail.rides))) {
       if (!want(id)) continue;
       const t0 = Date.now();
-      await run((id) => { profile.data.by = 'mrt'; game.rideTo(id); }, id); await sleep(700); await settle(700); await snap(`m_${id}_1_ask`);
+      await run((id) => { profile.data.by = 'mrt'; game.rideTo(id, 'mrt', true); }, id); await sleep(700); await settle(700); await snap(`m_${id}_1_ask`);
       const i = await run(() => game.metro.tale.options.findIndex((o) => o.good));
       await tap('answer', `.choices .choice:nth-child(${i + 1})`, `Digit${i + 1}`); await sleep(500); await snap(`m_${id}_2_right`);
       await tap('wait for the train', '.forward', 'Enter');
@@ -201,7 +202,7 @@ const jobs = {
     for (const id of await run(() => Object.keys(game.cycle.rides))) {
       if (!want(id)) continue;
       const t0 = Date.now(), shots = new Set(), pic = async (n) => { if (!shots.has(n)) { shots.add(n); await snap(`b_${id}_${n}`); } };
-      await run((id) => { profile.data.by = 'bike'; game.rideTo(id); }, id); await sleep(700); await settle(700); await pic('1_start');
+      await run((id) => { profile.data.by = 'bike'; game.rideTo(id, 'bike', true); }, id); await sleep(700); await settle(700); await pic('1_start');
       await run((h) => { window.hurry = h; }, Number(opt.hurry ?? 2));
       await run(() => { const c = game.cycle; window.drawn = 0; window.since = c.clock; c.bike.tell = function (...a) { const was = this.shown; Object.getPrototypeOf(this).tell.apply(this, a); drawn += this.shown !== was; }; });
       let off = 0, stuck = 0, last = -1;
@@ -253,6 +254,101 @@ const jobs = {
     }
   },
 
+  /** From overseas, start to finish: fly in, through the arrivals hall, on by bike, bus or MRT, and the whole stop. Then somebody else's flight, and one of your own.
+   *  --on=mrt|bus|bike chooses the way on. Names: story, wrong, watch, free. */
+  async air() {
+    const key = (k) => page.keyboard.press(k), hold = (k, on) => (phone ? run(([k, on]) => { input.held[k] = +on; }, [{ w: 'gas', s: 'brake' }[k], on]) : page.keyboard[on ? 'down' : 'up'](k === 'w' ? 'KeyW' : 'KeyS')), pull = (y) => (phone ? run((y) => { input.stick[1] = y; }, y) : page.keyboard[y ? 'down' : 'up']('KeyW'));
+    const tap = async (what, name, by) => {
+      if (by && !phone) return key(by);
+      const b = (typeof name === 'string' ? page.locator(name) : page.getByRole('button', { name })).locator('visible=true').first();
+      await (phone ? b.tap({ timeout: 9000 }) : b.click({ timeout: 9000 })).catch((e) => wrong(`${what}: ${String(e).slice(0, 260)}`));
+    };
+    const land = async (n) => {
+      await run(() => { window.hurry = 4; }); await until(`${n}: time for the wheels`, () => game.pilot.hint === 'gear' || game.pilot.p.gearGoal > 0.5); if (await run(() => game.pilot.hint === 'gear')) await tap('wheels', /Put the wheels down/, 'KeyF');
+      await until(`${n}: over the runway`, () => game.pilot.hint === 'flare'); await run(() => { window.hurry = 1; }); await pull(1); await until(`${n}: wheels on the ground`, () => game.pilot.p.ground); await pull(0); await snap(`a_${n}_down`);
+      await hold('s', true); await until(`${n}: slow`, () => game.pilot.phase !== 'down' && (game.pilot.phase !== 'mine' || game.pilot.touched?.stopped)); await hold('s', false);
+      const [stars, marks, t] = await run(() => [game.pilot.stars, game.pilot.marks, game.pilot.touched]);
+      if (stars !== 3) wrong(`${n}: a careful landing only got ${stars} stars ${JSON.stringify(marks)}`);
+      console.log(`  ${n}: ${stars} stars, came down at ${t.sink.toFixed(1)} m/s, ${Math.abs(t.off).toFixed(1)} m off the middle`);
+    };
+    await until('the planes', () => !!game.planes?.herds && !!game.cycle.rides && !!game.rail);
+    if (want('story')) {
+      const t0 = Date.now(), on = opt.on ?? 'bike';
+      await tap('coming from overseas', /Coming from overseas/); await sleep(700); await settle(700); await snap('a_story_1_air');
+      if (!(await run(() => game.flying && !!game.pilot.tale))) wrong('the title button did not start the flight');
+      for (const v of ['cockpit', 'window', 'tower', 'behind']) { await tap('view', '.viewpick, .touchpad .side .b', 'KeyC'); await sleep(900); if (v !== 'behind') await snap(`a_story_2_${v}`); }
+      await land('story');
+      await until('the stand', () => game.pilot.phase === 'stand'); await sleep(900); await settle(1500); await snap('a_story_4_stand');
+      await until('the arrivals hall', () => game.landed && game.arrivals.built); await sleep(700); await settle(1200);
+      for (const step of ['gates', 'belt', 'ways']) {
+        await until(`somebody says something at the ${step}`, () => !!game.arrivals.line); await snap(`a_story_5_${step}`);
+        while (await run(() => !!game.arrivals.line)) { await tap('the next line', '.speech', 'Space'); await sleep(160); }
+        if (step === 'ways') break;
+        await until(`${step}: the question`, () => game.arrivals.asking); await sleep(1200); await snap(`a_story_6_${step}`);
+        const i = await run(() => game.arrivals.step.ask.options.findIndex((o) => o.right));
+        await tap('answer', `.choices .choice:nth-child(${i + 1})`, `Digit${i + 1}`); await sleep(300); await snap(`a_story_7_${step}`); await tap('go on', '.forward', 'Enter');
+        await until(`${step}: what they say next`, () => !!game.arrivals.line);
+        while (await run(() => !!game.arrivals.line)) { await tap('the next line', '.speech', 'Space'); await sleep(160); }
+        await until(`${step}: on to the next part`, (s) => game.arrivals.step?.id !== s, 60000, step);
+      }
+      await sleep(1500); await snap('a_story_8_ways');
+      await tap('the way on', `.way:nth-child(${['mrt', 'bus', 'bike'].indexOf(on) + 1})`, `Digit${['mrt', 'bus', 'bike'].indexOf(on) + 1}`); await sleep(700); await settle(700); await snap(`a_story_9_${on}`);
+      if (await run(() => (game.railed ? 'mrt' : game.biked ? 'bike' : 'bus')) !== on) wrong(`choosing ${on} went by something else`);
+      await run(() => game.skipRide()); await finish('talk'); await settle(300);
+      for (let i = 0; i < 80 && await run(() => game.mode === 'talk'); i++) { await tap('talk', '.speech', 'Space'); await sleep(60); }
+      await finish('walk'); await settle(300); await snap('a_story_a_stop');
+      const got = [];
+      for (let r = 0; r < await run(() => game.rooms.length); r++) {
+        await run((r) => game.openRoom(r), r); await finish('talk'); await run(() => game.skipTalk()); await finish('notice', 80);
+        const a = await good(), choose = async (n) => { await tap('choice', `.choices .choice:nth-child(${n})`, `Digit${n}`); await sleep(90); await tap('forward', '.forward', 'Enter'); };
+        await run(() => { window.hurry = 8; });
+        await choose(a.notice + 1); await finish('design', 60); for (const p of a.picks) { await choose(p + 1); await sleep(60); }
+        await finish('dials', 60); await tap('run it', '.forward', 'Enter'); await finish('check', 60); await tap('check', '.forward', 'Enter'); await finish('result', 60); got.push(await run(() => game.outcome.stars)); await snap(`a_story_b_${r}`);
+        await tap('done', '.forward', 'Enter'); await finish('walk', 60); await run(() => { window.hurry = 1; });
+      }
+      if (got.some((n) => n < 3)) wrong(`the good answers only got ${got} stars`);
+      await tap('back to the bus', /Back to the (bus|MRT|bike)/, 'KeyB'); await sleep(200);
+      for (let i = 0; i < 80 && await run(() => game.mode === 'talk'); i++) { await tap('talk', '.speech', 'Space'); await sleep(60); }
+      await finish('recall', 60); await tap('recall', '.choices .choice:nth-child(1)', 'Digit1'); await sleep(90); await tap('forward', '.forward', 'Enter'); await finish('stamp', 400); await snap('a_story_c_stamp');
+      const next = await run(() => [game.nextUp?.id, profile.data.stages.overseas]);
+      if (next[0] !== 'university') wrong(`after the airport comes the university, not ${next[0]}`);
+      console.log(`  the whole stop: rooms ${got}, landing ${next[1].ride} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+      await run(() => game.goTitle()); await sleep(900); await settle(600);
+    }
+    if (want('wrong')) {
+      // Someone who never touches a thing still gets there, and so does someone who does it all wrong, or won't stop pulling up.
+      for (const [n, stick] of [['nobody', null], ['wild', [1, -1]], ['up', [0, 0]]]) {
+        await run(() => game.rideTo('overseas')); await sleep(900); await settle(500); await run((s) => { window.hurry = 6; window.push = s && setInterval(() => { if (!s[0]) input.stick = [0, 1]; else if (Math.random() < 0.3) input.stick = [s[0] * (Math.random() * 2 - 1), s[1] * (Math.random() * 2 - 1)]; }, 120); }, stick);
+        await until(`${n}: at the stand`, () => game.pilot.phase === 'stand' || game.landed); await run(() => { clearInterval(window.push); input.stick = [0, 0]; window.hurry = 1; });
+        const [stars, t] = await run(() => [game.pilot.stars, game.pilot.touched]);
+        console.log(`  ${n}: ${stars} stars, came down at ${t.sink.toFixed(1)} m/s, ${Math.abs(t.off).toFixed(1)} m off the middle`);
+        if (Math.abs(t.off) > 32) wrong(`${n}: came down off the runway`);
+        await run(() => game.goTitle()); await sleep(900); await settle(400);
+      }
+    }
+    if (want('watch')) {
+      await run(() => game.explore('fly')); await sleep(900); await settle(700); await tap('plane', /^Plane$/, 'Digit6'); await sleep(900); await settle(900); await snap('a_watch_1');
+      if (await run(() => game.travel) !== 'plane') wrong('exploring did not change to the plane');
+      const all = await run(() => game.planes.flights.length), seen = new Set();
+      for (let i = 0; i < all + 2; i++) { seen.add(await run(() => game.pilot.watch.name)); await tap('the next one', '.found .pair .b:last-child', 'KeyE'); await sleep(260); }
+      if (seen.size < all - 4) wrong(`only ${seen.size} of ${all} flights could be watched`);
+      await tap('the tower', '.found .pair .b:nth-child(2)', 'KeyC'); await sleep(1500); await snap('a_watch_2_tower'); await tap('the tower', '.found .pair .b:nth-child(2)', 'KeyC');
+      if (phone) { await tap('the list', '.finds'); await sleep(400); await snap('a_watch_3_list'); await tap('the list', '.finds'); }
+      for (const how of ['drive', 'plane', 'walk', 'plane', 'mrt', 'plane', 'cycle', 'plane', 'fly']) { await run((how) => game.setTravel(how), how); await sleep(900); await settle(400); if (await run(() => game.travel) !== how) wrong(`could not change to ${how}`); if (await run(() => game.flying) !== (how === 'plane')) wrong(`the plane is ${how === 'plane' ? 'missing' : 'still there'} in ${how}`); }
+    }
+    if (want('free')) {
+      await run(() => game.explore('plane')); await sleep(900); await settle(900); await tap('take off', /Take off yourself/, 'Enter'); await sleep(900); await settle(700); await snap('a_free_1_ready');
+      await run(() => { window.hurry = 2; }); await hold('w', true); await until('off the ground', () => !game.pilot.p.ground, 90000); await hold('w', false); await sleep(900); await snap('a_free_2_up'); await until('the wheels tuck in', () => game.pilot.p.gear < 0.1, 60000); await run(() => { window.hurry = 1; });
+      for (const [n, home] of [['20C', true], ['03', false]]) {
+        await run((n) => { const f = game.pilot, e = game.air.end(n), p = f.p; Object.assign(p, { ground: false, x: e.x - e.dir[0] * 6400 + 120, y: e.y - e.dir[1] * 6400, a: Math.atan2(e.dir[1], e.dir[0]) + 0.1, v: 95, path: 0, gear: 0, gearGoal: 0, nose: 0 }); p.z = game.air.high(e.x, e.y) + 330; f.end = e; f.touched = null; game.jump = true; }, n);
+        await sleep(900); await land(`free_${home ? 'changi' : 'seletar'}`); await snap(`a_free_3_${n}`);
+        if (await run(() => game.pilot.hint) !== 'again') wrong(`${n}: no way to take off again`);
+        await run(() => { const p = game.pilot.p; p.ground = false; });
+      }
+      await run(() => game.explore('fly')); await sleep(900); await settle(400);
+    }
+  },
+
   /** Every named path, by someone who only pedals: where the bike gets stuck, leaves the path or runs into something. --metres=600. --part=0 --of=3 shares the work out. */
   async paths() {
     const part = Number(opt.part ?? 0), of = Number(opt.of ?? 1), most = Number(opt.metres ?? 600), tally = { stuck: 0, astray: 0, bumped: 0, ended: 0 };
@@ -291,15 +387,15 @@ const jobs = {
   async panels() {
     await run(() => { for (const k of ['privacy', 'human', 'feedback']) for (let i = 0; i < 4; i++) profile.answer(k, i % 3 !== 1); game.toasts = []; });
     for (const p of ['pause', 'settings', 'guide', 'notebook', 'map', 'credits']) if (want(p)) { await run((p) => { game.open(p); }, p); await sleep(1300); await snap(`p_${p}`); await run(() => game.open('')); await sleep(200); }
-    if (want('stages')) for (const s of await run(() => ui.constructor && [...document.querySelectorAll('.stop')].length && ['preschool', 'primary', 'secondary', 'jc', 'polytechnic', 'ite', 'university', 'research', 'alumni', 'adult'])) { await run((s) => { ui.guideStage = s; game.open('guide'); }, s); await sleep(500); await snap(`p_guide_${s}`); }
+    if (want('stages')) for (const s of STOPS) { await run((s) => { ui.guideStage = s; game.open('guide'); }, s); await sleep(500); await snap(`p_guide_${s}`); }
     if (want('zoom')) { await run(() => game.open('map')); await sleep(600); await page.mouse.move(w * 0.6, h * 0.55); for (let i = 0; i < 9; i++) { await page.mouse.wheel(0, -120); await sleep(120); } await sleep(1500); await snap('p_map_zoom'); }
   },
 
   async stops() {
-    for (const [i, s] of (await run(() => [...document.querySelectorAll('.stop')].map((b) => b.getAttribute('aria-label')))).entries()) {
-      const id = ['preschool', 'primary', 'secondary', 'jc', 'polytechnic', 'ite', 'university', 'research', 'alumni', 'adult'][i], n = String(i).padStart(2, '0');
+    for (const [i, id] of STOPS.entries()) {
+      const n = String(i).padStart(2, '0');
       if (!want(id)) continue;
-      console.log(s);
+      console.log(id);
       await run((id) => { game.stageId = id; game.enterStage(id); }, id);
       await sleep(700); await settle(2200); await snap(`${n}_${id}_a`);
       await run(() => { while (game.mode === 'talk' && game.line && !(game.facingYou && game.lineDone) && game.lineAt < game.lines.length - 1) game.nextLine(); game.nextLine; }); await sleep(1500); await snap(`${n}_${id}_b`);

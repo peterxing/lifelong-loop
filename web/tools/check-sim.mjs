@@ -29,3 +29,11 @@ for (const o of list) {
 const want = { best: 3.0, 'one mistake': 2.48, tempting: 0.29, timid: 1.03 };
 console.log(`stars out of three over ${list.length} scenes (the Unreal game's in brackets): ${Object.keys(total).map((k) => `${k} ${total[k].toFixed(2)} (${want[k].toFixed(2)})`).join(', ')}${low.length ? '; the best design falls short in ' + low.join(', ') : ''}`);
 if (Object.keys(total).some((k) => Math.abs(total[k] - want[k]) > 0.15)) { console.log('NOT the same'); process.exitCode = 1; }
+
+// The four scenes that only this version has: the best design should earn three stars, one mistake fewer, and the tempting one hardly any.
+for (const o of JSON.parse(readFileSync(new URL('../src/overseas.json', import.meta.url))).scenes) {
+  const picks = [o.sense, o.act, o.hand], best = picks.map((p) => p.options.findIndex((x) => x.good)), others = picks.map((p, i) => p.options.map((_, k) => k).filter((k) => k !== best[i])), worst = picks.map((p, i) => others[i].reduce((a, b) => (harm(p.options[b].fx) > harm(p.options[a].fx) ? b : a)));
+  const top = stars(o, picks, best), bad = stars(o, picks, worst);
+  console.log(`${o.id} ${o.title}: best ${top.toFixed(2)}, tempting ${bad.toFixed(2)}`);
+  if (top < 2.8 || bad > 1.2) { console.log('  out of line with the other scenes'); process.exitCode = 1; }
+}

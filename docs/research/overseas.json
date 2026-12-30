@@ -1,0 +1,135 @@
+{
+  "A": {
+    "best": {
+      "text": "Two US trials with about 25,000 students tested a chatbot that texts reminders. It helped most with one must-do task at a time: in one test, 45 in 100 cleared a block on enrolling, against 37 without it, but marks didn't change.",
+      "source": "Page et al., 2025, Journal of Research on Educational Effectiveness",
+      "url": "https://doi.org/10.1080/19345747.2025.2481219",
+      "quotes": [
+        "Through two experimental studies, one exploratory (N = 13,657) and one pre-registered and confirmatory (N = 11,561), we assessed the effectiveness of an artificially intelligent, text-based chatbot that proactively reached out to students to support the navigation of administrative processes and use of campus resources.",
+        "At GSU-Atlanta, messages about registration holds in the fall increased the likelihood treated students resolved the hold by about eight percentage points, relative to 37 percent in the control group",
+        "Sending students general encouragement to attend advising is comparatively less effective.",
+        "The outreach had no effect on these summative outcomes."
+      ],
+      "kind": "two randomised trials, 25,218 students on the four-year and two-year campuses of one US university; the second trial was pre-registered",
+      "limits": "Students already enrolled at a US university, so not new arrivals, international students or people working in a second language. The 45 is my sum from Table 6: 36.8% plus 8.1 points, among 1,670 students on one campus in one term. The chatbot knew from university records who still had a task to do; ours would know only what she types in. The figures for holds come from the authors' open 2023 version (https://doi.org/10.26300/vjfs-kv29). I could confirm only the abstract of the journal version, which is behind a login."
+    },
+    "second": {
+      "text": "In a US trial, some low-income families had a person help them with one college aid form. 42% of their teenagers went on to college, against 34% without that help, and giving families only information made no clear difference.",
+      "source": "Bettinger et al., 2012, Quarterly Journal of Economics",
+      "url": "https://doi.org/10.1093/qje/qjs017",
+      "quotes": [
+        "The study found that the group of 17-year-old high school seniors and recent graduates (dependents) who received the FAFSA intervention were significantly more likely than the comparison group to submit the FAFSA (56% vs. 40%), attend college (42% vs. 34%), and enroll in college for 2 consecutive years (36% vs. 28%).",
+        "The study found no statistically significant differences between the information-only group and the comparison group on any outcomes.",
+        "Families who received aid information but no assistance with the FAFSA did not experience improved outcomes."
+      ],
+      "kind": "randomised trial, almost 17,000 people, 156 tax-help offices in two US states",
+      "limits": "A person helped, not a machine, and the families were American, earning under $45,000 a year. The teenagers' result rests on 390 helped, 398 not helped and only 80 given information alone, so the finding on information is weaker than the 42 against 34. The numbers were read in the US government's review of the study (https://files.eric.ed.gov/fulltext/ED544475.pdf) and the last quote in the journal abstract. The full article is behind a login."
+    },
+    "design_notes": [
+      "Do: name the one job that's due next, and what happens if it's missed. In the trials, must-do jobs with a date moved; optional extras, such as career fairs and extra classes, barely did. Ask her to check her list against the official one, because the helper can't see what she's left out.",
+      "Do: pass odd cases to a named person. The trials' chatbot answered from a list that staff had written, and sent the rest to offices, including the one for international students. I found no trial of a ChatGPT-style helper doing this job.",
+      "Don't promise more than forms done. The famous 2017 trial (3.3 points more of those who'd said yes turned up) found no overall gain in enrolment when it was repeated at a second university (https://doi.org/10.1007/s11162-021-09633-z). A four-year trial with 8,708 new students found no change in marks or in who stayed (https://doi.org/10.26300/b0dp-sn77, not yet peer-reviewed). Campaigns that reached over 800,000 made no difference to who enrolled (https://doi.org/10.1016/j.jebo.2020.12.022).",
+      "Trap: sending her more. One more full list, app or email feels kind, but help with the next step is what moved people. Its twin is a confident guess: a company's 2025 test of chatbots on study-abroad questions warns of 'answers that look helpful and stay on topic but quietly introduce unreferenced details' (https://arxiv.org/abs/2511.20653)."
+    ]
+  },
+  "B": {
+    "best": {
+      "text": "In 28 science lessons taught in English to Chinese teenagers, teachers waited about one second for an answer. Where they waited longer, students said more and asked more, though a link like that can't prove the cause.",
+      "source": "An and Childs, 2023, Studies in Second Language Learning and Teaching",
+      "url": "https://doi.org/10.14746/ssllt.38283",
+      "quotes": [
+        "Wait time after teacher questions had a rather short average length of 1.01 seconds per lesson, showing the teachers generally did not leave long wait times.",
+        "Correlation tests showed that when there was more wait time after a teacher question, the students produced lengthier responses with more linguistic complexity, took up more talk time, and asked more questions.",
+        "The descriptive statistics of all the measures in the 28 lessons are shown in Table 4.",
+        "The students are typically aged 16-18 years old, and usually plan to study overseas in English-speaking countries for their tertiary education."
+      ],
+      "kind": "study of filmed lessons (biology, chemistry and physics): 15 teachers and 308 students in seven schools in China; it shows a link, not a cause",
+      "limits": "School students of 16 to 18, not a university tutorial, and all of them shared a first language. 30 lessons were filmed and 28 analysed. The link was moderate, and livelier classes may simply get longer waits. Asking harder questions showed no such link. The whole paper is free to read."
+    },
+    "second": {
+      "text": "With one minute to plan, people taking a speaking test in their second language spoke clearly more accurately. Thirty seconds was too short, and by five minutes the benefit was shrinking.",
+      "source": "Li et al., 2015, TESOL Quarterly",
+      "url": "https://doi.org/10.1002/tesq.159",
+      "quotes": [
+        "The findings suggest that the provision of planning time positively influenced both the quantity and quality of oral production; of the three aspects of quality (fluency, accuracy, and complexity), accuracy improved the most, with 1-minute planning time being the threshold that led to significant improvement.",
+        "Concerning different planning lengths, a positive effect of planning was not always observed in line with the increase of time: too short a time (e.g., 30 seconds) was inadequate for improvement, whereas too long a time (e.g., 5 minutes) engendered a diminishing effect."
+      ],
+      "kind": "experiment comparing six planning times (none, 30 seconds, and 1, 2, 3 and 5 minutes) in a second-language speaking test",
+      "limits": "A speaking test, not a discussion with classmates, and it measured correct language, not better physics. I read only the abstract, on ERIC (EJ1052151); the article is behind a login. Search extracts of the paper say 95 students at a university in China, but I couldn't open it to confirm, so neither is in the text."
+    },
+    "design_notes": [
+      "Do: start in Vietnamese, finish in English. Among 128 learners of English, the stronger speakers gained most from planning in their own language, and the weaker ones struggled that way. Saying it again helped everyone (https://doi.org/10.1093/applin/amaf059). So she thinks in any language, then says it aloud in English before class.",
+      "Do: give two or three key words, not the sentence. The lesson study warns teachers who model the language against 'answering the question themselves'. The same goes for the helper.",
+      "Say that rehearsing with a talking AI is promising, not proven. A 2026 review of 19 studies with 2,643 learners found better language results and better feelings about learning. Its authors say that the studies were few and small (https://doi.org/10.1515/iral-2026-0172).",
+      "Trap: calling it shyness, then either leaving her be or calling on her to 'bring her in'. In the lesson study, students rated 'I don't know how to phrase it in English' a little above 'I am afraid of speaking in English' (2.79 and 2.45 out of 5), though neither was the usual answer."
+    ]
+  },
+  "C": {
+    "best": {
+      "text": "On a UK course with 138 students, those who chose their own groups mostly picked friends from a similar culture. In groups mixed by the teacher, ties were just as strong, and people had learnt from ten classmates, not seven.",
+      "source": "Rienties et al., 2014, Journal of Studies in International Education",
+      "url": "https://doi.org/10.1177/1028315313513035",
+      "quotes": [
+        "The results indicate that students in the self-selected condition primarily selected their friends from a similar cultural background.",
+        "However, students in the random condition developed equally strong internal group relations but more “knowledge spillovers” outside their group, indicating that the random condition led to positive effects beyond the group.",
+        "In the random condition, students maintained 10.15 learning relations after fourteen weeks, while in the self-selected condition only 6.58 learning links were maintained, and primarily within groups rather than across groups.",
+        "For both implementations, 69 students registered for the module and all 138 students were included in our analyses."
+      ],
+      "kind": "comparison of two year groups on one UK postgraduate course, 69 students each: the teacher mixed the groups in 2011, and students chose their own in 2012; not a true randomised trial",
+      "limits": "Different year groups, so other things may have differed too. Ties are what students said about each other. Groups of seven to ten stayed together for 14 weeks, so it says nothing about changing groups every few weeks, and only three students in each year were British. Members rated each other's work about the same either way. Free copy: https://discovery.dundee.ac.uk/ws/files/5682503/JSIE_07_09_2013.pdf"
+    },
+    "second": {
+      "text": "In 182 school classes in Hungary, seats were drawn by lot for a term. Pupils who sat together had a 22% chance of being close friends afterwards, against 15%, but the gain was much smaller when the two were very different.",
+      "source": "Rohrer et al., 2021, PLOS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0255097",
+      "quotes": [
+        "We found that being seated next to each other increased the probability of a mutual friendship from 15% to 22% on average.",
+        "However, the probability of a manifest friendship increased more among similar than among dissimilar students—a pattern mainly driven by gender.",
+        "We randomized the seating charts within 182 3rd through 8th grade classrooms in 40 primary schools in rural Hungary for the duration of the Fall 2017 semester"
+      ],
+      "kind": "pre-registered randomised experiment, 2,966 pupils in 182 classes at 40 schools in rural Hungary",
+      "limits": "Pupils of 8 to 17 sharing a desk, not university students sharing a project. The gain was 11.7 points for pairs who were alike and 1.5 for pairs who were very different. The paper gives 2,966 pupils in its abstract and 2,996 in its methods. A related experiment in Hungarian schools with 2,395 students found that sitting together didn't reduce discrimination (https://doi.org/10.1086/724865), so don't claim that it cures prejudice."
+    },
+    "design_notes": [
+      "Do: make sure that nobody is the only stranger in a group. In a US biology class of 684, having a friend in the group was the one thing that predicted feeling comfortable, though it didn't change scores (https://doi.org/10.1371/journal.pone.0181336).",
+      "Do: give everyone their own part. In that class, international students were far more likely than white American students to say that one person took over. When each person had a part to master and explain, students were 67% less likely to say so.",
+      "Don't promise higher marks, and let people move without giving a reason. In a German trial with 138 students, groups that chose themselves scored 5.1 points lower on projects, but their members did 3.3 points better in the exam and were happier with the group (https://arxiv.org/abs/2403.12694, not yet peer-reviewed). The lecturer is right about what students like.",
+      "Trap: thinking that 'choose your own' treats everyone the same. The people left over drop out of sight: the German study left out of its results the groups that staff had to form because their members 'failed to find a group'. One mixing day isn't enough either. In a Swiss trial, the extra friendships it sparked faded over the first year (https://doi.org/10.1038/s41598-020-59594-z)."
+    ]
+  },
+  "D": {
+    "best": {
+      "text": "At Stanford, some first-years got messages on how kind classmates say they are, or nudges to reach out. 46% then signed up to meet new people, against 29% of the rest, though a small gain in close friends had faded by spring.",
+      "source": "Pei et al., 2025, Nature Human Behaviour",
+      "url": "https://doi.org/10.1038/s41562-025-02307-1",
+      "quotes": [
+        "On average, 46.2% of experimental group participants signed up for the in-person activity, compared with 29.1% of the control group participants.",
+        "On average, after controlling for baseline social connectedness, participants in the experimental condition reported 0.44 more close friends compared with participants in the control condition in the winter, 4 months after the intervention",
+        "By spring term (6 months after the intervention), there were no longer significant differences in social connectedness between the two experimental groups.",
+        "With regard to long-term well-being, we observed no differences in psychological well-being between the two conditions in surveys measured throughout the school year",
+        "For instance, participants estimated that 86.8% of Stanford students would “act kindly by helping others who are feeling bad”, whereas 95.5% of Stanford students responded positively to the same question"
+      ],
+      "kind": "field experiment, 391 first-year students in university halls, halls drawn by lot, one US university",
+      "limits": "One very selective US university. Three versions (kindness facts, nudges, and both) were added together because each was too small on its own. The sign-up was for an event run by the researchers, not a meal with a host, and nobody was matched with anyone. Long-term well-being didn't change. How kind people say they are may flatter them."
+    },
+    "second": {
+      "text": "In three campus tests, students sent a hello, some with a snack, to someone they hadn't talked to for a while. It pleased the other person more than the sender guessed, and a separate team's online repeat found the same.",
+      "source": "Liu et al., 2023, Journal of Personality and Social Psychology; Metskas, 2023, Transparent Replications",
+      "url": "https://doi.org/10.1037/pspi0000402",
+      "quotes": [
+        "Across a series of preregistered experiments, we document a robust underestimation of how much other people appreciate being reached out to.",
+        "in three dyadic field experiments in which people reached out to their actual acquaintances (Experiments 2, 3, 5a)",
+        "We ran a replication of study 4a from this paper, which found that people underestimate how much their acquaintances would appreciate it if they reached out to them. This finding was replicated in our study.",
+        "We had 742 participants (370 in the Initiator condition, and 372 in the Responder condition)."
+      ],
+      "kind": "13 pre-registered studies, including three campus experiments with 54, 67 and 85 real pairs; one online study was repeated by an outside team with 742 people",
+      "limits": "The gap is small: in the first campus test, senders guessed 5.6 out of 7 and the people they wrote to said 6.2. Not everyone replied (54% in that test). The people studied were US students and US and UK adults, so it can't speak for students from Vietnam, Indonesia or Singapore. Telling people about the gap didn't get more of them to reach out. Free copy: https://www.apa.org/pubs/journals/releases/psp-pspi0000402.pdf. The repeat is a public report, not a journal article: https://replications.clearerthinking.org/replication-2023jpsp124-4/"
+    },
+    "design_notes": [
+      "Do: let the host ask, by name, in their own words. When people pictured a hello that came through a pairing scheme, they valued it less than one out of the blue (3.86 against 4.46 out of 5, Liu et al., 2023). So no 'You have been matched' message.",
+      "Do: get the host started, but don't write it for them. People who imagined a close friend using AI to support them or mark their birthday felt that the friend had made less effort (https://doi.org/10.1177/02654075231189899). A draft alone isn't enough: fewer than one in three people sent the message they'd written to an old friend. Messaging current friends first raised that from 31% to 53% (https://doi.org/10.1038/s44271-024-00075-8).",
+      "Do: make 'no' easy, with no reason asked. Across several studies, people overestimated how much a host would mind being turned down (https://doi.org/10.1037/pspi0000443). Those were online volunteers, so it's a fair guess here, not a fact.",
+      "Trap: hearing a polite first answer as the final one. A hint only: in a very small 1992 study, 10 Vietnamese speakers seemed less ready than 10 Australians to accept a first refusal (https://researchsystem.canberra.edu.au/ws/portalfiles/portal/59111779/Dang_Thi_Huong.pdf). So leave the chair open for her to change her mind, and don't turn it into a rule about a culture."
+    ]
+  }
+}

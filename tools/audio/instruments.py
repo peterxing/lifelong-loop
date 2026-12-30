@@ -9,7 +9,7 @@ from functools import lru_cache
 import numpy as np
 from scipy import signal
 
-from dsp import SR, curve, drift, fades, filt, noise, pan, rng_for, rms, secs, sections, times
+from dsp import SR, curve, drift, fades, filt, moving_delay, noise, pan, rng_for, rms, secs, sections, times
 
 TAU = 2 * np.pi
 
@@ -154,6 +154,7 @@ BODIES = {  # (Hz, seconds to -60 dB, how far it stands out)
     "violin": [(278, .09, 1.2), (405, .06, .7), (468, .07, 1.2), (560, .06, 1.1), (720, .04, .5), (980, .035, .5), (1350, .03, .4),
                (2100, .02, .4), (2700, .018, .35)],
     "cello": [(102, .14, 1.0), (186, .11, 1.3), (222, .10, 1.1), (330, .07, .6), (470, .06, .6), (690, .05, .5), (1100, .035, .35), (1900, .02, .3)],
+    "zither": [(174, .13, .9), (298, .11, 1.0), (415, .09, .8), (585, .07, .7), (820, .055, .6), (1150, .045, .45), (1600, .03, .35), (2300, .02, .2)],
 }
 
 
@@ -217,6 +218,21 @@ def pizz(m, dur, vel, rng):
         x = np.concatenate([np.zeros(k), x])[:n]
         out += pan(x, (-0.5, 0.45, 0.0)[i])
     return fades(out, 0, 0.05) * np.float32(vel ** 1.2 * 0.8)
+
+
+def dan_tranh(m, dur, vel, rng):
+    """After the đàn tranh, Vietnam's sixteen-string zither: steel strings over a light wooden body, played with fingerpicks.
+
+    The left hand presses the string on the far side of its bridge, so a held note leans in from just below and then sways.
+    """
+    f = hz(m)
+    n = secs(min(max(dur, 0.5) + 1.1, 3.4))
+    x = pluck(f, n, rng, t0=4.8 * 2 ** (-(m - 62) / 26), fc=2100, slope=1.25, bright=max(2.6 * f, 2500 + 1900 * vel), at=0.11 + 0.02 * rng.random(), grit=0.05, second=0)
+    x = even(through("zither", x), 0.11)
+    t = times(n)
+    sway = np.clip((t - 0.22) / 0.35, 0, 1) * min(1.0, dur / 1.2) * np.sin(TAU * 5.1 * t + rng.random() * 6)
+    x = moving_delay(x.astype(np.float32), (14 + 11 * sway + 28 * (1 - np.exp(-t / 0.045))).astype(np.float32), False)
+    return fades(let_go(x, max(dur, 0.5) + 0.25, 1.1), 0.0008, 0.25) * vel ** 1.15
 
 
 # ---------------------------------------------------------------- struck bars, tines and bells
@@ -288,6 +304,16 @@ def gender(m, dur, vel, rng):
     x = modal(f, [(1, 1, t1, 4.6), (2.0, 0.10, t1 * 0.6, 3.1), (2.74, 0.15 * (0.4 + vel), t1 * 0.35, 5.0), (5.35, 0.05 * vel, 0.4, 7.0)], n, 0.003)
     x += 0.07 * vel * puff(n, 250, 1600, 0.02, rng)
     return fades(x, 0, 0.4) * vel
+
+
+def gong(m, dur, vel, rng):
+    """After the great gong of a gamelan, which closes one cycle and opens the next. Struck with a soft, heavy beater.
+
+    Its low note comes in slow waves, which players call ombak. Tuned to our scale, not to a real set.
+    """
+    n = secs(7.5)
+    x = modal(hz(m), [(1, 1.0, 7.5, 1.3, 0.24), (2.0, 0.42, 5.2, 1.3, 0.24), (2.99, 0.10, 2.6, 1.9), (4.01, 0.07, 1.8), (5.2, 0.03, 0.9)], n, 0.030)
+    return fades(x + 0.05 * vel * puff(n, 60, 420, 0.12, rng, 0.02), 0, 2.0) * vel
 
 
 def bus_bell(f0=1174.66, seconds=4.2, vel=1.0, rng=None, tick=1.0):
@@ -551,6 +577,32 @@ def solo_string(ph, rng):
     y = read(tab, c) * b + read(dark, c) * (1 - b)
     y += 0.012 * noise(len(y), curve([(400, -20), (2500, 0), (7000, -8), (15000, -30)]), rng)
     return t0, y * a
+
+
+def dan_bau(ph, rng):
+    """After the đàn bầu, Vietnam's one-stringed zither, whose player bends a slender rod to slide from note to note.
+
+    It sounds only the harmonics of its string, so it's nearly a pure tone, and it leans into notes the way a voice does.
+    Each note is plucked and then left to ring.
+    """
+    t0, f, _ = contour(ph, rng, glide=0.13, vib=(5.4, 26.0, 0.34), scoop=1.2, dip=0.0, attack=0.01, release=0.30, wander=3.0)
+    n = len(f)
+    t = times(n)
+    a, lean, nails = np.zeros(n), np.zeros(n), np.zeros(n)
+    for i, (s, d, m, vel) in enumerate(ph):
+        u = t - (s - t0)
+        on = u >= 0
+        ring = vel * np.clip(u / 0.006, 0, 1) * (0.30 * np.exp(-np.maximum(u, 0) / 0.10) + 0.70 * np.exp(-np.maximum(u, 0) / 1.5)) * np.where(u < d, 1, np.exp(-np.maximum(u - d, 0) * 6.9 / 0.45))
+        a = np.where(on, np.maximum(ring, a * np.exp(-np.maximum(u, 0) / 0.03)), a)
+        if d > 1.2:  # the longer the note, the further it leans
+            lean += on * -0.45 * np.exp(-np.maximum(u, 0) / 0.09)
+        k = secs(s - t0) if s > t0 else 0
+        x = 0.10 * vel * puff(secs(0.03), 900, 3600, 0.007, rng, 0.001)
+        nails[k:k + len(x)] += x[:n - k]
+    c = np.cumsum(f * 2 ** (lean / 12)) / SR
+    b = np.clip(a, 0, 1)
+    y = wave(c) + (0.05 + 0.34 * b) * wave(2 * c + 0.1) + (0.02 + 0.16 * b) * wave(3 * c + 0.2) + 0.07 * b * wave(4 * c) + 0.03 * b * wave(5 * c)
+    return t0, y * a + nails
 
 
 # ---------------------------------------------------------------- drums and small percussion

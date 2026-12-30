@@ -53,6 +53,14 @@ const ready = (page) => page.waitForFunction(() => window.game && !game.waiting 
   v = await loud(1200); check('riding a bike has sound', v > still * 1.5 && v <= 1, `peak ${v}, standing still ${still}`);
   await page.keyboard.up('KeyW'); await page.keyboard.press('KeyH'); await page.waitForTimeout(900); await page.keyboard.press('KeyH');
   const ring = await loud(700); check('and a bell', ring > v, `peak ${ring}`);
+  // In the air: engines, louder from outside than from a seat, and hushed by a menu.
+  await page.keyboard.up('KeyW'); await page.waitForFunction(() => game.planes?.herds, null, { timeout: 60000 }).catch(() => {});
+  await page.evaluate(() => { game.rideTo('overseas'); }); await page.waitForTimeout(900); await ready(page);
+  await page.evaluate(() => { sound.setPlace(''); sound.setMusic(''); }); await page.waitForTimeout(4500);
+  v = await loud(1200); check('flying has sound', v > 0.01 && v <= 1, `peak ${v}`);
+  await page.evaluate(() => { game.open('pause'); }); await page.waitForTimeout(1200);
+  const calm = await loud(900); check('and the plane is quiet while a menu is open', calm < v * 0.2, `peak ${calm}`);
+  await page.evaluate(() => { game.open(''); });
   await page.evaluate(() => { game.rideTo('preschool', 'bus'); }); await page.waitForTimeout(900); await ready(page);
   await page.evaluate(() => { profile.data.effects = 0; }); await page.waitForTimeout(1500);
   v = await loud(1200); check('turning both sliders down is silent', v < 0.004, `peak ${v}`);
@@ -135,6 +143,18 @@ const ready = (page) => page.waitForFunction(() => window.game && !game.waiting 
   check('and the journey goes by bus', await page.evaluate(() => game.mode === 'ride' && !game.biked && game.bus.remaining > 100));
   await page.evaluate(() => game.explore()); await page.waitForTimeout(900); await ready(page); await page.keyboard.press('5'); await page.waitForTimeout(800);
   check('and exploring has no bike', await page.evaluate(() => game.travel === 'fly' && !/>Cycle</.test(document.querySelector('.how').innerHTML)));
+  check('without errors of its own', !said.filter((s) => !/Failed to load|net::/.test(s)).length, said.find((s) => !/Failed to load|net::/.test(s)));
+  await c.close();
+}
+
+{ // The airport never arrives: nobody is offered a plane, and the stop for students from overseas is still there, by bus.
+  const { page, said, c } = await open('?test&nosave&q=0', { before: (p) => p.route(/map\/air\.(json|z)/, (r) => r.abort('connectionreset')) });
+  await ready(page); await page.waitForTimeout(9000);
+  check("without the airport, the title doesn't offer the flight", await page.evaluate(() => !game.planes && !/Fly in/.test(document.querySelector('.menu').innerHTML)));
+  await page.evaluate(() => game.rideTo('overseas')); await page.waitForTimeout(900); await ready(page);
+  check('and that stop is reached by bus', await page.evaluate(() => game.mode === 'ride' && game.stageId === 'overseas' && !game.flying && game.bus.remaining > 100));
+  await page.evaluate(() => game.explore()); await page.waitForTimeout(900); await ready(page); await page.keyboard.press('6'); await page.waitForTimeout(800);
+  check('and exploring has no plane', await page.evaluate(() => game.travel === 'fly' && !/>Plane</.test(document.querySelector('.how').innerHTML)));
   check('without errors of its own', !said.filter((s) => !/Failed to load|net::/.test(s)).length, said.find((s) => !/Failed to load|net::/.test(s)));
   await c.close();
 }

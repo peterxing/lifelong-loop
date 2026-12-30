@@ -59,6 +59,7 @@ export class Engine {
     this.slow = 0;
     this.poor = 0;
     this.buried = this.soon = false;
+    this.inner = null;
     this.dark = this.wasDark = 0;
     this.times = [];
     this.spent = 0;
@@ -79,9 +80,10 @@ export class Engine {
   async warm() {
     const { mats } = this.city, r = this.renderer, stage = new THREE.Scene(), bytes = (n) => new THREE.BufferAttribute(new Uint8Array(12 * n / 4), n, true), geo = new THREE.BufferGeometry();
     for (const [k, a] of Object.entries({ position: new THREE.BufferAttribute(new Float32Array(9), 3), normal: new THREE.BufferAttribute(new Int8Array(12), 4, true), color: bytes(4), kind: bytes(4), surf: bytes(4), uv: new THREE.BufferAttribute(new Float32Array(6), 2), leaf: new THREE.BufferAttribute(new Float32Array(3), 1), tint: new THREE.InstancedBufferAttribute(new Float32Array(3), 3), skinIndex: new THREE.BufferAttribute(new Uint16Array(12), 4), skinWeight: new THREE.BufferAttribute(new Float32Array(12), 4) })) geo.setAttribute(k, a);
-    const one = (m) => stage.add(new THREE.Mesh(geo, m)), many = (m) => stage.add(new THREE.InstancedMesh(geo, m, 1)), own = [make.model({ both: true }), make.terrain(null, true), make.terrain(null, false), make.water(U.uNoise.value), make.screen(null)];
+    const one = (m) => stage.add(new THREE.Mesh(geo, m)), many = (m) => stage.add(new THREE.InstancedMesh(geo, m, 1)),     own = [make.model({ both: true }), make.terrain(null, true), make.terrain(null, false), make.water(U.uNoise.value), make.screen(null), make.plane()], fleet = make.plane({ many: true });
+        for (const k of ['tintA', 'tintB']) geo.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(3), 3));
     for (const m of [mats.city, mats.road, mats.letters, mats.model, mats.glass, mats.marks, ...own]) one(m);
-    for (const m of [mats.tree, mats.model, mats.glass, mats.box]) many(m);
+        for (const m of [mats.tree, mats.model, mats.glass, mats.box, fleet]) many(m);
     for (const f of Object.values(this.city.flocks).flat(2)) if (f && !Object.values(mats).includes(f.mat)) many(f.mat);
     try {
       await r.compileAsync(stage, this.camera, this.scene);
@@ -93,7 +95,7 @@ export class Engine {
       await r.compileAsync(stage, this.shadows.near.cam);
     } catch (e) { console.warn('warm', e); }
     r.setRenderTarget(null);
-    for (const m of own) forget(m);
+    for (const m of [...own, fleet]) forget(m);
   }
 
   resize() {
@@ -172,6 +174,15 @@ export class Engine {
     r.toneMappingExposure = sky.exposure;
     this.meter.adapt(dt, hurry);
     r.render(this.scene, c);
+    if (this.inner) {
+      // Inside a plane: drawn over the city, with depths of its own, so a seat an arm's length away is as sharp as the runway.
+      const near = c.near;
+      c.near = 0.05; c.updateProjectionMatrix();
+      r.autoClear = false; r.clearDepth();
+      r.render(this.inner, c);
+      r.autoClear = true;
+      c.near = near; c.updateProjectionMatrix();
+    }
     this.meter.measure();
   }
 }

@@ -287,12 +287,19 @@ void main() {
 	else if (k == 5) base = vec3(0.74, 0.42, 0.03) * (0.8 + 0.4 * d3.b);
 	else if (k == 7 || k == 8) base = vec3(0.47, 0.45, 0.41) * (0.8 + 0.4 * d3.b) * (k == 8 ? 0.7 : 1.0);
 	else if (k == 9) { base = vec3(0.035, 0.045, 0.040); rough = 0.10; }
+	else if (k == 10) { base = lin(vC.rgb) * (0.80 + 0.34 * d2.g) * (0.92 + 0.16 * nz.r); hard = 0.8; }
 	else base = lin(vC.rgb) * (0.86 + 0.28 * d2.g) * 0.9;
 #endif
 	float puddle = sat((nz.b - 0.52) * 7.0) * uWet * hard;
 	rough = mix(rough, mix(0.42, 0.06, puddle), uWet * hard);
 	base *= mix(1.0, 0.55, uWet * hard);
 	vec3 col = shine(base, n, vR, rough, 0.035, 0.0, ao, 0.0);
+#ifndef PICTURE
+	if (k == 10) {  // an airport's aprons, under their floodlights
+		float pool = texture2D(uNoise, w.xz / 420.0).r;
+		col += base * vec3(1.0, 0.80, 0.55) * max(uNight, uDusk * 0.5) * uGlow * (0.05 + 0.20 * smoothstep(0.35, 0.70, pool));
+	}
+#endif
 #ifdef FAR
 	if (pic.a < 0.5) {
 		vec3 v = -normalize(vR);
@@ -341,6 +348,10 @@ const MODEL = HEAD + LIGHT + /* glsl */`
 varying vec4 vS;
 uniform vec3 uTint;
 uniform float uLit;
+#ifdef TINTED
+varying vec3 vPaintA, vPaintB;
+varying float vFore;
+#endif
 void main() {
 	float alpha = 1.0;
 	vec3 n = normalize(vN);
@@ -349,6 +360,10 @@ void main() {
 	#endif
 	float rough = vS.x, metal = vS.y, type = floor(vS.w * 8.0 + 0.5), ao = type == 5.0 ? 1.0 : mix(1.0, vC.a, type == 3.0 ? 0.4 : type == 4.0 ? 0.75 : 1.0), grain = type == 0.0 ? 0.16 : 0.03, wrap = type == 4.0 ? 0.18 : 0.0;
 	vec3 base = lin(vC.rgb) * uTint, glow = vec3(0.0);
+	#ifdef TINTED
+	// an airline's own two colours, over the ones the model came with
+	base = mix(mix(base, lin(vPaintA), step(abs(vS.z - 0.4), 0.05)), lin(vPaintB), step(abs(vS.z - 0.7), 0.05));
+	#endif
 	if (type == 2.0) {
 		// leaves
 		base *= vec3(0.62, 0.60, 0.46) * (0.72 + 0.56 * grit(n, 1.9).r);
@@ -366,6 +381,9 @@ void main() {
 		float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453), h2 = fract(h * 57.31);
 		glow += mix(vec3(1.0, 0.66, 0.36), vec3(0.82, 0.92, 1.0), step(0.7, h2)) * step(0.66, h) * step(abs(n.y), 0.6) * uNight * uGlow * (0.12 + 0.34 * h2);
 	}
+	#endif
+	#ifdef TINTED
+	if (type == 3.0) glow += vec3(1.0, 0.84, 0.62) * max(uNight, uDusk * 0.7) * uGlow * (1.0 - smoothstep(0.2, 0.5, vFore)) * 0.55 * uLit;  // the cabin's lights are on, and the cockpit's are low
 	#endif
 	vec3 col = shine(base * mix(1.0, 0.85, uWet * 0.5), n, vR, clamp(mix(rough, rough * 0.6, uWet * 0.5), 0.05, 1.0), type == 3.0 ? 0.08 : type == 1.0 ? 0.055 : 0.04, metal, ao, wrap) + glow;
 ` + FINISH + '}';
@@ -444,7 +462,7 @@ void main() {
 	float blur = sat(length(fwidth(g)) * 1.3), pane = mix(step(0.18, f.x) * step(f.x, 0.82) * step(0.30, f.y) * step(f.y, 0.82), 0.33, blur) * side;
 	base = mix(base, base * 0.42, pane * 0.8);
 	float h = hash(cell + floor(vSize.xz * 7.0)), on = mix(step(0.6, h), 0.35, blur);
-	vec3 col = shine(base * mix(0.75, 1.0, sat(vO.y * vSize.y / 30.0)), n, vR, 0.7, 0.04, 0.0, mix(0.6, 1.0, sat(vO.y * vSize.y / 30.0)), 0.0) + pane * on * uNight * uGlow * mix(vec3(1.0, 0.66, 0.36), vec3(0.82, 0.92, 1.0), step(0.7, fract(h * 57.3))) * 0.30;
+	vec3 col = shine(base * mix(0.75, 1.0, sat(vO.y * vSize.y / 30.0)), n, vR, 0.7, 0.04, 0.0, mix(0.6, 1.0, sat(vO.y * vSize.y / 30.0)), 0.0) + pane * on * max(uNight, uDusk * 0.6) * uGlow * mix(vec3(1.0, 0.66, 0.36), vec3(0.82, 0.92, 1.0), step(0.7, fract(h * 57.3))) * 0.34;
 ` + FINISH + '}';
 
 const SKY = /* glsl */`
@@ -501,6 +519,15 @@ export const make = {
   road: () => material(GROUND, flatOn),
   water: (pic) => material(WATER, { vertex: pic ? vertex({ vary: 'varying vec2 vU;', before: 'vU = uv;' }) : vertex(), uniforms: pic ? { uPic: { value: pic } } : {}, defines: pic ? { PICTURE: 1 } : {}, vertexColors: false }),
   model: ({ rooms = false, both = false, tint = [1, 1, 1] } = {}) => material(MODEL, { vertex: vertex({ vary: 'attribute vec4 surf;\nvarying vec4 vS;', before: 'vS = surf;' }), uniforms: { uTint: { value: new THREE.Vector3(...tint) }, uLit: num(1) }, defines: rooms ? { ROOMS: 1 } : {}, side: both ? THREE.DoubleSide : THREE.FrontSide }),
+  /** A plane, in its airline's two colours. many: each copy brings its own (see Herd in airfield.js); if not, they're the same for everything drawn with this. */
+  plane: ({ many = false, a = [1, 1, 1], b = [1, 1, 1] } = {}) => {
+    const m = material(MODEL, {
+      vertex: vertex({ vary: `attribute vec4 surf;\nvarying vec4 vS;\nvarying vec3 vPaintA, vPaintB;\nvarying float vFore;\n${many ? 'attribute vec3 tintA, tintB;' : 'uniform vec3 uPaintA, uPaintB;'}`, before: `vS = surf; vFore = abs(normal.z); vPaintA = ${many ? 'tintA' : 'uPaintA'}; vPaintB = ${many ? 'tintB' : 'uPaintB'};` }),
+      uniforms: { uTint: v3(1, 1, 1), uLit: num(1), uPaintA: v3(...a), uPaintB: v3(...b) }, defines: { TINTED: 1 },
+    });
+    m.tinted = many;
+    return m;
+  },
   tree: () => material(TREE, {
     vertex: vertex({
       vary: 'attribute float leaf;\nvarying float vRnd;\nuniform float uTime, uWind;',

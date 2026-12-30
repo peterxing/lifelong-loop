@@ -129,7 +129,8 @@ function asSeen(doc) {
   }
 }
 
-async function make(src, out, { share = 1, error = 0.01, people = false, bits = 14, far = false, main = null } = {}) {
+/** named: keep materials that look the same but are called something else. Planes have two that the game paints over, one for each of an airline's colours. */
+async function make(src, out, { share = 1, error = 0.01, people = false, bits = 14, far = false, main = null, named = false } = {}) {
   let doc = await io.read(src);
   const was = triangles(doc);
   if (far) doc = lump(doc, basename(out, '.glb'));
@@ -141,7 +142,7 @@ async function make(src, out, { share = 1, error = 0.01, people = false, bits = 
     if (share < 1) simplify(doc, share, error);
   }
   asSeen(doc);
-  await doc.transform(dedup(), prune({ keepAttributes: true, keepLeaves: true }), meshopt({ encoder: MeshoptEncoder, level: people ? 'medium' : 'high', quantizePosition: bits, quantizeNormal: 10, quantizeColor: 8 }));
+  await doc.transform(dedup({ keepUniqueNames: named }), prune({ keepAttributes: true, keepLeaves: true }), meshopt({ encoder: MeshoptEncoder, level: people ? 'medium' : 'high', quantizePosition: bits, quantizeNormal: 10, quantizeColor: 8 }));
   mkdirSync(dirname(out), { recursive: true });
   const bytes = await io.writeBinary(doc);
   writeFileSync(out, bytes);
@@ -150,7 +151,7 @@ async function make(src, out, { share = 1, error = 0.01, people = false, bits = 
 
 let before = 0, after = 0, count = 0;
 const book = {};
-for (const cat of ['street', 'school', 'sets', 'vehicles', 'nature', 'people', 'landmarks']) {
+for (const cat of ['street', 'school', 'sets', 'vehicles', 'planes', 'airport', 'nature', 'people', 'landmarks']) {
   for (const f of readdirSync(join(ART, cat)).filter((f) => f.endsWith('.glb')).sort()) {
     const name = basename(f, '.glb').replace(/^S[MK]_(LM_)?/, ''), src = join(ART, cat, f);
     if (only.length && !only.some((o) => name.includes(o) || cat === o)) continue;
@@ -161,7 +162,7 @@ for (const cat of ['street', 'school', 'sets', 'vehicles', 'nature', 'people', '
     } else if (cat === 'landmarks') {
       const tris = triangles(await io.read(src));
       jobs.push([join(OUT, cat, `${name}.glb`), { share: Math.min(1, Math.max(0.35, 24000 / tris)), error: 0.0012, bits: 16 }]);
-    } else jobs.push([join(OUT, cat, `${name}.glb`), { people: f.startsWith('SK_') }]);
+    } else jobs.push([join(OUT, cat, `${name}.glb`), { people: f.startsWith('SK_'), named: cat === 'planes' || cat === 'airport' }]);
     before += size;
     for (const [out, how] of jobs) {
       const [was, now, bytes] = await make(src, out, how);

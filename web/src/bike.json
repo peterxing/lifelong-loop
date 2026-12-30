@@ -1,6 +1,18 @@
 {
   "about": "What people say on the bicycle version of each ride. Only the browser game has it. who: the friends riding ahead (someone+someone is a grown-up with a child on the back seat). path: what the way there is called. sound: what's around you.",
   "rides": {
+    "overseas": {
+      "who": ["daniel", "bima", "linh"], "path": "beside a canal near the airport", "sound": "amb_estate_day",
+      "lines": [
+        { "by": "kaki", "say": "The suitcases have gone by lorry, Captain. I think they've got the better deal." },
+        { "by": "daniel", "say": "Keep left, ring your bell early, and don't race the uncles. They always win.", "face": "happy" },
+        { "by": "bima", "say": "In Surabaya, this would be a motorbike." },
+        { "by": "linh", "say": "In Hanoi, this would be a family of four.", "face": "happy" },
+        { "by": "daniel", "say": "Do you miss it?" },
+        { "by": "linh", "say": "I've only been gone for five hours.", "face": "surprised" },
+        { "by": "kaki", "say": "She didn't say no, Captain." }
+      ]
+    },
     "preschool": {
       "who": ["mdm_siti+nur_aisyah"], "path": "along Punggol Waterway", "sound": "amb_park",
       "lines": [

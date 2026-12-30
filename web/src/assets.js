@@ -8,6 +8,7 @@ import { get } from './world.js';
 const SURFACE = {
   LL_Paint: [0.66, 0, 0, 0], LL_Gloss: [0.20, 0, 0, 1], LL_Metal: [0.34, 0.95, 0, 1], LL_Glass: [0.06, 0, 0, 3], LL_Leaf: [0.72, 0, 0, 2], LL_Emit: [0.6, 0, 1, 5],
   LL_Skin: [0.52, 0, 0, 4], LL_Cloth: [0.86, 0, 0, 0], LL_Hair: [0.46, 0, 0, 4], LL_Eye: [0.06, 0, 0, 1], LL_Water: [0.08, 0, 0, 1],
+  LL_LiveryA: [0.20, 0, 0.4, 1], LL_LiveryB: [0.20, 0, 0.7, 1],  // an airline's own colours: planes.js paints over these
 };
 const PERSON = { ...SURFACE, LL_Cloth: [0.86, 0, 0, 4], LL_Paint: [0.6, 0, 0, 4] };
 

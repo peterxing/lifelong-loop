@@ -28,6 +28,8 @@ MATERIALS = {
     "LL_Glass": (0.08, 0.0, 0.0, 1), "LL_GlassClear": (0.05, 0.0, 0.0, 0.25), "LL_Leaf": (0.7, 0.0, 0.0, 1),
     "LL_Emit": (0.5, 0.0, 4.0, 1), "LL_Water": (0.05, 0.0, 0.0, 1), "LL_Screen": (0.2, 0.0, 1.5, 1),
     "LL_Skin": (0.55, 0.0, 0.0, 1), "LL_Cloth": (0.85, 0.0, 0.0, 1), "LL_Hair": (0.5, 0.0, 0.0, 1), "LL_Eye": (0.08, 0.0, 0.0, 1),
+    # Paint that the browser game recolours, so one plane can fly for several airlines: A is the tail, B the trim.
+    "LL_LiveryA": (0.22, 0.0, 0.0, 1), "LL_LiveryB": (0.22, 0.0, 0.0, 1),
 }
 
 # The city's palette (sRGB hex). Warm light, clean pastels, deep tropical greens.

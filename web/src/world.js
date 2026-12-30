@@ -36,6 +36,7 @@ export class World {
     this.cells = new Map();
     this.asked = new Map();
     this.nodes = new Map();
+    this.spans = [];  // bridges that aren't in any square: the taxiways over Airport Boulevard
     this.plaza = null;
     this.onCell = this.offCell = () => {};
     this.ready = 1;
@@ -283,11 +284,15 @@ export class World {
   /** How high a camera may be before it meets the underside of a bridge above this level. room: bridges lower than this don't count. */
   overhead(x, y, level, room = 3) {
     let top = 1e6;
-    const g = this.ground(x, y);
+    const g = this.ground(x, y), duck = (away, under) => { if (away < 6 && under > level + room) { const t = min(1, max(0, (away - 1.5) / 4.5)); top = min(top, under - 0.5 + 4 * t * t * (3 - 2 * t)); } };
+    for (const s of this.spans) {
+      const dx = x - s.x, dy = y - s.y, a = dx * s.dx + dy * s.dy, b = abs(dy * s.dx - dx * s.dy) - s.half;
+      if (a > s.from - 6 && a < s.to + 6 && b < 6) duck(max(b, s.from - a, a - s.to), s.under());
+    }
     for (const c of this.around(x, y)) {
       for (const k of c.near(c.deckGrid, x, y)) {
-        const q = k * 6, D = c.decks, away = seg(x - c.x, y - c.y, D[q], D[q + 1], D[q + 2], D[q + 3])[0] - D[q + 4], under = g + D[q + 5];
-        if (away < 6 && under > level + room) { const t = min(1, max(0, (away - 1.5) / 4.5)); top = min(top, under - 0.5 + 4 * t * t * (3 - 2 * t)); }
+        const q = k * 6, D = c.decks;
+        duck(seg(x - c.x, y - c.y, D[q], D[q + 1], D[q + 2], D[q + 3])[0] - D[q + 4], g + D[q + 5]);
       }
     }
     return top;

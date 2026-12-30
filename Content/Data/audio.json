@@ -8,6 +8,10 @@
   "volume": 0.8
  },
  {
+  "name": "mus_fly",
+  "volume": 0.75
+ },
+ {
   "name": "mus_preschool",
   "volume": 0.8
  },
@@ -93,6 +97,14 @@
  },
  {
   "name": "amb_station",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_arrivals",
+  "volume": 0.8
+ },
+ {
+  "name": "amb_runway",
   "volume": 0.8
  },
  {
@@ -309,6 +321,54 @@
  },
  {
   "name": "bike_stand",
+  "volume": 0.7
+ },
+ {
+  "name": "jet_cabin_loop",
+  "volume": 0.6
+ },
+ {
+  "name": "jet_engine_loop",
+  "volume": 0.6
+ },
+ {
+  "name": "jet_pass",
+  "volume": 0.6
+ },
+ {
+  "name": "wheels_down",
+  "volume": 0.7
+ },
+ {
+  "name": "wheels_touch",
+  "volume": 0.7
+ },
+ {
+  "name": "runway_roll_loop",
+  "volume": 0.6
+ },
+ {
+  "name": "thrust_reverse",
+  "volume": 0.6
+ },
+ {
+  "name": "cabin_chime",
+  "volume": 0.7
+ },
+ {
+  "name": "papi_good",
+  "volume": 0.6
+ },
+ {
+  "name": "gate_open",
+  "volume": 0.7
+ },
+ {
+  "name": "belt_loop",
+  "volume": 0.6
+ },
+ {
+  "name": "case_down",
   "volume": 0.7
  },
  {

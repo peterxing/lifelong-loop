@@ -301,7 +301,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--osm", type=Path, default=ROOT.parent / "_ll-cache" / "osm")
     ap.add_argument("--plot", type=Path)
+    ap.add_argument("--rides", action="store_true", help="only find the story's trains again")
     a = ap.parse_args()
+    if a.rides:
+        d = json.loads((OUT / "rail.json").read_text(encoding="utf8"))
+        was, d["rides"] = d["rides"], train_rides(d["services"], [s["n"] for s in d["stations"]])
+        (OUT / "rail.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+        return print("changed or new:", {k: v for k, v in d["rides"].items() if was.get(k) != v})
     d = json.load(open(a.osm / "rail.json", encoding="utf8"))
     E = {(e["type"], e["id"]): e for e in d["elements"]}
     ground = Ground(a.osm / "terrain.npz")
@@ -760,7 +766,22 @@ RIDES = {
     "preschool": ("NE", "Punggol Coast", "Sengkang", "Punggol"), "primary": ("PG", "West Loop", "Punggol", "Soo Teck"), "secondary": ("NS", "Marina South Pier", "Bishan", "Toa Payoh"),
     "jc": ("TE", "Woodlands North", "Bayshore", "Siglap"), "polytechnic": ("DT", "Sungei Bedok", "Bedok North", "Bedok Reservoir"), "ite": ("NS", "Marina South Pier", "Yio Chu Kang", "Ang Mo Kio"),
     "university": ("EW", "Tuas Link", "Boon Lay", "Pioneer"), "research": ("CC", "Clockwise loop", "Kent Ridge", "one-north"), "alumni": ("CC", "Prince Edward Road", "Dhoby Ghaut", "Esplanade"), "adult": ("EW", "Pasir Ris", "Aljunied", "Paya Lebar"),
+    "overseas": ("EW", "Tanah Merah", "Changi Airport", "Expo"),  # after flying in
 }
+
+
+def train_rides(services, stations):
+    """Which service each ride of the story takes, and where on it you get on and off."""
+    rides = {}
+    for k, (line, to, a, b) in RIDES.items():
+        for n, v in enumerate(services):
+            names = [stations[s[0]] for s in v["stops"]]
+            if v["line"] == line and v["to"] == to and a in names and b in names and 0 < (names.index(b) - names.index(a)) % len(names) < 3:
+                rides[k] = [n, names.index(a), names.index(b)]
+                break
+        else:
+            raise SystemExit(f"{k}: no train from {a} to {b}")
+    return rides
 
 
 def write(S, stations, day):
@@ -776,10 +797,7 @@ def write(S, stations, day):
         body.append(struct.pack("<4i", *q[0]) + bend.astype("<i2").T.tobytes() + np.packbits(v.cover, bitorder="little").tobytes())
         services.append(dict(line=v.line["id"], to=v.to, n=len(q), step=round(float(v.d[1]), 5), loop=v.loop, stops=[
             [index[r["name"]], r["code"], round(r["d"], 1), r["way"], r["letter"], round(r["wide"], 1), r["mate"], round(r["mateD"], 1), r["pass"], int(r["up"]), "|".join("".join({"stairs": "s", "escalator": "e", "lift": "l"}.get(x, "") for x in g) for g in r["gates"])] for r in v.stops]))
-    rides = {}
-    for k, (line, to, a, b) in RIDES.items():
-        n = next(i for i, v in enumerate(S) if v.line["id"] == line and v.to == to and (names := [q["name"] for q in v.stops]) and a in names and b in names and 0 < (names.index(b) - names.index(a)) % len(names) < 3)
-        rides[k] = [n, [q["name"] for q in S[n].stops].index(a), [q["name"] for q in S[n].stops].index(b)]
+    rides = train_rides(services, [s["name"] for s in stations])
     out = dict(asOf=day, lines=[{k: q[k] for k in ("id", "name", "color", "cars", "every", "auto", "kind", "car", "speed")} for q in LINES], services=services, rides=rides,
                stations=[dict(n=s["name"], zh=s["zh"], ta=s["ta"], c=s["codes"], x=round(s["x"], 1), y=round(s["y"], 1), e=s["exits"]) for s in stations])
     (OUT / "rail.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")

@@ -1,6 +1,6 @@
 # Lifelong Loop
 
-**Cross Singapore by bus, MRT or bike, from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.**
+**Cross Singapore by bus, MRT or bike, or fly in from overseas, from preschool to coming back as an adult. Stop where learning could go better, and design an AI helper that keeps people in charge.**
 
 ![Marina Bay in the late afternoon, from the title screen](docs/images/title.jpg)
 
@@ -12,13 +12,13 @@ Lifelong Loop is a game for parents, students and teachers, on a digital twin of
 
 ## What you do
 
-1. **Drive.** Real roads, real bus stops, traffic lights and traffic. Stop in the yellow box, open the doors, and listen to who's talking upstairs. In the browser version you can **take the MRT** instead: read the signs, find the right platform, and give up your seat when someone needs it more. Or **ride a bike**: keep left, ring the bell kindly, and park in the yellow box.
+1. **Drive.** Real roads, real bus stops, traffic lights and traffic. Stop in the yellow box, open the doors, and listen to who's talking upstairs. In the browser version you can **take the MRT** instead: read the signs, find the right platform, and give up your seat when someone needs it more. Or **ride a bike**: keep left, ring the bell kindly, and park in the yellow box. Students from abroad begin in the air: **fly in** to Changi, and find the way out of the airport.
 2. **Notice.** At each stop, three or four rooms show a moment where teaching, learning or wellbeing could go better. Work out what's really going on.
 3. **Design.** Give an AI agent three things: what it may look at, what it does, and who decides. Then set how hard the practice is, how often old ideas come back, and how many chats a person has time for.
 4. **Run the loop.** Watch the group for ten weeks, beside the same people without your agent. Sense, understand, act, check, adjust. Half-way, you find out whether the dashboard was telling the truth.
 5. **Get onboarded.** Every stop ends with a passport page of real facts for families, each linked to its official source.
 
-There are 33 of these moments. None has a trick answer: the tempting choices are the ones sensible people really make.
+There are 33 of these moments, and four more in the browser version, at a stop for students from overseas. None has a trick answer: the tempting choices are the ones sensible people really make.
 
 | | |
 |---|---|
@@ -48,9 +48,21 @@ In the browser version you can also cycle, with Kaki in the basket. Pick **Bike*
 - **Learn the rules by riding.** Up to 25 km/h on cycling paths and shared paths, 10 on footpaths. Give way to people walking. Stop and look before you cross a road. Park in the yellow box and scan the code. These follow the [Land Transport Authority's rules](https://www.lta.gov.sg/content/ltagov/en/getting_around/active_mobility/rules_and_public_education/rules_and_code_of_conduct.html).
 - **What's real:** where the paths go, and about 1,200 km of them, from OpenStreetMap. **What's ours:** the bikes, the people you pass, and where the yellow boxes are. The map has gaps, so check the signs when you ride for real.
 
+## The plane
+
+![Arriving at the gate at dusk, the arrivals hall, a jet rolling over the road ahead of the bus, and the cockpit](docs/images/plane.jpg)
+
+In the browser version you can also fly. Pick **Coming from overseas? Fly in** on the title screen, or **Plane** in Explore.
+
+- **Fly in with two new students.** Linh is from Hanoi and Bima is from Surabaya, and row twelve has never been this quiet. Follow the lights beside the runway, put the wheels down, and lift the nose. Kaki helps, and lands the plane if it's going badly.
+- **Find the way out.** Have the right papers ready at immigration, read the board for the right belt, and meet the student with the sign. Go on by MRT, bus or bike to a stop of their own, with four more moments about the first weeks in a new country.
+- **Watch the airport work.** Eighteen flights land, taxi, park and take off, and none of them ever gets in another's way. Ride along beside one, or look down from the control tower.
+- **Fly anywhere.** Take off from Changi, see the island from behind, the cockpit or a window seat, and land at Changi or Seletar.
+- **What's real:** the runways, taxiways, gates and stands, from OpenStreetMap, and what new students show at immigration, from the [Immigration & Checkpoints Authority](https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass). **What's ours:** the airlines, flights and times, the planes, and the arrivals hall.
+
 ## For parents and students
 
-The **onboarding guide** is always one click away. It covers all ten stages, from registering for preschool to using SkillsFuture Credit, with about 125 facts, a checklist you can tick off, and phone numbers for when someone needs help. In the browser version, every fact is checked against its official page once a day, and the guide shows the date of the last check. Dates and fees change, so follow the link before you decide.
+The **onboarding guide** is always one click away. It covers all ten stages, from registering for preschool to using SkillsFuture Credit, and what students from other countries need, with about 140 facts, a checklist you can tick off, and phone numbers for when someone needs help. In the browser version, every fact is checked against its official page once a day, and the guide shows the date of the last check. Dates and fees change, so follow the link before you decide.
 
 **Explore the island** lets you fly, drive, walk, cycle or ride the MRT anywhere, and find any of 1,700 or so preschools, 337 MOE schools, the polytechnics, ITE colleges, universities and libraries on the map.
 
@@ -66,6 +78,7 @@ Kaki, the small robot otter beside you, runs the same loop on you. It keeps a gu
 | Roads | 130,000 pieces, 8,400 traffic lights, 5,294 bus stops |
 | Railway, in the browser version | 9 MRT and LRT lines, 187 stations, 608 exits |
 | Cycling paths and shared paths, in the browser version | About 1,200 km |
+| Changi Airport, in the browser version | Two working runways, 18 flights, and about 75 planes parked at the gates and stands |
 | Trees and shrubs | 1.15 million |
 | Landmarks modelled by hand-written scripts | 24, from the Supertrees to The Hive |
 | Land | 764 km², with real hills |
@@ -76,7 +89,7 @@ The sun is where it really is over Singapore, and every window has a room behind
 
 ## Two versions
 
-Both have the same map, people, story, choices, simulation and family guide. Only the browser version has the MRT and the bike.
+Both have the same map, people, story, choices, simulation and family guide. Only the browser version has the MRT, the bike, the plane, and the stop for students from overseas.
 
 | | In your browser | For Windows |
 |---|---|---|
@@ -87,6 +100,7 @@ Both have the same map, people, story, choices, simulation and family guide. Onl
 | Picture | Simpler light and shadows, plainer trees far away | Bounced light, soft shadows, more detail |
 | MRT | Ride every line | Not yet |
 | Bike | Ten story rides, and anywhere you like | Not yet |
+| Plane | Fly in from overseas, watch the flights, or fly yourself | Not yet |
 | Facts and schools | Checked every day | As they were on 27 December 2026 |
 
 ### In your browser
@@ -103,13 +117,13 @@ You need a graphics card that supports DirectX 12 (Shader Model 6.6), about 4 GB
 
 ### Controls
 
-| | Driving | Walking | Flying | On the MRT | On the bike |
-|---|---|---|---|---|---|
-| Move | W, S, A, D | W, A, S, D | W, A, S, D, E, Q | E to get on and off. At the controls, W and S | W pedal, S brake, A and D steer |
-| Faster | | Shift | Shift | F | Shift |
-| Other | F doors, C view, H horn | E to listen | Hold the mouse to look round | C view, R take the controls | H bell, C view, F scan the code |
+| | Driving | Walking | Above the island | On the MRT | On the bike | In the plane |
+|---|---|---|---|---|---|---|
+| Move | W, S, A, D | W, A, S, D | W, A, S, D, E, Q | E to get on and off. At the controls, W and S | W pedal, S brake, A and D steer | W nose up, S nose down or brake, A and D turn |
+| Faster | | Shift | Shift | F | Shift | Shift |
+| Other | F doors, C view, H horn | E to listen | Hold the mouse to look round | C view, R take the controls | H bell, C view, F scan the code | F wheels, C view. W to take off |
 
-In Explore, `1` `2` `3` `4` `5` switch between flying, driving, walking, the MRT and the bike. In the story they choose an answer, and `Enter` goes on. `K` skips a ride or a chat, `B` goes back to the bus, `M` opens the map and `Esc` the menu. On a touch screen there are pedals and a thumb stick, and you drag to look round. A gamepad should work too, but nobody has tried one yet.
+In Explore, `1` `2` `3` `4` `5` `6` switch between looking from above, driving, walking, the MRT, the bike and the plane. In the story they choose an answer, and `Enter` goes on. `K` skips a ride or a chat, `B` goes back to the bus, `M` opens the map and `Esc` the menu. On a touch screen there are pedals and a thumb stick, and you drag to look round. A gamepad should work too, but nobody has tried one yet.
 
 ## Build it yourself
 

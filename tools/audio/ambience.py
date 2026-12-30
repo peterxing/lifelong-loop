@@ -1,4 +1,4 @@
-"""The air of Singapore, made from nothing: eleven seamless stereo loops.
+"""The air of Singapore, made from nothing: thirteen seamless stereo loops. The airport's two are in flight.py.
 
     py tools\\audio\\render.py amb_rain       render one place
 
@@ -10,7 +10,7 @@ from scipy import signal
 
 import effects as E
 import voices
-from dsp import SR, convolve, curve, db, drift, eq, fades, filt, limit, loudness, make_ir, memory_mb, noise, pan, put, rng_for, secs, times, true_peak_db, write
+from dsp import SR, convolve, curve, db, drift, eq, fades, filt, limit, loudness, make_ir, memory_mb, noise, pan, put, rng_for, secs, still_start, times, true_peak_db, write
 from instruments import modal, puff, wave
 
 
@@ -63,7 +63,8 @@ class Scene:
         if send > -50:
             self.send += buf * np.float32(db(send))
 
-    def finish(self, lufs=-28.0, bands=()):
+    def finish(self, lufs=-28.0, bands=(), still=False):
+        """Reverb, level, save. still: see dsp.still_start."""
         x = self.dry + convolve(self.send, self.room, True)
         x = eq(x, [("hp", 38)] + list(bands), True)
         x -= x.mean(0)
@@ -71,6 +72,8 @@ class Scene:
         for _ in range(3):
             y, squeezed = limit(x * np.float32(db(gain)), True, -4.0)
             gain += lufs - loudness(y)
+        if still:
+            y = still_start(y)
         write(self.name, y, True)
         print(f"{self.name}: {self.n / SR:.0f} s, {loudness(y):.1f} LUFS, peak {true_peak_db(y, True):.1f} dBTP, limiter {squeezed:.1f} dB, {memory_mb()[0]:.0f} MB", flush=True)
 
@@ -555,4 +558,5 @@ PLACES = {f"amb_{f.__name__}": f for f in (estate_day, estate_night, school, can
 
 
 def render(name):
-    PLACES[name]()
+    import flight  # it borrows Scene from here, so it can only be fetched once that exists
+    {**PLACES, **flight.PLACES}[name]()

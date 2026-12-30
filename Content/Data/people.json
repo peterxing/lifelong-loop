@@ -321,6 +321,34 @@
   "seat": 0.448,
   "group": "crowd"
  },
+ "linh": {
+  "walk": 0.991,
+  "run": 2.558,
+  "tall": 1.58,
+  "seat": 0.351,
+  "group": "overseas"
+ },
+ "bima": {
+  "walk": 1.031,
+  "run": 2.661,
+  "tall": 1.71,
+  "seat": 0.382,
+  "group": "overseas"
+ },
+ "ms_pereira": {
+  "walk": 0.959,
+  "run": 2.157,
+  "tall": 1.63,
+  "seat": 0.364,
+  "group": "overseas"
+ },
+ "wei_jie_crew": {
+  "walk": 1.046,
+  "run": 2.689,
+  "tall": 1.73,
+  "seat": 0.388,
+  "group": "overseas"
+ },
  "kaki": {
   "walk": 1.1,
   "run": 2.6,

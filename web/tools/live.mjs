@@ -61,6 +61,16 @@ try { // The game itself: it starts, and finds a preschool from today's list.
   await page.waitForFunction(() => game.mode === 'ride' && game.cycle?.on && !game.waiting && game.fade < 0.01, null, { timeout: 90000 }).catch(() => {});
   await page.keyboard.down('KeyW'); await page.waitForTimeout(6000); await page.keyboard.up('KeyW');
   check('and the bike goes', await page.evaluate(() => game.cycle?.on && game.cycle.s > 5), `${await page.evaluate(() => Math.round(game.cycle?.s ?? 0))} m in six seconds`);
+  // Down to Changi with two new students, and into the arrivals hall.
+  await page.waitForFunction(() => game.planes?.herds, null, { timeout: 90000 }).catch(() => {});
+  check('and the planes are there', await page.evaluate(() => !!game.planes?.herds && game.planes.flights.length >= 16), `${await page.evaluate(() => game.planes?.flights.length ?? 0)} flights`);
+  await page.evaluate(() => game.rideTo('overseas'));
+  await page.waitForFunction(() => game.flying && game.pilot.cabin?.ready && !game.waiting && game.fade < 0.01, null, { timeout: 90000 }).catch(() => {});
+  const far = () => page.evaluate(() => Math.round(game.pilot.end ? game.pilot.from(game.pilot.end).togo : 0)), from = await far(); await page.waitForTimeout(5000);
+  check('and one flies', from > 7000 && from - await far() > 200, `${from - await far()} m in five seconds`);
+  await page.evaluate(() => game.arrivals.begin());
+  await page.waitForFunction(() => game.landed && game.arrivals.built && !game.waiting && game.fade < 0.01, null, { timeout: 90000 }).catch(() => {});
+  check('and somebody speaks in the arrivals hall', await page.evaluate(() => !!game.arrivals.line && game.arrivals.things.length === 7), await page.evaluate(() => game.arrivals.line?.say ?? 'nobody'));
   check('no errors in the game', !said.length, said[0]);
 } catch (e) { check('the game starts', false, String(e).slice(0, 200)); }
 await browser.close();

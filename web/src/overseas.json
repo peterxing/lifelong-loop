@@ -1,0 +1,361 @@
+{
+  "about": "The stop for students from overseas: an extra one, outside the ten, that only the browser game has. The stage and its scenes are in the same form as in Content/Data (story.json, stops.json, opportunities.json and rooms.json). flight is what's said on the way in.",
+  "stage": {
+    "id": "overseas",
+    "name": "International students",
+    "age": "New in Singapore",
+    "title": "Which of those lights is mine?",
+    "place": "A campus where the planes come in",
+    "anchor": [14522, -2938, 0.64, -0.77],
+    "from": "95019",
+    "to": "96449",
+    "skip": [760, 1100],
+    "over": { "at": 252, "by": "bima", "say": "That's a plane. On a bridge. Over our bus." },
+    "clear": 15.4,
+    "hour": 19.7,
+    "weather": "clear",
+    "music": "mus_campus",
+    "ambience": "amb_campus",
+    "crowd": ["crowd_haziq", "hui_min"],
+    "ride": [
+      { "by": "kaki", "face": "calm", "say": "Row twelve's on board, Captain, with everything they own. Gently on the bends." },
+      { "by": "daniel", "face": "happy", "say": "First thing to know. On the escalator, stand on the left. That's it. That's the whole country." },
+      { "by": "linh", "face": "surprised", "say": "Why's it so cold in here?" },
+      { "by": "daniel", "face": "calm", "say": "That's the air-con. The warm part's for the trees." },
+      { "by": "bima", "face": "worried", "say": "Everybody's very quiet. Has something happened?" },
+      { "by": "daniel", "face": "calm", "say": "They're on level forty-two of something." },
+      { "by": "kaki", "face": "calm", "say": "She said thank you to the door, Captain. She'll be all right." }
+    ],
+    "arrive": [
+      { "by": "ms_pereira", "face": "happy", "say": "Welcome, welcome. I've got your keys, a map, and the answer to where the toilet is." },
+      { "by": "linh", "face": "worried", "say": "Thank you, Ms Pereira. I've got fourteen questions. I'll just ask one." },
+      { "by": "bima", "face": "surprised", "say": "Look up. Is that ours?" },
+      { "by": "linh", "face": "calm", "say": "Ours is asleep. That's somebody else's first night." },
+      { "by": "kaki", "face": "thinking", "say": "That's the third plane she's looked up at, Captain. I'm not counting. I'm counting." }
+    ],
+    "leave": [
+      { "by": "bima", "face": "happy", "say": "Four different rooms have borrowed my rice cooker. I'm a sort of restaurant now." },
+      { "by": "ms_pereira", "face": "calm", "say": "Nobody's asked me where the toilet is since October. I rather miss it." },
+      { "by": "linh", "face": "happy", "say": "I found it, by the way. My light. Third floor, second from the left." },
+      { "by": "linh", "face": "calm", "say": "I leave it on when I go out. Somebody up there might be looking." },
+      { "by": "kaki", "face": "happy", "say": "A plane went over just now, Captain. She didn't look up." }
+    ],
+    "recall": {
+      "rule": "honesty",
+      "ask": "Linh landed with fourteen things to do, all at once. What's the most useful thing a helper could tell her?",
+      "options": [
+        { "say": "All fourteen, in case one of them turns out to matter", "right": false, "why": "That's what she'd done herself, at two in the morning. It didn't help her sleep." },
+        { "say": "What's due next, and where to check that it's true", "right": true, "why": "Yes. One step, and a page she can trust. The other thirteen can wait in the folder." },
+        { "say": "That she needn't worry, because it'll all be fine", "right": false, "why": "It probably will. But 'don't worry' isn't something you can hand in at a counter." }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "op-34", "stage": "overseas", "kind": "wellbeing", "title": "Fourteen tabs open", "who": ["ms_pereira", "linh"], "set": "SM_Set_Office",
+      "lines": [
+        { "by": "linh", "face": "worried", "say": "I've got fourteen tabs open. Three of them say something different." },
+        { "by": "ms_pereira", "face": "tired", "say": "I've got two hundred and six emails. Two of them are urgent. I don't know which two." },
+        { "by": "linh", "face": "worried", "say": "Sorry. One of them's from me." },
+        { "by": "ms_pereira", "face": "thinking", "say": "Is it urgent?" },
+        { "by": "linh", "face": "sad", "say": "That was the question." }
+      ],
+      "notice": {
+        "ask": "What's really going on?",
+        "options": [
+          { "say": "She should have read it all before she got on the plane", "right": false, "why": "She did. That's where the fourteen tabs came from." },
+          { "say": "She can't tell what comes first, or which page to believe", "right": true, "why": "Yes. None of it's hard. It's just all at once, in her second language, on day two." },
+          { "say": "The office needs to send out one more email, explaining it", "right": false, "why": "That would be tab fifteen." }
+        ]
+      },
+      "group": { "people": 206, "unit": "new students", "mastery": 0.32, "spread": 1.1, "stress": 0.62, "belonging": 0.42, "energy": 0.55, "workload": 1.25 },
+      "goal": "wellbeing",
+      "sense": {
+        "ask": "What may the agent look at?",
+        "options": [
+          { "say": "Her passport, visa letter and bank details, to fill in every form", "good": false, "rule": "privacy", "fx": { "Info": 0.55, "Privacy": 0.8, "Trust": -0.3 }, "why": "Very handy. It's also everything a thief would ask for, all in one place." },
+          { "say": "The official pages, and the steps she says she's already done", "good": true, "rule": "privacy", "fx": { "Info": 0.6, "Privacy": 0.02, "Trust": 0.2 }, "why": "It knows the list, and where she's got to. It doesn't need her passport for that." },
+          { "say": "The questions that last year's new students sent in most often", "good": false, "rule": "honesty", "fx": { "Info": 0.25, "Trust": 0.02 }, "why": "Good for a poster. But last year can't tell her what's due on Friday." }
+        ]
+      },
+      "act": {
+        "ask": "What does it do?",
+        "options": [
+          { "say": "Shows the next step and its official page, and says when it isn't sure", "good": true, "rule": "honesty", "fx": { "Info": 0.17, "Learn": 0.12, "Calm": 0.4, "Belong": 0.12, "Hours": 1.6, "Trust": 0.2 }, "why": "One thing, then the next. And 'I'm not sure, ask Ms Pereira' is a perfectly good answer." },
+          { "say": "Sends the full list with every deadline, and a reminder each morning", "good": false, "rule": "belonging", "fx": { "Learn": 0.02, "Calm": -0.25, "Hours": 0.5, "Trust": -0.05 }, "why": "It feels thorough. Now there's a fifteenth tab, and this one rings." },
+          { "say": "Answers every question straight away, so that nobody has to wait", "good": false, "rule": "honesty", "fx": { "Learn": -0.12, "Mirage": 0.35, "Calm": 0.1, "Hours": 2.0, "Trust": -0.2 }, "why": "Quick, friendly, and now and then wrong. With a visa, now and then is a lot." }
+        ]
+      },
+      "hand": {
+        "ask": "Who decides?",
+        "options": [
+          { "say": "The agent sends off each form once it's sure, and tells her afterwards", "good": false, "rule": "human", "fx": { "Hours": 1.5, "Trust": -0.35, "Privacy": 0.1 }, "why": "It's her name at the bottom. She should be the one who's read the top." },
+          { "say": "Ms Pereira reads every single answer before any of them goes out", "good": false, "rule": "human", "fx": { "Human": 0.35, "Hours": -1.8, "Trust": 0.05 }, "why": "Careful, and kind. And now she's got two hundred and six emails, twice." },
+          { "say": "Linh checks and sends her own forms, and Ms Pereira takes the odd cases", "good": true, "rule": "human", "fx": { "Info": 0.05, "Learn": 0.03, "Belong": 0.15, "Trust": 0.27, "Human": 0.7 }, "why": "The two urgent ones come to the top. Then somebody picks up a phone." }
+        ]
+      },
+      "proof": {
+        "text": "Two US trials with about 25,000 students tested a chatbot that texts reminders. It helped most with one must-do task at a time: in one test, 45 in 100 cleared a block on enrolling, against 37 without it, but marks didn't change.",
+        "source": "Page et al., 2025, Journal of Research on Educational Effectiveness",
+        "url": "https://doi.org/10.1080/19345747.2025.2481219"
+      },
+      "safety": "It never asks for passport or bank details. Every answer links to the official page, and to a person for anything unusual.",
+      "win": "She closes thirteen tabs. The last one is a photo of her mother's kitchen. She keeps that one.",
+      "lose": "The list is perfect, and she's a little afraid of it. On Friday she finds out which email was urgent."
+    },
+    {
+      "id": "op-35", "stage": "overseas", "kind": "learning", "title": "The answer on the bus home", "who": ["dr_farid", "linh"], "set": "SM_Set_Classroom",
+      "lines": [
+        { "by": "dr_farid", "face": "calm", "say": "So why does it slow down? Linh? No? Then let's carry on." },
+        { "by": "linh", "face": "sad", "say": "I had the answer. It came to me on the bus home." },
+        { "by": "dr_farid", "face": "thinking", "say": "I do wait for people. I timed it once. I wait for about a second." },
+        { "by": "linh", "face": "calm", "say": "In Vietnamese I'm funny. Nobody here knows that." }
+      ],
+      "notice": {
+        "ask": "What's really going on?",
+        "options": [
+          { "say": "She knows it, but one second isn't long enough to say it in English", "right": true, "why": "Yes. She works out the physics, and then she works out the sentence. That's two jobs." },
+          { "say": "She's shy, and it would be kinder not to ask her anything in class", "right": false, "why": "At home she argues with the radio. Leave her alone, and she'll be quiet for three years." },
+          { "say": "Her English isn't good enough yet for a class that's taught in it", "right": false, "why": "She reads the same book as everyone else. She's found a mistake in it." }
+        ]
+      },
+      "group": { "people": 24, "unit": "students", "mastery": 0.44, "spread": 1.0, "stress": 0.56, "belonging": 0.42, "energy": 0.58, "workload": 1.1 },
+      "goal": "learning",
+      "sense": {
+        "ask": "What may the agent look at?",
+        "options": [
+          { "say": "Recordings of each class, to count how often every student speaks", "good": false, "rule": "privacy", "fx": { "Info": 0.5, "Privacy": 0.7, "Calm": -0.2, "Trust": -0.35 }, "why": "Now she's counting too. Nobody has ever said more because a meter was running." },
+          { "say": "Her score in the English test, so it can give her easier questions", "good": false, "rule": "fairness", "fx": { "Info": 0.3, "Learn": -0.05, "Fair": -0.25, "Trust": -0.1 }, "why": "It meant easier English. What she got was easier physics." },
+          { "say": "Thursday's questions, and the words that she says she isn't sure of", "good": true, "rule": "privacy", "fx": { "Info": 0.62, "Privacy": 0.02, "Trust": 0.2 }, "why": "It sees the lesson, and three words. It doesn't need to hear her get things wrong." }
+        ]
+      },
+      "act": {
+        "ask": "What does it do?",
+        "options": [
+          { "say": "Writes a very good answer, for her to learn and read out on the day", "good": false, "rule": "feedback", "fx": { "Learn": -0.35, "Mirage": 0.4, "Calm": 0.1, "Trust": -0.1 }, "why": "It's lovely, and it isn't hers. Then Dr Farid says, 'Interesting. Why?'" },
+          { "say": "Asks for her idea first, offers two key words, and hears her say it", "good": true, "rule": "feedback", "fx": { "Info": 0.15, "Learn": 0.32, "Calm": 0.18, "Belong": 0.1, "Trust": 0.2 }, "why": "Her idea, and her sentence. By Thursday she's said it out loud once already." },
+          { "say": "Puts the whole class into Vietnamese, so she never has to struggle", "good": false, "rule": "challenge", "fx": { "Learn": -0.12, "Calm": 0.15, "Trust": 0.03 }, "why": "It's a good place to start thinking. But the talking's in English, and she'd still have no line." }
+        ]
+      },
+      "hand": {
+        "ask": "Who decides?",
+        "options": [
+          { "say": "Dr Farid gives everyone the questions a day early, and waits longer", "good": true, "rule": "human", "fx": { "Info": 0.05, "Learn": 0.05, "Belong": 0.15, "Trust": 0.26, "Human": 0.65, "Fair": 0.1 }, "why": "Five seconds feels like a week. Then three hands go up, and one of them's hers." },
+          { "say": "The agent tells Dr Farid who's ready, so that he can call on them", "good": false, "rule": "human", "fx": { "Human": 0.2, "Calm": -0.2, "Trust": -0.25, "Privacy": 0.15 }, "why": "He'd say her name, and the sentence would leave the room before she did." },
+          { "say": "Linh decides, on the day, if she feels like putting up her hand", "good": false, "rule": "belonging", "fx": { "Human": 0.2, "Trust": 0.04 }, "why": "That's fair. She'll feel like it next week. She's felt like that since August." }
+        ]
+      },
+      "proof": {
+        "text": "In 28 science lessons taught in English to Chinese teenagers, teachers waited about one second for an answer. Where they waited longer, students said more and asked more, though a link like that can't prove the cause.",
+        "source": "An and Childs, 2023, Studies in Second Language Learning and Teaching",
+        "url": "https://doi.org/10.14746/ssllt.38283"
+      },
+      "safety": "What she practises stays with her. Nobody gets a report on what she got wrong, and accents aren't given a score.",
+      "win": "On Thursday she says one sentence, and it goes on the board. On the bus home she thinks of a joke, and tells it.",
+      "lose": "She read out a perfect answer, and couldn't say what it meant. She's found a seat nearer the door."
+    },
+    {
+      "id": "op-36", "stage": "overseas", "kind": "teaching", "title": "Groups of four", "who": ["dr_farid", "bima", "linh"], "set": "SM_Set_LectureHall",
+      "lines": [
+        { "by": "dr_farid", "face": "calm", "say": "Groups of four, please. Choose your own. I've said that every year for eleven years." },
+        { "by": "bima", "face": "worried", "say": "Everybody already knew somebody. We were what was left. So we're a group of two." },
+        { "by": "linh", "face": "calm", "say": "We're very efficient. We agree about everything." },
+        { "by": "dr_farid", "face": "tired", "say": "The four at the front all went to the same school. They agree about everything, too." }
+      ],
+      "notice": {
+        "ask": "What's really going on?",
+        "options": [
+          { "say": "Linh and Bima should be a bit braver about asking to join in", "right": false, "why": "Bima asked three groups. They all said, 'Sorry, we've got four.'" },
+          { "say": "The other students would rather not work with the two of them", "right": false, "why": "Nobody said no. Nobody thought of it. Luckily, that's easier to fix." },
+          { "say": "'Choose your own' only suits people who already know someone", "right": true, "why": "Yes. It sounds fair. But it's a race, and some of them only landed last week." }
+        ]
+      },
+      "group": { "people": 48, "unit": "students", "mastery": 0.42, "spread": 1.0, "stress": 0.48, "belonging": 0.42, "energy": 0.6, "workload": 1.3 },
+      "goal": "teaching",
+      "sense": {
+        "ask": "What may the agent look at?",
+        "options": [
+          { "say": "What each person says they can do, want to learn, and when they're free", "good": true, "rule": "privacy", "fx": { "Info": 0.6, "Privacy": 0.03, "Trust": 0.2 }, "why": "They wrote it themselves. Bima put 'spreadsheets, and cooking for twelve'." },
+          { "say": "Where everybody comes from, so that each group can have one of each", "good": false, "rule": "fairness", "fx": { "Info": 0.35, "Privacy": 0.45, "Calm": -0.1, "Fair": -0.25, "Trust": -0.35 }, "why": "It means well. But now she isn't Linh. She's the Vietnamese one." },
+          { "say": "Last term's marks, so that there's a strong student in every group", "good": false, "rule": "fairness", "fx": { "Info": 0.4, "Privacy": 0.3, "Fair": -0.1, "Trust": -0.1 }, "why": "The new ones haven't got any. And every group works out who the strong one was." }
+        ]
+      },
+      "act": {
+        "ask": "What does it do?",
+        "options": [
+          { "say": "Lets them choose, then puts whoever's left over into the last group", "good": false, "rule": "belonging", "fx": { "Hours": 1.2, "Belong": -0.3, "Trust": -0.05 }, "why": "Quick. And now there's a group called 'whoever's left over'." },
+          { "say": "Suggests mixed groups, with nobody the only new one and a job for each", "good": true, "rule": "belonging", "fx": { "Info": 0.15, "Learn": 0.15, "Hours": 2.9, "Belong": 0.3, "Trust": 0.18 }, "why": "Twelve groups by lunchtime, and everybody in them has something to do." },
+          { "say": "Writes a plan for every group, so that they can all start straight away", "good": false, "rule": "feedback", "fx": { "Learn": -0.3, "Mirage": 0.35, "Hours": 0.8, "Belong": -0.2, "Trust": -0.1 }, "why": "They started straight away. They also never had to talk to each other." }
+        ]
+      },
+      "hand": {
+        "ask": "Who decides?",
+        "options": [
+          { "say": "The groups are final once they're out, so that it's the same for all", "good": false, "rule": "human", "fx": { "Hours": 0.6, "Trust": -0.3 }, "why": "The same for all, including the two who broke up on Tuesday." },
+          { "say": "Everybody fills in a form about how it went, once the term is over", "good": false, "rule": "human", "fx": { "Human": 0.15, "Trust": 0.03 }, "why": "By then they'll have learned a lot. Mostly about each other." },
+          { "say": "Dr Farid checks and changes the groups, and anyone may ask to move", "good": true, "rule": "human", "fx": { "Info": 0.05, "Hours": 0.3, "Belong": 0.1, "Trust": 0.27, "Human": 0.65 }, "why": "He knows that two of them broke up on Tuesday. The software doesn't, and shouldn't." }
+        ]
+      },
+      "proof": {
+        "text": "On a UK course with 138 students, those who chose their own groups mostly picked friends from a similar culture. In groups mixed by the teacher, ties were just as strong, and people had learnt from ten classmates, not seven.",
+        "source": "Rienties et al., 2014, Journal of Studies in International Education",
+        "url": "https://doi.org/10.1177/1028315313513035"
+      },
+      "safety": "Marks, nationality and health aren't used, and nobody has to say why they'd like to move.",
+      "win": "Someone from Bedok teaches Bima to order coffee. It takes him four tries. The group's report is good, too.",
+      "lose": "Eleven groups of friends, and one group of two. The software called it 'optimal'."
+    },
+    {
+      "id": "op-37", "stage": "overseas", "kind": "wellbeing", "title": "Everyone's gone home", "who": ["linh", "daniel_21"], "set": "SM_Set_Bedroom",
+      "lines": [
+        { "by": "linh", "face": "calm", "say": "New Year's Eve, and it's so quiet. I can hear the fridge on the second floor." },
+        { "by": "daniel_21", "face": "calm", "say": "I asked her if she had plans tonight. She said yes." },
+        { "by": "linh", "face": "worried", "say": "He asked me if I had plans. I said yes, because he looked worried." },
+        { "by": "linh", "face": "sad", "say": "It's the same night at home. They've put out a bowl for me. My mother sent a photo of the bowl." }
+      ],
+      "notice": {
+        "ask": "What's really going on?",
+        "options": [
+          { "say": "She's homesick, which is normal, and it'll be better by Monday", "right": false, "why": "It might be. But the night that matters is this one." },
+          { "say": "She didn't want to be a bother, so she told him she was busy", "right": true, "why": "Yes. Two kind people, both being polite, and one of them's having instant noodles." },
+          { "say": "She likes having the whole place to herself for a day or two", "right": false, "why": "She likes it quiet. She'd rather not know what the fridge is doing." }
+        ]
+      },
+      "group": { "people": 34, "unit": "students staying", "mastery": 0.5, "spread": 0.9, "stress": 0.55, "belonging": 0.32, "energy": 0.55, "workload": 0.95 },
+      "goal": "wellbeing",
+      "sense": {
+        "ask": "What may the agent look at?",
+        "options": [
+          { "say": "Door cards and wifi, to find out who's still in the building tonight", "good": false, "rule": "privacy", "fx": { "Info": 0.5, "Privacy": 0.85, "Trust": -0.35 }, "why": "It'd find her in a second. So would anybody else who asked it." },
+          { "say": "A calendar that shows which countries have a holiday, and when it is", "good": false, "rule": "belonging", "fx": { "Info": 0.22, "Trust": 0.02 }, "why": "It knows that it's Tet. It doesn't know that it's Linh." },
+          { "say": "Who's said 'I'm staying', and who's said 'we've got a spare chair'", "good": true, "rule": "privacy", "fx": { "Info": 0.6, "Privacy": 0.02, "Trust": 0.22 }, "why": "Two short lists. Everyone on them put themselves there." }
+        ]
+      },
+      "act": {
+        "ask": "What does it do?",
+        "options": [
+          { "say": "Sends her a warm message from the university, with a festive video", "good": false, "rule": "belonging", "fx": { "Calm": 0.03, "Belong": 0.03, "Trust": 0.02 }, "why": "There's a dragon in it, and it dances. She watches it on her own, twice." },
+          { "say": "Keeps her company for the evening, and asks all about her family", "good": false, "rule": "belonging", "fx": { "Calm": 0.15, "Belong": -0.5, "Trust": -0.1 }, "why": "It's a very good listener. It can't pass the fish." },
+          { "say": "Helps Daniel ask her himself, in a way that's easy to say no to", "good": true, "rule": "belonging", "fx": { "Info": 0.16, "Learn": 0.08, "Calm": 0.12, "Belong": 0.42, "Trust": 0.2 }, "why": "Not 'You have been matched.' Just 'My ma cooks for twelve, and we're nine.'" }
+        ]
+      },
+      "hand": {
+        "ask": "Who decides?",
+        "options": [
+          { "say": "The hall office gets a list of everybody who's on their own tonight", "good": false, "rule": "privacy", "fx": { "Privacy": 0.2, "Calm": -0.12, "Trust": -0.38, "Human": 0.3 }, "why": "Somebody would knock. She'd say she's fine. She's getting good at it." },
+          { "say": "Linh says yes, no or maybe, and the chair stays free all evening", "good": true, "rule": "human", "fx": { "Learn": 0.03, "Belong": 0.16, "Trust": 0.26, "Human": 0.7 }, "why": "Maybe is a fine answer. At eight o'clock she's at the door, with oranges." },
+          { "say": "It books her a chair at the table, so that she can't really refuse", "good": false, "rule": "human", "fx": { "Belong": 0.05, "Calm": -0.1, "Trust": -0.3 }, "why": "She'd go. She'd sit there like a parcel that somebody had signed for." }
+        ]
+      },
+      "proof": {
+        "text": "At Stanford, some first-years got messages on how kind classmates say they are, or nudges to reach out. 46% then signed up to meet new people, against 29% of the rest, though a small gain in close friends had faded by spring.",
+        "source": "Pei et al., 2025, Nature Human Behaviour",
+        "url": "https://doi.org/10.1038/s41562-025-02307-1"
+      },
+      "safety": "Nobody's watched, and nobody's put on a list without asking. It also shows who's awake on campus tonight, and 1771.",
+      "win": "Nine people, and one more. Daniel's ma gives her the biggest bowl. She sends her mother a photo of it.",
+      "lose": "The message had a dragon in it. She turned her light off early, so that nobody would ask."
+    }
+  ],
+  "rooms": {
+    "op-34": { "props": [["school/OfficeDesk", 0.75, 0.0, 0.0, 0.87, 0.0], ["school/OfficeChair", 0.924, 0.574, 0.0, 0.87, 0.0], ["school/BookPile_A", 0.298, 0.017, 12.0, 0.87, 0.644], ["school/BookPile_B", 1.29, 0.1, -24.0, 0.87, 0.644], ["school/Mug", 0.62, 0.02, 30.0, 0.87, 0.644]], "people": [[0.924, 0.557, 0.0, "sit_type", 0.409], [-0.8, -0.05, 46, "idle", -1]] },
+    "op-35": { "props": [["school/StudentDesk", 0.45, -0.15, 0.0, 0.87, 0.0], ["school/StudentDesk", 1.75, -0.15, 0.0, 0.87, 0.0], ["school/StudentDesk", 0.45, 1.05, 0.0, 0.87, 0.0], ["school/StudentDesk", 1.75, 1.05, 0.0, 0.87, 0.0], ["school/StudentDesk", -0.85, 1.05, 0.0, 0.87, 0.0], ["school/StudentChair", 0.45, 0.215, 0.0, 0.87, 0.0], ["school/StudentChair", 1.75, 0.215, 0.0, 0.87, 0.0], ["school/StudentChair", 0.45, 1.415, 0.0, 0.87, 0.0], ["school/StudentChair", 1.75, 1.415, 0.0, 0.87, 0.0], ["school/StudentChair", -0.85, 1.415, 0.0, 0.87, 0.0], ["school/Worksheets", 0.45, -0.133, -10.0, 0.539, 0.639], ["school/Worksheets", 1.75, -0.133, 6.0, 0.539, 0.639], ["school/TeacherDesk", -2.35, 1.0, 32, 0.87, 0.0], ["school/BookPile_B", -2.631, 0.876, 42, 0.87, 0.652]], "people": [[-0.65, -0.1, 38, "idle", -1], [0.45, 0.207, 0.0, "sit_write", 0.374]] },
+    "op-36": { "props": [["school/Lectern", -1.15, 0.45, 20, 0.87, 0.0], ["school/LectureSeats_4", -2.62, -1.2, 180, 0.87, 0.16], ["school/LectureSeats_4", -2.62, -2.06, 180, 0.87, 0.32], ["school/LectureSeats_4", 2.62, -1.2, 180, 0.87, 0.16], ["school/LectureSeats_4", 2.62, -2.06, 180, 0.87, 0.32]], "people": [[-1.323, 0.924, 20, "idle", -1], [0.45, -0.05, -14, "idle", -1], [1.4, 0.1, -30, "idle", -1]] },
+    "op-37": { "props": [["school/OfficeChair", 0.55, 0.35, 14, 0.87, 0.0], ["school/BookPile_B", 1.25, 0.15, 20, 1.0, 0.0], ["school/LaptopOpen", 0.55, 1.78, 180, 1.0, 0.74]], "people": [[0.554, 0.333, 14, "sit_idle", 0.409], [-0.75, -0.35, 34, "idle", -1]] }
+  },
+  "flight": {
+    "name": "Loop 318", "from": "Hanoi",
+    "lines": [
+      { "at": 0.01, "by": "kaki", "say": "Evening, Captain. Wings today. The runway's straight ahead, with its lights on." },
+      { "at": 0.12, "by": "kaki", "say": "The cabin phone's off the hook. We can hear row twelve." },
+      { "at": 0.22, "by": "linh", "say": "Which of those lights is my room?", "face": "thinking" },
+      { "at": 0.31, "by": "bima", "say": "One of the dark ones. You're not there yet.", "face": "happy" },
+      { "at": 0.42, "by": "linh", "say": "My mother packed for every kind of weather. I looked it up. There's one kind." },
+      { "at": 0.55, "by": "bima", "say": "I'm from Surabaya. Going through Hanoi was cheaper. I've been travelling since Tuesday.", "face": "tired" },
+      { "at": 0.70, "by": "linh", "say": "I practised my English on the mirror. The mirror was very polite.", "face": "worried" }
+    ],
+    "down": { "by": "kaki", "say": "Nobody clapped, Captain. But row twelve breathed out." },
+    "taxi": { "by": "bima", "say": "He's waving at us! Do we wave back?", "face": "happy" },
+    "wands": { "by": "wei_jie", "say": "Straight on, Captain. A bit more. A bit more. And stop. Lovely.", "face": "happy" },
+    "told": {
+      "lights": "Look left of the runway. Two white lights and two red means you're just right.",
+      "high": "Four white lights. We're a little high, Captain. Let her down gently.",
+      "low": "Four red lights, Captain. We're low. Nose up a touch.",
+      "left": "The runway's over to the left.", "right": "The runway's over to the right.",
+      "gear": "Wheels, Captain. The passengers do like to have wheels.",
+      "flare": "Now lift the nose, just a little. Let her settle.",
+      "brake": "We're down. Brakes, Captain.",
+      "again": "Round we go again, Captain. Nobody minds. They've got the window seats.",
+      "mine": "I'll take this one, Captain. We'll say it was both of us."
+    },
+    "ends": {
+      "3": "So soft that somebody in row thirty's still asking if we've landed.",
+      "2": "Down, dry and all in one piece. Nicely done, Captain.",
+      "1": "We're here. I'll tell them that the bump was the runway saying hello."
+    }
+  },
+  "arrivals": {
+    "belt": 33,
+    "sign": ["Welcome", "Linh + Bima"],
+    "signs": { "gates": "Immigration", "go": "Go", "belt": "Belt", "board": "Baggage", "out": "Way out" },
+    "board": [["Tembusu 88", "Shanghai", 35], ["Loop 381", "Tokyo", 36], ["Loop 318", "Hanoi", 33], ["Rain Tree 706", "Jakarta", 38]],
+    "ways": { "mrt": "One stop to Expo, and then a short walk.", "bus": "Under the bridges that planes drive over.", "bike": "The suitcases can go by lorry. We can't." },
+    "steps": [
+      {
+        "id": "gates", "name": "Immigration", "pic": "badge",
+        "lines": [
+          { "by": "linh", "face": "worried", "say": "It says to have my documents ready. I have. I've got all of them." },
+          { "by": "bima", "face": "happy", "say": "She's got a folder for her folders." }
+        ],
+        "ask": {
+          "say": "What do they need to show here?",
+          "options": [
+            { "say": "All fourteen papers, in the order that they were printed", "why": "She'd be here till Thursday. Most of those are for later." },
+            { "say": "Passport and approval letter, with the arrival card already sent online", "right": true, "why": "Yes. The card went in before they flew, so there are only two things to hold." },
+            { "say": "Only the passport. The rest is in an email somewhere", "why": "The approval letter's in that email. It's better to have it out before you're at the front." }
+          ]
+        },
+        "fact": { "text": "New students show their In-Principle Approval letter at immigration. The SG Arrival Card is free. Send it online within 3 days before you land, counting the day itself.", "source": "Immigration & Checkpoints Authority", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+          "rests": [
+            { "quote": "You must present your IPA letter at the immigration checkpoint when you arrive", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass" },
+            { "quote": "You must submit the SGAC within 3 days (including the day of arrival) before you arrive in Singapore", "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration" },
+            { "quote": "Submit your SG Arrival Card and electronic health declaration for free before arriving in Singapore", "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration" }
+          ] },
+        "act": "gates",
+        "then": [
+          { "by": "linh", "face": "surprised", "say": "He looked at my letter, and then at me, and said 'Welcome.' I'd practised for a week." },
+          { "by": "kaki", "face": "happy", "say": "When it goes well, Captain, there's nothing to tell anybody." }
+        ]
+      },
+      {
+        "id": "belt", "name": "Baggage", "pic": "luggage",
+        "lines": [
+          { "by": "bima", "face": "calm", "say": "Mine's got my grandmother's batik on it. She said I'd find it faster." },
+          { "by": "linh", "face": "calm", "say": "Mine's got a ribbon, so that I'd know which one's mine. I think everybody's mother had that idea." }
+        ],
+        "ask": {
+          "say": "They came on Loop 318, from Hanoi. Which belt will it be?",
+          "options": [
+            { "say": "Belt 36", "why": "That's Loop 381, from Tokyo. The same numbers in a different order. Everybody does that once." },
+            { "say": "Belt 33", "right": true, "why": "Yes. When you're tired, read the city as well as the number." },
+            { "say": "Belt 38", "why": "That's the one from Jakarta. Bima's been there. This time, his bag hasn't." }
+          ]
+        },
+        "act": "belt",
+        "then": [
+          { "by": "bima", "face": "happy", "say": "That's mine. And that's mine. The box is a rice cooker. My mother packed it. Then she packed it again." },
+          { "by": "linh", "face": "calm", "say": "Mine cried at the airport. She said it was the air-con." }
+        ]
+      },
+      {
+        "id": "ways", "name": "The way out", "pic": "route",
+        "lines": [
+          { "by": "daniel", "face": "happy", "act": "out", "say": "Linh? Bima? I'm Daniel. I've been a student for four days. They gave me a lanyard and two people." },
+          { "by": "bima", "face": "happy", "say": "Four days? Then you're our expert." },
+          { "by": "daniel", "face": "calm", "say": "I've got a map. I also got lost on the way here. So we've got both." },
+          { "by": "kaki", "face": "calm", "say": "Three people, and each of them thinks the other two know the way. Where to, Captain?" }
+        ]
+      }
+    ]
+  }
+}

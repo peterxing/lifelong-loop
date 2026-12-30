@@ -1,7 +1,7 @@
 // The drawn parts of the interface: the ten weeks of a loop, and the map of the island.
 import { crisp } from './kit.js';
 import { wellbeing, WEEKS } from './sim.js';
-import { stages } from './story.js';
+import { stages, overseas } from './story.js';
 import { BASE } from './world.js';
 
 const { min, max, hypot } = Math, clamp = (v, lo, hi) => min(hi, max(lo, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -11,6 +11,8 @@ const box = (g, x, y, w, h, r, fill) => { g.fillStyle = fill; g.beginPath(); g.r
 const dot = (g, x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
 const words = (g, t, x, y, px, fill = INK, weight = 400, align = 'left') => { g.font = `${weight} ${px}px Lexend, sans-serif`; g.fillStyle = fill; g.textAlign = align; g.textBaseline = 'top'; g.fillText(t, x, y); };
 const track = (g, p, stroke, w, dash = []) => { if (p.length < 2) return; g.strokeStyle = stroke; g.lineWidth = w; g.lineJoin = g.lineCap = 'round'; g.setLineDash(dash); g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.setLineDash([]); };
+/** A little plane seen from above. */
+const plane = (g, x, y, fill) => { g.save(); g.translate(x, y); g.rotate(0.7); g.fillStyle = fill; g.beginPath(); for (const [i, [a, b]] of [[0, -8], [1.5, -5.5], [1.5, -2], [8, 2.4], [8, 4.2], [1.5, 2.4], [1.2, 5.4], [3.6, 7.2], [3.6, 8.4], [0, 7.4]].entries()) i ? g.lineTo(a, b) : g.moveTo(a, b); for (const [a, b] of [[-3.6, 8.4], [-3.6, 7.2], [-1.2, 5.4], [-1.5, 2.4], [-8, 4.2], [-8, 2.4], [-1.5, -2], [-1.5, -5.5]]) g.lineTo(a, b); g.closePath(); g.fill(); g.restore(); };
 
 /** Every person as a dot (further right knows more, higher up is doing better), and the lines they leave behind. */
 export class SimView {
@@ -158,12 +160,12 @@ export class MapView {
     }
     if (!mini) {
       for (const [x, y, fill] of this.dots(s)) { const [px, py] = this.toScreen(x, y); if (px > -9 && py > -9 && px < w + 9 && py < h + 9) { dot(g, px, py, s > 0.05 ? 6 : 3.4, DEEP); dot(g, px, py, s > 0.05 ? 4.4 : 2.4, fill); } }
-      const p = stages.map((q) => this.toScreen(...q.at)), taken = p.map(([x, y]) => [x - 13, y - 13, x + 13, y + 13]), px = clamp(w / 70, 12, 15);
-      track(g, p, YELLOW, 3.5);
-      stages.forEach((q, i) => {
-        const [x, y] = p[i];
-        dot(g, x, y, 12.5, DEEP); dot(g, x, y, 10, PAPER);
-        words(g, String(i + 1), x, y - 7, 13, INK, 600, 'center');
+      const all = [...stages, overseas], p = all.map((q) => this.toScreen(...q.at)), taken = p.map(([x, y]) => [x - 13, y - 13, x + 13, y + 13]), px = clamp(w / 70, 12, 15);
+      track(g, p.slice(0, stages.length), YELLOW, 3.5);
+      all.forEach((q, i) => {
+        const [x, y] = p[i], extra = q === overseas;                                        // the one you fly in to isn't on the line of ten
+        dot(g, x, y, 12.5, DEEP); dot(g, x, y, 10, extra ? YELLOW : PAPER);
+        if (extra) plane(g, x, y, INK); else words(g, String(i + 1), x, y - 7, 13, INK, 600, 'center');
         // The name goes on whichever side has room.
         g.font = `600 ${px}px Lexend, sans-serif`;
         const tw = g.measureText(q.name).width, th = px * 1.2, spots = [[16, -th / 2], [-16 - tw, -th / 2], [-tw / 2, -15 - th], [-tw / 2, 15]];

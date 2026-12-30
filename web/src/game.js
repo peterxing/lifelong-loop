@@ -1,12 +1,17 @@
 // Runs the whole game: the title, the rides, the ten stops, the loops and free exploring. A port of LLDirector.cpp.
 // The screens read its state and call its commands; so does the test robot.
 import * as THREE from 'three';
+import { Airfield } from './airfield.js';
+import { Apron } from './apron.js';
+import { Arrivals } from './arrivals.js';
 import { model, person } from './assets.js';
 import { Bus } from './bus.js';
 import { FAR, NEAR, ORDER, facing } from './city.js';
 import { Cycle, bikeStory } from './cycle.js';
 import { Metro } from './metro.js';
 import { Person, lean, turnTo } from './people.js';
+import { Pilot } from './pilot.js';
+import { Planes } from './planes.js';
 import { profile } from './profile.js';
 import { Rail } from './rail.js';
 import { make, U } from './shaders.js';
@@ -58,6 +63,10 @@ export class Game {
     this.cycle = new Cycle(this);
     this.rail = this.trains = this.metro = null;
     new Rail().load().then((r) => { this.trains = new Trains(this, r); this.metro = new Metro(this, r, this.trains); this.rail = r; }).catch((e) => console.warn('railway', e));
+    this.air = this.planes = null;
+    this.pilot = new Pilot(this);
+    this.arrivals = new Arrivals(this);
+    new Airfield(this).load().then((a) => { this.planes = new Planes(this, a); this.planes.apron = new Apron(this.planes); this.air = a; }).catch((e) => console.warn('airport', e));
   }
 
   get captain() { return profile.data.captainB ? 'captain_b' : 'captain_a'; }
@@ -102,10 +111,18 @@ export class Game {
   get railed() { return !!this.metro?.on && this.metro.phase !== 'plan'; }
   /** On a bike. */
   get biked() { return this.cycle.on; }
+  /** In a plane, or watching one. */
+  get flying() { return this.pilot.on; }
+  /** In the arrivals hall. */
+  get landed() { return this.arrivals.on; }
+  /** Leaves whatever you were travelling in. */
+  alight() { this.metro?.leave(); this.cycle.leave(); this.pilot.leave(); this.arrivals.leave(); this.meeting = null; if (this.planes) this.planes.rate = 1; }
   /** Looking down on the island and free to move about over it. */
   get aloft() { return this.mode === 'explore' && (this.travel === 'fly' || (this.travel === 'mrt' && !this.railed)); }
 
   get playerPos() {
+    if (this.landed) return this.arrivals.at;
+    if (this.flying) return this.pilot.at;
     if (this.biked) return this.cycle.at;
     if (this.railed) return this.metro.aboard ? this.metro.at : [this.metro.station.x, this.metro.station.y];
     if (this.mode === 'explore' && this.travel === 'mrt' && this.metro.station) return [this.metro.station.x, this.metro.station.y];
@@ -113,7 +130,7 @@ export class Game {
     if (this.mode === 'explore' && this.travel === 'fly') return this.drone.slice(0, 2);
     return this.mode === 'title' ? this.view.at.slice(0, 2) : [this.you.x, this.you.y];
   }
-  get playerDir() { return this.biked ? this.cycle.bike.dir : !this.railed && (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')) ? this.bus.dir : unit(this.view.look[0], this.view.look[1]); }
+  get playerDir() { return this.flying ? this.pilot.dir : this.biked ? this.cycle.bike.dir : !this.railed && (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')) ? this.bus.dir : unit(this.view.look[0], this.view.look[1]); }
   get altitude() { const [x, y, z] = this.view.at; return z - this.world.ground(x, y); }
 
   /** Something the curtain should wait for. */
@@ -140,8 +157,7 @@ export class Game {
     sound.duck(1, 0.6);
     this.fadeThrough(() => {
       this.clearStage();
-      this.metro?.leave();
-      this.cycle.leave();
+      this.alight();
       this.stageId = '';
       this.bus.hide(true); this.bus.locked = true;
       this.you.hide(true); this.kaki.hide(true);
@@ -157,31 +173,35 @@ export class Game {
     });
   }
 
-  /** On to the first stop that isn't finished. */
-  start() {
-    const next = story.stages.find((s) => !profile.data.stages[s.id]?.finished) ?? story.stages[0];
-    this.rideTo(next.id);
+  /** The first stop that isn't finished. Someone who began by flying in goes on to the university. */
+  get nextUp() {
+    const D = profile.data.stages, open = (s) => !D[s.id]?.finished;
+    return D.overseas?.finished && !story.stages.some((s) => D[s.id]?.visited) ? story.nextStop('overseas') : story.stages.find(open);
   }
+  start() { this.rideTo((this.nextUp ?? story.stages[0]).id); }
 
-  rideTo(id, by = this.by) {
+  /** Off to a stop. The one for students from abroad begins in the air; landed says that part's done. */
+  rideTo(id, by = this.by, landed = false) {
     const s = story.stage(id), ride = this.world.island.rides[id];
     if (!s || this.middle) return;
     this.panel = '';
     this.cycle.heard = null;
     sound.duck(1, 0.6);
+    if (id === story.overseas.id && !landed && this.planes) { this.flyIn(s); return; }
     if (by === 'mrt' && this.rail?.rides[id]) { this.railTo(id, s); return; }
     if (by === 'bike' && this.cycle.rides?.[id]) { this.bikeTo(id, s); return; }
     sound.play('bell_bus');
     this.fadeThrough(() => {
       this.clearStage();
-      this.metro?.leave();
-      this.cycle.leave();
+      this.alight();
       this.stageId = id;
-      const way = ride.way, a = way[0], b = way[min(4, way.length - 1)], stop = { x: ride.x, y: ride.y, dx: ride.dx, dy: ride.dy, half: ride.half };
+      const all = ride.way, way = ride.skip ? all.slice(0, ride.skip[0] + 1) : all, a = way[0], b = way[min(4, way.length - 1)], stop = { x: ride.x, y: ride.y, dx: ride.dx, dy: ride.dy, half: ride.half };
+      // A long road is driven in two parts, with a blink in the middle.
+      this.later = ride.skip ? { way: all.slice(ride.skip[1]), stop, far: all.slice(ride.skip[0]).reduce((n, p, i, L) => (i ? n + hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]) : 0), 0) } : null;
       this.bus.hide(false);
       this.bus.locked = false;
       this.bus.place(a[0], a[1], unit(b[0] - a[0], b[1] - a[1]));
-      this.bus.setRoute(way, stop);
+      this.bus.setRoute(way, this.later ? null : stop);
       this.bus.display(`LL  ${s.name}`);
       this.bus.seatCaptain(this.captain);
       this.need(this.bus.ready); this.need(this.bus.captain.ready);
@@ -195,7 +215,8 @@ export class Game {
       this.sky.setWeather(s.weather);
       sound.setMusic('mus_ride');
       sound.setPlace(s.weather === 'rain' ? 'amb_rain' : 'amb_bus_interior', 2, 0.7);
-      Object.assign(this, { toasts: [], rideStart: max(1, this.bus.remaining), rideLineAt: 0, rideClock: 2.5, rideLine: '', helpClock: 3, doorClock: 0, rideStars: 0, atStop: false, rideDone: false, told: {}, camYaw: 0, camPitch: 0, camHold: 0 });
+      Object.assign(this, { toasts: [], rideStart: max(1, this.bus.remaining + (this.later?.far ?? 0)), rideLineAt: 0, rideClock: 2.5, rideLine: '', helpClock: 3, doorClock: 0, rideStars: 0, atStop: false, rideDone: false, told: {}, camYaw: 0, camPitch: 0, camHold: 0 });
+      this.meeting = s.over && this.planes ? this.planes.meet(s.over.at / 11) : null;
       this.go('ride');
       this.jump = true;
       this.warm(id);
@@ -205,12 +226,53 @@ export class Game {
   /** How the player likes to travel between stops: by bus, by MRT or by bike. */
   get by() { const v = profile.data.by; return (v === 'mrt' && this.rail) || (v === 'bike' && this.cycle.rides) ? v : 'bus'; }
 
+  /** The bus is at the end of the first part of a long road: on to the last part. */
+  jumpOn() {
+    const { way, stop } = this.later, a = way[0], b = way[min(4, way.length - 1)];
+    this.fadeThrough(() => {
+      this.later = null;
+      this.bus.place(a[0], a[1], unit(b[0] - a[0], b[1] - a[1]));
+      this.bus.setRoute(way, stop);
+      this.traffic.focus = [a[0], a[1]];
+      this.traffic.big = [a[0], a[1], this.bus.dir];
+      this.traffic.setCount(0);
+      this.traffic.setCount(this.engine.q.level ? 22 : 10);
+      this.jump = true;
+    }, 0.6);
+  }
+  /** Metres left to drive, counting any part of the road that's yet to come. */
+  get togo() { return this.bus.remaining + (this.later?.far ?? 0); }
+
+  /** Down through the evening into Changi, with two people on board who've never been here. */
+  flyIn(s) {
+    sound.play('cabin_chime', 0.6);
+    this.fadeThrough(() => {
+      this.clearStage();
+      this.alight();
+      this.stageId = s.id;
+      this.bus.hide(true); this.bus.locked = true; this.bus.setRoute([], null);
+      this.you.hide(true); this.kaki.hide(true);
+      this.sky.setHour(19.18);
+      this.sky.setWeather('clear');
+      this.traffic.big = null;
+      this.traffic.setCount(0);
+      this.pilot.begin();
+      this.traffic.focus = this.playerPos;
+      sound.setMusic('mus_fly');
+      sound.setPlace('');
+      Object.assign(this, { toasts: [], rideLine: '', rideStars: 0, atStop: false, rideDone: false, told: {} });
+      this.go('ride');
+      this.jump = true;
+      this.warm(s.id);
+    });
+  }
+
   /** The same journey by train: the last stretch of it, from a platform. */
   railTo(id, s) {
     sound.play('tap_card');
     this.fadeThrough(() => {
       this.clearStage();
-      this.cycle.leave();
+      this.cycle.leave(); this.pilot.leave(); this.arrivals.leave();
       this.stageId = id;
       this.bus.hide(true); this.bus.locked = true; this.bus.setRoute([], null);
       this.you.hide(true); this.kaki.hide(true);
@@ -235,7 +297,7 @@ export class Game {
     sound.play('bike_stand');
     this.fadeThrough(() => {
       this.clearStage();
-      this.metro?.leave();
+      this.metro?.leave(); this.pilot.leave(); this.arrivals.leave();
       this.stageId = id;
       this.bus.hide(true); this.bus.locked = true; this.bus.setRoute([], null);
       this.you.hide(true); this.kaki.hide(true);
@@ -267,14 +329,16 @@ export class Game {
     this.enterStage(this.stageId);
   }
 
-  skipRide() { if (this.mode === 'ride' && !this.rideDone) { this.rideDone = true; this.enterStage(this.stageId); } }
+  skipRide() {
+    if (this.mode !== 'ride' || this.rideDone) return;
+    if (this.flying) this.pilot.skip(); else if (this.landed) this.arrivals.skip(); else { this.rideDone = true; this.enterStage(this.stageId); }
+  }
 
   enterStage(id, quiet = false) {
     const arrive = () => {
       this.stageId = id;
       const s = this.stage;
-      this.metro?.leave();
-      this.cycle.leave();
+      this.alight();
       this.clearStage();
       this.toasts = this.toasts.filter((t) => t.kaki);  // driving tips are no use here
       this.sky.setHour(s.hour);
@@ -411,7 +475,7 @@ export class Game {
 
     // Everyday people around the plaza: a few this stop calls for, then a different handful of townspeople at each.
     const town = story.inGroup('crowd'), level = this.engine.q.level, folk = new Set(s.crowd ?? []);
-    for (let i = 0; i < min([0, 2, 4, 4][level], town.length); i++) folk.add(town[(story.stageIndex(s.id) * 3 + i) % town.length]);
+    for (let i = 0; i < min([0, 2, 4, 4][level], town.length); i++) folk.add(town[((story.stageIndex(s.id) + 11) % 11 * 3 + i) % town.length]);
     [...folk].filter((id) => story.people[id]).forEach((id, i) => {
       const p = new Person(this, id), t = 6.28 * i / 6 + 0.6;
       this.need(p.ready);
@@ -535,7 +599,7 @@ export class Game {
       this.kakiSays = '';
       this.go(s.recall?.options.length ? 'recall' : 'stamp');
     } else if (then === 'next') {
-      const next = story.stages[story.stageIndex(this.stageId) + 1];
+      const next = story.nextStop(this.stageId);
       if (next) { this.rideTo(next.id); return; }
       // The loop closes where it began.
       this.fadeThrough(() => {
@@ -674,7 +738,7 @@ export class Game {
     profile.nextStop();
     profile.save();
     if (this.stage.leave?.length) this.say(this.stage.leave, 'recall'); else { this.after = 'recall'; this.endTalk(); }
-    const next = story.stages[story.stageIndex(this.stageId) + 1];
+    const next = story.nextStop(this.stageId);
     if (next) this.warm(next.id);
   }
 
@@ -698,10 +762,9 @@ export class Game {
     sound.duck(1, 0.6);
     this.cycle.paths.load().catch(() => {});
     this.fadeThrough(() => {
-      const from = to ?? (this.stageId || this.railed || this.biked ? this.playerPos : [2350, -9750]);
+      const from = to ?? (this.stageId || this.railed || this.biked || this.flying ? this.playerPos : [2350, -9750]);
       this.clearStage();
-      this.metro?.leave();
-      this.cycle.leave();
+      this.alight();
       this.stageId = '';
       this.drone = [from[0] - (to ? 90 : 0), from[1] - (to ? 170 : 0), this.world.ground(...from) + (to ? 150 : 260)];
       Object.assign(this, { toasts: [], droneYaw: yawOf([0.45, 0.9]), dronePitch: to ? -34 : -20, droneVel: [0, 0, 0], fly: null, travel: 'fly' });
@@ -732,11 +795,14 @@ export class Game {
   }
 
   setTravel(how) {
-    if (this.mode !== 'explore' || how === this.travel || (how === 'mrt' && !this.metro) || (how === 'cycle' && !this.cycle.rides)) return;
+    if (this.mode !== 'explore' || how === this.travel || (how === 'mrt' && !this.metro) || (how === 'cycle' && !this.cycle.rides) || (how === 'plane' && !this.planes)) return;
     const w = this.world, [x, y] = this.playerPos, d = this.playerDir, was = this.travel, h = how === 'drive' && w.nearestRoad(x, y, 3, 400);
+    if (was === 'plane' && /drive|walk|cycle/.test(how)) { if (!this.middle) this.fadeThrough(() => this.land(how)); return; }
     if (how === 'drive' && !h) { this.toast("There isn't a road the bus can use near here."); return; }
+    if (how === 'plane') { this.toAirport(); return; }
     if (was === 'mrt') { this.metro.leave(); sound.setPlace('amb_estate_day'); }
     if (was === 'cycle') this.cycle.leave();
+    if (was === 'plane') { this.pilot.leave(); sound.setPlace('amb_estate_day'); sound.setMusic('mus_campus'); }
     if (how === 'cycle') {
       this.bus.locked = true; this.bus.hide(true); this.you.hide(true); this.kaki.hide(true);
       this.fly = null;
@@ -786,6 +852,57 @@ export class Game {
     this.jump = true;
   }
 
+  /** Up to the airport: the flight board, and somebody's flight to watch. */
+  toAirport() {
+    this.panel = '';
+    sound.duck(1, 0.6);
+    const go = () => {
+      this.metro?.leave(); this.cycle.leave(); this.arrivals.leave();
+      this.bus.locked = true; this.bus.hide(true); this.you.hide(true); this.kaki.hide(true);
+      this.fly = null;
+      this.travel = 'plane';
+      this.pilot.see();
+      this.traffic.focus = this.playerPos;
+      this.traffic.big = null;
+      sound.setMusic('mus_fly');
+      sound.setPlace('amb_runway');
+      this.jump = true;
+    };
+    this.middle ? go() : this.fadeThrough(go);
+  }
+
+  /** Out of a plane and on to the ground: at the bus stop outside the terminal, wherever the plane was. */
+  land(how) {
+    const W = this.world.island.rides.overseas.way, i = how === 'drive' ? 0 : 7, a = W[i], b = W[i + 4], d = unit(b[0] - a[0], b[1] - a[1]), l = left(d), kerb = [a[0] + l[0] * 4.6, a[1] + l[1] * 4.6];   // on foot, a little past the shelter
+    this.pilot.leave();
+    sound.setPlace('amb_estate_day'); sound.setMusic('mus_campus');
+    this.fly = null;
+    if (how === 'drive') {
+      this.bus.place(a[0], a[1], d);
+      this.bus.setRoute([], null);
+      this.bus.display('LL  Off Service');
+      this.bus.seatCaptain(this.captain);
+      this.bus.hide(false);
+      this.bus.locked = this.bus.help = false;
+      this.camYaw = this.camPitch = 0;
+    } else if (how === 'cycle') { this.cycle.roam(...kerb, d, true); this.landing = true; } else {
+      this.you.hide(false); this.kaki.hide(false);
+      this.you.stand(...kerb, d);
+      this.you.play('idle');
+      this.camYaw = yawOf(d); this.camPitch = -12;
+      this.kakiAt = [...kerb, this.you.z + 2];
+    }
+    this.travel = how;
+    this.traffic.focus = this.playerPos;
+    this.jump = true;
+  }
+
+  /** On the runway in a plane of your own. */
+  takeOff(name = '02L', kind) {
+    if (this.travel !== 'plane') return;
+    this.fadeThrough(() => { this.pilot.ready(name, kind); this.jump = true; });
+  }
+
   /** By bike to the path nearest a spot on the map. */
   async rideAt(x, y) {
     const P = this.cycle.paths;
@@ -804,7 +921,7 @@ export class Game {
     sound.play('bike_stand');
     try { await this.cycle.paths.load(); if (p.n) p = this.cycle.paths.start(p); } catch { /* the squares have paths of their own */ }
     this.fadeThrough(() => {
-      this.metro?.leave();
+      this.metro?.leave(); this.pilot.leave();
       this.bus.locked = true; this.bus.hide(true); this.you.hide(true); this.kaki.hide(true);
       this.travel = 'cycle';
       this.fly = null;
@@ -880,7 +997,7 @@ export class Game {
         this.waiting = !this.placeReady(real);
         if (!this.waiting && this.landing && this.biked) { this.landing = false; this.cycle.land(); this.jump = true; }
         if (!this.waiting && this.landing) { this.landing = false; const y = this.you, q = this.world.pushOut(y.x, y.y, 0.6, this.world.ground(y.x, y.y) + 1); y.stand(q[0], q[1], y.dir, this.world.surface(q[0], q[1], y.z) - this.world.ground(q[0], q[1])); this.kakiAt = [q[0], q[1], y.z + 2]; this.jump = true; }
-        if (!this.waiting && this.mode === 'ride' && !this.railed && !this.biked) { const b = this.bus, d = b.dir; this.city.greenAhead(b.x + d[0] * 5.5, b.y + d[1] * 5.5, d[0], d[1]); }
+        if (!this.waiting && this.mode === 'ride' && !this.railed && !this.biked && !this.flying && !this.landed) { const b = this.bus, d = b.dir; this.city.greenAhead(b.x + d[0] * 5.5, b.y + d[1] * 5.5, d[0], d[1]); }
       } else this.fade += clamp(this.fadeGoal - this.fade, -dt * this.fadeSpeed, dt * this.fadeSpeed);
       if (this.fade >= 1 && this.middle && this.middle !== this.busy) {
         const m = this.middle;
@@ -894,7 +1011,7 @@ export class Game {
     this.toasts = this.toasts.filter((t) => t.left > 0);
     this.held = !!this.panel;
     const still = (this.waiting && this.frames > 3) || (this.held && this.mode !== 'title');
-    if (still) { this.bus.drive(0, 1, 0); if (this.held) this.bus.idle(0), this.bus.run(0), this.bus.tick(0), this.metro?.hush(), this.cycle.hush(); } else {
+    if (still) { this.bus.drive(0, 1, 0); if (this.held) this.bus.idle(0), this.bus.run(0), this.bus.tick(0), this.metro?.hush(), this.cycle.hush(), this.pilot.hush(); } else {
       this.time += dt;
       if (this.mode === 'title') this.updateTitle(dt);
       else if (this.mode === 'ride') this.updateRide(dt, I);
@@ -903,7 +1020,7 @@ export class Game {
       else if (this.mode === 'loop') this.updateLoop(dt);
       else if (this.mode === 'explore') this.updateExplore(dt, I);
       if (this.built) this.updateCrowd(dt);
-      if (!this.kaki.hidden) this.updateKaki(dt, I);
+      if (!this.kaki.hidden && !this.landed) this.updateKaki(dt, I);
       for (const f of this.fans) f.rotation.y += 3.3 * dt;
       this.bus.update(dt);
       this.traffic.update(dt);
@@ -914,6 +1031,8 @@ export class Game {
     this.kaki.update(dt, eye);
     this.frame(dt, I);
     this.trains?.update(this.held ? 0 : dt, this.view.at);
+    this.air?.update(this.held ? 0 : dt, this.view.at);
+    this.planes?.update(this.held ? 0 : dt, this.view.at);
     if (this.metro) { this.metro.mood(this.waiting ? 1 : dt); this.metro.net.update(this.trains.clock, this.railed ? { v: this.metro.service, d: this.metro.d } : null); }
     this.light();
     sound.update(real);
@@ -924,11 +1043,11 @@ export class Game {
     this.waitClock += dt;
     if (++this.frames < 3) return false;  // the camera needs a frame or two to get there first
     if (this.metro?.buried) { this.arriving = this.pending ? 0.6 : 1; return !this.pending || this.waitClock > 20; }  // no streets to wait for down here
-    const near = this.near(), q = this.engine.q, reach = this.mode === 'title' || this.aloft ? q.reach : min(q.reach, 600);
-    const streets = this.city.flocks ? this.city.ready(near.x, near.y, reach) : 0, marks = this.city.marksReady(near.x, near.y, reach);
-    this.arriving = min(streets, this.pending ? 0.96 : 1);
+    const near = this.near(), q = this.engine.q, reach = this.mode === 'title' || this.aloft || this.flying ? q.reach : min(q.reach, 600);
+    const streets = this.city.flocks ? this.city.ready(near.x, near.y, reach) : 0, marks = this.city.marksReady(near.x, near.y, reach), planes = !(this.flying || this.landed) || (this.air?.built && this.planes?.herds);
+    this.arriving = min(streets, this.pending || !planes ? 0.96 : 1);
     if (this.waitClock > 45) { console.warn('gave up waiting', streets, this.pending); return true; }
-    return streets >= 1 && (marks || this.waitClock > 6) && (!this.pending || this.waitClock > 20) && !this.city.jobs.length;
+    return streets >= 1 && (marks || this.waitClock > 6) && ((!this.pending && planes) || this.waitClock > 20) && !this.city.jobs.length;
   }
 
   updateTitle(dt) {
@@ -942,16 +1061,26 @@ export class Game {
   updateRide(dt, I) {
     if (this.railed) { this.metro.update(dt, I); this.traffic.focus = this.playerPos; return; }
     if (this.biked) { this.cycle.update(dt, I); if (this.biked) this.traffic.focus = this.playerPos; return; }
+    if (this.flying) { this.pilot.update(dt, I); this.traffic.focus = this.playerPos; return; }
+    if (this.landed) { this.arrivals.update(dt, I); return; }
     const s = this.stage, b = this.bus;
     b.drive(I.gas, I.brake, I.move[0]);
+    if (this.later && b.remaining < 26 && !this.middle) this.jumpOn();
     if (I.horn) sound.play('horn');
     if (I.camera) { this.busCam = (this.busCam + 1) % 3; this.jump = true; }
     if (I.door || (I.use && this.atStop)) b.toggleDoors();
     this.traffic.focus = [b.x, b.y];
     this.traffic.big = [b.x, b.y, b.dir];
+    if (this.meeting) {
+      // A plane rolls over the road just as the bus comes to its bridge.
+      const m = this.meeting, wait = (s.over.at - (this.rideStart - this.togo)) / 11, o = m.f.now;
+      this.planes.keep(m, wait);
+      if (!m.said && abs(wait) < 3 && o && hypot(o.x - b.x, o.y - b.y) < 190) { m.said = true; this.rideBy = s.over.by; this.rideLine = s.over.say; this.rideClock = 2.6 + s.over.say.length * 0.047; sound.blip(story.voiceOf(story.withAge(s.over.by, this.stageId))); }
+      if (wait < -8) { this.meeting = null; this.planes.rate = 1; }
+    }
     // The talk on the bus is spread along the way.
     if ((this.rideClock -= dt) <= 0) {
-      const way = 1 - b.remaining / this.rideStart, L = s.ride ?? [];
+      const way = 1 - this.togo / this.rideStart, L = s.ride ?? [];
       if (this.rideLine) { this.rideLine = ''; this.rideClock = 0.8; }
       else if (L[this.rideLineAt] && way >= this.rideLineAt * 0.85 / L.length - 0.02 && b.kmh > 2) {
         const l = L[this.rideLineAt++];
@@ -961,16 +1090,16 @@ export class Game {
         sound.blip(story.voiceOf(story.withAge(l.by, this.stageId)));
       }
     }
-    this.atStop = b.inTheBox() && abs(b.kmh) < 1.5;
+    this.atStop = !this.later && b.inTheBox() && abs(b.kmh) < 1.5;
     if (b.reds > 0 && !this.told.red) { this.told.red = true; this.toast("That one was red. Everyone's all right, but let's wait for the next.", 5); }
     if (b.bumps > 0 && !this.told.bump) { this.told.bump = true; this.toast('Aiyo. Gently now: some of our passengers are standing.', 4.5); }
     if ((this.helpClock -= dt) < 0) {
       this.helpClock = 22;
       if (this.time < 8) this.toast(I.touch ? "Hold Go to drive and Brake to stop. I'll help with the steering." : "Hold W to go, S to brake. I'll help with the steering.", 6, false);
-      else if (b.remaining < 90 && b.remaining > 6) this.toast('Our stop is just ahead. Stop inside the yellow box.', 5, false);
+      else if (b.remaining < 90 && b.remaining > 6 && !this.later) this.toast('Our stop is just ahead. Stop inside the yellow box.', 5, false);
       else if (b.kmh < 3 && !this.atStop && !I.touch) this.toast(story.helpLines[floor(random() * story.helpLines.length)], 5, false);
     }
-    if (b.remaining < 75 && b.remaining > 40 && !this.told.bell) { this.told.bell = true; sound.play('bell_bus'); }
+    if (b.remaining < 75 && b.remaining > 40 && !this.told.bell && !this.later) { this.told.bell = true; sound.play('bell_bus'); }
     if (this.atStop && b.doorsOpen) {
       this.doorClock += dt;
       if (this.doorClock > 1.6 && !this.rideDone) {
@@ -1073,6 +1202,7 @@ export class Game {
       return;
     }
     if (this.travel === 'walk') { this.updateWalk(dt, I); this.traffic.focus = this.playerPos; return; }
+    if (this.flying) { this.pilot.update(dt, I); this.traffic.focus = this.playerPos; return; }
     if (this.biked) { this.cycle.update(dt, I); this.traffic.focus = this.playerPos; return; }
     if (this.railed) { this.metro.update(dt, I); this.traffic.focus = this.playerPos; return; }
     const D = this.drone, f = this.fly;
@@ -1154,6 +1284,8 @@ export class Game {
     for (const [x, y, z, r, c] of this.lamps) list.push([x, y, z, r, c.map((v) => v * power)]);
     if (this.metro?.on) list.push(...this.metro.lights());
     if (this.biked) list.push(...this.cycle.lights());
+    if (this.flying) list.push(...this.pilot.lights());
+    if (this.landed) list.push(...this.arrivals.lights());
     if (this.mode !== 'title') list.push(...this.bus.lamps());
     if (night > 0.05 && list.length < 8 && this.mode !== 'title' && !this.engine.buried) for (const [, x, y, z] of this.city.lampsNear(near.x, near.y, 8 - list.length)) list.push([x, y, z, 26, [6.2 * night, 4.5 * night, 2.9 * night]]);
     const e = this.engine.camera.position, n = min(8, list.length);
@@ -1166,7 +1298,8 @@ export class Game {
   /** What the nearest streets and sharpest shadows belong to. */
   near() {
     const { at, look } = this.view;
-    if (this.mode === 'title' || this.aloft) {
+    if (this.landed) return this.arrivals.near();
+    if (this.mode === 'title' || this.aloft || this.flying) {
       const high = max(1, at[2] - this.world.ground(at[0], at[1])), down = max(0.12, -look[2]), d = min(high / down * hypot(look[0], look[1]), this.engine.q.reach * 0.7), u = unit(look[0], look[1]);
       return { x: at[0] + u[0] * d, y: at[1] + u[1] * d };
     }
@@ -1211,6 +1344,11 @@ export class Game {
   /** Head and body, down to a share of their height above the ground (0 for the feet). */
   body(p, low) { const h = p.head(); return [[h[0], h[1], h[2] + p.tall * 0.06], [h[0], h[1], p.z + p.tall * low]]; }
 
+  /** Whoever's in the chat but between the camera and what it's looking at steps out of the picture, until the next cut. */
+  stepAside(from, to) {
+    for (const p of this.chat) p.hide(!!from && to.some((q) => { const dx = q[0] - from[0], dy = q[1] - from[1], t = clamp(((p.x - from[0]) * dx + (p.y - from[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return t < 0.95 && hypot(p.x - from[0] - dx * t, p.y - from[1] - dy * t) < 0.62; }));
+  }
+
   frame(dt, I) {
     const w = this.world, calm = profile.data.calm, tall = this.tall, b = this.bus, under = clamp((this.boardTop ?? 0.4) - 0.03, 0.26, 0.74), toSpeaker = tall ? mix(0.70, 0.30, clamp((this.aspect - 0.46) / 0.55, 0, 1)) : 0.22;
     let V = this.view, ease = 3.2;
@@ -1226,6 +1364,12 @@ export class Game {
       ease = V.ease;
     } else if (this.biked) {
       V = this.cycle.camera(dt, I);
+      ease = V.ease;
+    } else if (this.flying) {
+      V = this.pilot.camera(dt, I);
+      ease = V.ease;
+    } else if (this.landed) {
+      V = this.arrivals.camera(dt, I);
       ease = V.ease;
     } else if (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')) {
       if (I.look[0] || I.look[1]) {
@@ -1247,9 +1391,12 @@ export class Game {
           const q = mix3(pivot, want, i / 10);
           if (w.insideBlock(q[0], q[1]) && q[2] < w.roofNear(q[0], q[1], 0.5) + 0.5) { want = mix3(pivot, want, max(0.25, (i - 1) / 10)); want[2] += 2.5; break; }
         }
-        // Duck under footbridges and flyovers.
-        if (!this.busCam) want[2] = max(min(want[2], w.overhead(want[0], want[1], b.z)), b.z + 2.3);
         const f = aim(yaw + this.camYaw, 0), to = [b.x + f[0] * (this.busCam ? 13 : 9), b.y + f[1] * (this.busCam ? 13 : 9), b.z + (this.busCam ? 0 : 2.1)];
+        // Look under footbridges, flyovers and taxiways, not through them.
+        if (!this.busCam) {
+          for (let i = 2; i <= 8; i++) { const top = w.overhead(mix(to[0], want[0], i / 8), mix(to[1], want[1], i / 8), b.z); if (top < 1e5) want[2] = min(want[2], to[2] + (top - to[2]) / (i / 8)); }
+          want[2] = max(want[2], b.z + 2.3);
+        }
         V = { at: want, look: norm(sub(to, want)), fov: this.across(62 + clamp(b.kmh / 60, 0, 1) * (calm ? 0 : 7)) };
         ease = 6;
       }
@@ -1285,7 +1432,9 @@ export class Game {
         const k = this.kakiPlace();
         k[2] += 0.22;
         set(this.fit([...this.body(this.you, 0.42), k], this.gathered ? this.you.dir : aside([-F[0], -F[1]], 22 + sway), 3, 34, part, 2.5));
+        if (this.jump) this.stepAside(V.at, [[this.you.x, this.you.y], k]);
       } else {
+        if (this.jump) this.stepAside(null);
         const who = this.chat.flatMap((p) => this.body(p, 0.36));
         if (this.gathered) who.push(...this.body(this.you, 0.36));
         set(this.fit(who, aside(F, 34 + sway), 5, 36, part, 2.8));
@@ -1294,14 +1443,14 @@ export class Game {
       }
       ease = 2.4;
     }
-    const O = this.view, aside = this.mode === 'explore' && !tall && !this.railed && !this.biked ? innerWidth * 0.135 : 0;  // the finder covers the left side
+    const O = this.view, aside = this.mode === 'explore' && !tall && !this.railed && !this.biked && !this.flying ? innerWidth * 0.135 : 0;  // the finder covers the left side
     this.engine.shift = this.jump ? aside : lean(this.engine.shift, aside, dt, 4);
     if (this.jump) { this.view = { at: [...V.at], look: [...V.look], fov: V.fov, roll: V.roll ?? 0 }; this.jump = false; this.cut = true; } else {
       const k = 1 - Math.exp(-ease * dt);
       this.view = { at: mix3(O.at, V.at, k), look: norm(mix3(O.look, V.look, k)), fov: mix(O.fov, V.fov, k), roll: mix(O.roll ?? 0, V.roll ?? 0, k) };
     }
     this.engine.see(this.view.at, this.view.look, this.view.fov, this.view.roll);
-    const drives = !this.railed && !this.biked && (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')), strolls = this.mode === 'explore' && this.travel === 'walk', e = this.engine.camera.position, y = this.you, c = this.biked && this.cycle.cam > 0 ? this.cycle.bike : null;
+    const drives = !this.railed && !this.biked && !this.flying && !this.landed && (this.mode === 'ride' || (this.mode === 'explore' && this.travel === 'drive')), strolls = this.mode === 'explore' && this.travel === 'walk', e = this.engine.camera.position, y = this.you, c = this.biked && this.cycle.cam > 0 ? this.cycle.bike : null;
     if (c) U.uWay.value.set(c.x - e.x, c.z + 1.1 - e.y, -c.y - e.z, 1.9); else if (strolls) U.uWay.value.set(y.x - e.x, y.z + y.tall * 0.8 - e.y, -y.y - e.z, 1.7); else U.uWay.value.set(b.x - e.x, b.z + 2.6 - e.y, -b.y - e.z, 5);
     this.city.clearWay((drives && this.busCam !== 2) || strolls || !!c);
   }

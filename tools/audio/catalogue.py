@@ -19,6 +19,7 @@ def _music(name, bpm, key, bars, loop=True, volume=0.8, note="", beats=4):
 
 _music("mus_title", 80, "D major", 32, note="The main theme: kalimba, then electric piano, then strings. The bus bell rings just before the loop point.")
 _music("mus_ride", 96, "G major", 36, note="On the bus. Light bossa with a whistled tune.")
+_music("mus_fly", 64, "D major", 24, volume=0.75, note="Flying in at dusk. The theme a phrase at a time, on instruments after Vietnam's and a gamelan's, with room for speech in between. The city's lights come at 60 s.")
 _music("mus_preschool", 120, "A major", 32, note="Toy piano, pizzicato and glockenspiel.")
 _music("mus_school", 128, "D major", 40, note="Primary and secondary: marimba and nylon guitar.")
 _music("mus_campus", 84, "A major", 28, note="JC, polytechnic, ITE and university: electric piano and warm synth.")
@@ -34,7 +35,9 @@ for _n, _t in (("estate_day", "Housing estate by day: koel, mynas, children far 
                ("school", "Children's murmur, a far-off ball, chairs."), ("canteen", "Hawker-style canteen: talk, crockery, fans, a wok."),
                ("campus", "Open campus: breeze, a fountain, passing talk."), ("city", "Downtown: traffic wash and a crossing beeping far off."),
                ("park", "Cicadas, leaves and moving water."), ("rain", "Tropical rain on roofs, soft thunder."),
-               ("bus_interior", "Upper deck: motor, air conditioning, road."), ("station", "Train platform: ventilation, escalators, footsteps, quiet talk."), ("lab", "Research lab: ventilation, a pump, small machines.")):
+               ("bus_interior", "Upper deck: motor, air conditioning, road."), ("station", "Train platform: ventilation, escalators, footsteps, quiet talk."),
+               ("arrivals", "Arrivals hall in the evening: a big soft room, talk a long way off, trolleys, an escalator, a chime across the hall."),
+               ("runway", "A field by the runway at dusk: crickets, a warm breeze, an airfield far off."), ("lab", "Research lab: ventilation, a pump, small machines.")):
     _add(f"amb_{_n}", "ambience", True, 0.8, _t)
 
 for _n, _v, _t in (
@@ -49,7 +52,12 @@ for _n, _v, _t in (
         ("train_run_loop", 0.6, "Inside a train. Pitch with speed, 0.55 to 1.3."), ("train_tunnel_loop", 0.6, "What a tunnel adds to it."), ("thunder_far", 0.6, ""), ("splash_small", 0.6, ""),
         ("cheer_small", 0.7, ""), ("school_bell", 0.6, ""),
         ("bike_bell", 0.8, "Tring-tring, a fifth above the bus bell."), ("bike_bell_stuck", 0.8, "The same bell when it won't ring."), ("bike_roll_loop", 0.6, "Tyres on a path. Pitch with speed, 0.7 to 1.3."),
-        ("bike_tick_loop", 0.6, "Freewheeling. Pitch with speed, 0.25 to 1.7."), ("bike_brake", 0.6, ""), ("bike_stand", 0.7, "The kickstand.")):
+        ("bike_tick_loop", 0.6, "Freewheeling. Pitch with speed, 0.25 to 1.7."), ("bike_brake", 0.6, ""), ("bike_stand", 0.7, "The kickstand."),
+        ("jet_cabin_loop", 0.6, "Inside a jet in the cruise. Pitch from 0.8 to 1.15."), ("jet_engine_loop", 0.6, "A big jet from about 40 m behind. Pitch with power, 0.5 to 1.4."),
+        ("jet_pass", 0.6, "A plane coming in about 300 m off. Gentle enough to play in the background."), ("wheels_down", 0.7, "The landing gear, from the cabin. It locks at 2.7 and 3.2 s."),
+        ("wheels_touch", 0.7, "Two chirps and a rumble that settles. Bring runway_roll_loop in under it."), ("runway_roll_loop", 0.6, "Inside, on the runway. Pitch with speed, 0.5 to 1.3."),
+        ("thrust_reverse", 0.6, "Loudest at 1.9 s."), ("cabin_chime", 0.7, "A and D: the theme's first reach, coming home."), ("papi_good", 0.6, "On the right path."), ("gate_open", 0.7, ""),
+        ("belt_loop", 0.6, "A luggage belt a few metres away."), ("case_down", 0.7, "Its wheels land at 0.44 s.")):
     _add(_n, "effect", _n.endswith("_loop"), _v, _t)
 
 for _who in ("child", "teen", "woman", "man", "elder", "kaki"):

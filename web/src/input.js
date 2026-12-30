@@ -2,7 +2,7 @@
 import { sound } from './sound.js';
 
 const { min, max, abs, hypot } = Math, clamp = (v, lo, hi) => min(hi, max(lo, v));
-const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: 'e', KeyQ: 'q', ShiftLeft: 'shift', ShiftRight: 'shift', Space: 'space', Enter: 'enter', NumpadEnter: 'enter', Digit1: '1', Digit2: '2', Digit3: '3', Numpad1: '1', Numpad2: '2', Numpad3: '3', Digit4: '4', Numpad4: '4', Digit5: '5', Numpad5: '5', KeyF: 'f', KeyH: 'h', KeyC: 'c', KeyK: 'k', KeyB: 'b', KeyR: 'r', KeyM: 'm', KeyP: 'p', Escape: 'esc' };
+const KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: 'e', KeyQ: 'q', ShiftLeft: 'shift', ShiftRight: 'shift', Space: 'space', Enter: 'enter', NumpadEnter: 'enter', Digit1: '1', Digit2: '2', Digit3: '3', Numpad1: '1', Numpad2: '2', Numpad3: '3', Digit4: '4', Numpad4: '4', Digit5: '5', Numpad5: '5', Digit6: '6', Numpad6: '6', KeyF: 'f', KeyH: 'h', KeyC: 'c', KeyK: 'k', KeyB: 'b', KeyR: 'r', KeyM: 'm', KeyP: 'p', Escape: 'esc' };
 
 export class Input {
   constructor(canvas) {
@@ -77,7 +77,7 @@ export class Input {
     this.move = free ? [clamp(on('right') - on('left') + axis(0) + this.stick[0], -1, 1), clamp(on('up') - on('down') - axis(1) + this.stick[1], -1, 1)] : [0, 0];
     this.up = free ? on('e') - on('q') + button(7) - button(6) + this.held.up - this.held.down : 0;
     this.gas = free ? clamp(max(on('up') ? 1 : 0, button(7), this.held.gas), 0, 1) : 0;
-    this.brake = free ? clamp(max(on('down') || (on('space') && (game.mode === 'explore' || game.biked)) ? 1 : 0, button(6), this.held.brake), 0, 1) : 0;
+    this.brake = free ? clamp(max(on('down') || (on('space') && (game.mode === 'explore' || game.biked || game.flying)) ? 1 : 0, button(6), this.held.brake), 0, 1) : 0;
     this.look = free ? [this.turn[0] + axis(2) * 120 * dt, this.turn[1] + axis(3) * 90 * dt] : [0, 0];
     this.zoom = free ? clamp(this.wheel, -3, 3) : 0;
     this.turn = [0, 0];
@@ -101,6 +101,7 @@ export class Input {
       case 'title': if (go) game.start(); break;
       case 'ride':
         if (this.hit('k')) game.skipRide();
+        else if (game.landed) game.arrivals.press(n, go || this.hit('e', 'space'));
         else if (rail?.tale?.ask) { if (n >= 0) rail.answer(n); else if (go) rail.goOn(); } else if (rail && (go || this.hit('e'))) rail.giveSeat();
         break;
       case 'talk': case 'finale': if (this.hit('k')) game.skipTalk(); break;
@@ -113,7 +114,9 @@ export class Input {
       case 'recall': if (n >= 0) game.answerRecall(n); else if (go) game.afterRecall(); break;
       case 'stamp': if (go) game.afterStamp(); break;
       case 'explore':
-        if (n >= 0) game.setTravel(['fly', 'drive', 'walk'][n]); else if (this.hit('4')) game.setTravel('mrt'); else if (this.hit('5')) game.setTravel('cycle');
+        // A gamepad's X is both F and 1, and its Y is both C and 2. In a plane they're the wheels and the view.
+        if (n >= 0 && !(game.flying && this.hit('f', 'c'))) game.setTravel(['fly', 'drive', 'walk'][n]); else if (this.hit('4')) game.setTravel('mrt'); else if (this.hit('5')) game.setTravel('cycle'); else if (this.hit('6')) game.setTravel('plane');
+        else if (game.flying) game.pilot.press(go, this.hit('e'), this.hit('q'), this.hit('r'));
         else if (rail) { if (go || this.hit('e')) rail.phase === 'here' ? rail.board() : rail.getOff(); if (this.hit('f')) rail.faster(); if (this.hit('r')) rail.takeControls(); }
         break;
     }

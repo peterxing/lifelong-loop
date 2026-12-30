@@ -16,7 +16,7 @@ import time
 
 import numpy as np
 
-from dsp import SR, balance_eq, balance_gains, chorus, convolve, db, echo, eq, glue, loudness, make_ir, master, memory_mb, pan, put, ringing, rng_for, secs, tape, true_peak_db, write
+from dsp import SR, balance_eq, balance_gains, chorus, convolve, db, echo, eq, glue, loudness, make_ir, master, memory_mb, pan, put, ringing, rng_for, secs, still_start, tape, true_peak_db, write
 
 _STEP = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
@@ -426,8 +426,8 @@ class Song:
         for (b, lo, hi), (w, both, k, k2) in sorted(found.items(), key=lambda x: -x[1][0])[:14]:
             print(f"      bar {int(b // self.beats) + 1:2d} beat {b % self.beats + 1:3.1f}: {spell(lo)}-{spell(hi)} for {both:.1f} beats ({k}, {k2}) {w:.2f}")
 
-    def finish(self, lufs=-18.0, warmth=0.35, threshold=-18.0, ratio=1.7, balance=0.6, keep=False, fade=None, extra=()):
-        """Reverb, balance, glue, tape, level, limit, save."""
+    def finish(self, lufs=-18.0, warmth=0.35, threshold=-18.0, ratio=1.7, balance=0.6, keep=False, fade=None, extra=(), early=None):
+        """Reverb, balance, glue, tape, level, limit, save. early: see dsp.still_start."""
         if os.environ.get("LL_VERBOSE"):
             self.clashes()
         self.dry += convolve(self.send, self.room, self.loop)
@@ -446,6 +446,8 @@ class Song:
             k = secs(fade)
             x[-k:] *= (np.cos(np.linspace(0, np.pi / 2, k)) ** 2)[:, None].astype(np.float32)
         x, limited = master(x, self.loop, lufs)
+        if early:
+            x = still_start(x, early)
         if keep:
             return x
         write(self.name, x, self.loop)

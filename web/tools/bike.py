@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "osm"))
 import ramps  # noqa: E402
 from prepare import X0, Y0  # noqa: E402
+from stops import every_stop  # noqa: E402
 
 OUT = ROOT / "web" / "public" / "a" / "map"
 FOOT, CYCLE, SHARED, ROAD = range(4)          # what the wheels are on
@@ -52,6 +53,7 @@ RIDES = {
     "research": dict(start=(-4960, -8060), trim=110),             # through one-north
     "alumni": dict(start=(2211, -9136), via=[(2347, -8810), (2354, -8652), (2394, -8587), (2386, -8534)], short=95),  # Fullerton Bay, the Merlion, Jubilee Bridge
     "adult": dict(start=(6158, -5958), via=[(6205, -5886)], trim=90, short=105),  # beside the Geylang River
+    "overseas": dict(start=(14494, -2498)),                       # down beside Upper Changi Road, and in at the campus gate
 }
 # Names that don't say which path you're on, and trails for mountain bikes.
 DULL = ("On-Road Cycling Lane", "Sunday Cycling Lane", "Park Connector", "Town Council Cycling Path", "Cycle Path Network", "Slope", "roundabout")
@@ -478,7 +480,7 @@ def main():
     net = Net(a.osm)
     print(f"{len(net.xy)} nodes, {sum(float(lengths(w['p'])[-1]) for w in net.ways if w['on'] == CYCLE) / 1000:.0f} km of cycling path")
     rides, wood = {}, trees()
-    for stop in json.load(open(ROOT / "Content" / "Data" / "stops.json", encoding="utf8")):
+    for stop in every_stop():
         if a.only and stop["id"] not in a.only:
             continue
         ride = rides[stop["id"]] = lay(net, stop, RIDES[stop["id"]], print, wood)
