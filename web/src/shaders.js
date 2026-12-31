@@ -496,6 +496,30 @@ void main() {
 
 const vertex = ({ vary = '', before = '', after = '', last = '' } = {}) => VERTEX.replace('VARY', vary).replace('BEFORE', before).replace('AFTER', after).replace('LAST', last);
 
+/** Tyre smoke: soft round puffs that always face you. Light goes right through them, so they're lit from every side. */
+const SMOKE = /* glsl */`
+varying vec3 vR, vK;
+varying vec2 vQ;
+` + SHARED + /* glsl */`
+void main() {
+	float n = texture2D(uNoise, vQ * 0.13 + vK.y).r, alpha = (1.0 - smoothstep(0.10, 1.0, length(vQ) + (n - 0.5) * 0.7)) * vK.x * smoothstep(0.0, 0.45, vK.z);
+	if (alpha < 0.003) discard;
+	vec3 col = 0.80 * (mix(uAmbDown, uAmbUp, 0.70) + uSunCol * 0.36 + uMoonCol * 0.7) + (uHalo + uWarm * 0.6) * 0.22 * pow(sat(dot(normalize(vR), uSun)), 3.0);
+` + FINISH + '}';
+const PUFF = /* glsl */`
+attribute vec4 puff, look;
+varying vec3 vR, vK;
+varying vec2 vQ;
+void main() {
+	vec4 q = modelViewMatrix * vec4(puff.xyz, 1.0);
+	float c = cos(look.y), s = sin(look.y);
+	vQ = position.xy;
+	q.xy += mat2(c, s, -s, c) * position.xy * puff.w;
+	vR = q.xyz * mat3(viewMatrix);
+	vK = vec3(look.x, look.z, vR.y + cameraPosition.y - look.w);
+	gl_Position = projectionMatrix * q;
+}`;
+
 let fine = true;
 const made = [];
 /** Softer shadow edges cost more; small devices go without. */
@@ -545,6 +569,8 @@ export const make = {
   }),
   /** within: 1 for the windows of something with its lights on inside. */
   glass: (within = 0) => material(GLASS, { uniforms: { uWithin: num(within) }, transparent: true, depthWrite: false, side: THREE.DoubleSide }),
+  /** Each copy of the square brings puff (where it is, and how big) and look (how thick, which way round, which bit of the noise, and how high the ground is). */
+  smoke: () => material(SMOKE, { vertex: PUFF, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexColors: false }),
   screen: (pic, power = 1.2) => material(SCREEN, { vertex: vertex({ vary: 'varying vec2 vU;', before: 'vU = uv;' }), uniforms: { uPic: { value: pic }, uPower: num(power) } }),
   letters: (pic) => material(LETTERS, { vertex: vertex({ vary: 'varying vec2 vU;', before: 'vU = uv;' }), uniforms: { uPic: { value: pic } } }),
   box: () => material(BOX, { vertex: vertex({ vary: 'attribute vec3 tint;\nvarying vec3 vTint, vSize;', before: 'vTint = tint; vSize = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));', after: 'objectNormal = normalize(mat3(instanceMatrix) * normal);' }), vertexColors: false }),

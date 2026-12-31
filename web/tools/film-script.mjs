@@ -1,6 +1,6 @@
 // The promo's script: what happens in each scene, when it cuts, and the words on top. tools/film.mjs films it.
 // Every "begin" runs inside the game's own page. It sets the scene up, then film.each(seconds, share) runs before every frame.
-export const BPM = 108, BEAT = 60 / BPM, FPS = 30, TOTAL = 96;
+export const BPM = 108, BEAT = 60 / BPM, FPS = 30, TOTAL = 104;
 /** The page's size, how many real pixels each of its pixels gets, how much sharper than that the city is drawn, and how big the game's own text is. */
 export const FORMATS = { wide: { w: 1280, h: 720, scale: 1.5, sharp: 1.34, text: 1.3 }, tall: { w: 540, h: 960, scale: 2, sharp: 1.25, text: 1.12 } };
 
@@ -132,9 +132,80 @@ async function bike(tall) {
   input.down.add('up');
   film.each = () => { game.toasts = []; C.said = ''; C.wait = 9; b.speed = Math.max(b.speed, 5.4); };
   film.near = () => ({ x: b.x, y: b.y });
-    // wide: from beside the water, so the riders go by on the right and the words have the paving to themselves. Tall: from the other side, so they cross in front of the Merlion
-    const a = up(tall ? [2338.8, -8810.7, 1.5] : [2350, -8808.6, 1.5]), z = up(tall ? [2338.3, -8810.3, 1.5] : [2350.3, -8809.4, 1.5]), from = up(tall ? [2354, -8830.6, 7.7] : [2358.6, -8839, 4.9]), to = up(tall ? [2355.6, -8829, 7.4] : [2356.4, -8839, 4.5]);
-    film.cam = () => { const k = film.ease(film.t, -0.6, 2.8); return { at: film.mix(a, z, k), to: film.mix(from, to, k), fov: tall ? 46 : 78 }; };
+  // wide: from beside the water, so the riders go by on the right and the words have the paving to themselves. Tall: from the other side, so they cross in front of the Merlion
+  const a = up(tall ? [2338.8, -8810.7, 1.5] : [2350, -8808.6, 1.5]), z = up(tall ? [2338.3, -8810.3, 1.5] : [2350.3, -8809.4, 1.5]), from = up(tall ? [2354, -8830.6, 7.7] : [2358.6, -8839, 4.9]), to = up(tall ? [2355.6, -8829, 7.4] : [2356.4, -8839, 4.5]);
+  film.cam = () => { const k = film.ease(film.t, -0.6, 2.8); return { at: film.mix(a, z, k), to: film.mix(from, to, k), fov: tall ? 46 : 78 }; };
+}
+
+/** A jumbo from Hanoi comes down out of the last of the light, straight at you, and lands. */
+async function plane(tall) {
+  game.explore('plane');
+  await film.ready();
+  const P = game.planes, f = P.flights.find((q) => q.stand === 'B2'), e = f.landing, d = e.dir, r = [d[1], -d[0]], land = 0.6;
+  const at = (s, right, up) => { const x = e.x + d[0] * s + r[0] * right, y = e.y + d[1] * s + r[1] * right; return [x, y, game.air.high(x, y) + up]; };
+  // It's on the timetable, so its wheels touch exactly when the music says.
+  P.skip = new Set(P.flights.filter((q) => q !== f && (q.landing === e || q.leaving === e)));
+  film.each = (t) => { P.clock = (f.land - land + t - 1 / 30 + P.cycle) % P.cycle; };
+  film.each(0);
+  P.update(0, game.view.at);
+  game.pilot.see(f);
+  game.sky.setWeather('clear'); game.sky.setHour(19.22);
+  const o = () => P.state(f), a = at(672, tall ? 47 : 50, 1.9), z = at(668, tall ? 47 : 50, 2.3);
+  film.near = () => { const q = o(); return { x: q.x, y: q.y }; };
+  film.cam = () => {
+    const q = o(), k = film.share, c = [Math.cos(q.a), Math.sin(q.a)], on = film.mix(20, 12, k), aside = tall ? film.mix(0, -5, k) : film.mix(13, 10, k);
+    // the picture keeps the plane right of the middle, where the words aren't
+    return { at: film.mix(a, z, k), to: [q.x + c[0] * (on - aside), q.y + c[1] * (on - aside), q.z + (tall ? film.mix(14.5, 12.5, k) : film.mix(6.4, 7.2, k))], fov: tall ? film.mix(25, 50, film.ease(k)) : film.mix(36, 72, film.ease(k)) };
+  };
+}
+
+/** Wei Jie brings it in to its stand: a bit more, a bit more, and stop. */
+async function wands(tall) {
+  game.rideTo('overseas');
+  await film.ready();
+  game.pilot.skip();
+  await new Promise((r) => setTimeout(r, 900));
+  await film.ready();
+  const F = game.pilot, P = game.planes, D = F.drive, to = D.d.time - 0.78, from = P.clock - D.t;
+  await F.rig.ready; await F.crew.p.ready;
+  Object.assign(F.told, { wave: true, stop: true });
+  game.sky.setWeather('clear'); game.sky.setHour(19.3);
+  const s = F.tale.f.place, c = Math.cos(s.a), n = Math.sin(s.a), at = (ahead, side, up) => { const x = s.x + c * ahead - n * side, y = s.y + n * ahead + c * side; return [x, y, game.air.high(x, y) + up]; };
+  film.each = (t) => { F.wait = 99; F.said = ''; D.t = to + t - 1 / 30; P.clock = from + D.t; };
+  film.near = () => ({ x: s.x, y: s.y });
+  film.cam = () => { const k = film.share; return { at: film.mix(at(21.4, tall ? -0.7 : -1.9, 1.62), at(20.5, tall ? -0.65 : -1.8, 1.66), k), to: at(-6, tall ? -0.1 : -2.4, tall ? 6.2 : 5.9), fov: tall ? 47 : 72 }; };
+}
+
+/** In the arrivals hall, somebody's holding up a sign with their names on it. */
+async function hall(tall) {
+  game.rideTo('overseas');
+  await film.ready();
+  game.arrivals.begin();
+  await film.ready();
+  const A = game.arrivals;
+  while (!A.built) await film.shown();
+  A.skip();
+  await film.shown();
+  A.lines = []; A.todo = []; A.asking = false;
+  const { linh, bima, daniel_21: dan } = A.cast;
+  await Promise.all([linh, bima, dan].map((p) => p.ready));
+  game.you.hide(true); game.kaki.hide(true);
+  // They come up with their cases, and find him. He looks up from his sign.
+  A.stand(dan, 12.6, 2.35, 36); A.stand(linh, 14.6, 2.7, -84); A.stand(bima, 15.6, 2.3, -86);
+  for (const q of A.things) q.now = null;
+  dan.play('read', true, 0);
+  for (const p of [dan, linh, bima]) p.face('happy');
+  A.greet(dan, linh); linh.look(dan); bima.look(dan);
+  game.sky.setHour(19.4);
+  let off = false;
+  film.each = () => {
+    A.lines = [];
+    if (off) return;
+    off = true;
+    A.walk('linh', [[13.55, 2.58]], -48, () => linh.play('wave', true, 0.2)); A.walk('bima', [[14.35, 2.18]], -34);
+  };
+  film.near = () => A.near();
+  film.cam = () => { const k = film.ease(film.t, -0.4, 2.1); return { at: A.world(...film.mix(tall ? [13.45, 1.6, 7.7] : [13.0, 1.5, 7.3], tall ? [13.4, 1.55, 7.0] : [13.0, 1.46, 6.75], k)), to: A.world(...(tall ? [13.42, 1.57, 2.3] : [12.8, 1.28, 2.3])), fov: tall ? 31 : 56 }; };
 }
 
 /** The same four people at 5, 10, 15, 18, 21, 30 and 42, on the Promontory, while the sun goes across. */
@@ -239,15 +310,16 @@ async function result(tall) {
 
 /** The guide for families, flicked through stage by stage, then read. */
 async function guide(tall) {
-  const T = 60 / 108, stages = ['preschool', 'primary', 'secondary', 'jc', 'polytechnic', 'ite', 'university', 'research', 'alumni', 'adult'];
+  const T = 60 / 108, stages = ['preschool', 'primary', 'secondary', 'jc', 'polytechnic', 'ite', 'university', 'research', 'alumni', 'adult', 'overseas'];
   ui.guideStage = 'preschool';
   game.open('guide');
   await new Promise((r) => setTimeout(r, 1500));
   film.each = (t) => {
-    const b = t / T, k = b < 0.8 ? 0 : b < 4.4 ? Math.min(9, 1 + Math.floor((b - 0.8) / 0.4)) : 0, stage = b < 4.4 ? stages[k] : 'primary';
+    const b = t / T, k = b < 0.8 ? 0 : b < 4.4 ? Math.min(10, 1 + Math.floor((b - 0.8) / 0.36)) : 0, stage = b < 4.4 ? stages[k] : 'primary';
     if (ui.guideStage !== stage) { ui.guideStage = stage; ui.keepScroll = false; }
     const nav = document.querySelector('.guide nav'), on = nav?.querySelector('.on'), box = document.querySelector('.guide .scroll.main');
-    if (tall && nav && on) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2;
+    if (nav && on && tall) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2;
+    if (nav && !tall && b >= 4.4) nav.scrollTop = 0;
     if (box) box.scrollTop = b < 4.4 ? 0 : film.ease(b, 4.9, 8.4) * (tall ? 420 : 300);
   };
 }
@@ -297,15 +369,18 @@ export const SCENES = [
   { name: 'train', from: 16, to: 19, begin: train },
   { name: 'seat', from: 19, to: 24, begin: seat, ui: true, css: `${NOTES} .where, .tools, .mini { display: none !important; }` },
   { name: 'bike', from: 24, to: 28, begin: bike },
-  { name: 'grow', from: 28, to: 44, begin: grow },
-  { name: 'talk', from: 44, to: 50, begin: talk, ui: true, css: NOTES },
-  { name: 'design', from: 50, to: 56, begin: design, ui: true, css: { wide: `${NOTES} .board .steps, .board .kaki, .board .end { display: none !important; }`, tall: NOTES + LESS } },
-  { name: 'loop', from: 56, to: 60, begin: loop, ui: true, css: NOTES },
-  { name: 'result', from: 60, to: 64, begin: result, ui: true, css: { wide: `${NOTES} .board .steps, .board .end { display: none !important; }`, tall: NOTES + LESS } },
-  { name: 'guide', from: 64, to: 72, begin: guide, ui: true, css: { wide: `${NOTES} ${NO_TITLE} .veil { padding: 40px 44px 40px 470px !important; }`, tall: `${NOTES} ${NO_TITLE} .veil { padding: 348px 28px 130px !important; }` } },
-  { name: 'find', from: 72, to: 80, begin: find, ui: true, css: { wide: `${NOTES} .found, .low, .mini { display: none !important; }`, tall: `${NOTES} .found, .low, .mini, .finds, .touchpad { display: none !important; } .finder { top: 326px !important; bottom: 170px !important; }` } },
-  { name: 'lines', from: 80, to: 84, begin: lines },
-  { name: 'end', from: 84, to: TOTAL, begin: end },
+  { name: 'plane', from: 28, to: 31, begin: plane },
+  { name: 'wands', from: 31, to: 33, begin: wands },
+  { name: 'hall', from: 33, to: 36, begin: hall },
+  { name: 'grow', from: 36, to: 52, begin: grow },
+  { name: 'talk', from: 52, to: 58, begin: talk, ui: true, css: NOTES },
+  { name: 'design', from: 58, to: 64, begin: design, ui: true, css: { wide: `${NOTES} .board .steps, .board .kaki, .board .end { display: none !important; }`, tall: NOTES + LESS } },
+  { name: 'loop', from: 64, to: 68, begin: loop, ui: true, css: NOTES },
+  { name: 'result', from: 68, to: 72, begin: result, ui: true, css: { wide: `${NOTES} .board .steps, .board .end { display: none !important; }`, tall: NOTES + LESS } },
+  { name: 'guide', from: 72, to: 80, begin: guide, ui: true, css: { wide: `${NOTES} ${NO_TITLE} .veil { padding: 40px 44px 40px 470px !important; }`, tall: `${NOTES} ${NO_TITLE} .veil { padding: 348px 28px 130px !important; }` } },
+  { name: 'find', from: 80, to: 88, begin: find, ui: true, css: { wide: `${NOTES} .found, .low, .mini { display: none !important; }`, tall: `${NOTES} .found, .low, .mini, .finds, .touchpad { display: none !important; } .finder { top: 326px !important; bottom: 170px !important; }` } },
+  { name: 'lines', from: 88, to: 92, begin: lines },
+  { name: 'end', from: 92, to: TOTAL, begin: end },
 ];
 /** Pieces that several scenes begin with. */
 export const SHARED = { room, ready };
@@ -337,13 +412,15 @@ export function words([format, beat, base]) {
     [16.15, 18.9, low, [16.15, 'Or take'], [16.6, '<em>the MRT.</em>']],
     [19.2, 23.8, tall ? 'top' : 'up', [19.2, 'Someone needs'], [19.7, '<em>your seat.</em>']],
     [24.15, 27.8, low, [24.15, 'Or ride a bike'], [24.6, '<em>past the Merlion.</em>']],
-    [28.3, 31.85, tall ? 'top' : 'low small', [28.3, 'Four friends get on'], [29.3, '<em>at age five.</em>']],
-    [50.1, 55.9, above(486), [50.1, 'Design a better one.']],
-    [56.1, 59.9, tall ? above(346) : 'up small', [56.1, 'Test it for ten weeks.']],
-    [60.6, 63.8, above(500), [60.6, 'Did it help everyone?']],
-    [64.3, 71.8, tall ? 'top' : 'mid', [64.3, 'Real answers'], [64.9, '<em>for families.</em>'], [66.4, '<span class="note">Fees, dates and forms, each linked to its official page.</span>']],
-    [72.2, 79.8, tall ? 'top' : 'right', [72.2, tall ? 'Find a school<br>near you,' : 'Find a school near you,'], [75, '<em>then fly there.</em>']],
-    [80.15, 83.85, low, [80.15, tall ? 'Nine MRT<br>and LRT lines,' : 'Nine MRT and LRT lines,'], [81, '<em>187 stations.</em>']],
+    [28.15, 32.85, low, [28.15, 'Or fly in'], [28.6, '<em>from overseas,</em>']],
+    [33.1, 35.85, low, [33.1, 'with two'], [33.4, '<em>new students.</em>']],
+    [36.3, 39.85, tall ? 'top' : 'low small', [36.3, 'Four friends get on'], [37.3, '<em>at age five.</em>']],
+    [58.1, 63.9, above(486), [58.1, 'Design a better one.']],
+    [64.1, 67.9, tall ? above(346) : 'up small', [64.1, 'Test it for ten weeks.']],
+    [68.6, 71.8, above(500), [68.6, 'Did it help everyone?']],
+    [72.3, 79.8, tall ? 'top' : 'mid', [72.3, 'Real answers'], [72.9, '<em>for families.</em>'], [74.4, '<span class="note">Fees, dates and forms, each linked to its official page.</span>']],
+    [80.2, 87.8, tall ? 'top' : 'right', [80.2, tall ? 'Find a school<br>near you,' : 'Find a school near you,'], [83, '<em>then fly there.</em>']],
+    [88.15, 91.85, low, [88.15, tall ? 'Nine MRT<br>and LRT lines,' : 'Nine MRT and LRT lines,'], [89, '<em>187 stations.</em>']],
   ].map(([from, to, place, ...lines]) => {
     const [cls, y] = place.split(':'), box = el(`cap ${cls}`, ''), rows = lines.map(([when, html]) => [when, el('', html, box)]);
     if (y) box.style.top = `${y}px`;
@@ -351,14 +428,14 @@ export function words([format, beat, base]) {
   });
   const swap = el(`cap ${tall ? 'over' : 'low small'}`, '');   // the second line of the design scene
   if (tall) swap.style.top = '540px';
-  const SWAPS = [[50.5, 52, 'What it looks at.'], [52, 54, 'What it does.'], [54, 55.9, 'Who decides.']];
-  if (!tall) CAPS.find((c) => c.from === 50.1).box.style.bottom = '112px';
-  const age = el(`cap ${low} age`, '<small>Age</small><b></b>'), AGES = [[32, 10], [34, 15], [36, 18], [38, 21], [40, 30], [42, 42]], flash = el('flash', '');
+  const SWAPS = [[58.5, 60, 'What it looks at.'], [60, 62, 'What it does.'], [62, 63.9, 'Who decides.']];
+  if (!tall) CAPS.find((c) => c.from === 58.1).box.style.bottom = '112px';
+  const age = el(`cap ${low} age`, '<small>Age</small><b></b>'), AGES = [[40, 10], [42, 15], [44, 18], [46, 21], [48, 30], [50, 42]], flash = el('flash', '');
   // A little dark behind the words, in the same corner, that stays while they change.
   const shade = document.createElement('div'); shade.className = 'shade'; document.body.prepend(shade);
   const SHADES = tall
-    ? [[0, 6, 'top'], [6, 12, 'top'], [12, 16, 'top'], [16, 19, 'top'], [19, 24, 'top'], [24, 28, 'top'], [28, 44, 'top'], [50, 56, 'over', 452, 150], [56, 60, 'over', 312, 108], [60.3, 64, 'over', 470, 118], [72, 80, 'top', 0, 322], [80, 84, 'top', 0, 380]]
-    : [[0, 12, 'low'], [12, 16, 'low'], [16, 19, 'low'], [19, 24, 'up'], [24, 28, 'low'], [28, 44, 'low'], [50, 56, 'low'], [56, 60, 'up'], [60.3, 64, 'low'], [72, 80, 'right'], [80, 84, 'low']];
+    ? [[0, 6, 'top'], [6, 12, 'top'], [12, 16, 'top'], [16, 19, 'top'], [19, 24, 'top'], [24, 28, 'top'], [28, 33, 'top'], [33, 36, 'top'], [36, 52, 'top'], [58, 64, 'over', 452, 150], [64, 68, 'over', 312, 108], [68.3, 72, 'over', 470, 118], [80, 88, 'top', 0, 322], [88, 92, 'top', 0, 380]]
+    : [[0, 12, 'low'], [12, 16, 'low'], [16, 19, 'low'], [19, 24, 'up'], [24, 28, 'low'], [28, 33, 'low'], [33, 36, 'low'], [36, 52, 'low'], [58, 64, 'low'], [64, 68, 'up'], [68.3, 72, 'low'], [80, 88, 'right'], [88, 92, 'low']];
   const PAINT = {
     low: 'inset: auto auto 0 0; width: 1000px; height: 430px; background: radial-gradient(ellipse 100% 100% at 0% 100%, rgb(11 47 41 / .82), rgb(11 47 41 / .5) 42%, transparent 72%)',
     up: 'inset: 0 auto auto 0; width: 900px; height: 330px; background: radial-gradient(ellipse 100% 100% at 0% 0%, rgb(11 47 41 / .84), rgb(11 47 41 / .5) 45%, transparent 74%)',
@@ -367,34 +444,34 @@ export function words([format, beat, base]) {
     over: 'left: 0; right: 0; background: linear-gradient(transparent, rgb(11 47 41 / .66) 34%, rgb(11 47 41 / .66) 68%, transparent)',
   };
   const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f7c66"/><circle cx="32" cy="32" r="17.5" fill="none" stroke="#ffc53d" stroke-width="7"/><g fill="#fbf4e4" stroke="#0f7c66" stroke-width="3"><circle cx="32" cy="14.5" r="8"/><circle cx="47.2" cy="40.8" r="8"/><circle cx="16.8" cy="40.8" r="8"/></g></svg>';
-  const card = el('card', `${icon}<h1>${tall ? 'Lifelong<br>Loop' : 'Lifelong Loop'}</h1><p class="go">Play free in your browser</p><p class="url">peterxing.github.io/lifelong-loop</p><p class="no">No download. No account.</p><p class="fine">Map © OpenStreetMap contributors. Contains data from LTA, MOE, ECDA and HDB under the Singapore Open Data Licence. The people and their stories are made up. No school, agency or train company took part in or endorses the game.</p>`), parts = [...card.children];
+  const card = el('card', `${icon}<h1>${tall ? 'Lifelong<br>Loop' : 'Lifelong Loop'}</h1><p class="go">Play free in your browser</p><p class="url">peterxing.github.io/lifelong-loop</p><p class="no">No download. No account.</p><p class="fine">Map © OpenStreetMap contributors. Contains data from LTA, MOE, ECDA and HDB under the Singapore Open Data Licence. The people and their stories are made up. No school, agency, airport, airline or train company took part in or endorses the game.</p>`), parts = [...card.children];
   const rise = (e, b, when, far = 16) => { const k = out((b - when) / 0.75); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * far}px)`; };
   window.draw = (seconds) => {
     const b = (seconds + 0.0166) / beat;  // half a frame ahead, like the pictures
     for (const { from, to, box, rows } of CAPS) { const on = b >= from && b < to; box.style.visibility = on ? 'visible' : 'hidden'; if (on) { box.style.opacity = clamp((to - b) / 0.4); for (const [when, e] of rows) rise(e, b, when); } }
     const s = SWAPS.find(([from, to]) => b >= from && b < to);
     swap.style.visibility = s ? 'visible' : 'hidden';
-    if (s) { swap.innerHTML = `<div><em>${s[2]}</em></div>`; const k = out((b - s[0]) / 0.4); swap.firstChild.style.transform = `translateY(${(1 - k) * 12}px)`;     swap.style.opacity = min(k, s[1] > 55 ? clamp((s[1] - b) / 0.4) : 1); }
-        const a = AGES.findLast(([from]) => b >= from), old = a && b < 43.85;
+    if (s) { swap.innerHTML = `<div><em>${s[2]}</em></div>`; const k = out((b - s[0]) / 0.4); swap.firstChild.style.transform = `translateY(${(1 - k) * 12}px)`; swap.style.opacity = min(k, s[1] > 63 ? clamp((s[1] - b) / 0.4) : 1); }
+    const a = AGES.findLast(([from]) => b >= from), old = a && b < 51.85;
     age.style.visibility = old ? 'visible' : 'hidden';
-        if (old) { age.lastChild.textContent = a[1]; const k = out((b - a[0]) / 0.45); age.lastChild.style.transform = `scale(${1.16 - 0.16 * k})`; age.style.opacity = clamp((43.85 - b) / 0.35); }
-        const shot = [28, 32, 34, 36, 38, 40, 42].findLast((x) => b >= x);
+    if (old) { age.lastChild.textContent = a[1]; const k = out((b - a[0]) / 0.45); age.lastChild.style.transform = `scale(${1.16 - 0.16 * k})`; age.style.opacity = clamp((51.85 - b) / 0.35); }
+    const shot = [36, 40, 42, 44, 46, 48, 50].findLast((x) => b >= x);
     flash.style.opacity = shot === undefined ? 0 : 0.62 * max(0, 1 - (b - shot) / 0.5) ** 2;
     const z = SHADES.find(([from, to]) => b >= from && b < to);
-        shade.style.cssText = z ? `${PAINT[z[2]]}; ${z.length > 3 ? `top: ${z[3]}px; height: ${z[4]}px;` : ''} opacity: ${[0, 6, 12, 16, 19, 24, 28].includes(z[0]) ? 1 : clamp((b - z[0]) / 0.5)}` : 'display: none';
-        card.style.display = b >= 84 ? 'flex' : 'none';
-        if (b >= 84) { card.style.opacity = clamp((b - 84) / 0.6); [84.1, 84.3, 85.4, 86.2, 86.8, 87.6].forEach((when, i) => { rise(parts[i], b, when); if (i === 5) parts[i].style.opacity *= 0.85; }); }
+    shade.style.cssText = z ? `${PAINT[z[2]]}; ${z.length > 3 ? `top: ${z[3]}px; height: ${z[4]}px;` : ''} opacity: ${z[0] <= 36 ? 1 : clamp((b - z[0]) / 0.5)}` : 'display: none';
+    card.style.display = b >= 92 ? 'flex' : 'none';
+    if (b >= 92) { card.style.opacity = clamp((b - 92) / 0.6); [92.1, 92.3, 93.4, 94.2, 94.8, 95.6].forEach((when, i) => { rise(parts[i], b, when); if (i === 5) parts[i].style.opacity *= 0.85; }); }
   };
 }
 
 /** The picture people see before they press play: a moment from a scene, in beats, with the name on it. */
-    export const COVER = { scene: 'grow', beat: 33 };
+export const COVER = { scene: 'grow', beat: 41 };
 export function cover([format, base, picture]) {
   const tall = format === 'tall';
   document.head.innerHTML = `<style>@font-face { font-family: Lexend; font-weight: 500; src: url('${base}a/fonts/lexend-500.woff2'); } @font-face { font-family: 'Young Serif'; src: url('${base}a/fonts/young-serif.woff2'); }
     * { margin: 0; } body { width: 100vw; height: 100vh; overflow: hidden; color: #fbf4e4; background: url(${picture}) 0 0 / 100% 100%; -webkit-font-smoothing: antialiased; }
-    body::before { content: ''; position: absolute; inset: 0; background: ${tall ? 'linear-gradient(rgb(11 47 41 / .66), rgb(11 47 41 / .52) 34%, transparent 50%)' :     'radial-gradient(ellipse 64% 130% at 0% 78%, rgb(11 47 41 / .9), rgb(11 47 41 / .68) 50%, transparent 82%)'}; }
-        main { position: absolute; ${tall ? 'left: 0; right: 0; top: 206px; text-align: center' : 'left: 58px; bottom: 66px'}; text-shadow: 0 2px 20px rgb(11 47 41 / .6); }
-        h1 { font: 400 ${tall ? 72 : 110}px/.98 'Young Serif', serif; letter-spacing: -.015em; } p { font: 500 ${tall ? 27 : 32}px/1.3 Lexend, sans-serif; color: #ffc53d; margin-top: ${tall ? 9 : 24}px; }</style>`;
-  document.body.innerHTML = `<main><h1>${tall ? 'Lifelong Loop' : 'Lifelong<br>Loop'}</h1><p>Cross Singapore<br>by bus, MRT or bike</p></main>`;
+    body::before { content: ''; position: absolute; inset: 0; background: ${tall ? 'linear-gradient(rgb(11 47 41 / .66), rgb(11 47 41 / .52) 34%, transparent 50%)' : 'radial-gradient(ellipse 64% 130% at 0% 78%, rgb(11 47 41 / .9), rgb(11 47 41 / .68) 50%, transparent 82%)'}; }
+    main { position: absolute; ${tall ? 'left: 0; right: 0; top: 206px; text-align: center' : 'left: 58px; bottom: 66px'}; text-shadow: 0 2px 20px rgb(11 47 41 / .6); }
+    h1 { font: 400 ${tall ? 72 : 110}px/.98 'Young Serif', serif; letter-spacing: -.015em; } p { font: 500 ${tall ? 27 : 32}px/1.3 Lexend, sans-serif; color: #ffc53d; margin-top: ${tall ? 9 : 24}px; }</style>`;
+  document.body.innerHTML = `<main><h1>${tall ? 'Lifelong Loop' : 'Lifelong<br>Loop'}</h1><p>Drive, ride or fly<br>across Singapore</p></main>`;
 }

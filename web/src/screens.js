@@ -56,13 +56,16 @@ export class Screens {
       if (opening && !this.lastPanel.split('|')[0]) this.back = document.activeElement;
       this.lastPanel = p;
       this.panelLive = [];
-      const was = this.panelHost.querySelector('.scroll.main')?.scrollTop, e = g.panel ? panels[g.panel](this, g) : null;
+      const was = this.panelHost.querySelector('.scroll.main')?.scrollTop, list = this.panelHost.querySelector('.guide nav'), at = list && [list.scrollLeft, list.scrollTop], e = g.panel ? panels[g.panel](this, g) : null;
       this.panelHost.replaceChildren(...(e ? [e] : []));
       if (e && !opening) e.style.animation = 'none';  // it's already open: only what's inside changes
       this.host.inert = !!g.panel;
       if (e && opening) e.querySelector('[data-first]')?.focus({ preventScroll: true });
       if (!opening && was && this.keepScroll) this.panelHost.querySelector('.scroll.main').scrollTop = was;
       this.keepScroll = false;
+      // The guide's list of stages is longer than a small screen: it stays where it was, with the one you're reading in view.
+      const stage = this.panelHost.querySelector('.guide nav .on');
+      if (stage) { if (at) [stage.parentElement.scrollLeft, stage.parentElement.scrollTop] = at; stage.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
       if (!g.panel) this.back?.focus?.({ preventScroll: true });
       document.body.classList.toggle('paneled', !!g.panel);
     }

@@ -140,6 +140,36 @@ export class Lights {
   }
 }
 
+const SMOKES = [4, 6, 9, 12], rnd = (n) => { const s = sin(n * 127.1 + 311.7) * 43758.5453; return s - floor(s); }, smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+/** Smoke off the tyres, as they go from still to very fast. Every puff is worked out from how long ago the wheels touched. */
+export class Smoke {
+  constructor(root, room = 128) {
+    const g = new THREE.InstancedBufferGeometry(), each = () => new THREE.InstancedBufferAttribute(new Float32Array(room * 4), 4).setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.setAttribute('puff', this.puff = each()); g.setAttribute('look', this.look = each());
+    g.instanceCount = 0;
+    Object.assign(this, { room, n: 0, mesh: new THREE.Mesh(g, make.smoke()) });
+    this.mesh.frustumCulled = false; this.mesh.renderOrder = 58;
+    root.add(this.mesh);  // always drawn, even with nothing in it, so that the first landing doesn't have to wait for it
+  }
+  begin() { this.n = 0; }
+  /** at: x, y and z where the wheels met the runway, which way the plane was going (a) and how fast (v). t: how long ago. */
+  tyres(kind, at, t, level) {
+    if (!(t > 0) || t > 3.6) return;
+    const S = SHAPES[kind], f = [cos(at.a), sin(at.a)], many = SMOKES[level], burn = 0.5;  // the wheels take half a second to catch up
+    [S.wheel_l, S.wheel_r, S.wheel_c].filter(Boolean).forEach(([left, , fore], w) => {
+      for (let i = 0; i < many && this.n < this.room; i++) {
+        const age = t - i / many * burn;
+        if (age <= 0) return;
+        const q = w * 31 + i * 7, slow = 1 - Math.exp(-1.6 * age), size = (0.6 + 3.3 * slow) * (0.75 + 0.5 * rnd(q)), on = fore + at.v * i / many * burn + 9 * slow, side = left + (rnd(q + 1) - 0.5) * 3 * slow, k = this.n++;
+        this.puff.setXYZW(k, at.x + f[0] * on - f[1] * side - MIDDLE[0], at.z + size * 0.5 + 0.7 * slow * rnd(q + 2), MIDDLE[1] - at.y - f[1] * on - f[0] * side, size);
+        this.look.setXYZW(k, smooth(age / 0.07) * (1 - smooth((age - 0.3) / 2.6)) * (0.58 - 0.24 * i / many), rnd(q + 3) * 6.3 + (rnd(q + 4) - 0.5) * age, rnd(q + 5), at.z);
+      }
+    });
+  }
+  end() { this.mesh.geometry.instanceCount = this.n; if (this.n) this.puff.needsUpdate = this.look.needsUpdate = true; }
+}
+
 const NEARBY = [[90, 200], [170, 420], [260, 750], [340, 1200]], RIGS = [1, 2, 3, 4];
 
 export class Planes {
@@ -156,6 +186,7 @@ export class Planes {
     });
     this.park();
     this.lamps = new Lights(air, this.root, 220);
+    this.smoke = new Smoke(this.root);
     this.load();
   }
 
@@ -198,7 +229,7 @@ export class Planes {
     if (!root.visible) { for (const r of this.rigs) r.rig.hide(); return; }
     const [close, mid] = NEARBY[level], reach = [2600, 4200, 6500, 9000][level], all = Object.values(herds).flatMap((h) => [h.far, h.mid, h.gear, h.under]).filter(Boolean), want = [];
     for (const h of all) h.begin();
-    lamps.begin();
+    lamps.begin(); this.smoke.begin();
     const draw = (kind, brand, m, d, o) => {
       const h = herds[kind], L = AIRLINES[brand], tint = [...L.a, ...L.b];
       if (d > mid) { h.far.add(m, tint); return; }
@@ -220,6 +251,7 @@ export class Planes {
       if (d < close || f === this.watched) want.push({ d: f === this.watched ? -1 : d, kind: f.kind, brand: f.brand, o, m: o.m, key: f });
       else draw(f.kind, f.brand, o.m, d, o);
       if (o.phase !== 'gate') lights(o, f.kind, o.m, eye, this.time, lamps.put);
+      if (o.phase === 'land' && o.t < 3.6 && d < 3000) this.smoke.tyres(f.kind, { x: f.touch[0], y: f.touch[1], z: this.air.high(...f.touch), a: f.head.land, v: f.K.app }, o.t, level);
     }
     for (const p of this.parked) {
       const d = hypot(p.o.x - eye[0], p.o.y - eye[1], p.o.z - eye[2]);
@@ -231,6 +263,7 @@ export class Planes {
     want.splice(RIGS[level]).forEach((w) => draw(w.kind, w.brand, w.m, w.d, w.o));
     this.full(want, dt, draw);
     for (const h of all) h.end();
+    this.smoke.end();
     lamps.end(game.engine.renderer.getContext().drawingBufferHeight);
     this.apron?.update(eye);
     this.listen(eye);

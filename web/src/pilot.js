@@ -6,7 +6,7 @@ import { Cabin, chart } from './cabin.js';
 import { AIM, Drive, KINDS, RAD, glide, mod } from './flights.js';
 import { crisp } from './kit.js';
 import { lean, turnTo } from './people.js';
-import { Lights, Rig, lights as beam, placed, shapes } from './planes.js';
+import { Lights, Rig, Smoke, lights as beam, placed, shapes } from './planes.js';
 import { profile } from './profile.js';
 import { sound } from './sound.js';
 import * as story from './story.js';
@@ -64,7 +64,7 @@ export class Pilot {
     this.rig = new Rig(kind, this.brand, { mats: this.game.city.mats });
     this.game.need(this.rig.ready);
     this.p = { x: 0, y: 0, z: 0, a: 0, v: 0, path: 0, pitch: 0, bank: 0, gear: 1, gearGoal: 1, flap: 0, spoil: 0, rev: 0, thrust: 0.3, bend: 0, roll: 0, lift: 0, swing: 0, ground: true, phase: 'mine', nose: 0, flare: 0, grip: 1 };
-    Object.assign(this, { end: null, yaw: 0, pitch: 0, hold: 0, said: '', by: '', wait: 1.5, hint: '', stars: 0, slips: [], cool: 0, right: false, told: {}, clock: 0, wind: 0, gust: 0, puffs: 0, touched: null, helped: false, took: false, drive: null, low: 0 });
+    Object.assign(this, { end: null, yaw: 0, pitch: 0, hold: 0, said: '', by: '', wait: 1.5, hint: '', stars: 0, slips: [], cool: 0, right: false, told: {}, clock: 0, wind: 0, gust: 0, puffs: null, touched: null, helped: false, took: false, drive: null, low: 0 });
     this.outing++;
   }
 
@@ -207,7 +207,7 @@ export class Pilot {
     Object.assign(p, { ground: true, z, path: 0, flare: 0 });
     this.touched = { sink, off: q.off, along: q.along, t: 0, stopped: false, braked: false };
     p.nose = max(1.5, p.pitch);
-    this.puffs = 1;
+    this.puffs = { x: p.x, y: p.y, z, a: p.a, v: p.v, t: 0 };
     sound.play('wheels_touch', clamp(0.45 + sink * 0.2, 0.4, 1));
     setTimeout(() => this.on && this.p?.ground && sound.play('thrust_reverse', this.indoors ? 0.45 : 0.8), 900);
     if (t) { this.phase = 'down'; t.down = this.clock; this.planes.clock = t.f.land; this.said = ''; this.wait = 0; }
@@ -459,10 +459,11 @@ export class Pilot {
 
   /** Puts the plane where it is, with its lights. */
   follow(dt) {
-    const p = this.p, g = this.game, L = this.lamps ??= new Lights(g.air, this.root, 24);
+    const p = this.p, g = this.game, L = this.lamps ??= new Lights(g.air, this.root, 24), S = this.smoke ??= new Smoke(this.root);
     this.root.visible = true;
     placed(p, this.m);
     if (this.rig.full) { this.rig.put(this.root, this.m); this.rig.pose(p, dt); }
+    S.begin(); if (this.puffs) S.tyres(this.kind, this.puffs, this.puffs.t += dt, g.engine.q.level); S.end();
     p.dim = this.phase === 'stand' && this.drive?.t > this.drive?.d.time;
     L.begin();
     if (!this.indoors) beam(p, this.kind, this.m, g.view.at, this.clock, L.put);

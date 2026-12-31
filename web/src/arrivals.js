@@ -170,17 +170,21 @@ export class Arrivals {
     if (S.id === 'ways') { this.opened = max(this.opened, 0.001); sound.play('success', 0.4); }
   }
 
+  /** Daniel, up from his sign to somebody's face. He's bent over it, so he has to aim higher than they are. He keeps both hands on it, even when he's talking. */
+  greet(dan, who) { dan.look({ head: () => { const [x, y, z] = who.head(); return [x, y, z + 0.9]; } }); }
+
   speak() {
-    const l = this.line, who = l && this.cast[story.withAge(l.by, 'overseas')];
-    for (const p of [...Object.values(this.cast)]) { p.talk(false); if (p !== who && !p.way && p !== this.game.kaki && p.hold !== 'sign') p.look(who ?? null); }
+    const l = this.line, who = l && this.cast[story.withAge(l.by, 'overseas')], dan = this.cast.daniel_21;
+    for (const p of [...Object.values(this.cast)]) { p.talk(false); if (p !== who && !p.way && p !== this.game.kaki && p !== dan) p.look(who ?? null); }
+    if (dan && this.step?.id === 'ways') this.greet(dan, who && who !== dan && who !== this.game.kaki ? who : this.cast.linh);
     if (!l) {
       this.asking = !!this.step?.ask;
       // Everyone looks up at the board to read it.
-      if (this.asking && this.step.id === 'belt' && this.where.board) { const up = this.world(...this.where.board.at); for (const p of Object.values(this.cast)) if (p !== this.game.kaki && p !== this.cast.daniel_21) p.look({ head: () => up }); }
+      if (this.asking && this.step.id === 'belt' && this.where.board) { const up = this.world(...this.where.board.at); for (const p of Object.values(this.cast)) if (p !== this.game.kaki && p !== dan) p.look({ head: () => up }); }
       if (!this.asking && this.step?.id !== 'ways') this.after();
       return;
     }
-    if (who) { who.face(l.face ?? 'calm'); who.talk(true); if (!who.way && who !== this.game.kaki && !(who.id === 'daniel_21' && this.n < 2)) who.play(l.face === 'thinking' ? 'think' : l.face === 'worried' ? 'worried' : 'talk'); }
+    if (who) { who.face(l.face ?? 'calm'); who.talk(true); if (!who.way && who !== this.game.kaki && who !== dan) who.play(l.face === 'thinking' ? 'think' : l.face === 'worried' ? 'worried' : 'talk'); }
     if (l.act) this.act(l.act);
     sound.blip(story.voiceOf(story.withAge(l.by, 'overseas')));
     this.typed = 0;
@@ -191,7 +195,7 @@ export class Arrivals {
     if (!this.on || this.game.middle) return;
     if (this.lines.length) {
       const p = this.cast[story.withAge(this.line.by, 'overseas')];
-      p?.talk(false); if (p && !p.way && p !== this.game.kaki) p.play('idle');
+      p?.talk(false); if (p && !p.way && p !== this.game.kaki && p !== this.cast.daniel_21) p.play('idle');
       this.lines.shift(); sound.play('page_turn', 0.25); this.speak(); return;
     }
     if (this.step?.ask && this.picked >= 0) {
