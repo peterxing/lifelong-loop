@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-31",
- "places": "2026-12-31",
+ "asOf": "2027-01-01",
+ "places": "2027-01-01",
  "stages": [
   {
    "id": "preschool",
@@ -135,13 +135,14 @@
     {
      "id": "pre-12",
      "title": "KidSTART: support for lower-income families",
-     "text": "KidSTART helps lower-income families from pregnancy until the child is 6. It includes home visits and advice on health, play and learning. You can sign up if your household earns S$2,500 a month or less, or S$650 or less for each person.",
+     "text": "KidSTART helps lower-income families from pregnancy until the child is 6, with home visits and advice on health, play and learning. Since 1 January 2027 you can sign up if your household earns S$3,500 a month or less, or S$750 a person. If you did not qualify before, you can apply again.",
      "source": "KidSTART Singapore",
      "url": "https://kidstart.sg/be-a-kidstart-family/",
-     "published": "unknown",
+     "published": "2027-01-01",
      "for": [
       "parent"
-     ]
+     ],
+     "new": "2027-01-01"
     },
     {
      "id": "pre-13",
@@ -226,14 +227,16 @@
     },
     {
      "id": "pri-02",
-     "title": "How Primary 1 registration works",
-     "text": "You register online, the year before your child starts. There are five phases. Children with a link to the school, such as a brother or sister there, go first. Phase 2C is open to all. Registration for 2027 places ran from 30 June to 18 August 2026.",
+     "title": "Primary 1 registration in 2027",
+     "text": "You register online from June to August, the year before your child starts. In 2027 this is for children born from 2 January 2021 to 1 January 2022. There are five phases. Children with a link to the school, such as a brother or sister there, go first. Phase 2C is open to all.",
      "source": "MOE",
-     "url": "https://www.moe.gov.sg/primary/p1-registration/registration-phases-key-dates",
-     "published": "2026-09-11",
+     "url": "https://www.moe.gov.sg/primary/p1-registration",
+     "published": "2027-01-01",
      "for": [
       "parent"
-     ]
+     ],
+     "new": "2027-01-01",
+     "until": "2027-08-31"
     },
     {
      "id": "pri-03",
@@ -1409,7 +1412,8 @@
      "for": [
       "student",
       "adult"
-     ]
+     ],
+     "on": "2026-12-31"
     },
     {
      "id": "uni-11",
@@ -1825,7 +1829,8 @@
      "published": "2026-12-08",
      "for": [
       "adult"
-     ]
+     ],
+     "on": "2026-12-31"
     },
     {
      "id": "adu-03",
@@ -1836,7 +1841,8 @@
      "published": "2026-12-08",
      "for": [
       "adult"
-     ]
+     ],
+     "on": "2026-12-31"
     },
     {
      "id": "adu-04",
@@ -1847,7 +1853,8 @@
      "published": "2026-11-03",
      "for": [
       "adult"
-     ]
+     ],
+     "on": "2026-12-31"
     },
     {
      "id": "adu-05",
@@ -1858,7 +1865,8 @@
      "published": "2026-11-30",
      "for": [
       "adult"
-     ]
+     ],
+     "on": "2026-12-31"
     },
     {
      "id": "adu-06",
@@ -1869,7 +1877,8 @@
      "published": "2026-12-08",
      "for": [
       "adult"
-     ]
+     ],
+     "on": "2026-12-31"
     },
     {
      "id": "adu-07",
@@ -1902,7 +1911,8 @@
      "published": "2026-07-13",
      "for": [
       "adult"
-     ]
+     ],
+     "on": "2026-12-31"
     },
     {
      "id": "adu-10",

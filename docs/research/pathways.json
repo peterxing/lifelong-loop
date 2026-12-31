@@ -117,11 +117,12 @@
         {
           "id": "pre-12", "for": ["parent"],
           "title": "KidSTART: support for lower-income families",
-          "text": "KidSTART helps lower-income families from pregnancy until the child is 6. It includes home visits and advice on health, play and learning. You can sign up if your household earns S$2,500 a month or less, or S$650 or less for each person.",
+          "text": "KidSTART helps lower-income families from pregnancy until the child is 6, with home visits and advice on health, play and learning. Since 1 January 2027 you can sign up if your household earns S$3,500 a month or less, or S$750 a person. If you did not qualify before, you can apply again.",
           "source": "KidSTART Singapore",
           "url": "https://kidstart.sg/be-a-kidstart-family/",
-          "quote": "Has a gross monthly household income of $2,500 and below, or per capita income of $650 and below",
-          "published": "unknown", "confidence": "high"
+          "quote": "Has a gross monthly household income of $3,500 and below, or per capita income of $750 and below",
+          "published": "2027-01-01", "confidence": "high", "new": "2027-01-01",
+          "note": "Until 31 December 2026 the limits were S$2,500 a month, or S$650 a person. The child must be a Singapore citizen, and meeting the income limit does not promise a place. Families already in KidSTART keep their support."
         },
         {
           "id": "pre-13", "for": ["parent"],
@@ -179,13 +180,13 @@
         },
         {
           "id": "pri-02", "for": ["parent"],
-          "title": "How Primary 1 registration works",
-          "text": "You register online, the year before your child starts. There are five phases. Children with a link to the school, such as a brother or sister there, go first. Phase 2C is open to all. Registration for 2027 places ran from 30 June to 18 August 2026.",
+          "title": "Primary 1 registration in 2027",
+          "text": "You register online from June to August, the year before your child starts. In 2027 this is for children born from 2 January 2021 to 1 January 2022. There are five phases. Children with a link to the school, such as a brother or sister there, go first. Phase 2C is open to all.",
           "source": "MOE",
-          "url": "https://www.moe.gov.sg/primary/p1-registration/registration-phases-key-dates",
-          "quote": "Phases 1 to 2C Supplementary apply to children who are Singapore Citizens (SC) and Permanent Residents (PR)",
-          "published": "2026-09-11", "confidence": "high",
-          "note": "The five phases are 1, 2A, 2B, 2C and 2C Supplementary. You can choose only one school in each phase. A child with a brother or sister in the school is sure of a place in Phase 1. International students register later, in Phase 3."
+          "url": "https://www.moe.gov.sg/primary/p1-registration",
+          "quote": "You can register your child in the 2027 P1 Registration Exercise if your child is born between 2 January 2021 and 1 January 2022 (both dates inclusive).",
+          "published": "2027-01-01", "confidence": "high", "new": "2027-01-01",
+          "note": "The five phases are 1, 2A, 2B, 2C and 2C Supplementary: https://www.moe.gov.sg/primary/p1-registration/registration-phases-key-dates. You can choose only one school in each phase. A child with a brother or sister in the school is sure of a place in Phase 1. The exact 2027 dates were not published as of 1 January 2027. In 2026 registration ran from 30 June to 18 August. International students register later, in Phase 3."
         },
         {
           "id": "pri-03", "for": ["parent"],
@@ -233,7 +234,7 @@
           "text": "Every primary school has a student care centre. You can ask how to apply at the school's orientation. From January 2027, working families earning S$6,500 a month or less can get help with the fees.",
           "source": "MSF",
           "url": "https://www.msf.gov.sg/what-we-do/student-care/for-parents",
-          "quote": "SCFA provides fee assistance for children from working families whose GHHI is $6,500 or less for families with 4 or fewer members",
+          "quote": "Student Care Fee Assistance (SCFA) provides fee assistance for children attending Student Care Centres (SCCs), aged 7 to 14 years old (Primary 1 to Secondary 2) in the calendar year in which subsidies commence whose parents are working and whose gross household income (GHHI) is $6,500 or less for families with 4 or fewer members, or PCI of $1,625 or less for families with 5 or more members in SCCs registered with MSF as SCFA administrators.",
           "published": "unknown", "confidence": "high",
           "note": "From January 2027, families with five or more members can use an income of S$1,625 or less for each person. Centres in schools: https://www.moe.gov.sg/primary/p1-registration/student-care-centres"
         },
