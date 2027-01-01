@@ -79,12 +79,12 @@
         {
           "id": "pre-08", "for": ["parent"],
           "title": "When to register for an MOE Kindergarten",
-          "text": "Ministry of Education (MOE) Kindergartens take children for Kindergarten 1 and 2. You register the year before, when your child turns 4. For 2027 places this was 23 to 31 March 2026. If you missed it, contact the kindergarten to ask about places.",
+          "text": "Ministry of Education (MOE) Kindergartens take children for Kindergarten 1 and 2. You register the year before, when your child turns 4. Details of the 2027 registration will be out by early March. In 2026 it ran from 23 to 31 March. If you missed it, ask the kindergarten about places.",
           "source": "MOE",
           "url": "https://www.moe.gov.sg/preschool/moe-kindergarten/register",
-          "quote": "was held from 9am on Monday, 23 March 2026 to 4.30pm on Tuesday, 31 March 2026",
-          "published": "2026-10-20", "confidence": "high",
-          "note": "Dates for the 2027 exercise were not published as of 27 December 2026. In 2027 the fee is S$160 a month for citizens: https://www.moe.gov.sg/preschool/moe-kindergarten/fees"
+          "quote": "Details of the 2027 MOE Kindergarten Registration Exercise will be updated by early March 2027.",
+          "published": "2027-01-01", "confidence": "high", "new": "2027-01-02",
+          "note": "The 2026 registration was for Kindergarten 1 in 2027. It opened at 9am on 23 March and closed at 4.30pm on 31 March. In 2027 the fee is S$160 a month for citizens: https://www.moe.gov.sg/preschool/moe-kindergarten/fees"
         },
         {
           "id": "pre-09", "for": ["parent"],

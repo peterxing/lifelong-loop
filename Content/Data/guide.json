@@ -1,6 +1,6 @@
 {
- "asOf": "2027-01-01",
- "places": "2027-01-01",
+ "asOf": "2027-01-02",
+ "places": "2027-01-02",
  "stages": [
   {
    "id": "preschool",
@@ -90,13 +90,15 @@
     {
      "id": "pre-08",
      "title": "When to register for an MOE Kindergarten",
-     "text": "Ministry of Education (MOE) Kindergartens take children for Kindergarten 1 and 2. You register the year before, when your child turns 4. For 2027 places this was 23 to 31 March 2026. If you missed it, contact the kindergarten to ask about places.",
+     "text": "Ministry of Education (MOE) Kindergartens take children for Kindergarten 1 and 2. You register the year before, when your child turns 4. Details of the 2027 registration will be out by early March. In 2026 it ran from 23 to 31 March. If you missed it, ask the kindergarten about places.",
      "source": "MOE",
      "url": "https://www.moe.gov.sg/preschool/moe-kindergarten/register",
-     "published": "2026-10-20",
+     "published": "2027-01-01",
      "for": [
       "parent"
-     ]
+     ],
+     "new": "2027-01-02",
+     "until": "2027-03-07"
     },
     {
      "id": "pre-09",
@@ -1412,8 +1414,7 @@
      "for": [
       "student",
       "adult"
-     ],
-     "on": "2026-12-31"
+     ]
     },
     {
      "id": "uni-11",
@@ -1829,8 +1830,7 @@
      "published": "2026-12-08",
      "for": [
       "adult"
-     ],
-     "on": "2026-12-31"
+     ]
     },
     {
      "id": "adu-03",
@@ -1841,8 +1841,7 @@
      "published": "2026-12-08",
      "for": [
       "adult"
-     ],
-     "on": "2026-12-31"
+     ]
     },
     {
      "id": "adu-04",
@@ -1853,8 +1852,7 @@
      "published": "2026-11-03",
      "for": [
       "adult"
-     ],
-     "on": "2026-12-31"
+     ]
     },
     {
      "id": "adu-05",
@@ -1865,8 +1863,7 @@
      "published": "2026-11-30",
      "for": [
       "adult"
-     ],
-     "on": "2026-12-31"
+     ]
     },
     {
      "id": "adu-06",
@@ -1877,8 +1874,7 @@
      "published": "2026-12-08",
      "for": [
       "adult"
-     ],
-     "on": "2026-12-31"
+     ]
     },
     {
      "id": "adu-07",
@@ -1911,8 +1907,7 @@
      "published": "2026-07-13",
      "for": [
       "adult"
-     ],
-     "on": "2026-12-31"
+     ]
     },
     {
      "id": "adu-10",
