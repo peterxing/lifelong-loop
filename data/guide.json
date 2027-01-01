@@ -1,0 +1,2335 @@
+{
+ "asOf": "2027-01-02",
+ "places": "2027-01-02",
+ "stages": [
+  {
+   "id": "preschool",
+   "name": "Preschool",
+   "ages": "2 months to 6",
+   "facts": [
+    {
+     "id": "pre-01",
+     "title": "Preschool levels and ages",
+     "text": "Infant care takes babies from 2 to 17 months. Playgroup starts at 18 months. After that, the level depends on the age your child turns that year: Nursery 1 at 3, Nursery 2 at 4, Kindergarten 1 at 5 and Kindergarten 2 at 6. Preschool is not compulsory.",
+     "source": "My First Skool (government-supported preschool operator)",
+     "url": "https://www.myfirstskool.com/resources/whats-the-right-preschool-age-in-singapore-is-it-compulsory/",
+     "published": "2026-01-05",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-02",
+     "title": "What PCF Sparkletots is, and how to join",
+     "text": "PCF Sparkletots is a group of close to 350 preschools run by a charity, the People's Action Party Community Foundation (PCF). Register your interest online. To enrol, bring your child's birth certificate and health booklet, your identity cards and a fee.",
+     "source": "PCF Sparkletots",
+     "url": "https://pcfsparkletots.org.sg/enrolment/documents-required/",
+     "published": "unknown",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-03",
+     "title": "Fee limits at anchor operator preschools",
+     "text": "Five preschool groups, called anchor operators, get government funding to keep fees low. The most they can charge a month, before tax and subsidies, is S$610 for full-day child care, S$1,235 for infant care and S$150 for kindergarten.",
+     "source": "ECDA",
+     "url": "https://www.ecda.gov.sg/parents/choosing-a-preschool/aop",
+     "published": "2026-04-21",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-04",
+     "title": "Fee limits at partner operator and other preschools",
+     "text": "Another 33 preschool groups, called partner operators, charge citizens at most S$650 a month for full-day child care and S$1,290 for infant care, before tax and subsidies. From mid-2027, other preschools can join a new grant. Its fee limits start at S$1,200 and S$1,900 and fall each year.",
+     "source": "ECDA",
+     "url": "https://www.ecda.gov.sg/parents/choosing-a-preschool/pop",
+     "published": "2026-07-14",
+     "for": [
+      "parent"
+     ],
+     "new": "2026-12-29",
+     "until": "2027-12-31"
+    },
+    {
+     "id": "pre-05",
+     "title": "Preschool subsidies for citizen children",
+     "text": "Every Singapore citizen child in a licensed centre gets a Basic Subsidy. For full-day care it is S$300 a month (S$600 for infants) if the mother works at least 56 hours a month, or S$150 if not. From January 2027, working families earning up to S$15,000 a month get more.",
+     "source": "ECDA",
+     "url": "https://www.ecda.gov.sg/parents/preschool-subsidies/infant-and-childcare-subsidy-scheme/overview",
+     "published": "2026-10-19",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-06",
+     "title": "More families get extra subsidies from January 2027",
+     "text": "From 1 January 2027, working families earning up to S$15,000 a month can get extra preschool subsidies. The limit before that was S$12,000. If your child already gets a subsidy, you do not need to apply again. Families affected were told by email in November 2026.",
+     "source": "ECDA",
+     "url": "https://ask.gov.sg/ecda/questions/txcftxss8efcv27k13yf2jml",
+     "published": "2026-11",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-03-31"
+    },
+    {
+     "id": "pre-07",
+     "title": "Help with kindergarten fees",
+     "text": "The Kindergarten Fee Assistance Scheme (KiFAS) helps citizen children in kindergartens run by anchor operators or the Ministry of Education. It pays up to S$163 a month, and you pay at least S$1. From January 2027 it is for households earning up to S$15,000 a month.",
+     "source": "ECDA",
+     "url": "https://www.ecda.gov.sg/parents/preschool-subsidies/kindergarten-fee-assistance-scheme-(kifas)/overview",
+     "published": "2026-10-19",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-08",
+     "title": "When to register for an MOE Kindergarten",
+     "text": "Ministry of Education (MOE) Kindergartens take children for Kindergarten 1 and 2. You register the year before, when your child turns 4. Details of the 2027 registration will be out by early March. In 2026 it ran from 23 to 31 March. If you missed it, ask the kindergarten about places.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/preschool/moe-kindergarten/register",
+     "published": "2027-01-01",
+     "for": [
+      "parent"
+     ],
+     "new": "2027-01-02",
+     "until": "2027-03-07"
+    },
+    {
+     "id": "pre-09",
+     "title": "Who gets priority at MOE Kindergartens",
+     "text": "In 2026, Ministry of Education (MOE) Kindergartens first kept one-third of places for citizens living within 1km whose household earned S$4,500 a month or less. Brothers and sisters of pupils came next, then other citizens. A ballot was held if needed.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/preschool/moe-kindergarten/register/priority-admission",
+     "published": "2026-10-20",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-10",
+     "title": "Find a preschool with places",
+     "text": "The official Preschool Search site shows centres near you and how soon each has a place. Log in with Singpass, the national digital identity, to estimate your fee after subsidies. Then contact the centre yourself, as places can go quickly.",
+     "source": "LifeSG",
+     "url": "https://www.life.gov.sg/services-tools/preschool-search",
+     "published": "unknown",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-11",
+     "title": "What preschool teaches",
+     "text": "Teachers follow a national guide, the Nurturing Early Learners (NEL) framework, for children aged 4 to 6. It has five areas: art and music, discovering the world, health and movement, language, and numbers. Children learn through play with a purpose.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/preschool/curriculum",
+     "published": "2026-01-14",
+     "for": [
+      "parent",
+      "teacher"
+     ]
+    },
+    {
+     "id": "pre-12",
+     "title": "KidSTART: support for lower-income families",
+     "text": "KidSTART helps lower-income families from pregnancy until the child is 6, with home visits and advice on health, play and learning. Since 1 January 2027 you can sign up if your household earns S$3,500 a month or less, or S$750 a person. If you did not qualify before, you can apply again.",
+     "source": "KidSTART Singapore",
+     "url": "https://kidstart.sg/be-a-kidstart-family/",
+     "published": "2027-01-01",
+     "for": [
+      "parent"
+     ],
+     "new": "2027-01-01"
+    },
+    {
+     "id": "pre-13",
+     "title": "If you worry about your child's development",
+     "text": "Citizen children get free development checks at set ages. If you are worried, tell the doctor or the preschool early. Children under 7 can join government-funded early intervention programmes, which give extra help. What you pay depends on your income.",
+     "source": "ECDA",
+     "url": "https://www.ecda.gov.sg/parents/other-services/early-intervention-services",
+     "published": "2026-07-14",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pre-14",
+     "title": "What helps before Primary 1",
+     "text": "By Primary 1, most children know some letters and can write their name and count to 10. Daily habits help too, such as packing a bag, sleeping early and asking for help. The Ministry of Education (MOE) warns against too much academic practice.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/edtalks/how-can-i-support-my-child-to-transition-smoothly-to-primary-1",
+     "published": "2025-11-14",
+     "for": [
+      "parent",
+      "teacher"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "Look for centres near your home on Preschool Search and note which have places.",
+     "url": "https://www.life.gov.sg/services-tools/preschool-search"
+    },
+    {
+     "text": "Visit two or three centres. Ask about hours, fees and how they help new children settle.",
+     "url": "https://www.ecda.gov.sg/parents/choosing-a-preschool/choosing-a-preschool-for-your-child"
+    },
+    {
+     "text": "Register your interest with the centre. For PCF Sparkletots, use the form on its website.",
+     "url": "https://pcfsparkletots.org.sg/enrolment/"
+    },
+    {
+     "text": "Get the papers ready: birth certificate, health booklet and both parents' identity cards.",
+     "url": "https://pcfsparkletots.org.sg/enrolment/documents-required/"
+    },
+    {
+     "text": "When your child starts, fill in the LifeSG subsidy form within 14 days of getting the link.",
+     "url": "https://www.ecda.gov.sg/parents/preschool-subsidies/how-to-apply-or-make-changes-to-subsidies/subsidy-application-for-new-preschool-enrolment"
+    },
+    {
+     "text": "Go for your child's free development checks at a polyclinic or a clinic in the Community Health Assist Scheme.",
+     "url": "https://www.moh.gov.sg/managing-expenses/schemes-and-subsidies/childhood-developmental-screening-and-childhood-vaccinations/"
+    },
+    {
+     "text": "If you want a Ministry of Education Kindergarten, check the registration dates early in the year your child turns 4.",
+     "url": "https://www.moe.gov.sg/preschool/moe-kindergarten/register"
+    }
+   ],
+   "changes": [
+    "This is often the first time your child spends the day away from family. PCF Sparkletots treats the first two weeks as settling-in time.",
+    "The change can be hard for parents too, not only for the child.",
+    "Your subsidy is checked again when your child changes preschool, moves from infant care to child care, or goes up to Kindergarten 1."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "primary",
+   "name": "Primary school",
+   "ages": "7 to 12",
+   "facts": [
+    {
+     "id": "pri-01",
+     "title": "Primary school is compulsory for citizens",
+     "text": "Every Singapore citizen born after 1 January 1996 and living in Singapore must go to a national primary school, unless the Ministry of Education (MOE) allows an exemption. If you have a good reason, you can ask to delay your child's start.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/primary/compulsory-education",
+     "published": "2025-12-05",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pri-02",
+     "title": "Primary 1 registration in 2027",
+     "text": "You register online from June to August, the year before your child starts. In 2027 this is for children born from 2 January 2021 to 1 January 2022. There are five phases. Children with a link to the school, such as a brother or sister there, go first. Phase 2C is open to all.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/primary/p1-registration",
+     "published": "2027-01-01",
+     "for": [
+      "parent"
+     ],
+     "new": "2027-01-01",
+     "until": "2027-08-31"
+    },
+    {
+     "id": "pri-03",
+     "title": "More open places for children starting in 2028",
+     "text": "The 2027 exercise is for children starting Primary 1 in 2028. Most schools will keep 60 places, up from 40, for Phase 2C, which is open to all. In 12 schools, half of the Phase 2C places will be for children living more than 2km away.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/primary/p1-registration/changes-to-p1-registration-framework",
+     "published": "2026-12-16",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "pri-04",
+     "title": "Primary school terms and holidays in 2027",
+     "text": "The 2027 school year runs from 4 January to 19 November. Primary 1 starts on Monday 4 January, one day before Primary 2 to 6. The school holidays are 13 to 21 March, 29 May to 27 June and 4 to 12 September. Dates for the next year come out by the end of August.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027",
+     "published": "2026-07-14",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "new": "2026-12-28",
+     "until": "2027-12-31"
+    },
+    {
+     "id": "pri-05",
+     "title": "No exams in Primary 1 and 2",
+     "text": "Primary 1 and 2 have no exams and no tests that count towards a grade, so children can settle in. They also do sport, outdoor and arts activities in class time, called the Programme for Active Learning. Older pupils no longer have mid-year exams.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/edtalks/how-can-i-support-my-child-to-transition-smoothly-to-primary-1",
+     "published": "2025-11-14",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "pri-06",
+     "title": "Every pupil studies a Mother Tongue",
+     "text": "A Mother Tongue Language is a compulsory subject alongside English. The three official ones are Chinese, Malay and Tamil. Pupils usually take the one that matches their ethnic group. Children of other races can ask to study any of the three.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/primary/curriculum/mother-tongue-languages/learning-in-school",
+     "published": "2026-01-21",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pri-07",
+     "title": "Care after school",
+     "text": "Every primary school has a student care centre. You can ask how to apply at the school's orientation. From January 2027, working families earning S$6,500 a month or less can get help with the fees.",
+     "source": "MSF",
+     "url": "https://www.msf.gov.sg/what-we-do/student-care/for-parents",
+     "published": "unknown",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pri-08",
+     "title": "Help with school costs",
+     "text": "The Ministry of Education (MOE) Financial Assistance Scheme gives free textbooks and uniforms, and help with fees, meals and transport. In 2026 and 2027 it is for citizens whose household earns S$4,000 a month or less, or S$1,000 or less a person.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
+     "published": "2026-10-12",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "pri-09",
+     "title": "Edusave: yearly money for school activities",
+     "text": "Citizen pupils in government-funded schools have an Edusave account. Each year the Government adds S$230 for each primary pupil and S$290 for each secondary student. It pays for approved school fees and activities. Parents cannot add money to it.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/edusave-account/overview",
+     "published": "2026-08-03",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pri-10",
+     "title": "What replaces the Gifted Education Programme",
+     "text": "From 2027 the Gifted Education Programme (GEP) takes no new Primary 4 pupils. Every primary school will stretch its own strong learners, about 1 in 10. Some can also join weekly after-school classes at 15 centres. Pupils are identified in Primary 3.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/gifted-education",
+     "published": "2026-03-11",
+     "for": [
+      "parent",
+      "teacher"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "pri-11",
+     "title": "Standard or easier subjects in Primary 5 and 6",
+     "text": "After the Primary 4 exams, the school suggests a mix of standard and easier foundation subjects. You fill in a form with the mix you prefer. This is called subject-based banding. The levels can be changed at the end of Primary 5.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/primary/curriculum/subject-based-banding",
+     "published": "2025-12-05",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "pri-12",
+     "title": "What the PSLE score means",
+     "text": "The Primary School Leaving Examination (PSLE) has four subjects. Each is given a level from 1 (best) to 8. Added up, the score runs from 4 (best) to 32. It shows how much your child has learnt, not how they compare with other pupils.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/psle-fsbb/psle/psle-scoring-system",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pri-13",
+     "title": "Choosing six secondary schools",
+     "text": "After the Primary School Leaving Examination (PSLE) results, you list six secondary schools online, in order. In 2026 this ran from 24 to 30 November. Include two or three schools whose past cut-off is easier than your child's score.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/secondary/s1-posting",
+     "published": "2026-12-18",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pri-14",
+     "title": "Entering a secondary school by talent",
+     "text": "Direct School Admission (DSA) lets Primary 6 pupils apply early, based on a talent such as sport, arts or science. It is free. In 2026 you applied from 6 May to 2 June. If you accept a place, your child must take it and cannot switch schools later.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/secondary/dsa",
+     "published": "2026-11-17",
+     "for": [
+      "parent",
+      "student"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "The year before your child starts, check which registration phase they can use.",
+     "url": "https://www.moe.gov.sg/primary/p1-registration/registration-phases-key-dates"
+    },
+    {
+     "text": "Check the distance from your home to the school just before registration. If you get a place by distance, you must live there for at least 30 months.",
+     "url": "https://www.moe.gov.sg/primary/p1-registration/home-address"
+    },
+    {
+     "text": "Register online for one school in your phase. If you do not get a place, try again in the next phase.",
+     "url": "https://www.moe.gov.sg/primary/p1-registration/how-to-register"
+    },
+    {
+     "text": "Go to the school's orientation. Ask about student care and the school bus.",
+     "url": "https://www.moe.gov.sg/primary/p1-registration/report-to-school"
+    },
+    {
+     "text": "Buy the books and uniform. Apply for help with costs if you need it.",
+     "url": "https://www.moe.gov.sg/financial-matters/financial-assistance"
+    },
+    {
+     "text": "Practise the new routine at home: sleeping early, packing the bag and buying food.",
+     "url": "https://www.moe.gov.sg/news/edtalks/how-can-i-support-my-child-to-transition-smoothly-to-primary-1"
+    },
+    {
+     "text": "Take your child to school on the first day. In 2027 it is Monday 4 January. The date for 2028 should be out by the end of August 2027.",
+     "url": "https://www.moe.gov.sg/calendar",
+     "until": "2027-08-31"
+    }
+   ],
+   "changes": [
+    "School days are longer and have more structure than preschool.",
+    "Your child meets new subjects and a timetable, and has to make new friends.",
+    "Your child does more alone, such as packing a bag and buying food.",
+    "It can feel like a lot at first. Teachers and school counsellors are there to help."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "secondary",
+   "name": "Secondary school",
+   "ages": "13 to 16 or 17",
+   "facts": [
+    {
+     "id": "sec-01",
+     "title": "Secondary schools no longer have streams",
+     "text": "Since 2024, new Secondary 1 students are not put into Express or Normal streams. Under Full Subject-Based Banding, they can take each subject at the level that suits them. They spend about one-third of lesson time in a class of mixed abilities.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/psle-fsbb/full-subject-based-banding/secondary-school-experience",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "sec-02",
+     "title": "Posting Groups and G1, G2 and G3 subjects",
+     "text": "Your child's Primary School Leaving Examination score puts them in Posting Group 1, 2 or 3. This sets the level most subjects start at: G1, G2 or G3, the hardest. G stands for General. Children who did well in a subject can take it at a harder level.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/secondary/s1-posting/how-to-choose/what-are-posting-groups",
+     "published": "2026-10-01",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "sec-03",
+     "title": "A new certificate replaces N-Levels and O-Levels",
+     "text": "2026 was the last year of the N-Level and O-Level exams. From 2027, students sit the Singapore-Cambridge Secondary Education Certificate (SEC) instead. Students finishing secondary school in 2027 are the first to take it.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20261217-release-of-2026-singapore-cambridge-gce-na-nt-level-examination-results",
+     "published": "2026-12-17",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "sec-04",
+     "title": "How the new exams will run in 2027",
+     "text": "In the Secondary Education Certificate (SEC), each subject is taken at G1, G2 or G3, the hardest level. English and Mother Tongue papers are in September. Other papers are in October and November. Results come out in January, on one certificate.",
+     "source": "SEAB",
+     "url": "https://www.seab.gov.sg/secondary-education-certificate-sec/",
+     "published": "2026-05-14",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "sec-05",
+     "title": "Phones are put away all day",
+     "text": "Since January 2026, secondary students may not use phones or smartwatches during school hours. This includes breaks, after-school activities and extra lessons. Devices stay in a locker or school bag. A school can allow a phone when it is needed.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20251130-moe-to-introduce-enhanced-measures-to-promote-healthier-screen-use-in-students",
+     "published": "2025-11-30",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "sec-06",
+     "title": "Each student has a school learning device",
+     "text": "Every secondary student has a Personal Learning Device (PLD), such as a laptop or tablet, chosen by the school. Edusave money can pay for it, and lower-income families get a subsidy. Since January 2026 it locks from 10.30pm unless parents choose otherwise.",
+     "source": "Hougang Secondary School (MOE school)",
+     "url": "https://www.hougangsec.moe.edu.sg/quick-links/pld-initiative/pld-initiative/",
+     "published": "2026-12-24",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "sec-07",
+     "title": "One co-curricular activity is required",
+     "text": "Every secondary student must join a Co-Curricular Activity (CCA) at school. There are four groups: clubs, sports, uniformed groups, and visual and performing arts. A good record can earn bonus points when applying for further study.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/cca/overview",
+     "published": "2025-12-05",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "sec-08",
+     "title": "Helping the community is part of school",
+     "text": "Through Values in Action (VIA), students take part in work that helps the community. They are expected to take the lead. Afterwards they think about what they learnt and how they can keep helping.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/values-in-action",
+     "published": "2025-12-05",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "sec-09",
+     "title": "Career guidance at school",
+     "text": "Every secondary school has an Education and Career Guidance (ECG) counsellor. Your child can talk to them about subjects, courses and jobs. From Primary 5, students can also use the MySkillsFuture Student Portal to explore their interests.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/education-and-career-guidance",
+     "published": "2026-12-08",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "sec-10",
+     "title": "Three ways to apply early by talent",
+     "text": "Students can seek a place before their final results, based on interests and strengths. Direct School Admission (DSA) is for junior colleges. The Early Admissions Exercise (EAE) is for polytechnics and the Institute of Technical Education (ITE).",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20260505-start-of-2026-direct-school-admission-exercises-ite-and-polytechnic-early-admissions-exercise",
+     "published": "2026-05-05",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "sec-11",
+     "title": "Help with secondary school costs",
+     "text": "The Ministry of Education (MOE) Financial Assistance Scheme covers school fees, textbooks and uniforms, plus 10 school meals a week and transport help. In 2026 and 2027 it is for citizens in households earning S$4,000 a month or less, or S$1,000 a person.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/media/files/financial-matters/moe-fas.pdf",
+     "published": "unknown",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "sec-12",
+     "title": "If your child is being bullied",
+     "text": "Tell the form teacher or any member of staff you trust. In April 2026 the Ministry of Education (MOE) said it would make bullying easier to report and give more support to students who are affected.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20260415-recommendations-from-moes-comprehensive-action-review-against-bullying",
+     "published": "2026-04-15",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "sec-13",
+     "title": "Someone to talk to, day or night",
+     "text": "If your child feels stressed or low, they can call the National Mindline on 1771 or send a WhatsApp message to 6669 1771. They will reach a mental health counsellor. The service runs 24 hours a day, every day.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-approach/mental-health-and-well-being/other-resources",
+     "published": "2026-10-16",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "sec-14",
+     "title": "Starting Secondary 1",
+     "text": "Secondary 1 starts in January. In 2027 the first day is Monday 4 January. Check the school's website for the time to arrive, uniform and books. If you asked to move to another school, your child should still go to the school they were given. The answer may come in mid-January or later.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/secondary/s1-posting/results/preparation-for-new-school-term",
+     "published": "2026-10-01",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "new": "2026-12-28",
+     "until": "2027-12-31"
+    }
+   ],
+   "checklist": [
+    {
+     "text": "In Primary 5 and 6, compare schools, activities and past cut-offs on SchoolFinder.",
+     "url": "https://www.moe.gov.sg/schoolfinder"
+    },
+    {
+     "text": "If your child has a strong talent, check Direct School Admission early in Primary 6. In 2026 applications opened in May.",
+     "url": "https://www.moe.gov.sg/secondary/dsa"
+    },
+    {
+     "text": "When the Primary School Leaving Examination results are out, list six schools online.",
+     "url": "https://www.moe.gov.sg/secondary/s1-posting"
+    },
+    {
+     "text": "Check the new school's website for uniform, books and the first day. Go on the first day, even if you are asking to move to another school.",
+     "url": "https://www.moe.gov.sg/secondary/s1-posting/results/preparation-for-new-school-term"
+    },
+    {
+     "text": "Set up the learning device and agree on screen rules at home.",
+     "url": "https://www.moe.gov.sg/news/press-releases/20251130-moe-to-introduce-enhanced-measures-to-promote-healthier-screen-use-in-students"
+    },
+    {
+     "text": "Help your child choose a Co-Curricular Activity they will enjoy.",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/cca/overview"
+    },
+    {
+     "text": "Before choosing upper secondary subjects, talk to the school's career guidance counsellor.",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/education-and-career-guidance"
+    }
+   ],
+   "changes": [
+    "Many primary school friends may go to other schools, so your child may need to make new ones.",
+    "There are new subjects, such as geography, history, biology, chemistry and physics.",
+    "Your child is becoming a teenager. Body, feelings and thinking change at the same time as school does.",
+    "Phones stay away for the whole school day, so agree on how to reach each other after school."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "jc",
+   "name": "Junior college and Millennia Institute",
+   "ages": "17 to 18 or 19",
+   "facts": [
+    {
+     "id": "jc-01",
+     "title": "What junior college is",
+     "text": "Junior college (JC) is a two-year course that ends with the A-Level exams, or the International Baccalaureate at some schools. Millennia Institute (MI) takes three years to the A-Levels. Afterwards students can apply to university or a polytechnic.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/jae/explore-pathways-and-understand-the-posting-process",
+     "published": "2026-09-14",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "jc-02",
+     "title": "Applying with 2026 O-Level results",
+     "text": "Results are expected between 13 and 15 January 2027. From 4pm that day you have six days to apply online in the Joint Admissions Exercise (JAE). Places are due out on 2 February. Junior college starts on Wednesday 3 February 2027.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/jae",
+     "published": "2026-09-14",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-02-03"
+    },
+    {
+     "id": "jc-12",
+     "title": "Junior college open houses in January 2027",
+     "text": "Visit before you choose. Anglo-Chinese opens on 12 January 2027, Anderson Serangoon and Eunoia on 15 January, and National, Victoria and Millennia Institute on 16 January. St Andrew's opens the day after the O-Level results. For other colleges, check their websites.",
+     "source": "Anderson Serangoon Junior College",
+     "url": "https://www.asrjc.moe.edu.sg/open-house-2027/",
+     "published": "2026-12-27",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "new": "2026-12-30",
+     "until": "2027-01-16"
+    },
+    {
+     "id": "jc-03",
+     "title": "The score needed for 2027, and from 2028",
+     "text": "For 2027 entry, you add up your first language and five other O-Level subjects (called L1R5) and need 20 points or fewer. From 2028 it is your first language and four others (L1R4), with 16 points or fewer. A lower score is better.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20250306-infosheet-1-revised-jc-admission-criteria",
+     "published": "2025-03-06",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2027-02-03"
+    },
+    {
+     "id": "jc-04",
+     "title": "Millennia Institute and bonus points from 2028",
+     "text": "For 2028 entry, Millennia Institute (MI) needs 20 points or fewer for your first language and four other subjects. All must be taken at G3, the hardest level. Bonus points can lower the score used to give out places, usually by up to 3.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/pse/jc-and-mi",
+     "published": "2026-11-30",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2028-01-31"
+    },
+    {
+     "id": "jc-05",
+     "title": "One application for all courses from 2028",
+     "text": "From January 2028, one online form covers junior colleges, polytechnics and the Institute of Technical Education. It is called the Post-Secondary Admissions Exercise (PSE). You list up to 12 choices. It opens on results day and lasts six days.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/pse",
+     "published": "2026-09-22",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2028-01-31"
+    },
+    {
+     "id": "jc-06",
+     "title": "Entering junior college by talent",
+     "text": "Direct School Admission (DSA) lets you apply to a junior college before your final secondary school exams, based on talent in sport, activities or a subject. In 2026 it opened on 5 May. If you get in this way, you cannot move to another school.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/dsa",
+     "published": "2026-07-07",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "jc-07",
+     "title": "Subjects for the A-Levels",
+     "text": "You take four content subjects. At least three are at Higher 2 (H2), the deeper level, and one must come from a different area, such as history for a science student. You also need a pass in Project Work to enter a local university.",
+     "source": "National University of Singapore",
+     "url": "https://www.nus.edu.sg/oam/docs/default-source/singapore-cambridge-gce-a-level/faqs-on-revised-uas-computation.pdf?sfvrsn=8ebbbd22_5",
+     "published": "2026-02",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "jc-08",
+     "title": "The university score is now out of 70",
+     "text": "Since 2026, A-Level results become a University Admission Score (UAS) with a top mark of 70. It counts three Higher 2 (H2) subjects and General Paper. A fourth subject and Mother Tongue are added only if they raise your score.",
+     "source": "Anderson Serangoon Junior College (MOE school)",
+     "url": "https://www.asrjc.moe.edu.sg/asrjc-experience/academic-curriculum/university-admission-score/",
+     "published": "2026-07-08",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "jc-09",
+     "title": "When the 2026 A-Level results come out",
+     "text": "Results of the 2026 A-Level exams are expected between 19 and 23 February 2027. The exact day is not out yet. University applications open around the same time, so check each university's closing date early.",
+     "source": "SEAB",
+     "url": "https://www.seab.gov.sg/important-dates-for-candidates/",
+     "published": "2026-12-10",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-02-23"
+    },
+    {
+     "id": "jc-10",
+     "title": "What junior college costs, and help with it",
+     "text": "Citizens at a government junior college pay S$6 a month in school fees and up to S$27 a month in other charges. If your household earns S$4,000 a month or less, or S$1,000 a person, these are waived and you get S$1,600 a year.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/media/files/financial-matters/moe-fas.pdf",
+     "published": "unknown",
+     "for": [
+      "parent"
+     ]
+    },
+    {
+     "id": "jc-11",
+     "title": "National Service for young men",
+     "text": "Male citizens and permanent residents must register for National Service (NS) when they reach 16 and a half. They can usually finish the A-Levels, a diploma or a Higher Nitec skills certificate first. They cannot delay it for a university degree.",
+     "source": "Central Manpower Base",
+     "url": "https://www.cmpb.gov.sg/before-ns/pre-enlistment-process/registration-and-documentation/",
+     "published": "2026-04-13",
+     "for": [
+      "parent",
+      "student"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "In your last year of secondary school, talk to the career guidance counsellor about junior college, polytechnic and the Institute of Technical Education.",
+     "url": "https://www.moe.gov.sg/education-in-sg/our-programmes/education-and-career-guidance"
+    },
+    {
+     "text": "Compare junior colleges, their subjects and past scores on SchoolFinder.",
+     "url": "https://www.moe.gov.sg/schoolfinder"
+    },
+    {
+     "text": "If you have a strong talent, look at Direct School Admission from May.",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/dsa"
+    },
+    {
+     "text": "On results day, apply online within six days.",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/jae"
+    },
+    {
+     "text": "Before you choose subjects, check what your likely university course asks for.",
+     "url": "https://www.cjc.moe.edu.sg/admission/info-for-jc1-students-and-parents/"
+    },
+    {
+     "text": "Report to your new school on the first day. In 2027 it is Wednesday 3 February.",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/jae",
+     "until": "2027-02-03"
+    }
+   ],
+   "changes": [
+    "The course is short. You have two years before the A-Level exams, or three at Millennia Institute.",
+    "You may have to choose your subjects within days of starting, so think about them early.",
+    "Orientation helps you make friends and learn how the school works."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "polytechnic",
+   "name": "Polytechnic",
+   "ages": "17 to 20",
+   "facts": [
+    {
+     "id": "pol-01",
+     "title": "What a polytechnic is",
+     "text": "Singapore has five polytechnics: Nanyang, Ngee Ann, Republic, Singapore and Temasek. A full-time diploma usually takes three years. Lessons are hands-on and include time working in a company. After that you can start work or apply to university.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/overview",
+     "published": "2026-01-23",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pol-02",
+     "title": "Open houses from 7 to 9 January 2027",
+     "text": "All five polytechnics hold open houses from Thursday 7 to Saturday 9 January 2027, before the O-Level results. Hours are 10am to 6pm, but on Friday Nanyang opens from 12pm to 10pm and Temasek closes at 8.30pm. Talk to lecturers and students about each course. Parents are welcome.",
+     "source": "Singapore Polytechnic",
+     "url": "https://www.sp.edu.sg/student-life/annual-events/sp-open-house",
+     "published": "2026-12-01",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "new": "2026-12-30",
+     "until": "2027-01-09"
+    },
+    {
+     "id": "pol-03",
+     "title": "Entry with O-Level results in 2027",
+     "text": "For 2027 entry, add English, two subjects linked to the course and your two best others, then take off any bonus points. This total (called ELR2B2) must be 26 or lower, or 28 for Nursing. Each course also has its own subject rules.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/jae/polytechnics",
+     "published": "2026-09-14",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-03-31"
+    },
+    {
+     "id": "pol-04",
+     "title": "Entry score changes in 2028",
+     "text": "From 2028, with the new Secondary Education Certificate, the total for English, two linked subjects and two best others (called ELR2B2) must be 22 or lower, or 24 for Nursing. One of the two best subjects can be at G2, the middle level.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/pse/polytechnic-diploma-course",
+     "published": "2026-06-23",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2028-01-31"
+    },
+    {
+     "id": "pol-05",
+     "title": "Getting a place early by talent",
+     "text": "The Early Admissions Exercise (EAE) offers places before final results, based on interest and talent. You can choose up to three courses. In 2026, O-Level students applied from 25 June to 1 July. If you keep an accepted place, you cannot switch later.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/poly-eae/apply",
+     "published": "2026-05-07",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pol-06",
+     "title": "A one-year foundation instead of Secondary 5",
+     "text": "The Polytechnic Foundation Programme (PFP) is a one-year course at a polytechnic for strong Normal (Academic) students. Pass it and you move into a diploma. For 2027 there are about 2,400 places. Apply in January, on the day O-Level results come out.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20261217-release-of-2026-singapore-cambridge-gce-na-nt-level-examination-results",
+     "published": "2026-12-17",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-01-21"
+    },
+    {
+     "id": "pol-07",
+     "title": "What a diploma costs from April 2027",
+     "text": "For students starting in April 2027, Singapore Polytechnic charges citizens under 40 S$3,100 a year in tuition. It is S$2,100 for citizens aged 40 and above, and S$6,400 for permanent residents. Your tuition fee stays the same for the whole course.",
+     "source": "Singapore Polytechnic",
+     "url": "https://www.sp.edu.sg/admissions/course-fees/full-time-diploma",
+     "published": "2026-12-11",
+     "for": [
+      "parent",
+      "student",
+      "adult"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "pol-08",
+     "title": "Bursaries for polytechnic students",
+     "text": "Citizens in a full-time diploma get S$950 to S$3,050 a year if their household earns S$12,000 a month or less, or S$3,000 or less a person. Lower incomes get more. Apply through your polytechnic.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
+     "published": "2026-10-12",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pol-09",
+     "title": "S$10,000 for study after secondary school",
+     "text": "The Government is giving each citizen a one-time S$10,000 at age 17 for further study. It goes into a Post-Secondary Education Account (PSEA) and can pay for approved courses. Those turning 17 in 2026 or 2027 get it in June 2027.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/psea/overview",
+     "published": "2026-08-23",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-06-30"
+    },
+    {
+     "id": "pol-10",
+     "title": "Internships are part of the course",
+     "text": "Diploma students spend part of their course working in a company. At Singapore Polytechnic this internship lasts 22 to 44 weeks, depending on the diploma.",
+     "source": "Singapore Polytechnic",
+     "url": "https://www.sp.edu.sg/industry/student-talent/internship/timeline-and-schedule",
+     "published": "2026-12-01",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pol-11",
+     "title": "If you have not decided on a course",
+     "text": "Some courses let you try a whole field first and choose later. In Temasek Polytechnic's Common Engineering Programme, you move into one diploma in your second or third semester. A semester is half a school year.",
+     "source": "Temasek Polytechnic",
+     "url": "https://www.tp.edu.sg/schools-and-courses/students/schools/eng/common-engineering-programme.html",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pol-12",
+     "title": "Your first week",
+     "text": "The polytechnic year starts in April. At Singapore Polytechnic, orientation is compulsory and lasts about a week. You tour the campus, learn the online systems, and meet your classmates and personal tutor, a lecturer you can go to for help.",
+     "source": "Singapore Polytechnic",
+     "url": "https://www.sp.edu.sg/student-life/annual-events/freshman-orientation-programme",
+     "published": "2026-09-04",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "pol-13",
+     "title": "From a diploma to university",
+     "text": "A diploma can lead to university. In recent years, about 45 in every 100 local students entering full-time degrees at the six autonomous universities came with a polytechnic diploma. About the same share came with A-Levels (October 2026).",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/parliamentary-replies/20261007-breakdown-of-autonomous-university-admissions-by-polytechnic-diploma-jc-a-levels-and-private-candidate-a-levels-over-past-five-cohorts",
+     "published": "2026-10-07",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "Go to the open houses from 7 to 9 January 2027.",
+     "url": "https://www.sp.edu.sg/student-life/annual-events/sp-open-house",
+     "until": "2027-01-09"
+    },
+    {
+     "text": "Compare courses and past entry scores on CourseFinder.",
+     "url": "https://www.moe.gov.sg/coursefinder"
+    },
+    {
+     "text": "If you are sure of a course before your exams, apply in the Early Admissions Exercise around the middle of the year.",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/poly-eae"
+    },
+    {
+     "text": "With O-Level results, apply within six days in the Joint Admissions Exercise.",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/jae"
+    },
+    {
+     "text": "If you get a place, watch your email for the enrolment steps. For 2027 they come by the end of February.",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/jae",
+     "until": "2027-02-28"
+    },
+    {
+     "text": "Apply for a bursary if you need help with costs.",
+     "url": "https://www.moe.gov.sg/financial-matters/financial-assistance"
+    },
+    {
+     "text": "Go to orientation in April and meet your personal tutor.",
+     "url": "https://www.sp.edu.sg/student-life/annual-events/freshman-orientation-programme"
+    }
+   ],
+   "changes": [
+    "You manage more of your own time. Singapore Polytechnic warns new students not to take on too much at once.",
+    "You learn by doing, and part of the course is spent working in a company.",
+    "There is a gap of more than two months between getting a place in early February and starting in April."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "ite",
+   "name": "Institute of Technical Education",
+   "ages": "17 to 20",
+   "facts": [
+    {
+     "id": "ite-01",
+     "title": "What ITE is",
+     "text": "The Institute of Technical Education (ITE) trains students for skilled jobs and also teaches adults. It has three colleges: College Central, College East and College West. Its main full-time course leads to a national skills certificate, the Higher Nitec.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/about-ite/",
+     "published": "2025-10-08",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "ite-02",
+     "title": "A three-year course for school leavers",
+     "text": "Since 2026, courses for N-Level students at the Institute of Technical Education (ITE) last three years and lead straight to a Higher Nitec, a national skills certificate. Most students do two internships: three months in Year 2 and six months in Year 3.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/about-ite/newsroom/news-releases-and-speeches/ite-introduces-seven-new-three-year-higher-nitec-courses-in-2026/",
+     "published": "2025-12-18",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "ite-03",
+     "title": "A four-year route with extra help",
+     "text": "Normal (Technical) students who passed one N-Level subject or none can take four years at the Institute of Technical Education (ITE). The first is a preparatory year. The course also helps with reading, writing and number skills.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/secondary-school-students/ite-full-time-courses/3-year-4-year-higher-nitec/",
+     "published": "2026-05-04",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "ite-04",
+     "title": "January 2027 places: what to do by when",
+     "text": "If the Institute of Technical Education (ITE) offered you a place on 28 December 2026, accept it by 4 January 2027. If not, appeal or apply late by 4 January, for results on 7 January. The last rounds to apply are 8 to 15 January and 21 January to 4 February.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-and-gce-o-students-jie-n/",
+     "published": "2026-12-27",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "new": "2026-12-28",
+     "until": "2027-02-04"
+    },
+    {
+     "id": "ite-05",
+     "title": "Getting a place early by talent",
+     "text": "The Early Admissions Exercise (EAE) offers places at the Institute of Technical Education (ITE) before final results, based on interest and talent. In 2026 you applied from 20 to 26 May. Interviews were in June and July, and offers came in August.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/ite-eae",
+     "published": "2026-05-07",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "ite-06",
+     "title": "What it costs in 2027",
+     "text": "Citizens who start a full-time Higher Nitec at the Institute of Technical Education (ITE) in 2027 pay S$283 a term, or S$566 a year. Nursing students pay a little more for insurance. The tuition fee stays the same for the whole course.",
+     "source": "ITE",
+     "url": "https://isomer-user-content.by.gov.sg/145/23516b41-e537-431f-a532-38f1086f8642/Fees-AY2027-for-2027-Intake.pdf",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "ite-07",
+     "title": "Bursaries for ITE students",
+     "text": "Citizens at the Institute of Technical Education (ITE) pay no tuition and get S$1,850 a year if their household earns S$4,000 a month or less. Households earning up to S$12,000 a month get S$490 to S$1,400 a year.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
+     "published": "2026-10-12",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "ite-08",
+     "title": "A sure place in a polytechnic",
+     "text": "From 2027, Higher Nitec students with a grade point average (GPA) of 3.5 or more are guaranteed a place in a polytechnic course linked to theirs. Others can still apply, but the lowest average accepted rises from 2.0 to 2.5.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20230721-changes-to-admissions-requirements-for-ite-upgraders-applying-to-polytechnics-from-ay2027",
+     "published": "2023-07-21",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "ite-09",
+     "title": "A route to a diploma after Normal (Academic)",
+     "text": "The Direct-Entry-Scheme to Polytechnic Programme (DPP) takes Normal (Academic) students through a two-year Higher Nitec to a diploma. For 2027, accept an offer or appeal by 4 January. The last round to apply is planned for 13 to 18 January. The scheme ends for entry from 2028.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-students-jie-h/",
+     "published": "2026-12-27",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "new": "2026-12-28",
+     "until": "2027-01-18"
+    },
+    {
+     "id": "ite-10",
+     "title": "Earn a diploma while you work",
+     "text": "After the Institute of Technical Education (ITE) you can take a Work-Study Diploma. You work full-time for a partner company, earn a salary and pay no course fees. Citizens who finished within the last three years also get S$5,000 for signing on.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/current-full-time-students/progression/work-study-diploma/",
+     "published": "2026-10-07",
+     "for": [
+      "parent",
+      "student",
+      "alumni"
+     ]
+    },
+    {
+     "id": "ite-11",
+     "title": "ITE Progression Award: up to S$15,000",
+     "text": "Citizens from the Institute of Technical Education (ITE) who start a diploma by age 30 get S$5,000 for study costs. They get S$10,000 in their Central Provident Fund (CPF) savings when they finish it. The money is paid automatically.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/awards-scholarships/ite-progression-award-ipa",
+     "published": "2026-12-02",
+     "for": [
+      "parent",
+      "student",
+      "alumni"
+     ]
+    },
+    {
+     "id": "ite-12",
+     "title": "Entry rules for 2028",
+     "text": "From 2028 students apply with the new Secondary Education Certificate. For the two-year Higher Nitec, the total for English, Mathematics and three best subjects must be 19 or lower, counted at G2, the middle level. A lower score is better.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/pse/ite-2-year-higher-nitec",
+     "published": "2026-03-16",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ],
+     "until": "2028-01-31"
+    },
+    {
+     "id": "ite-13",
+     "title": "Help if things get hard",
+     "text": "The Institute of Technical Education (ITE) has counsellors and Student Welfare Officers. They help with stress, family problems and money worries. What you tell a counsellor stays private, unless someone's life is at serious risk.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/current-full-time-students/admissions/student-services/counselling-services/",
+     "published": "2026-07-07",
+     "for": [
+      "parent",
+      "student"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "Compare courses on CourseFinder.",
+     "url": "https://www.moe.gov.sg/coursefinder"
+    },
+    {
+     "text": "If you already know what you like, apply early through the Early Admissions Exercise. In 2026 it opened in May.",
+     "url": "https://www.moe.gov.sg/post-secondary/admissions/ite-eae"
+    },
+    {
+     "text": "If you applied for January 2027, check your result online. Accept a first-round place by 4 January, or a place from an appeal by 11 January.",
+     "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-and-gce-o-students-jie-n/",
+     "until": "2027-01-11"
+    },
+    {
+     "text": "If you missed the first round or got no place, apply late or appeal by 4 January 2027. After that, apply from 8 to 15 January or 21 January to 4 February.",
+     "url": "https://isomer-user-content.by.gov.sg/145/efe5ac76-b319-405f-80e7-37bac1994e45/JIEN&JIEE%20Schedule.pdf",
+     "until": "2027-02-04"
+    },
+    {
+     "text": "Apply for a bursary if you need help with costs.",
+     "url": "https://www.moe.gov.sg/financial-matters/financial-assistance"
+    },
+    {
+     "text": "Report to your college on the date it gives you, to register for your course.",
+     "url": "https://www.ite.edu.sg/secondary-school-students/admissions/entry-qualifications/gce-n-level/for-gce-n-and-gce-o-students-jie-n/"
+    },
+    {
+     "text": "In your last year, ask about a polytechnic diploma, a Work-Study Diploma or a job.",
+     "url": "https://www.ite.edu.sg/current-full-time-students/progression/"
+    }
+   ],
+   "changes": [
+    "The move is quick. N-Level results came out on 17 December 2026 and courses start on 11 January 2027.",
+    "Learning is closer to a real job, with internships in Year 2 and Year 3.",
+    "It can feel like a big change. Counsellors and Student Welfare Officers are there to help."
+   ],
+   "changesUntil": [
+    "2027-01-11",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "university",
+   "name": "University",
+   "ages": "19 and above",
+   "facts": [
+    {
+     "id": "uni-01",
+     "title": "The six autonomous universities",
+     "text": "They are the National University of Singapore, Nanyang Technological University, Singapore Management University, Singapore University of Technology and Design, Singapore Institute of Technology and Singapore University of Social Sciences.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/overview/autonomous-universities/",
+     "published": "2026-03-05",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "uni-02",
+     "title": "A university for the arts",
+     "text": "The University of the Arts Singapore (UAS) was formed by two arts schools, LASALLE College of the Arts and the Nanyang Academy of Fine Arts. It is private, but the Government helps to pay for eligible degree students. You apply to either school.",
+     "source": "University of the Arts Singapore",
+     "url": "https://uas.edu.sg/admissions/faq",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "uni-03",
+     "title": "When to apply for 2027",
+     "text": "Each university sets its own dates. At Nanyang Technological University (NTU), A-Level students apply from results day in February until 19 March 2027. Polytechnic students apply from 1 to 21 February 2027. Results of applications start in late March.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/admissions/undergraduate/important-links/important-dates",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-03-19"
+    },
+    {
+     "id": "uni-04",
+     "title": "Grades are not the only way in",
+     "text": "Universities can also look at talent and achievements, not only grades. This is called aptitude-based admission. At Nanyang Technological University (NTU) you list your achievements and send one or two online appraisals to support you.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/undergraduate/apply/aptitude-based-applications",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "uni-05",
+     "title": "What a degree costs",
+     "text": "Citizens who started at the National University of Singapore in August 2026 pay S$8,300 a year for computing, science or humanities, S$9,700 for business and S$33,200 for medicine, after the government grant. Fees for 2027 starters are not out yet.",
+     "source": "National University of Singapore",
+     "url": "https://www.nus.edu.sg/registrar/docs/default-source/administrative-policies-procedures/ugtuitioncurrent.pdf",
+     "published": "2026-03",
+     "for": [
+      "parent",
+      "student"
+     ],
+     "until": "2027-07-31"
+    },
+    {
+     "id": "uni-06",
+     "title": "The Tuition Grant and the work bond",
+     "text": "The Government pays part of the fee for most full-time degrees through the Tuition Grant. Citizens have no work bond. Permanent residents and international students who accept it must work for a Singapore employer for three years after they graduate.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/tuition-grant-scheme",
+     "published": "2026-06-23",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "uni-07",
+     "title": "Bursaries for degree students",
+     "text": "Citizens in a full-time degree get S$1,350 to S$6,300 a year if their household earns S$12,000 a month or less, or S$3,000 or less a person. Lower incomes get more. Apply through your university.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/financial-assistance",
+     "published": "2026-10-12",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "uni-08",
+     "title": "A new government study loan",
+     "text": "The Higher Education Student Loan (HESL) began in July 2026. It covers up to 90% of subsidised fees. Citizens in homes earning S$3,500 or less a person can borrow the rest and living costs too. There is no interest until you graduate or leave.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/financial-matters/government-loan-scheme/higher-education-student-loan",
+     "published": "2026-07-29",
+     "for": [
+      "parent",
+      "student"
+     ]
+    },
+    {
+     "id": "uni-09",
+     "title": "How many people get a degree place",
+     "text": "The Government plans funded degree places for 60 in every 100 people over their lives: 45 for school leavers and 15 for adults. The early estimate for 2025 is about 54 in 100. The 60 is the number of places planned, not a target to hit.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/parliamentary-replies/20261103-utilisation-of-lifetime-cohort-participation-rate-against-60-allowance-and-ensuring-continued-university-access-for-fresh-school-leavers-and-adult-learners",
+     "published": "2026-11-03",
+     "for": [
+      "parent",
+      "student",
+      "teacher",
+      "adult"
+     ]
+    },
+    {
+     "id": "uni-10",
+     "title": "Degrees that mix work and study",
+     "text": "In a SkillsFuture Work-Study Degree you learn in class and on the job during the same course. The company and the university plan it together. It suits polytechnic and junior college students, and working adults.",
+     "source": "MySkillsFuture",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/wsdeg.html",
+     "published": "2026-08-24",
+     "for": [
+      "student",
+      "adult"
+     ]
+    },
+    {
+     "id": "uni-11",
+     "title": "Help in your first 100 days",
+     "text": "At Nanyang Technological University (NTU), settling in is not just one week. A programme for your first 100 days runs through the first semester (half a school year). It helps you make friends, find your way and get used to university life.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/admissions/undergraduate/why-ntu/vibrant-campus-life/ntu-ready",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "See what past graduates earned and how many found work, by type of degree.",
+     "url": "https://www.moe.gov.sg/media/files/post-secondary/ges-2025/Joint%20Web%20Publication%20GES%202025.pdf"
+    },
+    {
+     "text": "Look at what each of the six autonomous universities offers.",
+     "url": "https://www.moe.gov.sg/post-secondary/overview/autonomous-universities/"
+    },
+    {
+     "text": "Write down each university's closing date. They are not the same.",
+     "url": "https://www.ntu.edu.sg/admissions/undergraduate/important-links/important-dates"
+    },
+    {
+     "text": "Collect proof of your achievements and ask for one or two appraisals.",
+     "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/undergraduate/apply/aptitude-based-applications"
+    },
+    {
+     "text": "Apply online to each university you like. When offers come, accept the one you want before the deadline.",
+     "url": "https://www.ntu.edu.sg/admissions/undergraduate/important-links/important-dates"
+    },
+    {
+     "text": "Apply for a bursary first, then a loan if you still need one.",
+     "url": "https://www.moe.gov.sg/financial-matters/government-loan-scheme/higher-education-student-loan"
+    },
+    {
+     "text": "Go to orientation, and find out early where to get help.",
+     "url": "https://www.ntu.edu.sg/orientation"
+    }
+   ],
+   "changes": [
+    "You build a new circle of friends and get used to what a university expects of you.",
+    "Some students move into a hall on campus and live away from home.",
+    "Young men do National Service before university, so many start later than the girls from their year."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "ages": "15 and above",
+   "facts": [
+    {
+     "id": "res-01",
+     "title": "Trying research while still in school",
+     "text": "The Agency for Science, Technology and Research (A*STAR) has Youth Researcher Awards for Singaporean students in Secondary 3 and 4, junior college and polytechnic who are strong in science. Schools handle the applications, so ask your teacher.",
+     "source": "A*STAR",
+     "url": "https://www.a-star.edu.sg/scholarships/student-awards",
+     "published": "unknown",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "res-02",
+     "title": "Research for NTU undergraduates",
+     "text": "At Nanyang Technological University (NTU), Undergraduate Research Experience on Campus (URECA) lets students with strong grades join a research project for 11 months, from August to June. Those who qualify are invited at the end of July.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/education/undergraduate-research-experience-on-campus-(ureca)/programme-overview",
+     "published": "unknown",
+     "for": [
+      "student"
+     ]
+    },
+    {
+     "id": "res-03",
+     "title": "Research for NUS computing students",
+     "text": "At the National University of Singapore (NUS) School of Computing, the Undergraduate Research Opportunities Programme (UROP) is a year-long project. You need at least 60 units done and a grade point average (GPA) of 3.8 or more.",
+     "source": "NUS School of Computing",
+     "url": "https://www.comp.nus.edu.sg/programmes/ug/project/urop/details/",
+     "published": "unknown",
+     "for": [
+      "student"
+     ]
+    },
+    {
+     "id": "res-04",
+     "title": "Paid research internships at A*STAR",
+     "text": "Singaporean undergraduates in Year 2 or above can apply for a research internship at the Agency for Science, Technology and Research (A*STAR). It pays S$1,600 to S$2,000 a month. Applications open in late June and late November.",
+     "source": "A*STAR",
+     "url": "https://www.a-star.edu.sg/scholarships/student-awards/astar-research-internship-award-(aria)",
+     "published": "unknown",
+     "for": [
+      "student"
+     ]
+    },
+    {
+     "id": "res-05",
+     "title": "A*STAR scholarship for a PhD",
+     "text": "The Agency for Science, Technology and Research (A*STAR) funds study for a Doctor of Philosophy (PhD), the highest degree. It pays fees and S$4,500 a month for citizens, for up to four years, with no work bond. The next closing date is 1 February 2027.",
+     "source": "A*STAR",
+     "url": "https://www.a-star.edu.sg/scholarships/scholarships/ags--scholarship",
+     "published": "unknown",
+     "for": [
+      "student",
+      "researcher"
+     ],
+     "until": "2027-02-01"
+    },
+    {
+     "id": "res-06",
+     "title": "AI Singapore PhD Fellowship",
+     "text": "This supports a Doctor of Philosophy (PhD), the highest degree, in artificial intelligence (AI) at a Singapore university. It pays up to S$6,700 a month plus full fees for up to four years. Your university must put your name forward.",
+     "source": "AI Singapore",
+     "url": "https://aisingapore.org/research/phd-fellowship-programme/",
+     "published": "2026-08-19",
+     "for": [
+      "student",
+      "researcher"
+     ]
+    },
+    {
+     "id": "res-07",
+     "title": "NTU Research Scholarship",
+     "text": "Nanyang Technological University (NTU) supports full-time research students. Citizens doing a Doctor of Philosophy (PhD), the highest degree, get their fees paid and S$3,800 a month (from January 2026) for up to four years. There is no work bond.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss",
+     "published": "unknown",
+     "for": [
+      "student",
+      "researcher"
+     ]
+    },
+    {
+     "id": "res-08",
+     "title": "Singapore's research plan to 2030",
+     "text": "The Government will spend S$37 billion on research from 2026 to 2030, about 1% of the country's yearly output. The plan is called Research, Innovation and Enterprise 2030 (RIE2030). It includes money for more research students at local universities.",
+     "source": "National Research Foundation",
+     "url": "https://file.go.gov.sg/rie2030handbook.pdf",
+     "published": "unknown",
+     "for": [
+      "researcher",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "id": "res-09",
+     "title": "Support after a PhD",
+     "text": "A postdoctoral post is a research job taken soon after a Doctor of Philosophy (PhD), the highest degree. In the 2026 to 2030 plan, the National Research Foundation's Postdoctoral Award pays a promising young researcher's salary for up to four years.",
+     "source": "National Research Foundation",
+     "url": "https://file.go.gov.sg/rie2030handbook.pdf",
+     "published": "unknown",
+     "for": [
+      "researcher"
+     ]
+    },
+    {
+     "id": "res-10",
+     "title": "What an ethics review is",
+     "text": "If a study involves people, an Institutional Review Board (IRB) checks the plan before it starts. It makes sure people are safe, treated fairly and have their privacy protected. At Nanyang Technological University (NTU) this covers students as well as staff.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/research/research-integrity-office/institutional-review-board/policy-and-procedures",
+     "published": "unknown",
+     "for": [
+      "student",
+      "researcher",
+      "teacher"
+     ]
+    },
+    {
+     "id": "res-11",
+     "title": "The law on health research with people",
+     "text": "The Human Biomedical Research Act 2015 covers research on people's bodies and health, and the use of human tissue. It says who is responsible for keeping people safe. People must also agree before they take part.",
+     "source": "Ministry of Health",
+     "url": "https://www.moh.gov.sg/others/health-regulation/regulation-of-human-biomedical-research/",
+     "published": "2026-10-31",
+     "for": [
+      "student",
+      "researcher"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "In school, ask your science teacher about the Youth Researcher Awards.",
+     "url": "https://www.a-star.edu.sg/scholarships/student-awards"
+    },
+    {
+     "text": "At university, join an undergraduate research programme and see if you like it.",
+     "url": "https://www.ntu.edu.sg/education/undergraduate-research-experience-on-campus-(ureca)/programme-overview"
+    },
+    {
+     "text": "Try a research internship in a real laboratory.",
+     "url": "https://www.a-star.edu.sg/scholarships/student-awards/astar-research-internship-award-(aria)"
+    },
+    {
+     "text": "Talk to a possible supervisor, then apply for a research degree and a scholarship. Check both closing dates.",
+     "url": "https://www.a-star.edu.sg/scholarships/scholarships/ags--scholarship"
+    },
+    {
+     "text": "If your study involves people, get ethics approval before you start.",
+     "url": "https://www.ntu.edu.sg/research/research-integrity-office/institutional-review-board/policy-and-procedures"
+    }
+   ],
+   "changes": [
+    "You work on one question for a long time. A Doctor of Philosophy can take up to four years on a scholarship.",
+    "You get a monthly allowance for studying, not a normal salary, so plan your budget.",
+    "You answer to the people in your study as well as to your supervisor. Their safety and privacy come first."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "alumni",
+   "name": "Alumni",
+   "ages": "After graduation",
+   "facts": [
+    {
+     "id": "alu-01",
+     "title": "S$1,600 in course credits for NTU graduates",
+     "text": "Every graduate of Nanyang Technological University (NTU) gets S$1,600 in course credits, once. They can pay up to half the fee, before tax, of many of its courses for working adults. You must be paying for yourself. The credits do not expire.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/pace/group/alumni",
+     "published": "unknown",
+     "for": [
+      "alumni"
+     ]
+    },
+    {
+     "id": "alu-02",
+     "title": "Cheaper AI courses for graduates",
+     "text": "Universities, polytechnics and the Institute of Technical Education are to offer their graduates some artificial intelligence (AI) courses at a big discount. This began in the second half of 2026 and is planned to last one year. Ask your old school.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20260303-we-learn-for-life-together-building-a-we-first-society-through-education",
+     "published": "2026-03-03",
+     "for": [
+      "alumni"
+     ],
+     "until": "2027-06-30"
+    },
+    {
+     "id": "alu-03",
+     "title": "S$50 courses for Singapore Polytechnic graduates",
+     "text": "Since 1 July 2026, graduates of Singapore Polytechnic can take selected artificial intelligence (AI) short courses for S$50 each, plus tax. Places are limited and go to those who book first.",
+     "source": "Singapore Polytechnic",
+     "url": "https://www.sp.edu.sg/pace/courses/ai-for-alumni",
+     "published": "2026-07-20",
+     "for": [
+      "alumni"
+     ]
+    },
+    {
+     "id": "alu-04",
+     "title": "Low-cost courses for Republic Polytechnic graduates",
+     "text": "Republic Polytechnic graduates can take selected artificial intelligence (AI) short courses for S$16.35, or longer ones for S$54.50. You must pay for yourself. You cannot use SkillsFuture Credit for this price.",
+     "source": "Republic Polytechnic",
+     "url": "https://www.rp.edu.sg/lifelong-learning/ai-courses-alumni/",
+     "published": "2026-11-12",
+     "for": [
+      "alumni"
+     ]
+    },
+    {
+     "id": "alu-05",
+     "title": "S$50 AI courses for NTU graduates in February 2027",
+     "text": "Nanyang Technological University (NTU) graduates can take two short artificial intelligence (AI) courses for S$50 each instead of S$1,500. The next ones are on 20 and 27 February 2027. Register by 20 January 2027.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/alumni/events/detail/2026/10/29/default-calendar/ntu-alumni-learning-series",
+     "published": "2026-10-29",
+     "for": [
+      "alumni"
+     ],
+     "until": "2027-01-20"
+    },
+    {
+     "id": "alu-06",
+     "title": "What NTU graduates keep",
+     "text": "After you leave Nanyang Technological University (NTU), you can keep your university email, use its job board and read online journals from its library.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/alumni/benefits",
+     "published": "unknown",
+     "for": [
+      "alumni"
+     ]
+    },
+    {
+     "id": "alu-07",
+     "title": "Being a mentor",
+     "text": "Graduates can guide students who are a few steps behind them. Nanyang Technological University (NTU) invites its graduates to share what they know and what they have learnt at work with current students.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/alumni/get-involved",
+     "published": "unknown",
+     "for": [
+      "alumni",
+      "student"
+     ]
+    },
+    {
+     "id": "alu-08",
+     "title": "Libraries for ITE graduates",
+     "text": "Members of the Institute of Technical Education (ITE) alumni group can use the libraries at its headquarters and three colleges for free. To borrow items, you apply for library membership.",
+     "source": "ITE Alumni",
+     "url": "https://www.itealumni.org.sg/ite/membership/membership-benefits/",
+     "published": "unknown",
+     "for": [
+      "alumni"
+     ]
+    },
+    {
+     "id": "alu-09",
+     "title": "Career help after ITE",
+     "text": "The Institute of Technical Education (ITE) still helps you after you finish. Graduates can get career advice, look at further study and find job openings.",
+     "source": "ITE",
+     "url": "https://www.ite.edu.sg/alumni/",
+     "published": "2025-08-27",
+     "for": [
+      "alumni"
+     ]
+    },
+    {
+     "id": "alu-10",
+     "title": "Paid traineeships for new graduates",
+     "text": "The Graduate Industry Traineeships (GRIT) programme gives new graduates paid training at a company for three to six months. It is for citizens and permanent residents who graduated, or finished National Service, in 2024 to 2026 and have not worked before.",
+     "source": "Skills and Workforce Development Agency",
+     "url": "https://www.swda.gov.sg/home/individuals/attachment-placement-programmes/graduate-industry-traineeships",
+     "published": "2026-11-17",
+     "for": [
+      "alumni",
+      "student"
+     ]
+    },
+    {
+     "id": "alu-11",
+     "title": "Giving back to your school",
+     "text": "Giving money to your old school can lower your income tax. Gifts to a charity approved as an Institution of a Public Character (IPC) can be deducted at 2.5 times the amount. Check that the fund is approved before you give.",
+     "source": "Inland Revenue Authority of Singapore",
+     "url": "https://www.iras.gov.sg/taxes/other-taxes/charities/donations-tax-deductions",
+     "published": "2026-10-31",
+     "for": [
+      "alumni"
+     ]
+    }
+   ],
+   "checklist": [
+    {
+     "text": "Find out what you keep after you graduate, such as email, library and job board.",
+     "url": "https://www.ntu.edu.sg/alumni/benefits"
+    },
+    {
+     "text": "If you have just finished and have not worked before, look at a paid traineeship.",
+     "url": "https://www.swda.gov.sg/home/individuals/attachment-placement-programmes/graduate-industry-traineeships"
+    },
+    {
+     "text": "Ask your old school about low-cost courses for graduates.",
+     "url": "https://www.moe.gov.sg/news/press-releases/20260303-we-learn-for-life-together-building-a-we-first-society-through-education"
+    },
+    {
+     "text": "When you have some work experience, offer to guide a student.",
+     "url": "https://www.ntu.edu.sg/alumni/get-involved"
+    },
+    {
+     "text": "If you want to give money, check first that the charity is approved for tax deductions.",
+     "url": "https://www.iras.gov.sg/taxes/other-taxes/charities/donations-tax-deductions"
+    }
+   ],
+   "changes": [
+    "Some student services stop when you leave and some stay, so check which ones you keep.",
+    "You can come back to learn in small steps, through short courses, while you work.",
+    "You go from being guided to being someone who can guide others."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "adult",
+   "name": "Returning adult learners",
+   "ages": "21 and above",
+   "facts": [
+    {
+     "id": "adu-01",
+     "title": "One new agency for skills and jobs",
+     "text": "On 1 July 2026, SkillsFuture Singapore and Workforce Singapore joined to become the Skills and Workforce Development Agency (SWDA). Schemes that were already running carry on. You can call 6669 7932 for help.",
+     "source": "Skills and Workforce Development Agency",
+     "url": "https://www.swda.gov.sg/home/about-swda/faq",
+     "published": "2026-12-08",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-02",
+     "title": "S$500 SkillsFuture Credit from age 25",
+     "text": "Every citizen aged 25 and above gets S$500 of SkillsFuture Credit for approved courses. It does not expire. A separate S$500 top-up given in 2020 did expire, at the end of 2025. Log in to MySkillsFuture to see what you have.",
+     "source": "MySkillsFuture",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture_Credit.html",
+     "published": "2026-12-08",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-03",
+     "title": "S$4,000 more from age 40",
+     "text": "Citizens get another S$4,000, called SkillsFuture Credit (Mid-Career), at age 40. It does not expire. It works only for selected courses that help with jobs, such as diplomas and career change courses. Claim it online before the course starts.",
+     "source": "MySkillsFuture",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture_Credit.html",
+     "published": "2026-12-08",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-04",
+     "title": "Most of the course cost paid from age 40",
+     "text": "Citizens aged 40 and above get a larger subsidy, the SkillsFuture Mid-Career Enhanced Subsidy. It pays at least 90% of the cost of courses funded by the Ministry of Education, from skills certificates to some postgraduate courses.",
+     "source": "MySkillsFuture",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/MCES.html",
+     "published": "2026-11-03",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-05",
+     "title": "A full-time diploma at 40 or older",
+     "text": "Since 2025, citizens aged 40 and above can take a full-time diploma at a polytechnic or the Institute of Technical Education with up to 90% of the fee paid, even if they already have one. This is part of the SkillsFuture Level-Up Programme.",
+     "source": "MySkillsFuture",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture_Level-Up_Programme.html",
+     "published": "2026-11-30",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-06",
+     "title": "A monthly allowance while you study",
+     "text": "Citizens aged 40 and above can apply for the SkillsFuture Mid-Career Training Allowance. It pays half your average income for full-time study, from S$300 to S$3,000 a month. For part-time study it is S$300. You can get it for 24 months in all.",
+     "source": "MySkillsFuture",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture-Mid-Career-Training-Allowance.html",
+     "published": "2026-12-08",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-07",
+     "title": "Money support if you lose your job",
+     "text": "SkillsFuture Jobseeker Support pays up to S$6,000 over six months if you lose your job through no choice of your own. It is for citizens and permanent residents aged 21 and above who earned S$5,000 a month or less. You must be looking for work.",
+     "source": "Skills and Workforce Development Agency",
+     "url": "https://www.swda.gov.sg/home/individuals/funding-training-allowance/jobseeker-support",
+     "published": "2026-09-01",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-08",
+     "title": "Advice on skills and jobs",
+     "text": "Advisers can help you plan a career change, choose a course and get ready for interviews. You can book a visit at the Lifelong Learning Institute, 11 Eunos Road 8, or at some ServiceSG centres around the island.",
+     "source": "Skills and Workforce Development Agency",
+     "url": "https://www.swda.gov.sg/home/individuals/skills-career-planning/career-skills-advisory",
+     "published": "2026-11-18",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-09",
+     "title": "Courses that help you change jobs",
+     "text": "The SkillsFuture Career Transition Programme usually lasts three to 12 months, full-time or part-time, and helps you look for work. It is for citizens and permanent residents aged 21 and above. A job is not promised.",
+     "source": "MySkillsFuture",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/skillsfuture-career-transition-programme.html",
+     "published": "2026-07-13",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-10",
+     "title": "Government help with a part-time degree",
+     "text": "In academic year 2026, Nanyang Technological University (NTU) offers subsidised part-time degrees to citizens and permanent residents aged 21 and above who have not had one before. You need two years of full-time work, a full-time job now, or finished National Service.",
+     "source": "Nanyang Technological University",
+     "url": "https://www.ntu.edu.sg/media/docs/default-source/onestop-at-sac/2026/tuition-fees-pt-ug-ay2026.pdf?sfvrsn=14c54192_3",
+     "published": "unknown",
+     "for": [
+      "adult"
+     ],
+     "until": "2027-07-31"
+    },
+    {
+     "id": "adu-11",
+     "title": "A university for school leavers and adults",
+     "text": "The Singapore University of Social Sciences (SUSS) is one of the six autonomous universities. It teaches both school leavers and adults, with a focus on social sciences and practical learning. See its website for courses and entry rules.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/post-secondary/overview/autonomous-universities/",
+     "published": "2026-03-05",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-12",
+     "title": "Applying with work experience",
+     "text": "With at least two years of related work, you can apply to a polytechnic or the Institute of Technical Education (ITE) through the Early Admissions Exercise (EAE). In 2026, working adults applied to polytechnics from 1 to 28 June.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/news/press-releases/20260505-start-of-2026-direct-school-admission-exercises-ite-and-polytechnic-early-admissions-exercise",
+     "published": "2026-05-05",
+     "for": [
+      "adult"
+     ]
+    },
+    {
+     "id": "adu-13",
+     "title": "Part-time diplomas starting in April 2027",
+     "text": "Temasek Polytechnic is taking applications for part-time diplomas until 3 February 2027. Classes start on 19 April 2027 and courses take one to two and a half years. If you do not meet the entry rules, the polytechnic may still consider you.",
+     "source": "Temasek Polytechnic",
+     "url": "https://www.tp.edu.sg/schools-and-courses/adult-learners/all-courses/part-time-diploma-post-diploma-courses.html",
+     "published": "unknown",
+     "for": [
+      "adult"
+     ],
+     "until": "2027-02-03"
+    },
+    {
+     "id": "adu-14",
+     "title": "Bursaries for part-time students",
+     "text": "In academic year 2026, citizens studying part-time can get a yearly bursary if their household earns S$12,000 a month or less. The most is S$2,800 for a degree, S$1,050 for a diploma and S$350 for a skills certificate.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/media/files/financial-matters/e31786e5-6833-4324-91a4-2bfee818555b.pdf",
+     "published": "unknown",
+     "for": [
+      "adult"
+     ],
+     "until": "2027-03-31"
+    }
+   ],
+   "checklist": [
+    {
+     "text": "Log in to MySkillsFuture with Singpass and check your credit.",
+     "url": "https://www.myskillsfuture.gov.sg/"
+    },
+    {
+     "text": "Book a talk with a careers and skills adviser.",
+     "url": "https://www.swda.gov.sg/home/individuals/skills-career-planning/career-skills-advisory"
+    },
+    {
+     "text": "Find a course and check the fee after subsidies.",
+     "url": "https://courses.myskillsfuture.gov.sg/"
+    },
+    {
+     "text": "Ask the school if your work experience can count for entry.",
+     "url": "https://www.moe.gov.sg/news/press-releases/20260505-start-of-2026-direct-school-admission-exercises-ite-and-polytechnic-early-admissions-exercise"
+    },
+    {
+     "text": "Claim your credit online before the course starts.",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture_Credit.html"
+    },
+    {
+     "text": "If you are 40 or older and taking a long course, apply for the monthly training allowance.",
+     "url": "https://www.myskillsfuture.gov.sg/content/portal/en/career-resources/career-resources/education-career-personal-development/SkillsFuture-Mid-Career-Training-Allowance.html"
+    }
+   ],
+   "changes": [
+    "Work is the top reason adults drop out of a course, so plan your week before you sign up.",
+    "If you stop work to study, your income falls. The training allowance replaces about half of it, up to S$3,000 a month.",
+    "You do not have to do it all at once. Some short courses add up to a full qualification."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "overseas",
+   "name": "International students",
+   "ages": "Any age, coming from another country",
+   "facts": [
+    {
+     "id": "ovs-01",
+     "title": "Who needs a Student's Pass",
+     "text": "If you are a foreigner, you need a Student's Pass to study full-time. You do not need one if you hold a valid Dependant's Pass, Long-Term Visit Pass or Immigration Exemption Order and your course is not religious. Some short courses of 30 days or less do not need one either.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal",
+     "published": "2026-10-29",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-02",
+     "title": "Apply 2 to 3 months before your course",
+     "text": "Once a school offers you a place, apply online to the Immigration & Checkpoints Authority (ICA) 2 to 3 months before the course begins. It is best to do this before you fly. For universities and polytechnics, ICA takes about 1 week, or 2 weeks if you need a visa. Some cases take longer.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-03",
+     "title": "What the Student's Pass costs",
+     "text": "You pay S$45 when you apply, and this is not refunded. After approval you pay S$60 for the Student's Pass, and S$30 more if you also need a multiple-journey visa. You pay online. Pay by the deadline, or your application may be withdrawn.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "ovs-07",
+     "title": "SG Arrival Card: free, and within 3 days of landing",
+     "text": "Fill in the SG Arrival Card within 3 days before you land, counting the day you land. Use the website or MyICA app of the Immigration & Checkpoints Authority (ICA). It is free. With only an approval letter, choose \"Foreign Visitors\". ICA does not back any company that charges for this.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-04",
+     "title": "What to have ready at immigration",
+     "text": "Have your passport, SG Arrival Card and In-Principle Approval letter ready. You must show the letter. If you need a visa, it is in the letter. The letter does not promise entry: an officer of the Immigration & Checkpoints Authority (ICA) decides, then gives you a Visit Pass.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-16",
+     "title": "You can use the automated lanes",
+     "text": "Everyone aged 6 and above can use the automated lanes at Changi, even on a first visit, with no need to sign up. With a child under 6, use the Special Assistance Lanes. Your Visit Pass comes by email after you pass through, so give a correct email address in your SG Arrival Card.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/immigration-and-clearance/automated-lanes-at-the-passenger-halls",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-17",
+     "title": "From Changi into the city",
+     "text": "By MRT, take the train from Changi Airport and change at Tanah Merah for the city. You can tap in and out with a contactless bank card. On a bus you can also pay cash, with the exact fare. A taxi from the airport adds S$6 to the meter, or S$8 from 5pm to midnight.",
+     "source": "LTA",
+     "url": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/plan_your_journey.html",
+     "published": "unknown",
+     "for": [
+      "student",
+      "parent"
+     ],
+     "until": "2027-12-31"
+    },
+    {
+     "id": "ovs-05",
+     "title": "Do not arrive too early, and watch your Visit Pass",
+     "text": "Arrive no more than 1 month before your course starts. The approval letter is not a pass, so you stay on a Visit Pass until your Student's Pass is issued. Check the day your Visit Pass ends. If you cannot finish the steps by then, apply to extend it. Staying too long is an offence.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-06",
+     "title": "How to get the Student's Pass itself",
+     "text": "Log in to the Immigration & Checkpoints Authority (ICA) website and do the tasks listed, such as a medical check-up if asked. Then pay. A letter says if you must also go in person, by appointment or on a day your school sets. ICA then emails you how to get your digital pass.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-13",
+     "title": "Working while you study",
+     "text": "Check if your school is on the Ministry of Manpower's list. If it is, and you study full-time on a Student's Pass, you can work without a work pass: up to 16 hours a week in term, and in the holidays. Internships run by your school are fine too, if they count towards graduating.",
+     "source": "MOM",
+     "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students",
+     "published": "unknown",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-12",
+     "title": "New address or passport? Say so within 14 days",
+     "text": "If your address or passport changes, you must tell the Immigration & Checkpoints Authority (ICA) within 14 days. You do this online. For a new address, have papers such as your tenancy agreement, or a phone, internet or utilities bill.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-11",
+     "title": "You need a local sponsor for some schools",
+     "text": "To get a Student's Pass for a government school or the Institute of Technical Education (ITE), you need a local sponsor. This is a Singapore citizen or permanent resident aged 21 or older, not a company. If one of your parents or step-parents is one, that parent must be the sponsor.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/government--government-aided--independent-schools",
+     "published": "2026-11-25",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "id": "ovs-08",
+     "title": "Joining a government school in 2027",
+     "text": "To join Primary 2 to 4 or Secondary 1 to 2 in 2027, a child takes the Supplementary Admissions Exercise for International Students (S-AEIS). Apply from 7 to 13 January for primary, 8 to 14 January for secondary. Tests in Singapore are from 1 to 5 March 2027. A place is not guaranteed.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/international-students/s-aeis",
+     "published": "2026-12-23",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-01-14"
+    },
+    {
+     "id": "ovs-09",
+     "title": "Planning for a government school place in 2028",
+     "text": "The Admissions Exercise for International Students (AEIS) is for Primary 2 to 5 and Secondary 1 to 3 in the next school year. For 2028, applications open in July 2027, with tests in September or October 2027. The dates may still change. A place is not guaranteed.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/international-students/aeis",
+     "published": "2026-12-28",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-07-31"
+    },
+    {
+     "id": "ovs-10",
+     "title": "Primary 1 for children from overseas",
+     "text": "Citizens and permanent residents come first, so a place in Primary 1 is not guaranteed. Parents must first fill in an online form to show interest. For school in 2027 this was from 19 to 25 May 2026. You cannot choose the school, and there are no appeals if you miss the last day.",
+     "source": "MOE",
+     "url": "https://www.moe.gov.sg/primary/p1-registration/international-students",
+     "published": "2026-04-29",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-05-31"
+    },
+    {
+     "id": "ovs-14",
+     "title": "A parent or grandparent can apply to stay too",
+     "text": "One parent or one grandparent of a student on a Student's Pass may apply for a Long-Term Visit Pass, to live in Singapore. Their sponsor must be a citizen or permanent resident aged 21 or above. It costs S$45 to apply. The answer usually comes within 6 weeks.",
+     "source": "ICA",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/long-term-visit-pass/long-term-visit-pass-application-renewal",
+     "published": "2026-11-25",
+     "for": [
+      "parent"
+     ],
+     "until": "2027-12-31"
+    }
+   ],
+   "checklist": [
+    {
+     "text": "Get a place on a full-time course first. You need it before you can apply for a Student's Pass.",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal"
+    },
+    {
+     "text": "Check what a government school costs. In 2027 it is about S$609 to S$1,049 a month for primary and S$1,112 to S$2,212 for secondary, depending on your country.",
+     "url": "https://www.moe.gov.sg/financial-matters/fees",
+     "until": "2027-12-31"
+    },
+    {
+     "text": "Apply for your Student's Pass online 2 to 3 months before the course begins.",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    },
+    {
+     "text": "Read your approval letter and do what it asks, such as a medical check-up.",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    },
+    {
+     "text": "Send in your SG Arrival Card within 3 days before you land. It is free.",
+     "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"
+    },
+    {
+     "text": "Do not pack a vape. Vaping is illegal in Singapore, and the fine can be S$10,000.",
+     "url": "https://www.gov.sg/stopvaping-penalties/"
+    },
+    {
+     "text": "At Changi, show your passport and approval letter, and note the day your Visit Pass ends.",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    },
+    {
+     "text": "Pay, go to your appointment if you are asked to, and download your digital Student's Pass.",
+     "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    }
+   ],
+   "changes": [
+    "Lessons in government schools are in English, so a child may need time to get used to them.",
+    "Your Student's Pass is digital. You keep it on your phone, not as a card.",
+    "You get around by train and bus, tapping in and out with a bank card or travel card."
+   ],
+   "changesUntil": [
+    "",
+    "",
+    ""
+   ]
+  }
+ ],
+ "help": [
+  {
+   "name": "national mindline 1771",
+   "contact": "Call 1771 (24 hours). WhatsApp 6669 1771. Web chat at https://mindline.sg/fsmh",
+   "who": "Anyone who is stressed, low or worried about someone, including teenagers. You can stay anonymous.",
+   "url": "https://www.moh.gov.sg/newsroom/national-mindline-1771-to-provide--round-the-clock-support-for-mental-health/"
+  },
+  {
+   "name": "Samaritans of Singapore (SOS)",
+   "contact": "Call 1767 (24 hours). WhatsApp CareText 9151 1767 (24 hours)",
+   "who": "Anyone in crisis or thinking about suicide, and people worried about them.",
+   "url": "https://www.sos.org.sg/contact-us/"
+  },
+  {
+   "name": "Emergency services",
+   "contact": "Ambulance 995. Police 999",
+   "who": "Anyone whose life or safety is in danger now.",
+   "url": "https://www.sos.org.sg/"
+  },
+  {
+   "name": "Tinkle Friend (Singapore Children's Society)",
+   "contact": "Call 1800 2744 788, Monday to Friday, 2.30pm to 5pm. Online chat at https://www.tinklefriend.sg, Monday to Thursday, 2.30pm to 7pm, and Friday, 2.30pm to 5pm. Closed on weekends and public holidays",
+   "who": "Primary school children aged 13 and below who feel lonely, upset or need someone to talk to.",
+   "url": "https://www.tinklefriend.sg/about/contact-us/"
+  },
+  {
+   "name": "CHAT, youth mental health service (IMH)",
+   "contact": "Call 6493 6500 or 6493 6501. Email CHAT@mentalhealth.sg. By appointment at *SCAPE, 2 Orchard Link, #04-07. Call before you go: walk-in checks were paused until the end of 2026",
+   "who": "Young people aged 16 to 30.",
+   "url": "https://www.nhghealth.com.sg/imh/chat/about-chat/contact-us"
+  },
+  {
+   "name": "mindline.sg",
+   "contact": "https://www.mindline.sg",
+   "who": "Anyone who wants free self-help tools, or a link to the 1771 web chat.",
+   "url": "https://www.mindline.sg/1771"
+  },
+  {
+   "name": "National Anti-Violence and Sexual Harassment Helpline (NAVH)",
+   "contact": "Call 1800-777-0000 (24 hours), or use the online report form",
+   "who": "Anyone facing family violence, child abuse or sexual harassment, or worried about someone who is.",
+   "url": "https://ask.gov.sg/msf/questions/cls1lenoa03cvjzsgaad5r22w"
+  },
+  {
+   "name": "TOUCHline (TOUCH Community Services)",
+   "contact": "Call 1800 377 2252, Monday to Friday, 9am to 6pm, except public holidays",
+   "who": "Young people and families with worries about gaming, screens or life online.",
+   "url": "https://www.touch.org.sg/get-assistance/cyber-wellness.html"
+  },
+  {
+   "name": "iCARE counselling for MOE staff",
+   "contact": "Call 6206 0052 or 6206 0053, weekdays, 8.30am to 6pm. Email moe_icare@moe.gov.sg",
+   "who": "MOE staff, including teachers in MOE schools.",
+   "url": "https://olive.moe.edu.sg/olive/contact-us/"
+  },
+  {
+   "name": "ITE Student Care",
+   "contact": "College Central 8182 7371. College East 6544 9287. College West 6590 2628. Monday to Friday, 8.30am to 5.30pm",
+   "who": "ITE students.",
+   "url": "https://www.ite.edu.sg/current-full-time-students/admissions/student-services/counselling-services/"
+  },
+  {
+   "name": "Agency for Integrated Care (AIC) hotline",
+   "contact": "Call 1800-650-6060, Monday to Friday, 8.30am to 8.30pm, and Saturday, 8.30am to 4pm. Closed on Sunday and public holidays",
+   "who": "People caring for an older or unwell family member.",
+   "url": "https://www.aic.sg/contact-us"
+  },
+  {
+   "name": "Parenting for Wellness",
+   "contact": "https://parentingforwellness.hpb.gov.sg",
+   "who": "Parents who want tips on children's wellbeing and screen use.",
+   "url": "https://parentingforwellness.hpb.gov.sg/"
+  },
+  {
+   "name": "Skills and Workforce Development Agency (SWDA)",
+   "contact": "Call 6669 7932, Monday to Friday, 8.30am to 5.30pm",
+   "who": "Adults who want help with training, career plans or a job search.",
+   "url": "https://www.swda.gov.sg/home/about-swda/contact-us"
+  }
+ ]
+}
